@@ -30,9 +30,9 @@ void main() {
     expect(find.text('Medicines'), findsOneWidget);
   });
 
-  testWidgets('each topic says how many answers it holds, opens them, and leads on to the chat', (tester) async {
+  testWidgets('each topic opens its answers, and leads on to the chat', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/help'));
-    await phone.press(RegExp('Visits and payments.*3 answers', dotAll: true));
+    await phone.press('Visits and payments');
     await phone.press('How do refunds work?');
     expect(find.textContaining('more than 2 hours before'), findsOneWidget);
     await phone.press('Chat with us');

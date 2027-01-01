@@ -38,7 +38,6 @@ class _DietSheetScreenState extends ConsumerState<DietSheetScreen> {
             builder: (context, seen) => _isEmpty(seen)
                 ? EmdEmpty(
                     context.words.medicinesNothingToShare,
-                    words: context.words.medicinesNothingToShareDo,
                     obj: Obj.calorie,
                     action: context.words.medicinesAdd,
                     onAction: () => context.swap('rxNew'),
@@ -50,7 +49,8 @@ class _DietSheetScreenState extends ConsumerState<DietSheetScreen> {
     );
   }
 
-  static bool _isEmpty(DietSharePreview seen) => seen.conditions.isEmpty && seen.medicines.isEmpty;
+  static bool _isEmpty(DietSharePreview seen) =>
+      seen.conditions.isEmpty && seen.allergies.isEmpty && seen.medicines.isEmpty;
 }
 
 class _Consent extends ConsumerWidget {
@@ -76,22 +76,35 @@ class _Consent extends ConsumerWidget {
           label: w.medicinesSayWay(who, partner),
         ),
         const Gap(),
-        EmdKeys(columns: 2, [
+        EmdKeys(columns: 3, [
           _key(context, w.medicinesConditions(seen.conditions.length), Obj.mannequin, [
             for (final c in seen.conditions) EmdRow(c, icon: EmdIcons.heartPulse),
+          ]),
+          _key(context, w.medicinesAllergies(seen.allergies.length), Obj.allergy, [
+            for (final a in seen.allergies) EmdRow(a, obj: Obj.allergy),
           ]),
           _key(context, w.medicinesMedicines(seen.medicines.length), Obj.pillbottle, [
             for (final m in seen.medicines) EmdRow(m.name, obj: forms[m.medicineId] ?? Obj.pillbottle),
           ]),
         ]),
         const Gap(),
+        // a meal plan that does not know of an allergy can harm
+        if (seen.allergies.isEmpty) ...[
+          EmdStateLine(
+            w.medicinesNoFoodAllergy,
+            icon: EmdIcons.exclamationTriangle,
+            tone: Tone.warn,
+            action: w.medicinesAddOne,
+            onAction: () => context.open('medical'),
+          ),
+          const Gap.s(),
+        ],
         EmdNote(w.medicinesUntil(who, context.lasting(seen.collectMinutes)), icon: EmdIcons.clock),
-        if (seen.allergiesNotShared > 0) ...[const Gap.s(), EmdNote(w.medicinesAllergiesNot(who), tone: Tone.warn)],
         const Gap.s(),
         EmdCheck(
           key: box,
           w.medicinesAgree,
-          note: consent.missed ? w.medicinesTickFirst : w.medicinesEveryTime,
+          note: consent.missed ? w.medicinesTickFirst : null,
           wrong: consent.missed,
           on: consent.agreed,
           onChanged: consent.busy ? null : ref.read(dietConsentProvider.notifier).agree,
@@ -103,7 +116,6 @@ class _Consent extends ConsumerWidget {
   /// How many would go. Behind it stand the very names, and a screen reader says them at once.
   KeyItem _key(BuildContext context, String count, Obj obj, List<EmdRow> names) {
     final all = names.map((n) => n.title).join(', '), close = context.words.close;
-    final sub = context.words.medicinesOnlyNames(seen.recipient.name);
     return KeyItem(
       count,
       obj: obj,
@@ -113,7 +125,6 @@ class _Consent extends ConsumerWidget {
           : () => context.sheet<void>(
               (sheet) => EmdSheet(
                 title: count,
-                sub: sub,
                 foot: [EmdButton.secondary(close, onPressed: sheet.closeSheet<void>)],
                 children: [EmdSlab(children: names)],
               ),

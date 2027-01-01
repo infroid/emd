@@ -48,6 +48,8 @@ class _LbVerifyScreenState extends ConsumerState<LbVerifyScreen> with Picks {
                     lead: EmdAvatar(t.id),
                     sub: t.critical
                         ? w.labCritical(t.values.firstWhere((v) => v.critical).name)
+                        : t.values.isEmpty
+                        ? t.tests
                         : w.labOffIn(t.off, t.tests),
                     subTone: t.critical ? Tone.bad : (t.off > 0 ? Tone.warn : Tone.muted),
                     when: context.say.clock(t.due),

@@ -6,7 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/on_call.dart';
-import 'stay_controller.dart';
+import '../../shared/stays.dart';
+import 'ended_stays.dart';
 import 'widgets/stay_view.dart';
 
 /// The ward round: my patients, who needs me first, what changed since the last time.
@@ -28,12 +29,12 @@ class _DxRoundScreenState extends ConsumerState<DxRoundScreen> with Picks {
       root: true,
       sub: 'Asha Hospital',
       acts: [
-        if (_open(ref.watch(staysProvider).value) case final s? when context.wide)
+        if (_open(ref.watch(roundProvider).value) case final s? when context.wide)
           Act(w.patientsNext, EmdIcons.arrowRight, () => context.open('dxNext', {'id': s.bed})),
         Act(w.patientsOperations, EmdIcons.scissors, () => context.open('dxOperations')),
       ],
-      value: ref.watch(staysProvider),
-      retry: () => ref.invalidate(staysProvider),
+      value: ref.watch(roundProvider),
+      retry: () => ref.invalidate(roundProvider),
       numbers: (all) => [
         ('${all.length}', w.patientsBeds),
         ('${all.where((s) => s.seen).length}', w.patientsSeen),
@@ -42,7 +43,7 @@ class _DxRoundScreenState extends ConsumerState<DxRoundScreen> with Picks {
       panes: (context, all) {
         if (all.isEmpty) {
           return [
-            Pane([EmdEmpty(w.patientsNoBeds, obj: Obj.bed)]),
+            Pane([EmdEmpty(w.patientsNoBeds, obj: Obj.bed), const EndedRows()]),
           ];
         }
         final open = _open(all)!;
@@ -65,15 +66,26 @@ class _DxRoundScreenState extends ConsumerState<DxRoundScreen> with Picks {
                     lead: EmdAvatar(s.bed),
                     sub: s.news ?? s.why,
                     subTone: s.watch ? Tone.bad : (s.leaving ? Tone.act : Tone.muted),
-                    end: s.seen ? const EmdTick(on: true) : null,
-                    opens: !s.seen,
+                    // on a computer the tick says which one is open
+                    end: !s.seen ? null : (context.wide ? EmdStatus(w.patientsSeenDone) : const EmdTick(on: true)),
+                    opens: !s.seen && !context.wide,
+                    picked: context.wide ? s.bed == open.bed : null,
                     onPressed: () => pick(s.bed, 'dxStay'),
                   ),
               ],
             ),
+            const EndedRows(),
             const OnCallRow(),
           ], width: 380),
-          Pane([StayView(open.bed)], phone: false, foot: [StayActs(open.bed)]),
+          Pane(
+            [
+              EmdRow('${open.name}, ${open.age}', lead: EmdAvatar(open.bed), sub: w.patientsBed(open.bed)),
+              const Gap(),
+              StayView(open.bed),
+            ],
+            phone: false,
+            foot: [StayActs(open.bed)],
+          ),
         ];
       },
     );

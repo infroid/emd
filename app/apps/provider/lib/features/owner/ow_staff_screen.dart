@@ -49,8 +49,8 @@ class _OwStaffScreenState extends ConsumerState<OwStaffScreen> with Picks {
               onOpen: (m) => pick(m.id, 'owPerson'),
               isOpen: context.wide ? (m) => m == open : null,
               columns: [
-                EmdCol(w.ownerName, (m) => EmdCell(m.name, strong: true), flex: 3),
-                EmdCol(w.ownerJob, (m) => EmdCell(context.roleName(m.role))),
+                EmdCol(w.ownerName, (m) => EmdCell(m.name, strong: true), flex: 3, by: (m) => m.name),
+                EmdCol(w.ownerJob, (m) => EmdCell(context.roleName(m.role)), by: (m) => context.roleName(m.role)),
                 EmdCol(w.ownerNow, (m) => _state(context, m)),
                 EmdCol(
                   w.ownerSignIn,
@@ -58,6 +58,7 @@ class _OwStaffScreenState extends ConsumerState<OwStaffScreen> with Picks {
                       ? EmdCell(w.ownerPasskey, tone: Tone.muted)
                       : EmdCell(w.ownerNoPasskey, tone: Tone.warn),
                   from: 640,
+                  by: (m) => m.passkey ? 1 : 0,
                 ),
               ],
               row: (m) => EmdRow(

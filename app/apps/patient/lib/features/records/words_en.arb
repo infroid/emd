@@ -60,10 +60,7 @@
   "recordsFacilitySilent": "One hospital did not answer. Try again later",
   "recordsAbhaOff": "Your ABHA is not active. Turn it on first",
   "recordsNone": "Nothing here yet",
-  "recordsNoneWords": "Take a photo of a paper and save it here.",
   "recordsNewest": "Newest of each",
-  "recordsSomeFromAbha": "Some of these came from ABHA",
-  "recordsOnlyHere": "Stored only in this app",
   "recordsMenu": "More",
   "recordsSortAz": "Sort A to Z",
   "recordsSortNew": "Newest first",
@@ -100,9 +97,7 @@
   },
   "recordsLog": "Log a reading",
   "recordsNoReadings": "No readings yet",
-  "recordsNoReadingsWords": "Write down a reading, or connect a device.",
   "recordsAskDoctor": "Ask your doctor what it means",
-  "recordsOwn": "You added this one yourself.",
   "recordsBlank": "Blank",
   "recordsCorrected": "Corrected by you",
   "recordsLeftBlank": "Left blank by you",
@@ -115,8 +110,8 @@
       }
     }
   },
-  "recordsDetails": "Details",
   "recordsReviewedBy": "Reviewed by",
+  "recordsDetails": "Details",
   "recordsReference": "Lab reference",
   "recordsAlsoOnPaper": "Also on the paper",
   "recordsPatient": "Patient",
@@ -144,7 +139,6 @@
   },
   "recordsShareNothing": "Nothing to share yet",
   "recordsShareNoDoctor": "No doctor to share with yet",
-  "recordsShareNoDoctorWords": "Book a visit. Then your doctor is listed here.",
   "recordsFindDoctor": "Find a doctor",
   "recordsYou": "You",
   "recordsSayWay": "From you to {doctor}, {speciality}, {hospital}. They can view, not download or change. Nothing is shared yet",
@@ -205,7 +199,6 @@
       }
     }
   },
-  "recordsShareUndated": "A record without a date counts as of today.",
   "recordsShareMind": "Mental health notes of these days are in it too.",
   "recordsShareWith": "Share with",
   "recordsAccessEnds": "Access ends after",
@@ -252,8 +245,6 @@
   "recordsSayPlace": "Hospital or lab, with your ABHA consent",
   "recordsAppleHealth": "Apple Health",
   "recordsHealthConnect": "Health Connect",
-  "recordsYouCheck": "You check it before anything is saved.",
-  "recordsLimits": "JPG, PNG, HEIC, PDF. Up to 20 pages, 25 MB",
   "recordsCameraOff": "The camera is off",
   "recordsCameraWhy": "It is only for photos of your papers. You check each one before it is saved.",
   "recordsHealthOff": "Reading your health data is off",
@@ -297,7 +288,6 @@
       }
     }
   },
-  "recordsNotSaved": "Nothing is saved yet",
   "recordsCancelled": "Cancelled. Nothing was saved",
   "recordsLeft": "Nothing was saved",
   "recordsUploadStopped": "The upload stopped",
@@ -375,7 +365,6 @@
   "recordsYourChoice": "Your choice",
   "recordsChoose": "Choose where it belongs",
   "recordsSaveUnder": "Save under",
-  "recordsSaveUnderSub": "This never changes the document",
   "recordsSave": "Save to your records",
   "recordsSaveOpen": "Save, {n} not checked",
   "@recordsSaveOpen": {
@@ -448,7 +437,7 @@
       }
     }
   },
-  "recordsAsOnPaper": "Exactly as on the paper. Blank if you cannot read it.",
+  "recordsAsOnPaper": "Blank if you cannot read it.",
   "recordsCorrect": "This is correct",
   "recordsCorrection": "Save correction",
   "recordsLeaveBlank": "Leave it blank",
@@ -504,7 +493,7 @@
   "recordsSeeRecords": "See the records",
   "recordsDone": "Done",
   "recordsBodyMap": "Body map",
-  "recordsFigure": "Body, front view. Choose a part",
+  "recordsFigure": "Body, {view}. Choose a part",
   "recordsAllParts": "All body parts",
   "recordsPartsHint": "Heart, sleep, cholesterol",
   "recordsWatch": "Keep an eye on this",
@@ -620,9 +609,8 @@
       }
     }
   },
-  "recordsNoParts": "Nothing here yet",
-  "recordsNoPartsWords": "It fills from your lab reports.",
-  "recordsValuesNote": "From your labs and papers. Not a diagnosis.",
+  "recordsNoParts": "No values yet",
+  "recordsValuesNote": "Not a diagnosis.",
   "recordsAskList": "Ask a doctor about",
   "recordsAlsoAsk": "Also ask about",
   "recordsValues": "{n, plural, =0{No values yet} =1{1 value} other{{n} values}}",
@@ -636,5 +624,54 @@
   "recordsClinicCode": "Code from a clinic",
   "recordsToDo": "What to do",
   "recordsDoctorWrote": "What the doctor wrote",
-  "recordsGoToHospital": "Go to a hospital"
+  "recordsGoToHospital": "Go to a hospital",
+  "@recordsFigure": {
+    "placeholders": {
+      "view": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsOtherFigure": "Show the other figure",
+  "recordsCloser": "Closer",
+  "recordsFurther": "Further away",
+  "recordsItsParts": "Its parts",
+  "recordsAlsoHere": "Also here",
+  "recordsViews": "Ways to see the body",
+  "recordsViewAsk": "{view}, something to ask a doctor about",
+  "@recordsViewAsk": {
+    "placeholders": {
+      "view": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsPieces": "In the body",
+  "recordsPiece": "{piece}, {side, select, Left{left} Right{right} other{{side}}}",
+  "@recordsPiece": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsSide": "{side, select, Left{Left} Right{Right} other{{side}}}",
+  "@recordsSide": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsBodyView": "{view, select, skin{Skin} muscles{Muscles} bones{Bones} organs{Organs} vessels{Vessels} nerves{Nerves} lymph{Lymph} other{{view}}}",
+  "@recordsBodyView": {
+    "placeholders": {
+      "view": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -6,9 +6,9 @@ _Audit: 29 December 2026. Decisions and new screens: 30 December 2026. Each app 
 
 | Of 104 findings | How many | Which |
 |---|---|---|
-| Built | 92 | The last column of each table says what |
+| Built | 93 | The last column of each table says what |
 | Decided, so that there is nothing to build | 4 | Only clinic visits (A4), one person for each patient app (P1), no platform fee (P6), no ratings (P8) |
-| Partly done | 2 | Name of the Grievance Officer (P12) ⚖, small lines of text (A12) |
+| Partly done | 1 | Name of the Grievance Officer (P12) ⚖ |
 | Open | 4 | Screen reader in the browser (A10), Hindi reader (A11), where the lab lives (N16), Medicines in the bar (P9) |
 | Later | 2 | Ordering a lab test (P7), a visit at home from the patient app (P14) |
 
@@ -64,7 +64,7 @@ _The lists "Each screen" say what the audit found on 29 December. What changed s
 | A9 | Slows | 1 | **Words that break the "no SMS" decision:** "They confirm by text" for an emergency contact, "Cloud, SMS and payments" in the privacy notice | The app says how it really reaches them | **Built.** No page speaks of an SMS sent by the app. Sign-up has two steps and no code to the phone, and signing in by email takes a 6-digit code |
 | A10 | **Stops** | 1 | **In the browser, typed letters go nowhere once screen-reader mode is on.** The field shows its cursor and stays empty (ran, in Chromium without a screen). A blind helper or doctor could not work | Try it with a real screen reader, then fix or report it to Flutter | **Open.** A fault of Flutter on the web, not of a page. The Android app is not touched by it. Try a real screen reader before the web version goes to staff |
 | A11 | Slows | 1 | Hindi is a draft nobody has read. _known_ | A Hindi reader goes through `HINDI.md` | **Open.** Needs a Hindi reader. The new words are drafts as well |
-| A12 | Slows | 1 | **Small grey lines under titles, fields and buttons** that repeat the title, tell how the app works or what the next page holds. The owner of EMD read them as clutter | A small line stays only if somebody needs it to act safely | **Partly.** The four staff apps lost 73 of them, and 17 are shorter. The patient app follows |
+| A12 | Slows | 1 | **Small grey lines under titles, fields and buttons** that repeat the title, tell how the app works or what the next page holds. The owner of EMD read them as clutter | A small line stays only if somebody needs it to act safely | **Built.** The four staff apps lost 73 of them, and 17 are shorter. The patient app lost 149 texts. Folding lines that hid only one or two things are open now, such as "My doctor" under You. What a lawyer or a clinician may want back is in `app/OPEN.md` |
 
 ---
 
@@ -351,7 +351,7 @@ flowchart LR
 | P5 | Slows | 1 | The list of doctors shows name, time and fee. No clinic, distance or language, no city to choose, though "Nearest" can be picked | These three in the row, a city on top | **Built.** Clinic, distance and language in the row, own city first, others one tap away. The list of everybody shows less |
 | P6 | Slows | 1 | **A fee of ₹49 "Platform, with GST" shows up only when paying**. Insurance takes ₹100 off in the same list, so the total is below the doctor's fee and nobody notices. The plan says the app is free ⚖ | No fee, or say it before the time is picked | **Decided: no fee.** The patient pays what the clinic asks, nothing on top |
 | P7 | Slows | 3 | "HbA1c is due" leads to doctors, not to a test. No lab, no sample taken at home. [Apollo 24/7](https://apps.apple.com/in/app/apollo-247-health-medicine/id1496740273) offers it | Order the test the doctor wrote, or show labs near | **Later.** Needs labs that take part. Until then the doctor's test stands in the note and the plan |
-| P8 | Slows | 1 | Doctors have ratings (4.9, 412 people) and "Top rated". The clinic's own web page forbids it: "No stars, no praise" ⚖ | One rule. Registration, years and languages instead | **Decided: no ratings, no praise.** Registration, years and languages |
+| P8 | Slows | 1 | Doctors have ratings (4.9, 412 people) and "Top rated". The clinic's own web page forbids it: "No stars, no praise" ⚖ | One rule. Registration, years and languages instead | **Decided: no ratings, no praise.** Registration, years and languages. Pharmacies have none either |
 | P9 | Slows | 1 | _Medicines_ is not in the bottom bar. It is behind the ring on Home, behind Records or in Search | Ask in the app test whether people find it | **Open.** The app test asks whether people find it |
 | P10 | Slows | 2 | Insurance: no Ayushman Bharat (PM-JAY) card, though the hospital's billing has it | PM-JAY beside private insurance | **Built.** PM-JAY beside private insurance |
 | P11 | Slows | 1 | Emergency contacts can only be husband or wife, parent, brother or sister, child. A neighbour or friend often lives nearer | Friend, neighbour, other | **Built.** Friend, neighbour, doctor |
@@ -389,7 +389,7 @@ flowchart LR
 | `insurance`, `claims` | use the insurance | Good. Tiers (A8), PM-JAY (P10) |
 | `track`, `trackTopic`, `measure`, `trackPlan`, `weekly`, `todo` | follow their health | Complete ⚕. No target means no colour |
 | `sources`, `doctorView`, `brief`, `briefAsk` | save effort | Complete |
-| `research`, `researchDetail` | learn | Complete as a sample. "Checked by: nobody yet" is honest |
+| `research`, `researchDetail` | learn | Asks first, then one short read a day from real papers. Each page says "Not checked by a doctor" ⚕ ⚖ |
 | `sos`, `sosPending`, `sosActive`, `incidents`, `incidentDetail` | get help | Complete ⚕ ⚖. "Call 112" always on top |
 | `contacts`, `addContact`, `medical`, `editMedical` | be ready for an emergency | Relations (P11), "by text" (A9) |
 | `family`, `inviteCarer`, `carer`, `caredPerson`, `careInvite` | look after each other | Complete for two people with phones, see P20. Not for a child or a parent without one (P1) |

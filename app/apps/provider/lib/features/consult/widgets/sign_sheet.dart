@@ -1,5 +1,5 @@
 import 'package:emd_core/emd_core.dart';
-import 'package:emd_data/emd_data.dart';
+import 'package:emd_data/emd_data.dart' hide recordsProvider;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -8,11 +8,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/patient_words.dart';
+import '../../../shared/people.dart';
 import '../../../shared/prescription_words.dart';
+import '../../../shared/records.dart';
 import '../../../shared/signed_rx.dart';
 import '../../../shared/visit_notes.dart';
 import '../../../shared/vitals.dart';
+import '../consult_controller.dart';
 import '../listening.dart';
+import 'checks.dart';
 import 'medicine_line.dart';
 import 'rest_of_draft.dart';
 
@@ -41,6 +45,7 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
       refused: (code) => switch (code) {
         'draft_changed' => w.consultLookAgain,
         'not_the_doctor' => w.consultNotTheDoctor,
+        'patient_not_known' => w.consultNamelessHead,
         _ => w.consultNotSigned,
       },
     );
@@ -50,21 +55,45 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
     if (mounted) context.closeSheet(signed);
   }
 
+  /// What the patient takes until now and is not on this prescription: taken off by the doctor, or going on as it was.
+  ({List<Taken> stops, List<Taken> goOn}) _before(PatientRecord? file) {
+    final lines = _visit.draft.medicines, off = ref.read(takenOffProvider(_visit.id).notifier).outOf(lines);
+    bool isIn(Iterable<String> names, Taken t) => names.any((n) => sameMedicine(n, t.medicine.name));
+    final rest = [...?file?.taken.where((t) => !isIn(lines.map((l) => l.medicine.name), t))];
+    return (
+      stops: [
+        for (final t in rest)
+          if (isIn(off, t)) t,
+      ],
+      goOn: [
+        for (final t in rest)
+          if (!isIn(off, t)) t,
+      ],
+    );
+  }
+
   /// Puts it with the other prescriptions, to open, print and correct. It is signed already, whether this works or not.
   Future<void> _keep(ClinicVisit signed) async {
     final measured = ref.read(vitalsProvider).value?[signed.id], note = ref.read(visitNotesProvider).value?[signed.id];
     final rx = SignedRx.of(
       signed,
-      vitals: measured?.at == null ? const {} : measured!.values,
+      vitals: measured?.ofToday.values ?? const {},
       complaint: note?.complaint ?? '',
       found: note?.found ?? '',
     );
+    final file = ref.read(recordsProvider).value?.where((p) => p.id == rx.person).firstOrNull,
+        files = ref.read(filesProvider.notifier);
+    for (final t in _before(file).stops) {
+      await files.stop(rx.person, t.medicine.name).onError((_, _) {});
+    }
     await ref.read(signedRxProvider.notifier).add(rx).onError((_, _) {});
   }
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, d = _visit.draft, next = d.nextVisitInDays;
+    final w = context.words, d = _visit.draft, next = d.nextVisitInDays, kg = ref.weightOf(_visit);
+    final before = _before(ref.recordOf(personOf(_visit.patientId)));
+    String names(List<Taken> all) => all.map((t) => t.medicine.fullName).join(', ');
     return EmdSheet(
       title: w.consultSignFor(_visit.name ?? w.thePatient),
       foot: [
@@ -77,15 +106,16 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
             line.medicine.fullName,
             obj: line.medicine.obj,
             sub: [context.doseOf(line.medicine), context.lengthOf(line.medicine)!.toLowerCase()].join(', '),
-            under: context.marksOf(line, complete: true),
+            under: context.marksOf(line, _visit.check(line, kg), complete: true),
           ),
         const Gap.s(),
         EmdFactLines([
+          if (before.stops.isNotEmpty) FactLine(w.consultStops, names(before.stops), Tone.warn),
+          if (before.goOn.isNotEmpty) FactLine(w.consultGoesOn, names(before.goOn)),
           FactLine(w.consultAllergies, context.allergyLine(_visit.allergies)),
           for (final m in d.medicines)
             if (m.allergyReason case final reason?) FactLine(m.medicine.name, reason, Tone.warn),
-          if (d.uncheckedAllergies.isNotEmpty)
-            FactLine(w.consultNotChecked, d.uncheckedAllergies.map(firstLetterUp).join(', '), Tone.warn),
+          if (notChecked(context, _visit, kg) case final not?) FactLine(w.checkNot, not, Tone.warn),
           if (d.diagnoses.isNotEmpty) FactLine(w.consultDiagnosis, d.diagnoses.map(context.diagnosisOf).join(', ')),
           if (d.tests.isNotEmpty) FactLine(context.testsWhen(d.testsInMonths), d.tests.join(', ')),
           if (d.advice != null) FactLine(w.consultAdvice, d.advice!),
@@ -99,7 +129,6 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
                   ].join(', '),
           ),
         ]),
-        if (d.medicines.length > 1) ...[const Gap.s(), Words.small(w.consultClashesNotChecked, tone: Tone.warn)],
         const Gap(),
         Words.small('${_visit.doctor.name}, ${_visit.registrationNumber}'),
       ],

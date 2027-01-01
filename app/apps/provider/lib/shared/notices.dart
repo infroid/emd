@@ -40,7 +40,7 @@ enum NoticeKind {
   final Obj obj;
 
   /// It rings at any time, and nobody can switch it off.
-  bool get cannotWait => this == danger || this == call;
+  bool get cannotWait => this == danger || this == call || this == worse;
 }
 
 @immutable
@@ -183,7 +183,7 @@ List<Notice> _of(StaffRole role) => switch (role) {
     Notice(NoticeKind.joined, _at(10, 20), name: 'Reshma Pawar', opens: 'owStaff'),
   ],
   StaffRole.hospitalOwner => [
-    Notice(NoticeKind.approve, _at(12, 45), n: 3, opens: 'owApprove'),
+    Notice(NoticeKind.approve, _at(12, 45), n: 4, opens: 'owApprove'),
     Notice(NoticeKind.low, _at(11, 30), name: 'Oxygen', opens: 'skStock'),
     Notice(NoticeKind.away, _at(9, 40), name: 'Reshma Pawar', opens: 'mgDuty'),
   ],

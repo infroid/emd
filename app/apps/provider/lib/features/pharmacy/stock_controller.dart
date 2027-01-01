@@ -3,10 +3,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/sample_desk.dart';
+import '../../shared/stock_fixes.dart';
+
+/// What somebody found when the shelf was counted. [gap]: below zero when less was there than in the book.
+typedef ShelfCount = ({int gap, String? why, String by});
 
 @immutable
 class Batch {
-  const Batch(this.no, this.ends, this.months, this.have, {this.held = false});
+  const Batch(this.no, this.ends, this.months, this.have, {this.held = false, this.counted});
   final String no, ends;
 
   /// Until it expires.
@@ -14,6 +18,12 @@ class Batch {
 
   /// Taken off the shelf: expired or called back. It cannot be billed.
   final bool held;
+
+  /// The last count. Null: nobody has counted it yet.
+  final ShelfCount? counted;
+
+  Batch copyWith({int? have, bool? held, ShelfCount? counted}) =>
+      Batch(no, ends, months, have ?? this.have, held: held ?? this.held, counted: counted ?? this.counted);
 }
 
 @immutable
@@ -47,11 +57,24 @@ class StockItem {
   /// It goes into the H1 register.
   final bool h1;
 
-  /// What is given next: the batch that ends first, but not before the course of [days] is over.
-  Batch? next({int days = 0}) => ([
+  /// What is given next: the batch that ends first, but not before the course of [days] is over. [taken] has left the shelf already.
+  Batch? next({int days = 0, Map<String, int> taken = const {}}) => ([
     for (final b in batches)
-      if (!b.held && b.have > 0 && b.months * 30 >= days && b.months > 0) b,
+      if (!b.held && b.have > (taken[b.no] ?? 0) && b.months * 30 >= days && b.months > 0) b,
   ]..sort((a, b) => a.months.compareTo(b.months))).firstOrNull;
+
+  /// [count] more, on top of [taken]: out of one batch until it is empty, then out of the next one. It holds less when the shelf does.
+  Map<String, int> take(int count, {int days = 0, Map<String, int> taken = const {}}) {
+    final from = {...taken};
+    for (var left = count; left > 0;) {
+      final b = next(days: days, taken: from);
+      if (b == null) break;
+      final now = (b.have - (from[b.no] ?? 0)).clamp(0, left);
+      from[b.no] = (from[b.no] ?? 0) + now;
+      left -= now;
+    }
+    return from;
+  }
 
   int get have => batches.where((b) => !b.held).fold(0, (a, b) => a + b.have);
   int get days => aDay == 0 ? 999 : (have / aDay).floor();
@@ -136,80 +159,101 @@ class StockKeeper extends SampleDesk<List<StockItem>> {
       price: 60,
       free: true,
     ),
+    StockItem(
+      'cetirizine',
+      'Cetirizine syrup',
+      .5,
+      [Batch('CT0118', 'Mar 2027', 9, 12)],
+      shelf: 'C2',
+      obj: Obj.syrup,
+      price: 60,
+    ),
+    StockItem('ramipril', 'Ramipril 5 mg', 3, [Batch('RM3120', 'Dec 2027', 18, 90)], price: 6),
+    StockItem('azithromycin', 'Azithromycin 500 mg', 2, [Batch('AZ0457', 'May 2027', 11, 30)], price: 24),
+    StockItem(
+      'salbutamol',
+      'Salbutamol nebules',
+      6,
+      [Batch('SB1201', 'Aug 2026', 2, 4), Batch('SB1377', 'Nov 2027', 17, 60)],
+      shelf: 'B2',
+      obj: Obj.nebulizer,
+      price: 12,
+    ),
+    StockItem(
+      'noradrenaline',
+      'Noradrenaline',
+      4,
+      [Batch('NA0902', 'Jan 2027', 7, 40)],
+      shelf: 'Fridge',
+      obj: Obj.injection,
+      price: 48,
+    ),
+    StockItem(
+      'midazolam',
+      'Midazolam',
+      2,
+      [Batch('MZ0611', 'Sep 2027', 15, 25)],
+      shelf: 'Locked',
+      obj: Obj.injection,
+      price: 32,
+      h1: true,
+    ),
+    StockItem(
+      'drip',
+      'Saline 500 ml',
+      20,
+      [Batch('NS8120', 'Feb 2028', 20, 180)],
+      shelf: 'D1',
+      obj: Obj.water,
+      price: 28,
+    ),
   ];
   @override
   List<StockItem> empty() => const [];
 
+  /// With every correction that the owner has allowed, those of today and the next ones.
+  @override
+  Future<List<StockItem>> build() async {
+    ref.listen(stockFixesProvider, (before, now) {
+      if (state.value case final all?) state = AsyncData(now.skip(before?.length ?? 0).fold(all, _fixed));
+    });
+    final all = await super.build();
+    return ref.read(stockFixesProvider).fold<List<StockItem>>(all, _fixed);
+  }
+
+  /// It comes off the batch that is given next, as at the counter.
+  static List<StockItem> _fixed(List<StockItem> all, StockFix fix) => all.withOne((s) => s.name == fix.name, (s) {
+    final from = s.next();
+    return from == null
+        ? s
+        : s.copyWith(
+            batches: s.batches.withOne(
+              (b) => b == from,
+              (b) => Batch(b.no, b.ends, b.months, b.have + fix.count < 0 ? 0 : b.have + fix.count),
+            ),
+          );
+  });
+
   Future<void> order(Iterable<String> ids) =>
       change((all) => all.withOne((s) => ids.contains(s.id), (s) => s.copyWith(ordered: (s.aDay * 30).ceil())));
 
-  /// [count] of a medicine left the shelf.
-  Future<void> use(String name, int count, int days) => change(
-    (all) => all.withOne((s) => s.name == name, (s) {
-      final from = s.next(days: days);
-      return from == null
-          ? s
-          : s.copyWith(
-              batches: s.batches.withOne(
-                (b) => b == from,
-                (b) => Batch(b.no, b.ends, b.months, b.have > count ? b.have - count : 0),
-              ),
-            );
-    }),
-  );
-  Future<void> hold(String id, String batch) => change(
+  /// What left the shelf, batch by batch.
+  Future<void> use(String name, Map<String, int> from) => change(
     (all) => all.withOne(
-      (s) => s.id == id,
+      (s) => s.name == name,
       (s) => s.copyWith(
-        batches: s.batches.withOne((b) => b.no == batch, (b) => Batch(b.no, b.ends, b.months, b.have, held: true)),
+        batches: [for (final b in s.batches) b.copyWith(have: (b.have - (from[b.no] ?? 0)).clamp(0, b.have))],
       ),
     ),
   );
-}
 
-/// What a ward asks for: by bed, or for its cupboard.
-typedef WardAsk = ({String id, String ward, String who, String at, bool urgent, List<(String, int)> lines, bool sent});
+  Future<void> hold(String id, String batch) => _on(id, batch, (b) => b.copyWith(held: true));
 
-final wardAsksProvider = AsyncNotifierProvider<WardAsksKeeper, List<WardAsk>>(WardAsksKeeper.new);
+  /// The book follows the shelf: [have] is there. Why it differs stays with the batch, and who counted.
+  Future<void> counted(String id, String batch, int have, {required String by, String? why}) =>
+      _on(id, batch, (b) => b.copyWith(have: have, counted: (gap: have - b.have, why: why, by: by)));
 
-class WardAsksKeeper extends SampleDesk<List<WardAsk>> {
-  @override
-  List<WardAsk> filled() => const [
-    (
-      id: 'w1',
-      ward: 'Bed 307',
-      who: 'Reshma Pawar',
-      at: '12:58 PM',
-      urgent: true,
-      lines: [('Salbutamol nebules', 6), ('Azithromycin 500 mg', 3)],
-      sent: false,
-    ),
-    (
-      id: 'w2',
-      ward: 'ICU',
-      who: 'Anil Thomas',
-      at: '12:40 PM',
-      urgent: false,
-      lines: [('Noradrenaline', 10), ('Midazolam', 5), ('Saline 500 ml', 24)],
-      sent: false,
-    ),
-    (
-      id: 'w3',
-      ward: 'Ward A',
-      who: 'Rita Dsouza',
-      at: '11:15 AM',
-      urgent: false,
-      lines: [('Paracetamol 650 mg', 60)],
-      sent: true,
-    ),
-  ];
-  @override
-  List<WardAsk> empty() => const [];
-
-  Future<void> send(String id) => change(
-    (all) => all.withOne(
-      (a) => a.id == id,
-      (a) => (id: a.id, ward: a.ward, who: a.who, at: a.at, urgent: a.urgent, lines: a.lines, sent: true),
-    ),
+  Future<void> _on(String id, String batch, Batch Function(Batch b) to) => change(
+    (all) => all.withOne((s) => s.id == id, (s) => s.copyWith(batches: s.batches.withOne((b) => b.no == batch, to))),
   );
 }

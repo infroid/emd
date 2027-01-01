@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../icons/emd_icon.dart';
+import '../layout/page.dart';
 import '../layout/whole_words.dart';
 import '../material/soft_press.dart';
 import '../theme/emd_theme.dart';
@@ -165,9 +166,15 @@ class EmdFoot extends StatelessWidget {
   /// One short line under the buttons.
   final String? note;
 
+  /// Clear of the floating menu where there is one.
+  double _below(BuildContext context) {
+    final bar = TabBarRoom.of(context);
+    return bar > 0 ? bar + 24 : 16 + context.safeBottom;
+  }
+
   @override
   Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.fromLTRB(context.side, 12, context.side, 16 + context.safeBottom),
+    padding: EdgeInsets.fromLTRB(context.side, 12, context.side, _below(context)),
     child: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,

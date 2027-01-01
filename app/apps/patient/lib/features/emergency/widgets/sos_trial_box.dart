@@ -19,8 +19,6 @@ class SosTrialBox extends ConsumerWidget {
       w.emergencyTrial,
       quiet: true,
       children: [
-        Words.small(w.emergencyTrialWhy),
-        const Gap(),
         EmdSlab(
           choice: true,
           label: w.emergencyTrial,
@@ -28,7 +26,6 @@ class SosTrialBox extends ConsumerWidget {
             for (final a in TrialAnswer.values)
               EmdRow(
                 w.emergencyTrialAnswer(a.name),
-                sub: w.emergencyTrialSub(a.name),
                 picked: trial.answer == a,
                 onPressed: () => unawaited(keeper.pick(a)),
               ),

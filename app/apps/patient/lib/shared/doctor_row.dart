@@ -10,20 +10,12 @@ import '../app/words.dart';
 /// `DoctorRow(d.name, sub: context.words.specialityDoctor(d.speciality))` says who it is. With [picked] it is a choice.
 class DoctorRow extends StatelessWidget {
   const DoctorRow(this.name, {super.key, this.fact, this.sub, this.subTone = Tone.muted, this.picked, this.onPressed})
-    : large = false,
-      value = null;
+    : large = false;
 
   /// With the face in full size, for a list in which people compare doctors.
-  const DoctorRow.large(
-    this.name, {
-    super.key,
-    this.fact,
-    this.sub,
-    this.subTone = Tone.muted,
-    this.value,
-    this.onPressed,
-  }) : large = true,
-       picked = null;
+  const DoctorRow.large(this.name, {super.key, this.fact, this.sub, this.subTone = Tone.muted, this.onPressed})
+    : large = true,
+      picked = null;
 
   final String name;
 
@@ -32,8 +24,6 @@ class DoctorRow extends StatelessWidget {
   final String? sub;
   final Tone subTone;
 
-  /// What a visit costs.
-  final String? value;
   final bool? picked;
   final VoidCallback? onPressed;
   final bool large;
@@ -47,7 +37,6 @@ class DoctorRow extends StatelessWidget {
     fact: fact,
     sub: sub,
     subTone: subTone,
-    value: value,
     picked: picked,
     onPressed: onPressed,
   );

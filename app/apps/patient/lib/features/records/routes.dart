@@ -4,7 +4,6 @@ import 'anatomy_screen.dart';
 import 'cat_detail_screen.dart';
 import 'ehr_screen.dart';
 import 'lab_detail_screen.dart';
-import 'organ_screen.dart';
 import 'rec_group_screen.dart';
 import 'record_detail_screen.dart';
 import 'share_screen.dart';
@@ -20,7 +19,7 @@ List<EmdScreen> recordsScreens() => [
     sample: const {'ids': 'lipid', 'what': 'Lipid panel'},
   ),
   EmdScreen('anatomy', '/records/body', (_) => const AnatomyScreen()),
-  EmdScreen('organ', '/records/body/:id', (p) => OrganScreen(id: p.id), sample: const {'id': 'heart'}),
+  EmdScreen('organ', '/records/body/:id', (p) => AnatomyScreen(start: p.id), sample: const {'id': 'heart'}),
   EmdScreen('recGroup', '/records/groups/:id', (p) => RecGroupScreen(id: p.id), sample: const {'id': 'tests'}),
   EmdScreen(
     'catDetail',

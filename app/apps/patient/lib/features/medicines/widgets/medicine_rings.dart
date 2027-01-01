@@ -18,18 +18,19 @@ class MedicineRings extends ConsumerWidget {
   final Medicine medicine;
 
   Future<void> _setAlert(BuildContext context, WidgetRef ref, Stock stock) async {
-    final w = context.words, whole = wholeOf(medicine, stock.left);
+    final w = context.words, days = usedPerDay(medicine) != null;
     final at = await askCount(
       context,
       medicine,
-      title: w.medicinesTellMe,
-      start: stock.alertAt,
-      max: whole,
+      title: days ? w.medicinesTellMeDays : w.medicinesTellMe,
+      start: stock.alert,
+      max: days ? 60 : wholeOf(medicine, stock.left ?? 0),
       obj: Obj.bell,
+      days: days,
     );
     if (at == null || !context.mounted) return;
     ref.read(stockProvider.notifier).setAlert(medicine.id, at);
-    context.toast(w.medicinesAlertSet(context.counted(medicine, at)));
+    context.toast(days ? w.medicinesAlertDays(at.round()) : w.medicinesAlertSet(context.counted(medicine, at)));
   }
 
   @override
@@ -38,13 +39,7 @@ class MedicineRings extends ConsumerWidget {
     final history = ref.watch(doseHistoryProvider(m.id));
     return EmdRings([
       _reminders(context, ref.watch(medicineRemindersProvider(m.id)).where((r) => r.on).toList()),
-      RingItem(
-        w.medicinesAlert,
-        obj: Obj.bag,
-        sub: w.medicinesAt(context.countShort(m, stock.alertAt)),
-        say: w.medicinesSayAlert(context.counted(m, stock.alertAt)),
-        onPressed: () => _setAlert(context, ref, stock),
-      ),
+      _alert(context, ref, stock),
       if (history != null && history.planned > 0)
         RingItem(
           w.medicinesTaken,
@@ -55,6 +50,22 @@ class MedicineRings extends ConsumerWidget {
           onPressed: () => context.sheet<void>((_) => TakenSheet(m.id)),
         ),
     ]);
+  }
+
+  /// Without a count nothing can warn, so it says that and asks for one.
+  RingItem _alert(BuildContext context, WidgetRef ref, Stock stock) {
+    final w = context.words, m = medicine, none = stock.left == null;
+    return RingItem(
+      w.medicinesAlert,
+      obj: Obj.bag,
+      sub: none ? w.medicinesNotCounted : context.alertOf(m, stock),
+      say: none
+          ? '${w.medicinesAlert}, ${w.medicinesNotCounted}'
+          : usedPerDay(m) == null
+          ? w.medicinesSayAlert(context.counted(m, stock.alert))
+          : w.medicinesSayDaysBefore(stock.alert.round()),
+      onPressed: () => none ? correctCount(context, ref, m) : _setAlert(context, ref, stock),
+    );
   }
 
   RingItem _reminders(BuildContext context, List<Reminder> on) {

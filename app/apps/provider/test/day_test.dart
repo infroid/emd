@@ -46,6 +46,7 @@ void main() {
     await phone.press(RegExp('^Routine'));
     await phone.press(RegExp('^Refill requests'));
     await phone.press(RegExp('Telmisartan 40 mg'));
+    await phone.press('Yes, give it'); // it is not in the file of Rohit
     phone.server.switches.offline = true;
     await phone.press('Approve refill');
     expect(find.text('You are offline'), findsWidgets);
@@ -105,18 +106,18 @@ void main() {
     }
     expect(await queue(), hasLength(5));
 
-    await tester.enterText(field.at(1), '90000 04417');
+    await tester.enterText(field.at(1), '90000 77041');
     await tester.enterText(field.at(2), '34');
     await phone.press('Female');
     await phone.press('Add to the queue');
     expect(find.text('Asha Rao is in the queue for 2:15 PM'), findsOneWidget);
     final added = (await queue()).last;
-    expect((added.name, added.phone, added.age, added.sex), ('Asha Rao', '+919000004417', 34, PatientSex.female));
+    expect((added.name, added.phone, added.age, added.sex), ('Asha Rao', '+919000077041', 34, PatientSex.female));
 
     await tester.drag(find.text('Start the visit'), const Offset(0, -900));
     await phone.wait();
     await phone.press(RegExp('^Asha Rao'));
-    expect(find.text('+91 90000 04417'), findsOneWidget);
+    expect(find.text('+91 90000 77041'), findsOneWidget);
     expect(find.text('Age not recorded'), findsNothing);
   });
 
@@ -124,7 +125,7 @@ void main() {
     final phone = await openPhone(tester, const ProviderApp(role: StaffRole.doctor));
     await phone.press('Add a walk-in');
     await tester.enterText(find.bySemanticsLabel('Name'), 'Vihaan More');
-    await tester.enterText(find.bySemanticsLabel('Phone number'), '90000 04417');
+    await tester.enterText(find.bySemanticsLabel('Phone number'), '90000 77041');
     await tester.enterText(find.bySemanticsLabel('Age'), '4');
     await phone.press('Male');
     await phone.press('Add to the queue');

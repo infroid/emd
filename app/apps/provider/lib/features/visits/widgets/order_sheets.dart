@@ -34,8 +34,8 @@ class _OrderSheetState extends State<OrderSheet> {
       children: [
         Center(child: EmdObject(widget.task.work.obj, size: 92)),
         const Gap(),
-        Words.small(w.visitsOrderedBy(order.by), center: true),
-        if (v.allergy != null) ...[
+        Words.small(order.byPhone ? w.visitsByPhone(order.by) : w.visitsOrderedBy(order.by), center: true),
+        if (v.allergy?.isNotEmpty ?? false) ...[
           const Gap(),
           EmdStateLine(w.allergyTo(v.allergy!), icon: EmdIcons.exclamationTriangle, tone: Tone.bad),
         ],
@@ -47,7 +47,9 @@ class _OrderSheetState extends State<OrderSheet> {
   }
 }
 
-/// No order, no injection. The nurse calls a doctor, or leaves it out: then it answers true.
+enum NoOrder { byPhone, leaveOut }
+
+/// No order, no injection. The nurse calls a doctor and writes down what they say, or leaves it out.
 class NoOrderSheet extends ConsumerWidget {
   const NoOrderSheet(this.work, {super.key});
   final HomeWork work;
@@ -63,7 +65,8 @@ class NoOrderSheet extends ConsumerWidget {
           icon: EmdIcons.telephone,
           onPressed: () => ref.read(phoneToolsProvider).call('+91 90000 00001'),
         ),
-        EmdButton.quiet(w.visitsLeaveOut, onPressed: () => context.closeSheet(true)),
+        EmdButton.secondary(w.orderPhoneTitle, onPressed: () => context.closeSheet(NoOrder.byPhone)),
+        EmdButton.quiet(w.visitsLeaveOut, onPressed: () => context.closeSheet(NoOrder.leaveOut)),
       ],
       children: [
         Center(child: EmdObject(work.obj, size: 92)),

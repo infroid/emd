@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
-import 'items_controller.dart';
+import '../../shared/store_items.dart';
 import 'widgets/item_view.dart';
 import 'widgets/new_item_sheet.dart';
 
@@ -57,11 +57,16 @@ class _SkStockScreenState extends ConsumerState<SkStockScreen> with Picks {
                 isOpen: context.wide ? (i) => i == now : null,
                 onOpen: (i) => pick(i.id, 'skItem'),
                 columns: [
-                  EmdCol(w.storeThing, (i) => EmdCell(i.name, strong: true), flex: 3),
-                  EmdCol(w.storeShelfWord, (i) => EmdCell(i.shelf), flex: 1, from: 520),
-                  EmdCol(w.storeLeft, (i) => EmdCell('${i.have}', end: true), flex: 1, end: true),
+                  EmdCol(w.storeThing, (i) => EmdCell(i.name, strong: true), flex: 3, by: (i) => i.name),
+                  EmdCol(w.storeShelfWord, (i) => EmdCell(i.shelf), flex: 1, from: 520, by: (i) => i.shelf),
+                  EmdCol(w.storeLeft, (i) => EmdCell('${i.have}', end: true), flex: 1, end: true, by: (i) => i.have),
                   EmdCol(w.storeLasts, LastsBar.new),
-                  EmdCol(w.storeDaysHead, (i) => EmdCell('${i.days}', tone: i.toBuy ? Tone.warn : Tone.plain), flex: 1),
+                  EmdCol(
+                    w.storeDaysHead,
+                    (i) => EmdCell('${i.days}', tone: i.toBuy ? Tone.warn : Tone.plain),
+                    flex: 1,
+                    by: (i) => i.days,
+                  ),
                 ],
                 row: (i) => EmdRow(
                   i.name,

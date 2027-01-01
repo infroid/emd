@@ -70,9 +70,9 @@ void main() {
       ..log(med('med5'), h.clock.now());
     expect(h.read(stockProvider)['med5']!.left, 0);
     final stocks = h.read(stockProvider.notifier);
-    expect(stocks.of('med2').low, isFalse);
+    expect(runsLow(med('med2'), stocks.of('med2')), isFalse);
     stocks.setAlert('med2', 12);
-    expect(stocks.of('med2').low, isTrue);
+    expect(runsLow(med('med2'), stocks.of('med2')), isTrue);
   });
 
   test('the doses of a deleted medicine go with it', () {

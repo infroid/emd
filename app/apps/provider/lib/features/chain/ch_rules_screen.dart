@@ -4,9 +4,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
-import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
 import 'group_controller.dart';
+import 'widgets/rule_view.dart';
 
 /// The rules of the group: which ones are locked, and where a branch goes its own way.
 class ChRulesScreen extends ConsumerStatefulWidget {
@@ -20,12 +20,6 @@ class _ChRulesScreenState extends ConsumerState<ChRulesScreen> {
   RuleName? _picked;
 
   static const _branches = ['Pune', 'Nashik', 'Nagpur'];
-
-  static Obj obj(RuleMode m) => switch (m) {
-    RuleMode.locked => Obj.lock,
-    RuleMode.usual => Obj.unlock,
-    RuleMode.open => Obj.shop,
-  };
 
   void _open(Rule r) {
     if (context.wide) return setState(() => _picked = r.name);
@@ -59,6 +53,16 @@ class _ChRulesScreenState extends ConsumerState<ChRulesScreen> {
                 EmdCol(w.chainRuleHead, (r) => EmdCell(w.chainRule(r.name.name), strong: true), flex: 3),
                 EmdCol(w.chainMode, (r) => EmdCell(w.chainModeName(r.mode.name))),
                 EmdCol(w.chainGroup, (r) => EmdCell(ruleValue(context, r.name, r.group)), flex: 3),
+                if (all.any((r) => r.wants != null))
+                  EmdCol(
+                    w.chainWanted,
+                    (r) => EmdCell(
+                      r.wants == null ? '' : ruleValue(context, r.name, r.wants!.value),
+                      tone: Tone.warn,
+                      strong: true,
+                    ),
+                    from: 620,
+                  ),
                 for (final b in _branches)
                   EmdCol(
                     b,
@@ -71,7 +75,7 @@ class _ChRulesScreenState extends ConsumerState<ChRulesScreen> {
               ],
               row: (r) => EmdRow(
                 w.chainRule(r.name.name),
-                obj: obj(r.mode),
+                obj: ruleObj(r.mode),
                 sub: r.wants != null
                     ? w.chainSecond
                     : r.mode == RuleMode.usual && r.own.isNotEmpty
@@ -86,75 +90,6 @@ class _ChRulesScreenState extends ConsumerState<ChRulesScreen> {
           Pane([RuleView(now.name)], flex: 3, phone: false),
         ];
       },
-    );
-  }
-}
-
-/// "7 days", "2 people": the number with its word, where it needs one.
-String ruleValue(BuildContext context, RuleName name, String value) => switch (name) {
-  RuleName.revisit || RuleName.dues => context.words.chainDays(int.parse(value)),
-  RuleName.refund => context.words.chainPeople(int.parse(value)),
-  _ => value,
-};
-
-/// One rule: what the group says, what each branch says, and a change that needs a second person.
-class RuleView extends ConsumerStatefulWidget {
-  const RuleView(this.name, {super.key});
-  final RuleName name;
-
-  @override
-  ConsumerState<RuleView> createState() => _RuleViewState();
-}
-
-class _RuleViewState extends ConsumerState<RuleView> with Busy {
-  /// The preview counts the last thirty days, so that nobody is surprised by the extra work.
-  Future<void> _change(Rule r) async {
-    final w = context.words;
-    final options = switch (r.name) {
-      RuleName.discount => const ['5%', '8%', '10%', '15%'],
-      RuleName.refund => const ['1', '2'],
-      RuleName.revisit || RuleName.dues => const ['3', '7', '10', '15'],
-      RuleName.advance => const ['₹5,000', '₹10,000', '₹15,000'],
-      RuleName.fee => const ['₹300 to ₹800', '₹400 to ₹1,000'],
-      RuleName.drawer => const ['₹20,000', '₹50,000'],
-    };
-    final value = await context.askOne(
-      w.chainRule(r.name.name),
-      options,
-      say: (v) => ruleValue(context, r.name, v),
-      chosen: r.group,
-    );
-    if (value == null || value == r.group || !mounted) return;
-    await attempt(() => ref.read(rulesProvider.notifier).want(r.name, value));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final w = context.words, r = ref.watch(rulesProvider).requireValue.firstWhere((r) => r.name == widget.name);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        EmdRow(w.chainModeName(r.mode.name), obj: _ChRulesScreenState.obj(r.mode), sub: w.chainModeWhat(r.mode.name)),
-        const Gap(),
-        EmdSlab.pad(
-          children: [
-            EmdFactLines([
-              FactLine(w.chainGroup, ruleValue(context, r.name, r.group)),
-              for (final MapEntry(:key, :value) in r.own.entries)
-                FactLine(key, ruleValue(context, r.name, value), r.mode == RuleMode.usual ? Tone.warn : Tone.plain),
-            ]),
-          ],
-        ),
-        const Gap(),
-        if (r.wants != null)
-          EmdNote(
-            w.chainPreview(41),
-            title: '${ruleValue(context, r.name, r.wants!)}, ${w.chainSecond}',
-            tone: Tone.warn,
-          )
-        else
-          EmdButton.secondary(w.chainChange, wide: true, onPressed: busy ? null : () => _change(r)),
-      ],
     );
   }
 }

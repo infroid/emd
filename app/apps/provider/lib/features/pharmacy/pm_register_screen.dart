@@ -59,11 +59,11 @@ class _PmRegisterScreenState extends ConsumerState<PmRegisterScreen> {
               rows: shown,
               onOpen: open,
               columns: [
-                EmdCol(w.pharmacyNo, (l) => EmdCell('${l.no}', strong: true)),
-                EmdCol(w.pharmacyDay, (l) => EmdCell(context.say.date(l.day))),
-                EmdCol(w.pharmacyPatient, (l) => EmdCell(l.patient), flex: 2),
-                EmdCol(w.pharmacyMedicine, (l) => EmdCell('${l.medicine}, ${l.count}'), flex: 3),
-                EmdCol(w.pharmacyDoctor, (l) => EmdCell(l.doctor), flex: 2, from: 700),
+                EmdCol(w.pharmacyNo, (l) => EmdCell('${l.no}', strong: true), by: (l) => l.no),
+                EmdCol(w.pharmacyDay, (l) => EmdCell(context.say.date(l.day)), by: (l) => l.day.iso),
+                EmdCol(w.pharmacyPatient, (l) => EmdCell(l.patient), flex: 2, by: (l) => l.patient),
+                EmdCol(w.pharmacyMedicine, (l) => EmdCell('${l.medicine}, ${l.count}'), flex: 3, by: (l) => l.medicine),
+                EmdCol(w.pharmacyDoctor, (l) => EmdCell(l.doctor), flex: 2, from: 700, by: (l) => l.doctor),
                 EmdCol(
                   w.pharmacyState,
                   (l) =>
@@ -72,7 +72,8 @@ class _PmRegisterScreenState extends ConsumerState<PmRegisterScreen> {
                 ),
               ],
               row: (l) => EmdRow(
-                l.medicine,
+                // the strength is one tap away
+                l.medicine.split(' ').first,
                 lead: EmdAvatar('${l.no}'),
                 sub: l.whole ? l.patient : w.pharmacyNoAddress,
                 subTone: l.whole ? Tone.muted : Tone.warn,

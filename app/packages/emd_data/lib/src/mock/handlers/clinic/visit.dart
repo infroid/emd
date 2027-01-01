@@ -10,6 +10,7 @@ final Map<String, Handler> visitHandlers = {
   'getClinicVisit': visitOf,
   'setRecordingConsent': _setRecordingConsent,
   'draftFromRecording': _draftFromRecording,
+  'identifyPatient': _identify,
   'recordAllergies': _recordAllergies,
   'signPrescription': _sign,
   'getSharedPatientPage': _sharedPage,
@@ -70,6 +71,21 @@ void _writeDown(Json visit, Json heard) {
   checkDraft(visit);
 }
 
+Object? _identify(MockCall c) {
+  final visit = openVisitOf(c), name = words(c.body['name']), age = c.body['age'] as int?;
+  if (visit['patientId'] != null) throw const No('patient_known');
+  final fields = {if (name.isEmpty) 'name': 'required', if (age == null || age < 0 || age > 120) 'age': 'invalid'};
+  if (fields.isNotEmpty) throw No.fields(fields);
+  final who = {'patientId': ?c.body['patientId'], 'name': name, 'age': age, 'sex': c.body['sex']};
+  final file = onFileOf(c, c.body['patientId']), asked = (visit['allergies'] as Json)['status'] != 'not_asked';
+  visit
+    ..addAll(file..removeWhere((fact, _) => fact == 'allergies' && asked))
+    ..addAll(who);
+  jsons(dayOf(c)['queue']).where((v) => v['id'] == visit['id']).firstOrNull?.addAll(who);
+  checkDraft(visit);
+  return visit;
+}
+
 Object? _recordAllergies(MockCall c) {
   final visit = openVisitOf(c), status = c.body['status'];
   final names = [
@@ -93,6 +109,7 @@ Object? _recordAllergies(MockCall c) {
 Object? _sign(MockCall c) {
   final visit = openVisitOf(c), draft = visit['draft'] as Json;
   if (c.body['version'] != draft['version']) throw const No('draft_changed');
+  if (words(visit['name']).isEmpty || visit['age'] == null) throw const No('patient_not_known');
   if (jsons(draft['problems']).firstOrNull case {'code': final String code}) throw No(code);
   final day = dayOf(c), queue = jsons(day['queue']);
   final place = c.server.find(queue, visit['id'] as String, 'visit_not_found');

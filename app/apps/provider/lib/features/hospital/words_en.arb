@@ -17,9 +17,8 @@
   "hospitalMin": "{n} min",
   "hospitalCleanerCalled": "Cleaning is on its way",
   "hospitalOrderOf": "Order for {sum}?",
-  "hospitalOrderWhat": "Over ₹25,000",
   "hospitalYes": "Yes, order it",
-  "hospitalNo": "Not now",
+  "hospitalNo": "No",
   "hospitalOrderYes": "The store can order",
   "hospitalOrderNo": "The store knows",
   "hospitalBed": "Bed {no}",
@@ -46,9 +45,8 @@
   "hospitalAllHere": "Everybody is here",
   "hospitalShort": "{ward} tonight, 1 short",
   "hospitalAsked": "Asked",
-  "hospitalRested": "Trained and rested",
   "hospitalFirstYes": "The first yes gets it",
-  "hospitalAskAll": "Ask all {n}",
+  "hospitalAskAll": "{n, plural, =1{Ask them} other{Ask all {n}}}",
   "hospitalHere": "{here} of {need} here",
   "hospitalMachines": "Machines",
   "hospitalMachine": "Machine",
@@ -112,5 +110,27 @@
   "hospitalServiced": "The engineer was here",
   "hospitalServicedBy": "Who did it?",
   "hospitalPast": "Done before",
-  "hospitalRounds": "Earlier rounds"
+  "hospitalRounds": "Earlier rounds",
+  "hospitalDropPaper": "Drop the paper here",
+  "hospitalWithPaper": "{day}, with paper",
+  "@hospitalWithPaper": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "hospitalAddScan": "Add the paper",
+  "hospitalStaysOut": "Out of use until an engineer has passed it",
+  "hospitalBackInUse": "Use it again?",
+  "hospitalBackInUseYes": "It can be used",
+  "hospitalCheckResult": "{passed, select, yes{Passed} no{Failed} other{}}",
+  "hospitalCheckAsk": "How did it go?",
+  "hospitalCheckDay": "Day of the check",
+  "hospitalCheckPaper": "Number on the certificate",
+  "hospitalOther": "Someone else",
+  "hospitalCompany": "Name of the company",
+  "hospitalRestHours": "{n} hours of rest",
+  "hospitalRestDays": "No shift tomorrow",
+  "hospitalNobodyRested": "Nobody of this ward is free and rested."
 }

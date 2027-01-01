@@ -72,7 +72,7 @@ const _store = ['skItem', 'skOrder', 'skReceive', 'skBuy'];
 final roleApps = <StaffRole, RoleApp>{
   StaffRole.door: const RoleApp(
     ['stSignIn'],
-    ['stCode', 'stInvite', 'stWhich', 'stPin', 'stApps', 'suHome', ..._clinicSetup],
+    ['stCode', 'stInvite', 'stWhich', 'stPin', 'stApps', 'suHome', 'suHospital', 'suGroup', ..._clinicSetup],
   ),
   StaffRole.doctor: const RoleApp(
     ['dxToday', 'dxPatients', 'dxInbox', 'owDay', 'stMe'],
@@ -96,7 +96,10 @@ final roleApps = <StaffRole, RoleApp>{
     ['hvToday', 'hvAsk', 'dxPatients', 'dxInbox', 'stMe'],
     [..._me, 'hvVisit', 'hvArea', 'hvMoney', ..._consult, ..._patientPages],
   ),
-  StaffRole.desk: const RoleApp(['fdToday', 'fdWeek', 'fdCalls', 'fdClose', 'stMe'], [..._me, ..._shift, ..._desk]),
+  StaffRole.desk: const RoleApp(
+    ['fdToday', 'fdWeek', 'fdCalls', 'fdClose', 'stMe'],
+    [..._me, ..._shift, ..._desk, 'fdDue'],
+  ),
   StaffRole.hospitalDesk: const RoleApp(
     ['fdToday', 'blStays', 'blBills', 'fdMore', 'stMe'],
     [..._me, ..._shift, ..._desk, 'fdAdmit', 'fdAdmitForm', 'fdWeek', 'fdCalls', ..._bills, 'blClaims', 'blDay'],
@@ -143,7 +146,7 @@ final roleApps = <StaffRole, RoleApp>{
   StaffRole.scan: const RoleApp(['lbScans', 'lbFormF', 'stMe'], [..._me, ..._shift, 'lbScanReport', 'lbForm']),
   StaffRole.pharmacy: const RoleApp(
     ['pmQueue', 'pmRefills', 'pmStock', 'pmRegister', 'stMe'],
-    [..._me, ..._shift, 'pmDispense', 'pmSale', 'pmPaper', 'pmItem', 'pmCount', 'pmWard'],
+    [..._me, ..._shift, 'pmDispense', 'pmSale', 'pmPaper', 'pmBills', 'pmBill', 'pmItem', 'pmCount', 'pmWard'],
   ),
   StaffRole.billing: const RoleApp(['blBills', 'blStays', 'blClaims', 'blDay', 'stMe'], [..._me, ..._shift, ..._bills]),
   StaffRole.store: const RoleApp(['skStock', 'skOrders', 'skAsks', 'stMe'], [..._me, ..._shift, ..._store]),

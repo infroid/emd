@@ -9,7 +9,7 @@ import '../../../app/words.dart';
 import '../../../shared/medicine_words.dart';
 import '../medicine_texts.dart';
 
-/// Asks for a count of [medicine]. Null: the person closed it, and nothing changes.
+/// Asks for a count of [medicine], or with [days] for a number of days. Null: the person closed it, and nothing changes.
 Future<num?> askCount(
   BuildContext context,
   Medicine medicine, {
@@ -17,13 +17,16 @@ Future<num?> askCount(
   required num start,
   required num max,
   Obj? obj,
-}) => context.sheet<num>((_) => _CountSheet(medicine, title: title, start: start, max: max, obj: obj ?? medicine.obj));
+  bool days = false,
+}) => context.sheet<num>(
+  (_) => _CountSheet(medicine, title: title, start: start, max: max, obj: obj ?? medicine.obj, days: days),
+);
 
 /// Corrects how many are left at home.
 Future<void> correctCount(BuildContext context, WidgetRef ref, Medicine m) async {
   final w = context.words,
       stock = ref.read(stockProvider.notifier),
-      left = stock.of(m.id).left,
+      left = stock.of(m.id).left ?? 0,
       whole = wholeOf(m, left);
   final count = await askCount(context, m, title: w.medicinesHowManyLeft, start: left, max: whole < 999 ? 999 : whole);
   if (count == null || !context.mounted) return;
@@ -33,11 +36,19 @@ Future<void> correctCount(BuildContext context, WidgetRef ref, Medicine m) async
 
 /// A count to change.
 class _CountSheet extends StatefulWidget {
-  const _CountSheet(this.medicine, {required this.title, required this.start, required this.max, required this.obj});
+  const _CountSheet(
+    this.medicine, {
+    required this.title,
+    required this.start,
+    required this.max,
+    required this.obj,
+    required this.days,
+  });
   final Medicine medicine;
   final String title;
   final num start, max;
   final Obj obj;
+  final bool days;
 
   @override
   State<_CountSheet> createState() => _CountSheetState();
@@ -48,14 +59,15 @@ class _CountSheetState extends State<_CountSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, m = widget.medicine, unit = w.medicineUnit(countUnitOf(m).name, _count);
+    final w = context.words, m = widget.medicine;
+    final unit = widget.days ? w.medicinesDayWord(_count.round()) : w.medicineUnit(countUnitOf(m).name, _count);
     return EmdSheet(
       title: widget.title,
       foot: [EmdButton(w.medicinesSave, onPressed: () => context.closeSheet(_count))],
       children: [
         EmdDial.plain(
           size: 148,
-          label: context.counted(m, _count),
+          label: '${context.say.number(_count, decimals: 2)} $unit',
           children: [EmdObject(widget.obj, size: 56), DiscSmall(unit)],
         ),
         const Gap.slab(),

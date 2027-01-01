@@ -68,8 +68,6 @@ class _Ways extends StatelessWidget {
     return EmdSheet(
       title: known ? w.startWelcomeBack : w.startCreate,
       children: [
-        EmdRow(w.startAbha, sub: w.startAbhaWhat, obj: Obj.abha),
-        const Gap.s(),
         EmdButton(w.startWithAbha, label: w.startSayAbha, onPressed: onAbha),
         const Gap.group(),
         EmdKeys([
@@ -86,7 +84,6 @@ class _Ways extends StatelessWidget {
             WordLink(w.startNotice, onPressed: () => context.open('privacyNotice')),
           ],
         ),
-        if (!known) Words.small(w.startChooseNext, center: true),
       ],
     );
   }

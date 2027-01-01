@@ -96,5 +96,8 @@
   "dayOpenAgain": "फिर खोलें",
   "dayLabCalled": "{name}, लैब का कॉल {time}",
   "dayOutpatients": "ओपीडी",
-  "dayWith": "{name} के साथ"
+  "dayWith": "{name} के साथ",
+  "dayNotInFile": "{name} की फ़ाइल में नहीं है",
+  "dayNotInFileAsk": "फिर भी {medicine} दें?",
+  "dayRefillAnyway": "हाँ, दें"
 }

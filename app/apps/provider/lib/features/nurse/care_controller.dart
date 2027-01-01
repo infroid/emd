@@ -3,43 +3,9 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/calls.dart';
 import '../../shared/sample_desk.dart';
 import '../../shared/vitals.dart';
-
-/// Something to do at a bed in this shift.
-@immutable
-class WardTask {
-  const WardTask(this.id, this.bed, this.what, this.at, {this.late = false, this.done = false, this.fluids = false});
-  final String id, bed, what;
-  final int at;
-  final bool late, done;
-
-  /// It is done on the fluid chart, not with a tick.
-  final bool fluids;
-}
-
-final tasksProvider = AsyncNotifierProvider<TasksKeeper, List<WardTask>>(TasksKeeper.new);
-
-class TasksKeeper extends SampleDesk<List<WardTask>> {
-  @override
-  List<WardTask> filled() => const [
-    WardTask('t1', '307', 'Vitals again', 13 * 60, late: true),
-    WardTask('t2', '307', 'Sputum sample', 13 * 60 + 30),
-    WardTask('t3', '307', 'Change the IV line', 16 * 60),
-    WardTask('t4', '310', 'Ready for theatre', 14 * 60 + 10),
-    WardTask('t5', '309', 'Remove the IV line', 14 * 60 + 45),
-    WardTask('t6', '306', 'Fluid chart', 14 * 60, fluids: true),
-  ];
-  @override
-  List<WardTask> empty() => const [];
-
-  Future<void> set(String id, {required bool done}) => change(
-    (all) => all.withOne(
-      (t) => t.id == id,
-      (t) => WardTask(t.id, t.bed, t.what, t.at, late: t.late, done: done, fluids: t.fluids),
-    ),
-  );
-}
 
 /// The end of a shift: written by the one who leaves, then read and taken by the one who comes. Only the second one ends it.
 enum HandoverStep { writing, waiting, taken }
@@ -63,14 +29,6 @@ class HandoverKeeper extends SampleDesk<Handover> {
   Future<void> take() =>
       change((h) => (step: HandoverStep.taken, note: h.note, takenAt: ref.read(clockProvider).now()));
 }
-
-/// What is new since the last handover, made from the chart.
-const handoverNews = [
-  ('307', true, 'Oxygen 91%, 2 litres'),
-  ('310', false, 'Theatre at 2:30 PM'),
-  ('306', false, 'Two doses held'),
-  ('309', false, 'Goes home at 3:00 PM'),
-];
 
 /// Somebody of the clinic's queue whose vitals the doctor wants first.
 @immutable
@@ -105,6 +63,19 @@ class WaitingKeeper extends SampleDesk<List<Waiting>> {
   Future<void> finish(String token) =>
       change((all) => all.withOne((p) => p.token == token, (p) => p.copyWith(done: true)));
 }
+
+/// Whose dangerous value no doctor has heard of yet. They stay on top of the queue, also when the page was closed.
+final untoldProvider = Provider<Set<String>>((ref) {
+  final all = ref.watch(vitalsProvider).value ?? const <String, Measured>{};
+  final calls = ref.watch(callsProvider).value ?? const <DoctorCall>[];
+  return {
+    for (final p in ref.watch(waitingProvider).value ?? const <Waiting>[])
+      if (all[p.token] case Measured(at: final at?, :final fresh)
+          when fresh.entries.any((e) => e.key.alarm(e.value, p.age)) &&
+              !calls.any((c) => c.id == p.token && !c.at.isBefore(at)))
+        p.token,
+  };
+});
 
 /// Something that a doctor of the clinic has asked the nurse to do for somebody.
 @immutable

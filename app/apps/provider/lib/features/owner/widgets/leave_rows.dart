@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/duty.dart';
+import '../../../shared/log.dart';
 
 /// Who asks for free days. A press shows why, and the yes or no goes into the plan of the week.
 class LeaveRows extends StatelessWidget {
@@ -42,7 +43,11 @@ class _LeaveSheet extends ConsumerStatefulWidget {
 class _LeaveSheetState extends ConsumerState<_LeaveSheet> with Busy {
   Future<void> _answer({required bool yes}) async {
     final w = context.words, l = widget.ask, today = context.say.now.indiaDay;
-    if (!await attempt(() => ref.read(dutyProvider.notifier).decide(l, today, yes: yes)) || !mounted) return;
+    final ok = await attempt(
+      () => ref.read(dutyProvider.notifier).decide(l, today, yes: yes),
+      log: (LogKind.access, w.logSaid(yes ? 'yes' : 'no', w.logDaysOff(l.person))),
+    );
+    if (!ok || !mounted) return;
     context
       ..toast(yes ? w.ownerLeaveYes(l.person) : w.ownerRefused(l.person), kind: yes ? ToastKind.done : ToastKind.news)
       ..closeSheet<void>();

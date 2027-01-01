@@ -6,11 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/log.dart';
 import '../../../shared/money_book.dart';
 import '../../../shared/role.dart';
 import '../owner_controller.dart';
 import '../staff_controller.dart';
 import 'hours_sheet.dart';
+import 'invite_code.dart';
 import 'leave_rows.dart';
 
 /// One person who works here: here or not, the week, hours, days off, the job, how they sign in, and the way out on the last day.
@@ -37,7 +39,8 @@ class _MemberCardState extends ConsumerState<MemberCard> with Busy {
       ],
       action: w.ownerRemove,
     );
-    if (!sure || !await attempt(() => _staff.remove(m.id)) || !mounted) return;
+    if (!sure || !await attempt(() => _staff.remove(m.id), log: (LogKind.access, w.logRemoved(m.name)))) return;
+    if (!mounted) return;
     context.toast(w.ownerRemoved(m.name));
     widget.onGone?.call();
   }
@@ -55,12 +58,20 @@ class _MemberCardState extends ConsumerState<MemberCard> with Busy {
       chosen: m.role,
     );
     if (to == null || to == m.role || !mounted) return;
-    if (await attempt(() => _staff.set(m.id, (m) => m.copyWith(role: to))) && mounted) context.toast(w.saved);
+    final ok = await attempt(
+      () => _staff.set(m.id, (m) => m.copyWith(role: to)),
+      log: (LogKind.access, w.logJob(m.name, context.roleName(to))),
+    );
+    if (ok && mounted) context.toast(w.saved);
   }
 
   Future<void> _hold({required bool on}) async {
     final m = widget.member, w = context.words;
-    if (!await attempt(() => _staff.hold(m.name, on: on)) || !mounted) return;
+    final ok = await attempt(
+      () => _staff.hold(m.name, on: on),
+      log: (LogKind.access, on ? w.logHeld(m.name) : w.logLetIn(m.name)),
+    );
+    if (!ok || !mounted) return;
     context.toast(on ? w.ownerHeldNow(m.name) : w.ownerBackIn(m.name));
   }
 
@@ -87,14 +98,11 @@ class _MemberCardState extends ConsumerState<MemberCard> with Busy {
           EmdNote(null, title: w.ownerHeld, tone: Tone.warn, action: w.ownerLetIn, onAction: () => _hold(on: false)),
           const Gap(),
         ],
-        if (m.invited)
-          EmdNote(
-            w.ownerInvitedWhat,
-            tone: Tone.warn,
-            action: w.ownerInviteAgain,
-            onAction: () => context.toast(w.ownerIsInvited(m.name)),
-          )
-        else ...[
+        if (m.invited) ...[
+          EmdNote(w.ownerInvitedWhat, tone: Tone.warn),
+          const Gap(),
+          if (m.code case final code?) InviteCode(code),
+        ] else ...[
           EmdBeads(
             m.week,
             words: [for (var i = 0; i < 7; i++) say.weekLetter(i)],
@@ -130,11 +138,15 @@ class _MemberCardState extends ConsumerState<MemberCard> with Busy {
             ],
           ),
         ],
-        const Gap(),
-        EmdButtons([
-          if (!m.held && !m.invited) EmdButton.quiet(w.ownerStopSignIn, onPressed: busy ? null : () => _hold(on: true)),
-          EmdButton.quiet(w.ownerRemove, red: true, onPressed: busy ? null : _remove),
-        ]),
+        // whoever owns the place could never come back in
+        if (m.name != seatOf(RoleScope.of(context)).person) ...[
+          const Gap(),
+          EmdButtons([
+            if (!m.held && !m.invited)
+              EmdButton.quiet(w.ownerStopSignIn, onPressed: busy ? null : () => _hold(on: true)),
+            EmdButton.quiet(w.ownerRemove, red: true, onPressed: busy ? null : _remove),
+          ]),
+        ],
       ],
     );
   }

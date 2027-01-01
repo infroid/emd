@@ -66,14 +66,20 @@ class _LbSamplesScreenState extends ConsumerState<LbSamplesScreen> with Picks {
               onOpen: (t) => pick(t.id, 'lbSample'),
               isOpen: context.wide ? (t) => t.id == now.id : null,
               columns: [
-                EmdCol(w.labTube, (t) => EmdCell(t.id, strong: true)),
-                EmdCol(w.labPatient, (t) => EmdCell(t.name, sub: '${t.age}, ${w.sex(t.sex)}'), flex: 3),
-                EmdCol(w.labTests, (t) => EmdCell(t.tests), flex: 2),
-                EmdCol(w.labWhere, (t) => _where(context, t), flex: 2),
+                EmdCol(w.labTube, (t) => EmdCell(t.id, strong: true), by: (t) => t.id),
+                EmdCol(
+                  w.labPatient,
+                  (t) => EmdCell(t.name, sub: '${t.age}, ${w.sex(t.sex)}'),
+                  flex: 3,
+                  by: (t) => t.name,
+                ),
+                EmdCol(w.labTests, (t) => EmdCell(t.tests), flex: 2, by: (t) => t.tests),
+                EmdCol(w.labWhere, (t) => _where(context, t), flex: 2, by: (t) => t.stage.index),
                 EmdCol(
                   w.labDue,
                   (t) => EmdCell(context.say.clock(t.due), tone: t.late ? Tone.bad : Tone.plain, end: true),
                   end: true,
+                  by: (t) => t.due,
                 ),
               ],
               row: (t) => EmdRow(

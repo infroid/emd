@@ -30,3 +30,6 @@ jobs:
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
       - run: flutter pub get
       - run: dart run tool/check.dart
+      # some code is only compiled for a browser: the files of a computer
+      - run: flutter build web --no-wasm-dry-run
+        working-directory: app/apps/provider

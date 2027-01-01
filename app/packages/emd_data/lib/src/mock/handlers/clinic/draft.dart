@@ -40,6 +40,7 @@ Json _line(MockCall c, Json visit, Json sent) {
   final now = sent['medicine'] as Json, last = _lastTime(visit, now), change = _change(c, before, last, now);
   final seen = before != null && _same(['name', ..._dose, 'days', 'ongoing'], before['medicine'] as Json, now);
   final reason = words(sent['allergyReason']), sameName = (before?['medicine'] as Json?)?['name'] == now['name'];
+  final high = words(sent['doseReason']);
   return {
     'id': before?['id'] ?? c.server.newId('dm'),
     'medicine': now,
@@ -48,6 +49,8 @@ Json _line(MockCall c, Json visit, Json sent) {
     'comparedToLast': last == null ? 'new' : (_same(_dose, last, now) ? 'same' : 'changed'),
     if (change != null) 'change': {...change, 'confirmed': seen && sent['changeConfirmed'] == true},
     if (reason.isNotEmpty && sameName) 'allergyReason': reason,
+    if (high.isNotEmpty && seen) 'doseReason': high,
+    if (!medicineIsKnown('${now['name']}')) 'notKnown': true,
     if (seen && sent['bothOnPurpose'] == true) 'bothOnPurpose': true,
   };
 }
@@ -107,7 +110,12 @@ void checkDraft(Json visit) {
   final names = (allergies['names'] as List).cast<String>();
   final unchecked = lines.isEmpty ? <String>[] : [...names.where((a) => !allergyIsOnList(a))];
   draft['uncheckedAllergies'] = unchecked;
-  draft['uncheckedSeen'] = draft['uncheckedSeen'] == true && unchecked.isNotEmpty;
+  // a line that is warned of already needs no second question
+  final notKnown = [
+    for (final l in lines)
+      if (names.isNotEmpty && l['notKnown'] == true && !names.any((a) => allergyHits(a, _nameOf(l)))) l,
+  ];
+  draft['uncheckedSeen'] = draft['uncheckedSeen'] == true && (unchecked.isNotEmpty || notKnown.isNotEmpty);
   draft['problems'] = [
     if (nothing) {'code': 'nothing_written'},
     for (final l in lines)
@@ -127,8 +135,10 @@ void checkDraft(Json visit) {
             'otherMedicineId': other['id'],
             'perDay': ?_together(other['medicine'] as Json, l['medicine'] as Json),
           },
-    if (draft['uncheckedSeen'] != true)
+    if (draft['uncheckedSeen'] != true) ...[
       for (final allergy in unchecked) {'code': 'allergy_not_checked', 'allergy': allergy},
+      for (final l in notKnown) {'code': 'medicine_not_checked', 'draftMedicineId': l['id']},
+    ],
     if (lines.isNotEmpty && allergies['status'] == 'not_asked') {'code': 'allergies_not_asked'},
   ];
 }

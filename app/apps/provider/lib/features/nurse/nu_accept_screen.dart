@@ -6,8 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import '../../shared/ward_tasks.dart';
 import 'care_controller.dart';
-import 'nu_handover_screen.dart';
+import 'handover_news.dart';
+import 'widgets/handover_rows.dart';
 
 /// The nurse who comes reads the handover, bed by bed, and then takes the beds. Until then they belong to the one who leaves.
 class NuAcceptScreen extends ConsumerStatefulWidget {
@@ -20,37 +22,36 @@ class NuAcceptScreen extends ConsumerStatefulWidget {
 class _NuAcceptScreenState extends ConsumerState<NuAcceptScreen> with Busy {
   final _read = <String>{};
 
+  void _tick(String bed) => setState(() => _read.add(bed));
+
   Future<void> _take() async {
     if (await attempt(ref.read(handoverProvider.notifier).take) && mounted) context.back<void>();
   }
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, left = handoverNews.length - _read.length;
+    final w = context.words, news = handoverNews(context, ref);
+    final left = [...news.where((n) => !_read.contains(n.bed.no))];
     return CarePage(
-      w.nurseTakeOver,
+      w.nurseTakeOver(HandoverKeeper.next.split(' ').first),
       value: ref.watch(handoverProvider),
       retry: () => ref.invalidate(handoverProvider),
       panes: (context, h) => [
         Pane(
           [
-            const Center(child: EmdObject(Obj.clipboard, size: 72)),
-            const Gap(),
-            const EmdRow(HandoverKeeper.next),
-            const Gap(),
-            HandoverNews(
-              read: _read,
-              onRead: (bed) => setState(() => _read.contains(bed) ? _read.remove(bed) : _read.add(bed)),
-            ),
+            HandoverRows(news, read: _read, onRead: _tick),
             if (h.note.isNotEmpty) ...[const Gap(), EmdNote(h.note, icon: EmdIcons.pencil)],
             const Gap(),
             EmdMore(w.nurseLeftForYou, children: [LeftTasks(ref.watch(tasksProvider).value ?? const [])]),
           ],
           foot: [
-            EmdButton(
-              left == 0 ? w.nurseITake : w.nurseReadLeft(left),
-              onPressed: left == 0 && !busy && h.step != HandoverStep.taken ? _take : null,
-            ),
+            if (left.isEmpty)
+              EmdButton(w.nurseITake, onPressed: !busy && h.step != HandoverStep.taken ? _take : null)
+            else
+              EmdButton(
+                w.nurseReadLeft(left.length),
+                onPressed: () => openHandover(context, news, left.first, read: _read, onRead: _tick),
+              ),
           ],
         ),
       ],

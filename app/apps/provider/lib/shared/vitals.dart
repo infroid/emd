@@ -6,65 +6,60 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/words.dart';
 import 'sample_desk.dart';
+import 'vital_limits.dart';
 
-/// One thing that is measured, with the usual range of a grown-up. Outside of it a ward calls the doctor. Every number here is a sample,
-/// for a clinician to confirm.
-enum Vital {
-  oxygen('%', 94, 100, 50, 100, Obj.lungs),
-  pulse('', 60, 100, 20, 260, Obj.heart),
-  breaths('', 12, 20, 4, 90, Obj.nose),
-  heat('°C', 36, 37.5, 30, 44, Obj.thermometer),
-  upper('mmHg', 100, 140, 50, 280, Obj.cuff),
-  lower('mmHg', 60, 90, 25, 200, Obj.cuff),
-  sugar('mg/dL', 70, 200, 20, 900, Obj.glucose),
-  weight('kg', null, null, 1, 300, Obj.scale),
-  height('cm', null, null, 30, 230, Obj.scale);
-
-  const Vital(this.unit, this.lo, this.hi, this.least, this.most, this.obj);
-  final String unit;
-
-  /// Null: no number is out of range by itself, as with a weight.
-  final double? lo, hi;
-
-  /// Below or above it is a slip of the finger.
-  final double least, most;
-  final Obj obj;
-
-  bool slip(double value) => value < least || value > most;
-  bool off(double value) => (lo != null && value < lo!) || (hi != null && value > hi!);
-
-  /// So far out that a doctor is told at once, in a clinic too.
-  bool alarm(double value) => switch (this) {
-    Vital.oxygen => value < 92,
-    Vital.pulse => value < 45 || value > 130,
-    Vital.breaths => value < 10 || value > 28,
-    Vital.heat => value < 35 || value >= 39.5,
-    Vital.upper => value < 90 || value >= 180,
-    Vital.lower => value >= 120,
-    Vital.sugar => value < 60 || value > 300,
-    Vital.weight || Vital.height => false,
-  };
-
-  int get decimals => this == Vital.heat || this == Vital.weight ? 1 : 0;
-}
-
-/// The ranges above are those of a grown-up. For a child nothing is coloured and nothing is called normal.
-bool grownUp(int? age) => age == null || age >= 18;
+export 'vital_limits.dart';
 
 /// What was measured of one person, and when.
 @immutable
 class Measured {
-  const Measured(this.values, {this.at, this.by});
+  const Measured(this.values, {this.at, this.by, this.before = const {}});
   final Map<Vital, double> values;
 
-  /// Null: some time before today.
+  /// When the last ones were measured. Null: some time before today.
   final DateTime? at;
   final String? by;
 
-  /// "138/86". Null without both numbers.
-  String? get pressure => values[Vital.upper] == null || values[Vital.lower] == null
-      ? null
-      : '${values[Vital.upper]!.round()}/${values[Vital.lower]!.round()}';
+  /// The values that are older than [at], and when each was measured.
+  final Map<Vital, DateTime?> before;
+
+  DateTime? timeOf(Vital v) => before.containsKey(v) ? before[v] : at;
+
+  /// Only what was measured at [at].
+  Map<Vital, double> get fresh => {
+    for (final MapEntry(:key, :value) in values.entries)
+      if (!before.containsKey(key)) key: value,
+  };
+
+  /// Without what is from some time before today. For a paper or a dose, where an old weight must not pass for a new one.
+  Measured get ofToday => Measured(
+    {
+      for (final MapEntry(:key, :value) in values.entries)
+        if (timeOf(key) != null) key: value,
+    },
+    at: at,
+    by: by,
+    before: {for (final MapEntry(:key, :value) in before.entries) key: ?value},
+  );
+
+  /// New values beside the old ones. An old one keeps its own time.
+  Measured and(Map<Vital, double> now, {required DateTime at, String? by}) => Measured(
+    {...values, ...now},
+    at: at,
+    by: by,
+    before: {
+      for (final v in values.keys)
+        if (!now.containsKey(v)) v: timeOf(v),
+    },
+  );
+
+  /// "138/86". Both numbers belong to one moment: without the lower one of that time it is "138". Null without the upper one.
+  String? get pressure {
+    final upper = values[Vital.upper], lower = values[Vital.lower];
+    if (upper == null) return null;
+    final pair = lower != null && timeOf(Vital.lower) == timeOf(Vital.upper);
+    return pair ? '${upper.round()}/${lower.round()}' : '${upper.round()}';
+  }
 
   /// Weight over height, for a grown-up.
   double? get bmi {
@@ -124,10 +119,7 @@ class VitalsKeeper extends SampleDesk<Map<String, Measured>> {
   Map<String, Measured> empty() => const {};
 
   Future<void> save(String id, Map<Vital, double> values, {String? by}) => change(
-    (all) => {
-      ...all,
-      id: Measured({...?all[id]?.values, ...values}, at: ref.read(clockProvider).now(), by: by),
-    },
+    (all) => {...all, id: (all[id] ?? const Measured({})).and(values, at: ref.read(clockProvider).now(), by: by)},
   );
 }
 
@@ -139,6 +131,26 @@ extension VitalWords on BuildContext {
     final n = say.number(value, decimals: v.decimals);
     return v == Vital.oxygen ? '$n%' : '$n ${v.unit}'.trim();
   }
+
+  /// The values that [which] picks, each with when it was measured: "BP 196/112", "Oxygen 91%".
+  List<(String, DateTime?)> vitalsSaid(Measured m, bool Function(Vital v, double value) which) {
+    String name(Vital v) {
+      final pair = m.timeOf(Vital.lower) == m.timeOf(Vital.upper) && m.values.containsKey(Vital.upper);
+      if (v == Vital.upper || (v == Vital.lower && pair)) return '${words.vitalPressure} ${m.pressure}';
+      return '${vitalName(v)} ${vitalShown(v, m.values[v]!)}';
+    }
+
+    return {
+      for (final MapEntry(:key, :value) in m.values.entries)
+        if (which(key, value)) (name(key), m.timeOf(key)),
+    }.toList();
+  }
+
+  /// What is too high or too low for that age. An older value says from when it is.
+  List<String> offSaid(Measured m, int? age) => [
+    for (final (what, at) in vitalsSaid(m, (v, value) => v.red(value, age)))
+      at == null || at == m.at ? what : '$what, ${say.time(at)}',
+  ];
 
   /// What was asked for: "BP, sugar".
   String asked(Iterable<Vital> all) {
@@ -159,6 +171,7 @@ class VitalFields extends StatelessWidget {
     required this.typed,
     required this.onTyped,
     this.grownUp = true,
+    this.age,
   });
   final List<Vital> vitals;
   final Measured? last;
@@ -167,6 +180,9 @@ class VitalFields extends StatelessWidget {
   /// Null: the field was emptied.
   final void Function(Vital vital, double? value) onTyped;
   final bool grownUp;
+
+  /// Of a child: then a value turns red at the limits for that age.
+  final int? age;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -193,6 +209,8 @@ class VitalFields extends StatelessWidget {
           ? w.vitalSlip
           : grownUp && v.off(now)
           ? w.vitalOff
+          : !grownUp && age != null && v.alarm(now, age)
+          ? w.vitalOverAge
           : null,
       onChanged: (t) => onTyped(v, double.tryParse(t.replaceAll(',', '.'))),
     );
@@ -201,9 +219,12 @@ class VitalFields extends StatelessWidget {
 
 /// A vital on the range of the ward.
 class VitalLine extends StatelessWidget {
-  const VitalLine(this.vital, this.value, {super.key});
+  const VitalLine(this.vital, this.value, {super.key, this.time});
   final Vital vital;
   final double value;
+
+  /// When, for a value that is older than the others beside it.
+  final String? time;
 
   @override
   Widget build(BuildContext context) {
@@ -213,7 +234,7 @@ class VitalLine extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SideBySide(
-            start: Words.small(context.vitalName(vital)),
+            start: Words.small([context.vitalName(vital), ?time].join(', ')),
             end: Words(context.vitalShown(vital, value), strong: true, tone: tone),
           ),
           const Gap.s(),

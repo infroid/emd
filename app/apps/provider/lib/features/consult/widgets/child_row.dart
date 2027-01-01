@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/children.dart';
 import '../../../shared/vitals.dart';
+import '../consult_controller.dart';
 
 /// The file of the child of a visit. Null: the clinic has none.
 final childFileProvider = Provider.family<ChildFile?, String>(
@@ -21,7 +22,7 @@ class ChildRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, child = ref.watch(childFileProvider(visit.id));
-    final now = ref.watch(vitalsProvider).value?[visit.id], weight = now?.at == null ? null : now!.values[Vital.weight];
+    final weight = ref.weightOf(visit);
     return EmdRow(
       weight == null ? w.consultNoWeight : w.consultWeighs(context.vitalShown(Vital.weight, weight)),
       obj: Obj.scale,

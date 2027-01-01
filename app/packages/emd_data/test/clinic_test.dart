@@ -122,6 +122,42 @@ void main() {
     expect((await h.load(clinicDayProvider)).nextFreeAt, DateTime.utc(2026, 6, 12, 9, 45));
   });
 
+  test('somebody on file starts the visit with what the clinic knows', () async {
+    const meena = AddWalkInRequest(patientId: 'pt-meena', name: 'Meena Joshi', age: 45, sex: PatientSex.female);
+    final queued = await clinic.addWalkIn(meena, key: 'k'), opened = await visit(queued.id);
+    expect((queued.patientId, opened.patientId), ('pt-meena', 'pt-meena'));
+    expect(opened.allergies.status, AllergyStatus.noneKnown);
+    expect(opened.history!.medicines.single.name, 'Levothyroxine');
+    expect(opened.history!.lastVisitOn, Day(2026, 6, 5));
+    expect((opened.signedAt, opened.draft.medicines.length), (null, 0), reason: 'a new visit, not the old one');
+  });
+
+  test('a second visit on the same day knows what was signed in the first', () async {
+    final ready = await readyDraft();
+    await sign('v-sunita', ready.version);
+    const sunita = AddWalkInRequest(patientId: 'pt-sunita', name: 'Sunita Deshmukh');
+    final again = await visit((await clinic.addWalkIn(sunita, key: 'k')).id);
+    expect(again.allergies.names, ['penicillin']);
+    expect(again.history!.medicines.map((m) => m.name), ['Metformin', 'Glimepiride', 'Telmisartan']);
+  });
+
+  test('nothing is signed for somebody without a name and an age', () async {
+    final draft = await clinic.saveDraft('v-walkin', _draft(const [], advice: 'Rest'));
+    await expectLater(sign('v-walkin', draft.version), refused('patient_not_known'));
+    const who = IdentifyPatientRequest(patientId: 'pt-meena', name: 'Meena Joshi', age: 45, sex: PatientSex.female);
+    final known = await clinic.identify('v-walkin', who);
+    expect((known.name, known.age, known.allergies.status), ('Meena Joshi', 45, AllergyStatus.noneKnown));
+    expect(known.draft.advice, 'Rest', reason: 'what was written stays');
+    final day = await h.load(clinicDayProvider), place = day.queue.firstWhere((v) => v.id == 'v-walkin');
+    expect((place.name, place.patientId), ('Meena Joshi', 'pt-meena'));
+    await expectLater(clinic.identify('v-walkin', who), refused('patient_known'));
+    await expectLater(
+      clinic.identify('v-arjun', const IdentifyPatientRequest(name: 'Another', age: 30, sex: PatientSex.male)),
+      refused('patient_known'),
+    );
+    expect((await sign('v-walkin', known.draft.version)).signedAt, isNotNull);
+  });
+
   test('somebody who is here can go first, the others keep their order', () async {
     final day = await clinic.takeNext('v-kavya');
     expect(day.queue.map((v) => v.id), ['v-kavya', 'v-sunita', 'v-arjun', 'v-walkin', 'v-rohit']);
@@ -255,6 +291,43 @@ void main() {
     final again = await clinic.saveDraft('v-sunita', _draft([because(line, 'Septran')]));
     expect(again.problems, isEmpty);
     await writes('Penicillin', ['Paracetamol']);
+  });
+
+  test('a name that is not on the list is not checked, and stops somebody with an allergy until it is clear', () async {
+    final draft = await writes('Penicillin', ['Mox 500']), line = draft.medicines.single;
+    expect(line.notKnown, isTrue);
+    final stops = draft.problems.single;
+    expect((stops.code, stops.draftMedicineId), (DraftProblemCode.medicineNotChecked, line.id));
+    DraftMedicineInput named(String name) =>
+        DraftMedicineInput(id: line.id, medicine: _named(name), changeConfirmed: false);
+    final inside = await clinic.saveDraft('v-sunita', _draft([named('Mox 500 (amoxicillin)')]));
+    expect(inside.medicines.single.notKnown, isNot(isTrue));
+    expect(inside.problems.single.code, DraftProblemCode.allergyHit);
+    await clinic.saveDraft('v-sunita', _draft([named('Mox 500')]));
+    final looked = await clinic.saveDraft('v-sunita', _draft([named('Mox 500')], uncheckedSeen: true));
+    expect((looked.problems.length, looked.medicines.single.notKnown), (0, true));
+    await clinic.recordAllergies('v-sunita', const PatientAllergies(status: AllergyStatus.noneKnown, names: []));
+    final none = await clinic.saveDraft('v-sunita', _draft([named('Mox 500')]));
+    expect((none.problems.length, none.medicines.single.notKnown), (0, true), reason: 'said, but it stops nobody');
+  });
+
+  test('why a high dose is given stays with the line until the line changes', () async {
+    await clinic.recordAllergies('v-sunita', const PatientAllergies(status: AllergyStatus.noneKnown, names: []));
+    final first = await clinic.saveDraft(
+      'v-sunita',
+      _draft([DraftMedicineInput(medicine: _named('Ibuprofen'), changeConfirmed: false)]),
+    );
+    DraftMedicineInput because(String name) => DraftMedicineInput(
+      id: first.medicines.single.id,
+      medicine: _named(name),
+      changeConfirmed: false,
+      doseReason: 'Gout, two days',
+    );
+    expect(
+      (await clinic.saveDraft('v-sunita', _draft([because('Ibuprofen')]))).medicines.single.doseReason,
+      'Gout, two days',
+    );
+    expect((await clinic.saveDraft('v-sunita', _draft([because('Paracetamol')]))).medicines.single.doseReason, isNull);
   });
 
   test('the same medicine on two lines needs a yes, also under a brand name', () async {

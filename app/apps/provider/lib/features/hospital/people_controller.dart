@@ -25,6 +25,11 @@ class Machine {
 
   /// Days to the next due date. Under zero it is late.
   final int days;
+  bool get late => days < 0;
+
+  /// Somebody took it out of use, and nothing says that it is unsafe. After a repair or with a late check only an engineer brings it back.
+  /// For a clinician to confirm: whether a late yearly contract counts like a late test.
+  bool get mayReturn => state == MachineState.stopped && !late;
   final MachineWhy why;
   final MachineState state;
   final String? booked;
@@ -52,8 +57,8 @@ class Machine {
   );
 }
 
-/// "12 Jun 2025, pressure test, Kaveri Engineering".
-typedef MachineDone = ({Day day, MachineWhy why, String by});
+/// "12 Jun 2025, pressure test, Kaveri Engineering". [paper]: the number on the certificate, empty for a repair.
+typedef MachineDone = ({Day day, MachineWhy why, String by, String paper, bool passed});
 
 enum MachineWhy { pressure, calibration, contract, broken, daily }
 
@@ -71,8 +76,8 @@ class MachinesKeeper extends SampleDesk<List<Machine>> {
       state: MachineState.stopped,
       obj: Obj.thermometer,
       past: [
-        (day: Day(2025, 6, 10), why: MachineWhy.pressure, by: 'Kaveri Engineering'),
-        (day: Day(2024, 6, 12), why: MachineWhy.pressure, by: 'Kaveri Engineering'),
+        (day: Day(2025, 6, 10), why: MachineWhy.pressure, by: 'Kaveri Engineering', paper: 'KE 1907', passed: true),
+        (day: Day(2024, 6, 12), why: MachineWhy.pressure, by: 'Kaveri Engineering', paper: 'KE 1644', passed: true),
       ],
     ),
     Machine(
@@ -84,7 +89,7 @@ class MachinesKeeper extends SampleDesk<List<Machine>> {
       state: MachineState.repair,
       booked: '12:25 PM',
       obj: Obj.nebulizer,
-      past: [(day: Day(2026, 2, 3), why: MachineWhy.broken, by: 'Biocare Service')],
+      past: [(day: Day(2026, 2, 3), why: MachineWhy.broken, by: 'Biocare Service', paper: '', passed: true)],
     ),
     const Machine('ventilator', 'Ventilator 2', 'ICU', 3, MachineWhy.calibration, booked: '14 Jun', obj: Obj.lungs),
     const Machine('lift', 'Lift B', 'House', 12, MachineWhy.contract, obj: Obj.door),
@@ -98,21 +103,31 @@ class MachinesKeeper extends SampleDesk<List<Machine>> {
   Future<void> set(String id, MachineState state) =>
       change((all) => all.withOne((m) => m.id == id, (m) => m.copyWith(state: state)));
 
-  /// The engineer was here: it is ready again, and the next check is a year away.
-  Future<void> serviced(String id, String by) => change(
-    (all) => _sorted(
-      all.withOne(
-        (m) => m.id == id,
-        (m) => m.copyWith(
-          state: MachineState.ready,
-          booked: () => null,
-          days: m.why == MachineWhy.broken ? 90 : 365,
-          why: m.why == MachineWhy.broken ? MachineWhy.calibration : m.why,
-          past: [(day: ref.read(clockProvider).now().indiaDay, why: m.why, by: by), ...m.past],
-        ),
-      ),
-    ),
-  );
+  /// The engineer was here. What has passed is ready, and the next check is a year after this one. What has not stays out of use. Answers
+  /// how many machines still have a late check.
+  Future<int> serviced(String id, MachineDone done) async {
+    var late = 0;
+    await change((all) {
+      final next = _sorted(all.withOne((m) => m.id == id, (m) => done.passed ? _passed(m, done) : _failed(m, done)));
+      late = next.where((m) => m.late).length;
+      return next;
+    });
+    return late;
+  }
+
+  static Machine _failed(Machine m, MachineDone done) =>
+      m.copyWith(state: MachineState.stopped, booked: () => null, past: [done, ...m.past]);
+
+  Machine _passed(Machine m, MachineDone done) {
+    final broken = m.why == MachineWhy.broken, ago = ref.read(clockProvider).now().indiaDay.since(done.day);
+    return m.copyWith(
+      state: MachineState.ready,
+      booked: () => null,
+      days: (broken ? 90 : 365) - ago,
+      why: broken ? MachineWhy.calibration : m.why,
+      past: [done, ...m.past],
+    );
+  }
 
   Future<void> add(String name, String place, int days, MachineWhy why) =>
       change((all) => _sorted([...all, Machine('m${all.length + 1}', name, place, days, why, obj: Obj.wrench)]));

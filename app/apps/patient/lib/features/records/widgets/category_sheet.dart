@@ -19,7 +19,6 @@ Future<RecordCategoryId?> askCategory(BuildContext context, {RecordCategoryId? c
   return context.sheet<RecordCategoryId>(
     (sheet) => EmdSheet(
       title: context.words.recordsSaveUnder,
-      sub: context.words.recordsSaveUnderSub,
       children: [
         for (final id in first) row(sheet, id),
         EmdMore(context.words.recordsMore, children: [for (final id in rest) row(sheet, id)]),

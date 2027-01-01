@@ -1,18 +1,20 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../material/pressable.dart';
 import '../material/relief.dart';
 import '../theme/emd_theme.dart';
-import '../tokens/colors.dart';
 import '../tokens/fill.dart';
-import '../tokens/type.dart';
+import 'growing_list.dart';
+import 'pager.dart';
 import 'row.dart';
 import 'slab.dart';
+import 'table_cell.dart';
 
 /// One column of an [EmdTable].
 @immutable
 class EmdCol<T> {
-  const EmdCol(this.name, this.cell, {this.flex = 2, this.end = false, this.from = 0});
+  const EmdCol(this.name, this.cell, {this.flex = 2, this.end = false, this.from = 0, this.by});
 
   /// Above the column. Empty for a face or a mark that needs none.
   final String name;
@@ -24,10 +26,16 @@ class EmdCol<T> {
 
   /// Left out while the table is narrower than this.
   final double from;
+
+  /// What the lines can be put in order by. Then a press on [name] does it: up, down, and the third time as the page had them.
+  final Comparable<Object?> Function(T row)? by;
+  bool get sorts => by != null;
 }
 
 /// Many of the same: patients, samples, bills. On a computer a table, where the room is short the rows of a list.
-class EmdTable<T> extends StatelessWidget {
+///
+/// From [long] lines on it comes in pages of [page] with an [EmdPager]. The list on a phone grows by itself while somebody scrolls.
+class EmdTable<T> extends StatefulWidget {
   const EmdTable({
     super.key,
     required this.columns,
@@ -56,39 +64,117 @@ class EmdTable<T> extends StatelessWidget {
   static const least = 560.0;
 
   @override
+  State<EmdTable<T>> createState() => _EmdTableState<T>();
+}
+
+class _EmdTableState<T> extends State<EmdTable<T>> {
+  /// The first line of the page that is shown.
+  int _from = 0;
+
+  /// The column that puts the lines in order, by its name. Null: as the page has them.
+  String? _by;
+  bool _down = false;
+
+  @override
+  void didUpdateWidget(EmdTable<T> old) {
+    super.didUpdateWidget(old);
+    // somebody searched or chose: what they look for is on the first page
+    if (widget.rows.length != old.rows.length) _from = 0;
+  }
+
+  void _sort(EmdCol<T> column) {
+    setState(() {
+      _from = 0;
+      if (_by != column.name) {
+        _by = column.name;
+        _down = false;
+      } else if (!_down) {
+        _down = true;
+      } else {
+        _by = null;
+      }
+    });
+  }
+
+  /// Turns the page over, and begins at its top.
+  void _turn(int from) {
+    setState(() => _from = from);
+    final slow = context.still ? Duration.zero : const Duration(milliseconds: 200);
+    Scrollable.ensureVisible(context, duration: slow, curve: Curves.easeOut);
+  }
+
+  List<T> get _inOrder {
+    final by = widget.columns.where((c) => c.name == _by).firstOrNull?.by;
+    if (by == null) return widget.rows;
+    // lines that are equal stay as the page had them
+    final all = widget.rows.indexed.toList();
+    all.sort((a, b) {
+      final order = by(a.$2).compareTo(by(b.$2));
+      return order == 0 ? a.$1.compareTo(b.$1) : (_down ? -order : order);
+    });
+    return [for (final (_, r) in all) r];
+  }
+
+  @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      if (box.maxWidth < least) return EmdSlab(label: label, children: [for (final r in rows) row(r)]);
+      if (box.maxWidth < EmdTable.least) {
+        return GrowingList(label: widget.label, count: widget.rows.length, row: (i) => widget.row(widget.rows[i]));
+      }
       final shown = [
-        for (final c in columns)
+        for (final c in widget.columns)
           if (c.from <= box.maxWidth) c,
       ];
-      return EmdSlab(
-        label: label,
+      final all = _inOrder, long = all.length >= EmdPager.long;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ExcludeSemantics(
-            child: Padding(
-              padding: const EdgeInsets.only(top: 6, bottom: 2),
-              child: _line(shown, (c) => EmdCell.head(c.name, end: c.end)),
-            ),
+          EmdSlab(
+            label: widget.label,
+            children: [
+              _heads(shown),
+              Shortcuts(
+                shortcuts: const {
+                  SingleActivator(LogicalKeyboardKey.arrowDown): DirectionalFocusIntent(TraversalDirection.down),
+                  SingleActivator(LogicalKeyboardKey.arrowUp): DirectionalFocusIntent(TraversalDirection.up),
+                },
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [for (final r in long ? all.skip(_from).take(EmdPager.page) : all) _row(context, shown, r)],
+                ),
+              ),
+            ],
           ),
-          for (final r in rows) _row(context, shown, r),
+          if (long) EmdPager(from: _from, of: all.length, onChanged: _turn),
         ],
       );
     },
   );
 
+  Widget _heads(List<EmdCol<T>> shown) {
+    final sorts = shown.any((c) => c.sorts);
+    return Padding(
+      padding: sorts ? EdgeInsets.zero : const EdgeInsets.only(top: 6, bottom: 2),
+      child: _line(
+        shown,
+        (c) => !c.sorts
+            ? ExcludeSemantics(child: EmdCell.head(c.name, end: c.end))
+            : SortHead(c.name, end: c.end, down: c.name == _by ? _down : null, onPressed: () => _sort(c)),
+      ),
+    );
+  }
+
   Widget _row(BuildContext context, List<EmdCol<T>> shown, T r) {
-    final open = isOpen?.call(r) ?? false;
+    final open = widget.isOpen?.call(r) ?? false, onOpen = widget.onOpen;
     final line = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 50),
       child: Padding(padding: const EdgeInsets.symmetric(vertical: 5), child: _line(shown, (c) => c.cell(r))),
     );
     if (onOpen == null) return MergeSemantics(child: line);
     return Pressable(
-      onPressed: () => onOpen!(r),
-      label: say?.call(r),
-      on: isOpen == null ? null : open,
+      onPressed: () => onOpen(r),
+      label: widget.say?.call(r),
+      on: widget.isOpen == null ? null : open,
       shape: const ReliefShape.round(18),
       ringGap: -3,
       builder: (context, down) => Stack(
@@ -123,60 +209,4 @@ class EmdTable<T> extends StatelessWidget {
         ),
     ],
   );
-}
-
-/// Words or a number in a table, with a quiet second line.
-class EmdCell extends StatelessWidget {
-  const EmdCell(
-    this.words, {
-    super.key,
-    this.sub,
-    this.tone = Tone.plain,
-    this.subTone = Tone.muted,
-    this.strong = false,
-    this.end = false,
-  }) : _head = false;
-  const EmdCell.head(this.words, {super.key, this.end = false})
-    : _head = true,
-      sub = null,
-      tone = Tone.muted,
-      subTone = Tone.muted,
-      strong = false;
-  final String words;
-  final String? sub;
-  final Tone tone, subTone;
-
-  /// The name of the line.
-  final bool strong;
-  final bool end;
-  final bool _head;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.c;
-    final main = Text(
-      words,
-      maxLines: _head ? 1 : 2,
-      overflow: TextOverflow.ellipsis,
-      textAlign: end ? TextAlign.right : null,
-      style: (strong ? EmdType.small.strong : (_head ? EmdType.small : EmdType.small.semi)).digits.copyWith(
-        color: tone.of(c),
-        height: 1.3,
-      ),
-    );
-    if (sub == null) return main;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: end ? CrossAxisAlignment.end : CrossAxisAlignment.start,
-      children: [
-        main,
-        Text(
-          sub!,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: EmdType.small.digits.copyWith(color: subTone.of(c), height: 1.3),
-        ),
-      ],
-    );
-  }
 }

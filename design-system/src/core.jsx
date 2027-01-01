@@ -37,6 +37,11 @@ export function Tap({ href, onClick, className, children, say, off, style, ...re
   return href && !yes(off) ? <a {...all} href={href}>{children}</a> : <button type="button" disabled={yes(off)} {...all}>{children}</button>;
 }
 
+// Escape puts a tip away until the mouse or the focus has left
+const back = (e) => e.currentTarget.removeAttribute('data-hush');
+export const hush = { onPointerLeave: back, onBlur: back };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll(':is(.e-key, .e-tip-on):is(:hover, :focus)').forEach((x) => x.setAttribute('data-hush', '')); });
+
 /** A line icon, by name. */
 export function Ic({ name, size, on, tone, style }) {
   const g = glyphs[name] || glyphs['question-circle'];

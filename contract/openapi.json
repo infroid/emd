@@ -1733,8 +1733,8 @@
     "tags": [
      "care"
     ],
-    "summary": "New research on all conditions in plain words, newest first",
-    "description": "The same list for everybody. The phone picks what fits the person's conditions, so the server learns neither the conditions nor what\nis read. An item is in the list only after a clinician has checked it. Research never tells anybody to change a medicine.\n",
+    "summary": "What research says about all conditions, one question a page, newest first",
+    "description": "The same list for everybody. The phone picks what fits the person's conditions and which page is the read of the day, so the server\nlearns neither the conditions nor what is read. A page is in the list only after a clinician has checked it, and leaves it on the day a\nsource is withdrawn. Research never tells anybody to change a medicine.\n",
     "parameters": [
      {
       "$ref": "#/components/parameters/Cursor"
@@ -2311,6 +2311,59 @@
     }
    }
   },
+  "/clinics/{clinicId}/visits/{visitId}/patient": {
+   "put": {
+    "operationId": "identifyPatient",
+    "tags": [
+     "clinic"
+    ],
+    "summary": "Say who the patient of a visit is",
+    "description": "For somebody who walked in and whose name nobody has asked yet. Without a name and an age nothing can be signed. With `patientId`\nthe visit gets the allergies and the history that the clinic has, unless somebody asked about allergies in this visit already.\nCodes: `clinic_not_found`, `visit_not_found`, `visit_signed`, `patient_known` (the visit has a file already), `invalid_fields` with\n`fields` holding `required` (name) or `invalid` (age).\n",
+    "parameters": [
+     {
+      "name": "clinicId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "visitId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/IdentifyPatientRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The visit with its patient",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ClinicVisit"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
   "/clinics/{clinicId}/visits/{visitId}/allergies": {
    "put": {
     "operationId": "recordAllergies",
@@ -2424,7 +2477,7 @@
      "clinic"
     ],
     "summary": "Sign the prescription and send it to the patient",
-    "description": "Only the doctor can do this, after seeing every line. It cannot be taken back. The patient gets the link to the visit, the next\nvisit is booked, the audio is deleted, and the visit leaves the queue and counts as seen.\nCodes, in this order: `clinic_not_found`, `visit_not_found`, `not_the_doctor` (the person signed in is not the doctor of this\nvisit), `visit_signed`, `draft_changed` (not the version that was on the screen, so show the draft again), then the codes of\n`DraftProblemCode`. After each of them nothing was signed or sent.\n",
+    "description": "Only the doctor can do this, after seeing every line. It cannot be taken back. The patient gets the link to the visit, the next\nvisit is booked, the audio is deleted, and the visit leaves the queue and counts as seen.\nCodes, in this order: `clinic_not_found`, `visit_not_found`, `not_the_doctor` (the person signed in is not the doctor of this\nvisit), `visit_signed`, `draft_changed` (not the version that was on the screen, so show the draft again),\n`patient_not_known` (no name or no age, see `identifyPatient`), then the codes of `DraftProblemCode`. After each of them nothing was signed or sent.\n",
     "parameters": [
      {
       "name": "clinicId",
@@ -6613,7 +6666,7 @@
      "medicines"
     ],
     "summary": "Hand the shown details to MyFoodCraving, with consent",
-    "description": "One consent for one handover: the next one asks again. Only the details that were on the screen are shared.\nCodes: `consent_missing` (`agreed` is not true), `details_changed` (the conditions, the medicines or the recipient are no longer\nwhat was shown, so load the preview again and ask again), `partner_unavailable`. After each of them nothing was shared.\n",
+    "description": "One consent for one handover: the next one asks again. Only the details that were on the screen are shared.\nCodes: `consent_missing` (`agreed` is not true), `details_changed` (the conditions, the allergies, the medicines or the recipient are no longer\nwhat was shown, so load the preview again and ask again), `partner_unavailable`. After each of them nothing was shared.\n",
     "parameters": [
      {
       "$ref": "#/components/parameters/IdempotencyKey"
@@ -9611,57 +9664,112 @@
    },
    "EvidenceStrength": {
     "type": "string",
-    "description": "How sure the finding is, from the weakest to the strongest. The app draws it as 1 to 4 of 4. A clinician has to give and check it",
+    "description": "How sure the finding is, from the weakest to the strongest: the grades low, moderate and high of GRADE. It is copied from a source, never given by us. What is graded very low is not in the list",
     "enum": [
      "early",
      "moderate",
-     "strong",
-     "very_strong"
+     "strong"
     ]
    },
    "StudyDesign": {
     "type": "string",
-    "description": "`review`: many studies looked at together. `trial`: people were given one thing or another. `observation`: people were only watched",
+    "description": "`guideline`: advice of a health body, made from many studies. `review`: many studies looked at together. `trial`: people were given one thing or another. `observation`: people were only watched",
     "enum": [
+     "guideline",
      "review",
      "trial",
      "observation"
     ]
    },
+   "ResearchPoint": {
+    "type": "object",
+    "description": "One thing that was found, in one plain sentence",
+    "required": [
+     "text",
+     "sources"
+    ],
+    "properties": {
+     "text": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "array",
+      "description": "Which of the `sources` of the page say so, counted from 1. At least one",
+      "items": {
+       "type": "integer"
+      }
+     }
+    }
+   },
+   "ResearchSource": {
+    "type": "object",
+    "description": "A paper or a guideline that the page is made from",
+    "required": [
+     "title",
+     "publisher",
+     "year",
+     "design",
+     "url"
+    ],
+    "properties": {
+     "title": {
+      "type": "string",
+      "description": "As it was published. Not translated"
+     },
+     "publisher": {
+      "type": "string",
+      "description": "The journal, or the body that wrote it"
+     },
+     "year": {
+      "type": "integer"
+     },
+     "design": {
+      "$ref": "#/components/schemas/StudyDesign"
+     },
+     "url": {
+      "type": "string",
+      "description": "The paper itself, by its DOI where it has one. Opens in the browser"
+     }
+    }
+   },
    "ResearchItem": {
     "type": "object",
+    "description": "One page to read: a question, the answer, and what stands behind it. We write it in our own words from several papers. It is written again when something new comes out, and says then what changed. Never copied from a paper, never a brand, never a medicine to ask for.\n",
     "required": [
      "id",
-     "sample",
      "title",
-     "summary",
+     "answer",
+     "points",
      "conditions",
-     "strength",
-     "design",
      "studies",
-     "studiesFromIndia",
      "people",
      "whoWasStudied",
      "notKnown",
-     "publishedOn",
-     "addedOn",
-     "checkedOn",
-     "sourceUrl"
+     "sources",
+     "addedOn"
     ],
     "properties": {
      "id": {
       "type": "string"
      },
-     "sample": {
-      "type": "boolean",
-      "description": "Made up, to show the page. The app says so next to the title, and nobody may act on it"
-     },
      "title": {
-      "type": "string"
-     },
-     "summary": {
       "type": "string",
-      "description": "What it found, in one or two plain sentences"
+      "description": "The question"
+     },
+     "answer": {
+      "type": "string",
+      "description": "In one plain sentence, no surer than `strength`: early \"may\", moderate \"most likely\", missing \"seems to\". Only strong is said as a fact"
+     },
+     "points": {
+      "type": "array",
+      "description": "Three or four",
+      "items": {
+       "$ref": "#/components/schemas/ResearchPoint"
+      }
+     },
+     "askFirst": {
+      "type": "string",
+      "description": "Who has to ask a doctor before they try it. The app always shows it"
      },
      "conditions": {
       "type": "array",
@@ -9671,22 +9779,24 @@
       }
      },
      "strength": {
-      "$ref": "#/components/schemas/EvidenceStrength"
+      "$ref": "#/components/schemas/EvidenceStrength",
+      "description": "Missing when no source graded it. The app says so"
      },
-     "design": {
-      "$ref": "#/components/schemas/StudyDesign"
+     "gradedIn": {
+      "type": "integer",
+      "description": "The number of the source that gave the grade, the first is 1. Only with `strength`"
      },
      "studies": {
       "type": "integer",
-      "description": "How many studies are in it, 1 for a single one"
+      "description": "How many studies stand behind it. The largest source counts, because the same study is often in several"
      },
      "studiesFromIndia": {
       "type": "integer",
-      "description": "How many of them had people in India"
+      "description": "How many of them had people in India. Missing when the source does not say"
      },
      "people": {
       "type": "integer",
-      "description": "How many people took part"
+      "description": "How many people took part, in the largest source"
      },
      "whoWasStudied": {
       "type": "string"
@@ -9695,31 +9805,35 @@
       "type": "string",
       "description": "What the studies can not say yet, in a few words. The app always shows it"
      },
-     "soldInIndia": {
-      "type": "boolean",
-      "description": "Only for research on a medicine"
-     },
-     "publishedOn": {
-      "type": "string",
-      "format": "date"
+     "sources": {
+      "type": "array",
+      "description": "At least one",
+      "items": {
+       "$ref": "#/components/schemas/ResearchSource"
+      }
      },
      "addedOn": {
       "type": "string",
       "format": "date",
       "description": "The day it came into this list"
      },
+     "changedOn": {
+      "type": "string",
+      "format": "date",
+      "description": "The day it was written again. Missing on one that never was"
+     },
+     "change": {
+      "type": "string",
+      "description": "What is new since then, in one plain sentence. Only with `changedOn`"
+     },
      "checkedOn": {
       "type": "string",
       "format": "date",
-      "description": "The day a clinician checked the summary and the strength"
+      "description": "The day a clinician checked the page. Missing on a draft"
      },
      "checkedBy": {
       "type": "string",
-      "description": "The name of that clinician, with the title. Left out while nobody has checked it, as on a sample"
-     },
-     "sourceUrl": {
-      "type": "string",
-      "description": "The study itself. Opens in the browser"
+      "description": "The name of that clinician, with the title. Missing on a draft, and the app says so. A server for real patients never sends a draft"
      }
     }
    },
@@ -10163,6 +10277,10 @@
       "type": "string",
       "description": "Id of the visit"
      },
+     "patientId": {
+      "type": "string",
+      "description": "The file of this patient, the only thing that says who it is: two people can share a name or a phone. Left out: no file yet"
+     },
      "startsAt": {
       "type": "string",
       "format": "date-time"
@@ -10240,6 +10358,10 @@
      "name"
     ],
     "properties": {
+     "patientId": {
+      "type": "string",
+      "description": "Somebody on file: the visit starts with the allergies and the history that the clinic has"
+     },
      "name": {
       "type": "string"
      },
@@ -10261,6 +10383,32 @@
      },
      "reason": {
       "type": "string"
+     }
+    }
+   },
+   "IdentifyPatientRequest": {
+    "type": "object",
+    "description": "Who the patient of a visit is. In an emergency where nobody can say it, the name is \"Unknown man\" or the like, and the age is a guess\n",
+    "required": [
+     "name",
+     "age",
+     "sex"
+    ],
+    "properties": {
+     "patientId": {
+      "type": "string",
+      "description": "Somebody on file. Left out: no file yet"
+     },
+     "name": {
+      "type": "string"
+     },
+     "age": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+     },
+     "sex": {
+      "$ref": "#/components/schemas/PatientSex"
      }
     }
    },
@@ -10617,7 +10765,7 @@
      },
      "uncheckedSeen": {
       "type": "boolean",
-      "description": "The doctor has looked at `uncheckedAllergies` for the medicines that are on the draft now"
+      "description": "The doctor has looked at `uncheckedAllergies`, and at each line that is `notKnown`, for the medicines that are on the draft now"
      },
      "problems": {
       "type": "array",
@@ -10709,6 +10857,14 @@
       "type": "string",
       "description": "Why the doctor gives it in spite of the allergy. It is kept with the prescription"
      },
+     "notKnown": {
+      "type": "boolean",
+      "description": "The name is not on the list of medicines, and it does not say what is inside, as in `Mox 500 (amoxicillin)`. So nothing was compared. The app says so, and never that there is no clash. Left out: no"
+     },
+     "doseReason": {
+      "type": "string",
+      "description": "Why the doctor gives more than the highest dose that the app knows. It is kept with the prescription"
+     },
      "bothOnPurpose": {
       "type": "boolean",
       "description": "The doctor wants this medicine on two lines. Left out: no"
@@ -10736,6 +10892,10 @@
      "allergyReason": {
       "type": "string",
       "description": "Only counts for a line that has its medicine already. Another medicine needs a reason of its own"
+     },
+     "doseReason": {
+      "type": "string",
+      "description": "Only counts for a line that is sent exactly as the last answer had it"
      },
      "bothOnPurpose": {
       "type": "boolean",
@@ -10939,14 +11099,16 @@
    },
    "DraftProblemCode": {
     "type": "string",
-    "description": "In the order in which `signPrescription` answers them.\n`nothing_written`: no medicine, no test and no advice.\n`line_incomplete`: the strength, when to take it or for how long is missing, see `PrescribedMedicine`.\n`change_not_confirmed`: see `DoseChange`.\n`allergy_hit`: the medicine or its brand is in the family of an allergy, such as penicillin or sulfa, and no reason was given.\n`medicine_twice`: two lines hold the same medicine, also under a brand name, and the doctor has not said that it is on purpose.\n`perDay` is what they come to together, when the server is sure of it.\n`allergy_not_checked`: no family on the list covers this allergy, and the doctor has not looked at it yet.\n`allergies_not_asked`: there is a medicine, and nobody has asked about allergies.\nMedicines that do not go together are not checked, and the app says so.\nA clinician has to check these rules, the families and the brands.\n",
+    "description": "In the order in which `signPrescription` answers them.\n`nothing_written`: no medicine, no test and no advice.\n`line_incomplete`: the strength, when to take it or for how long is missing, see `PrescribedMedicine`.\n`change_not_confirmed`: see `DoseChange`.\n`allergy_hit`: the medicine or its brand is in the family of an allergy, such as penicillin or sulfa, and no reason was given.\n`medicine_twice`: two lines hold the same medicine, also under a brand name, and the doctor has not said that it is on purpose.\n`perDay` is what they come to together, when the server is sure of it.\n`dose_too_high`: a day comes to more than the highest dose on the list, and no `doseReason` was given. For a child it goes by the\nweight of the day, which only the app has for now: so the app finds this one itself, and the server does not send it yet.\n`allergy_not_checked`: no family on the list covers this allergy, and the doctor has not looked at it yet.\n`medicine_not_checked`: the patient has an allergy, and the name of the medicine is not on the list. The doctor writes what is\ninside, or has looked at it: then `uncheckedSeen` is true.\n`allergies_not_asked`: there is a medicine, and nobody has asked about allergies.\nMedicines that do not go together are not checked, and the app says so.\nA clinician has to check these rules, the families and the brands.\n",
     "enum": [
      "nothing_written",
      "line_incomplete",
      "change_not_confirmed",
      "allergy_hit",
      "medicine_twice",
+     "dose_too_high",
      "allergy_not_checked",
+     "medicine_not_checked",
      "allergies_not_asked"
     ]
    },
@@ -11044,6 +11206,10 @@
     "properties": {
      "id": {
       "type": "string"
+     },
+     "patientId": {
+      "type": "string",
+      "description": "The file of the patient. Left out: no file yet"
      },
      "name": {
       "type": "string"
@@ -11258,6 +11424,10 @@
     "properties": {
      "id": {
       "type": "string"
+     },
+     "patientId": {
+      "type": "string",
+      "description": "The file of the patient. Left out: no file yet, so nobody can say whether they take it"
      },
      "name": {
       "type": "string",
@@ -15788,8 +15958,8 @@
     "required": [
      "recipient",
      "conditions",
+     "allergies",
      "medicines",
-     "allergiesNotShared",
      "collectMinutes"
     ],
     "properties": {
@@ -15803,16 +15973,19 @@
       },
       "description": "As in the person's Medical ID"
      },
+     "allergies": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "As in the Medical ID, without those that are known to be to a medicine. What the server does not know goes along: one too many\ncosts a dish, one missing can harm. Empty: the app says that none is recorded. A clinician has to check this rule.\n"
+     },
      "medicines": {
       "type": "array",
       "items": {
        "$ref": "#/components/schemas/DietShareMedicine"
       },
-      "description": "Those taken now"
-     },
-     "allergiesNotShared": {
-      "type": "integer",
-      "description": "How many allergies the person has recorded. They are not handed over, and a meal plan made without them can harm. So above 0 the\napp asks the person to tell the recipient about them. A clinician has to check this rule.\n"
+      "description": "Of those taken now only the ones that change what or when the person eats. A clinician has to confirm the list"
      },
      "collectMinutes": {
       "type": "integer",
@@ -15826,6 +15999,7 @@
     "required": [
      "recipientId",
      "conditions",
+     "allergies",
      "medicineIds",
      "agreed"
     ],
@@ -15834,6 +16008,12 @@
       "type": "string"
      },
      "conditions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "allergies": {
       "type": "array",
       "items": {
        "type": "string"
@@ -15858,6 +16038,7 @@
      "id",
      "recipient",
      "conditions",
+     "allergies",
      "medicines",
      "sharedAt",
      "endsAt",
@@ -15871,6 +16052,12 @@
       "$ref": "#/components/schemas/DietRecipient"
      },
      "conditions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "allergies": {
       "type": "array",
       "items": {
        "type": "string"

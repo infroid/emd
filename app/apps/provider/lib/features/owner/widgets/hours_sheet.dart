@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/log.dart';
 import '../../../shared/money_book.dart';
 import '../staff_controller.dart';
 
@@ -39,6 +40,7 @@ class _HoursSheetState extends ConsumerState<HoursSheet> with Busy {
       () => ref
           .read(staffProvider(widget.firm).notifier)
           .set(widget.member.id, (m) => m.copyWith(hours: _hours, days: _days)),
+      log: (LogKind.access, context.words.logHours(widget.member.name)),
     );
     if (!ok || !mounted) return;
     context

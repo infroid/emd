@@ -7,17 +7,18 @@ import '../../net/api.dart' show mockServerProvider, usesMock;
 /// The made-up history belongs to the made-up person of the mock. With a real server, or for a new account, the phone starts empty.
 final samplesProvider = Provider<bool>((ref) => usesMock && !ref.watch(mockServerProvider).switches.empty);
 
+/// The alert is in days, for med3, med5 and med7 in the unit of the pack.
 final sampleStock = <String, Stock>{
-  'med1': const Stock(left: 18, alertAt: 14),
-  'med2': const Stock(left: 12, alertAt: 7),
-  'med3': const Stock(left: 9, alertAt: 12),
-  'med4': const Stock(left: 7, alertAt: 6),
-  'med5': const Stock(left: 1, alertAt: 20),
-  'med6': const Stock(left: 14, alertAt: 7),
-  'med7': const Stock(left: 22, alertAt: 12),
-  'med8': const Stock(left: 7, alertAt: 6),
-  'med9': const Stock(left: 40, alertAt: 14),
-  for (final n in [10, 11, 12, 13, 14]) 'med$n': const Stock(left: 0, alertAt: 6),
+  'med1': const Stock(left: 18, alert: 7),
+  'med2': const Stock(left: 12, alert: 7),
+  'med3': const Stock(left: 9, alert: 12),
+  'med4': const Stock(left: 7, alert: 7),
+  'med5': const Stock(left: 1, alert: 20),
+  'med6': const Stock(left: 14, alert: 7),
+  'med7': const Stock(left: 22, alert: 12),
+  'med8': const Stock(left: 7, alert: 5),
+  'med9': const Stock(left: 40, alert: 7),
+  for (final n in [10, 11, 12, 13, 14]) 'med$n': const Stock(left: 0),
 };
 
 /// Medicine, due times, and how many days ago a dose was missed.

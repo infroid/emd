@@ -1,4 +1,5 @@
 import 'package:emd_frame/emd_frame.dart';
+import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../l10n/gen/app_words.dart';
@@ -42,5 +43,14 @@ FrameWords frameWords(BuildContext context) {
     day: w.day,
     month: w.month,
     year: w.year,
+    table: TableWords(
+      range: w.tableRange,
+      all: w.tableAll,
+      before: w.tableBefore,
+      next: w.tableNext,
+      sort: w.tableSort,
+      sortedUp: w.tableUp,
+      sortedDown: w.tableDown,
+    ),
   );
 }

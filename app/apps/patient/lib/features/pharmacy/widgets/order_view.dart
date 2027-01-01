@@ -38,9 +38,8 @@ class OrderView extends ConsumerWidget {
             if (rider != null && !order.arrived) _rider(context, ref, rider),
             if (code != null)
               EmdRow(
-                w.pharmacyCode,
+                order.pickup ? w.pharmacyCodeCounter : w.pharmacyCodeDoor,
                 lead: const EmdAvatar('', pic: Obj.key),
-                sub: order.pickup ? w.pharmacyCodeCounter : w.pharmacyCodeDoor,
                 // read digit by digit, as it is said at the door
                 end: Semantics(label: code.split('').join(' '), excludeSemantics: true, child: Words.title(code)),
               ),

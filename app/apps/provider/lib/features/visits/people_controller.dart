@@ -133,12 +133,12 @@ class HomePeople extends SampleDesk<List<HomePatient>> {
   Future<void> plan(String id, Day day, int at) =>
       change((all) => all.withOne((p) => p.id == id, (p) => p.copyWith(next: (day, at))));
 
-  /// What was done at a home goes to the person's own page. Nobody there yet: they came by request, and stand here from now on.
-  Future<void> wrote(HomeVisit visit, Day day) async {
+  /// What was done at a home, with the [notes] in words, goes to the person's own page. Nobody there yet: they came by request, and stand here from now on.
+  Future<void> wrote(HomeVisit visit, Day day, {required Map<HomeWork, String?> notes}) async {
     await future;
     final done = [
       for (final t in visit.tasks)
-        if (t.done) PastVisit(day, t.work, note: t.note, picture: t.picture),
+        if (t.done) PastVisit(day, t.work, note: notes[t.work], picture: t.picture),
     ];
     await change((all) {
       if (all.any((p) => p.name == visit.name)) {

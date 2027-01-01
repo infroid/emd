@@ -5,5 +5,5 @@ import 'research_screen.dart';
 
 List<EmdScreen> researchScreens() => [
   EmdScreen('research', '/research', (_) => const ResearchScreen()),
-  EmdScreen('researchDetail', '/research/:id', (p) => ResearchDetailScreen(id: p.id), sample: const {'id': 'res1'}),
+  EmdScreen('researchDetail', '/research/:id', (p) => ResearchDetailScreen(id: p.id), sample: const {'id': 'yoga'}),
 ];

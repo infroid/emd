@@ -19,17 +19,6 @@ class WhyAbha extends StatelessWidget {
           SignItem(w.abhaWhyScan, obj: Obj.scan),
           SignItem(w.abhaWhyAsked, obj: Obj.key),
         ]),
-        const Gap(),
-        EmdMore(
-          w.abhaWhat,
-          children: [
-            EmdPoints([
-              (EmdIcons.folder2, w.abhaWhatRecords),
-              (EmdIcons.qrCodeScan, w.abhaWhatScan),
-              (EmdIcons.shieldCheck, w.abhaWhatShared),
-            ]),
-          ],
-        ),
       ],
     );
   }

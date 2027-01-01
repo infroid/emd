@@ -9,10 +9,11 @@ import '../../../shared/busy.dart';
 import '../../../shared/leavers.dart';
 import '../../../shared/money_book.dart';
 import '../../../shared/money_sheets.dart';
+import '../../../shared/move_bed.dart';
 import '../../../shared/owner_asks.dart';
+import '../../../shared/pay_sheet.dart';
 import '../../../shared/rupees.dart';
 import '../../../shared/ward.dart';
-import 'pay_sheet.dart';
 
 /// How much of the approval is gone, in twenty parts.
 class UsedBar extends StatelessWidget {
@@ -49,7 +50,7 @@ class _StayViewState extends ConsumerState<StayView> with Busy {
     );
     if (to == null || !mounted) return;
     final ok = await attempt(() async {
-      if (beds.any((b) => b.no == s.bed)) await ref.read(wardProvider.notifier).move(s.bed, to.no);
+      if (beds.any((b) => b.no == s.bed)) return ref.read(bedThingsProvider).move(s.bed, to.no);
       await ref.read(staysProvider.notifier).move(s.bed, to.no);
     });
     if (!ok || !mounted) return;
@@ -67,6 +68,14 @@ class _StayViewState extends ConsumerState<StayView> with Busy {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         EmdRow('${s.name}, ${s.age}', obj: Obj.bed, sub: '${w.dayNumber(s.day)}, ${s.why}'),
+        if (s.relative.isNotEmpty)
+          EmdRow(
+            s.relative,
+            obj: Obj.people,
+            sub: '+91 ${s.phone}',
+            onPressed: () => context.toast(w.deskCallPretend, kind: ToastKind.news),
+          ),
+        if (s.police) EmdStateLine(w.deskPolice, icon: EmdIcons.shieldLock, tone: Tone.warn),
         const Gap(),
         EmdBig(money(s.sum), over: s.closed ? w.billingFinal : w.billingSoFar, center: true),
         const Gap(),

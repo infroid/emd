@@ -43,5 +43,53 @@
   "refresh": "Reload",
   "needsInternet": "This page needs the internet",
   "needsInternetToo": "This needs the internet",
-  "notLoaded": "Not loaded"
+  "notLoaded": "Not loaded",
+  "tableRange": "{from} to {to} of {of}",
+  "@tableRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      },
+      "of": {
+        "type": "int"
+      }
+    }
+  },
+  "tableAll": "All {n} shown",
+  "@tableAll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tableBefore": "Page before",
+  "tableNext": "Next page",
+  "tableSort": "Sort by {column}",
+  "@tableSort": {
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "tableUp": "{column}, sorted up",
+  "@tableUp": {
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "tableDown": "{column}, sorted down",
+  "@tableDown": {
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -49,7 +49,6 @@ class _Overview extends ConsumerWidget {
           EmdEmpty(
             w.recordsNone,
             obj: Obj.records,
-            words: w.recordsNoneWords,
             action: w.recordsAdd,
             actionIcon: EmdIcons.plusLg,
             onAction: () => context.open('upload'),

@@ -29,6 +29,7 @@ log = logging.getLogger("hindi")
 ROOT = Path(__file__).resolve().parent.parent
 CATALOGUE = ROOT / "packages/emd_core/lib/src/measures/catalogue.dart"
 TERMS = ROOT / "HINDI.md"
+PIECES = [ROOT / f"packages/emd_body3d/lib/src/{name}_hi.dart" for name in ("names", "details")]
 
 FIRST, NEXT, LAST = "1 First", "2 Next", "3 Last"
 COLUMNS = [
@@ -58,7 +59,7 @@ MUST = re.compile(
     r"|family(Consent|Covers|Ask|Say|Stop|Shared)|medicine|dose|homeDose|log|measure|pay|recordsShare|deleteMeans|worksOffline|offline)"
 )
 SOONEST = ("emergency", "medicalId", "call112", "dose", "medicine", "homeDose")
-LATER = re.compile(r"^(research|insurance|help|privacy(Ai|Rule|Artefact|Terms|Officer)|reminders|brief|profile|speciality|country|abha)")
+LATER = re.compile(r"^(research|insurance|help|privacy(Ai|Rule|Artefact|Terms|Officer)|reminders|brief|profile|speciality|country|abha|piece:)")
 # The same for staff: what a patient reads or signs, medicines, results and the ward first, offices last.
 STAFF_MUST = re.compile(r"^(linkPages|consult|day|nurse|lab|pharmacy|patients|allergy)")
 STAFF_LATER = re.compile(r"^(owner|setup|store|chain|console|hospital|billing|tab|role)")
@@ -184,6 +185,12 @@ def app_texts(app: str) -> list[Text]:
 def measure_texts() -> list[Text]:
     pairs = dict.fromkeys(re.findall(r"Named\('([^']+)', '([^']+)'\)", CATALOGUE.read_text(encoding="utf-8")))
     return [Text(f"measure:{en.replace(' ', '_')}", "Track: names of readings", en, hi) for en, hi in pairs if re.search("[ऀ-ॿ]", hi)]
+
+
+def piece_texts() -> list[Text]:
+    """What one can touch in the 3D body map, down to a single rib."""
+    names = re.findall(r"""^  (?:'([^']+)'|"([^"]+)"): '([^']+)',$""", "\n".join(p.read_text(encoding="utf-8") for p in PIECES), re.MULTILINE)
+    return [Text(f"piece:{(a or b).replace(' ', '_')}", "Body map: names of parts", a or b, hi) for a, b, hi in names]
 
 
 def terms() -> list[list[str]]:
@@ -318,7 +325,7 @@ def _read_me(sheet: Worksheet, app: str, counts: dict[str, int]) -> None:
 
 
 def write(app: str, out: Path) -> None:
-    texts = _once(app_texts(app) + (measure_texts() if app == "patient" else []), app)
+    texts = _once(app_texts(app) + (measure_texts() + piece_texts() if app == "patient" else []), app)
     parts = {name: [t for t in texts if part_of(t, app) == name] for name in (FIRST, NEXT, LAST)}
     book, words = Workbook(), terms()
     _read_me(book.active, app, {"Terms": len(words)} | {name: len(rows) for name, rows in parts.items()})
@@ -400,6 +407,16 @@ def back(app: str, book: Path) -> bool:
             del changes[key]
             done += 1
     CATALOGUE.write_text(catalogue, encoding="utf-8")
+    for file in PIECES:
+        pieces = file.read_text(encoding="utf-8")
+        for key in [k for k in changes if k.startswith("piece:")]:
+            seen_words, better = changes[key]
+            old = re.search(rf"""^  (['"]){re.escape(key.removeprefix("piece:").replace("_", " "))}\1: '{re.escape(seen_words)}',$""", pieces, re.MULTILINE)
+            if old and "'" not in better:
+                pieces = pieces.replace(old[0], old[0].replace(f"'{seen_words}'", f"'{better}'"))
+                del changes[key]
+                done += 1
+        file.write_text(pieces, encoding="utf-8")
     for key in changes:
         log.warning("Refused, not found: %s", key)
     log.info("%s rows looked at, %s texts corrected. Now: dart run tool/words.dart %s", seen, done, app)

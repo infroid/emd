@@ -8,6 +8,7 @@ import 'money_samples.dart';
 import 'queue.dart';
 import 'role.dart';
 import 'sample_desk.dart';
+import 'without_internet.dart';
 
 /// Whose book it is: a doctor alone, the clinic with a team, or the hospital. The owner and the desk of one place read the same one, so
 /// that their numbers can never differ.
@@ -171,15 +172,21 @@ extension SumOfTakings on Iterable<Taking> {
 
 final moneyProvider = AsyncNotifierProvider.family<MoneyKeeper, MoneyBook, Firm>(MoneyKeeper.new);
 
-class MoneyKeeper extends SampleDesk<MoneyBook> {
+class MoneyKeeper extends SampleDesk<MoneyBook> with OnDevice {
   MoneyKeeper(this.firm);
   final Firm firm;
+  @override
+  Object get copyOf => firm;
   DateTime get _now => ref.read(clockProvider).now();
 
   @override
   MoneyBook filled() => sampleBook(firm);
   @override
   MoneyBook empty() => MoneyBook(_now.indiaDay);
+
+  /// Cash lies in the drawer, with or without internet. Everything else is there when the bank has said so.
+  Future<void> _put(PayWay way, MoneyBook Function(MoneyBook b) next, {String? waits}) =>
+      way == PayWay.cash ? write(next, waits: waits) : change(next);
 
   /// Somebody paid. Whoever takes it has it in the hand, or has seen it arrive.
   Future<void> take(
@@ -192,7 +199,8 @@ class MoneyKeeper extends SampleDesk<MoneyBook> {
     Part part = Part.visits,
   }) async {
     await future;
-    await change(
+    await _put(
+      way,
       (b) => b.copyWith(
         taken: [
           Taking(who, what, rupees, way, _now, by, no: no, part: part),
@@ -239,15 +247,21 @@ class MoneyKeeper extends SampleDesk<MoneyBook> {
   );
 
   /// An old debt is paid.
-  Future<void> settle(OpenDue due, PayWay way, {required String by}) => change(
+  /// All of an old debt, or a part: the rest stays open.
+  Future<void> settle(OpenDue due, int rupees, PayWay way, {required String by}) => _put(
+    way,
+    waits: 'cash ${due.no}',
     (b) => b.copyWith(
       taken: [
-        Taking(due.who, due.what, due.rupees, way, _now, by, no: due.no),
+        Taking(due.who, due.what, rupees, way, _now, by, no: due.no),
         ...b.taken,
       ],
       due: [
         for (final d in b.due)
-          if (d != due) d,
+          if (d != due)
+            d
+          else if (d.rupees > rupees)
+            OpenDue(d.no, d.who, d.what, d.rupees - rupees, d.since, reminded: d.reminded),
       ],
     ),
   );
@@ -293,7 +307,7 @@ final stillDueProvider = Provider.family<AsyncValue<List<OpenDue>>, Firm>((ref, 
     ],
     Firm.clinic => [
       for (final t in ref.watch(deskProvider).value?.tokens ?? const <Token>[])
-        if (t.owes) OpenDue(t.id, t.name, t.why, t.open, today),
+        if (t.owes) OpenDue(t.id, t.shown, t.why, t.open, today),
     ],
     Firm.hospital => [
       for (final b in ref.watch(billsProvider).value ?? const <Bill>[])

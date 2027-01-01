@@ -42,10 +42,19 @@ screens() {
 system() {
   node "$here/check.mjs"
   node "$here/build.mjs" "$out/system"
+  # every card, light and dark at the same time
+  react
+  node "$here/cards.mjs" "$out/system" "$out/cards" > "$out/log/cards.log" 2>&1 & local light=$!
+  node "$here/cards.mjs" "$out/system" "$out/cards-dark" dark > "$out/log/cards-dark.log" 2>&1 & local dark=$!
+  local bad=0
+  wait $light || bad=1
+  wait $dark || bad=1
+  cat "$out/log/cards.log" "$out/log/cards-dark.log"
+  return $bad
 }
 
-canvases() {
-  # React as a canvas has it, to measure how high each screen is
+# React as a canvas has it, to draw the cards and to measure how high each screen is
+react() {
   export EMD_REACT=$out/react
   if [ ! -f "$EMD_REACT/react-dom.production.min.js" ]; then
     mkdir -p "$EMD_REACT"
@@ -54,6 +63,10 @@ canvases() {
       (cd "$EMD_REACT" && tar -xzOf "$(npm pack --silent "$lib@18.3.1")" "package/umd/$lib.production.min.js" > "$lib.production.min.js" && rm -f "$lib"-18.3.1.tgz)
     done
   fi
+}
+
+canvases() {
+  react
   printf '%s\n' "${apps[@]}" | xargs -P 2 -I{} node "$here/canvas.mjs" {} "$out/screens" "$out/system" "$out/canvas/{}"
 }
 

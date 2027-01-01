@@ -2,10 +2,10 @@ import { h, Fragment, cx, yes, list, Tap, Ic, Obj, Pic, OneOf, useChosen, useLiv
 import { Avatar } from './lists.jsx';
 import { Key } from './actions.jsx';
 
-/** A whole screen: sets the sheet, light or dark, and the letters. Everything else goes inside. */
-export function Screen({ dark, lang, bar = true, over, children }) {
+/** A whole screen: sets the sheet, light or dark, and the letters. clear: "Clear edges", a line round all that can be pressed. Everything else goes inside. */
+export function Screen({ dark, clear, lang, bar = true, over, children }) {
   return (
-    <div className="e-screen" data-theme={dark == null ? undefined : yes(dark) ? 'dark' : 'light'} lang={lang}>
+    <div className="e-screen" data-theme={dark == null ? undefined : yes(dark) ? 'dark' : 'light'} data-edges={yes(clear) ? 'clear' : undefined} lang={lang}>
       {bar !== false && bar !== 'false' && <div className="e-status-bar" aria-hidden="true"><b>9:41</b><span><Ic name="broadcast" size={14} /><Ic name="wifi" size={14} /><Ic name="battery-full" size={16} /></span></div>}
       {children}{over}
     </div>
@@ -29,6 +29,8 @@ export function Head({ title, sub, back, close, backSay = 'Back', pic, initials,
 export function BigHead({ title, over, children }) {
   return <header className="e-big-head"><div>{over && <p>{over}</p>}<h1>{title}</h1></div><div className="side">{children}</div></header>;
 }
+/** Long words: terms, a notice, an article. Write h2, h3, p, ul, ol and blockquote inside, nothing else. */
+export function Prose({ lang, children }) { return <article className="e-prose" lang={lang}>{children}</article>; }
 /** The name of a group on the page, with an optional word to tap. */
 export function Section({ title, action, href, first }) {
   return <div className={cx('e-section', action && 'has-action', yes(first) && 'first')}><h2>{title}</h2>{action && <Link href={href}>{action}</Link>}</div>;

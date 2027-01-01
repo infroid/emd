@@ -44,7 +44,6 @@ class _AbhaScanScreenState extends ConsumerState<AbhaScanScreen> {
         builder: (context) => EmdPage(
           head: EmdHead(
             w.abhaScanTitle,
-            sub: w.abhaScanSub,
             leading: const BackKey(close: true),
             trailing: [if (scan is ScanLooking || scan is ScanFound) const LightKey()],
           ),

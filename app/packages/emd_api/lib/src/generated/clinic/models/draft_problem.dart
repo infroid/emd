@@ -12,7 +12,11 @@ class DraftProblem {
     /// `allergy_hit`: the medicine or its brand is in the family of an allergy, such as penicillin or sulfa, and no reason was given.
     /// `medicine_twice`: two lines hold the same medicine, also under a brand name, and the doctor has not said that it is on purpose.
     /// `perDay` is what they come to together, when the server is sure of it.
+    /// `dose_too_high`: a day comes to more than the highest dose on the list, and no `doseReason` was given. For a child it goes by the
+    /// weight of the day, which only the app has for now: so the app finds this one itself, and the server does not send it yet.
     /// `allergy_not_checked`: no family on the list covers this allergy, and the doctor has not looked at it yet.
+    /// `medicine_not_checked`: the patient has an allergy, and the name of the medicine is not on the list. The doctor writes what is
+    /// inside, or has looked at it: then `uncheckedSeen` is true.
     /// `allergies_not_asked`: there is a medicine, and nobody has asked about allergies.
     /// Medicines that do not go together are not checked, and the app says so.
     /// A clinician has to check these rules, the families and the brands.
@@ -51,7 +55,11 @@ class DraftProblem {
   /// `allergy_hit`: the medicine or its brand is in the family of an allergy, such as penicillin or sulfa, and no reason was given.
   /// `medicine_twice`: two lines hold the same medicine, also under a brand name, and the doctor has not said that it is on purpose.
   /// `perDay` is what they come to together, when the server is sure of it.
+  /// `dose_too_high`: a day comes to more than the highest dose on the list, and no `doseReason` was given. For a child it goes by the
+  /// weight of the day, which only the app has for now: so the app finds this one itself, and the server does not send it yet.
   /// `allergy_not_checked`: no family on the list covers this allergy, and the doctor has not looked at it yet.
+  /// `medicine_not_checked`: the patient has an allergy, and the name of the medicine is not on the list. The doctor writes what is
+  /// inside, or has looked at it: then `uncheckedSeen` is true.
   /// `allergies_not_asked`: there is a medicine, and nobody has asked about allergies.
   /// Medicines that do not go together are not checked, and the app says so.
   /// A clinician has to check these rules, the families and the brands.

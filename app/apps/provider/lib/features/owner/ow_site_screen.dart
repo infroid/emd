@@ -4,10 +4,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import '../../shared/log.dart';
 import '../../shared/money_book.dart';
 import '../../shared/prices.dart';
 import '../../shared/role.dart';
+import 'site_controller.dart';
 
 /// The page of the clinic on the web: facts, fees and free times. Praise is not allowed on it, and it says which word has to go.
 class OwSiteScreen extends ConsumerStatefulWidget {
@@ -17,18 +20,23 @@ class OwSiteScreen extends ConsumerStatefulWidget {
   ConsumerState<OwSiteScreen> createState() => _OwSiteScreenState();
 }
 
-class _OwSiteScreenState extends ConsumerState<OwSiteScreen> {
-  bool _live = true, _fixed = false;
+class _OwSiteScreenState extends ConsumerState<OwSiteScreen> with Busy {
+  Future<void> _turn(Firm firm, {required bool on}) async {
+    final w = context.words, keep = ref.read(siteProvider(firm).notifier);
+    final ok = await attempt(() => keep.turn(on: on), log: (LogKind.access, w.logSite(on ? 'yes' : 'no')));
+    if (ok && mounted) context.toast(on ? w.ownerSiteOn : w.ownerSiteOff);
+  }
 
   @override
   Widget build(BuildContext context) {
     final w = context.words, firm = RoleScope.of(context).firm;
+    final prices = ref.watch(pricesProvider(firm)).value ?? const <Price>[];
     return CarePage(
       w.ownerSite,
-      value: ref.watch(pricesProvider(firm)),
-      retry: () => ref.invalidate(pricesProvider(firm)),
+      value: ref.watch(siteProvider(firm)),
+      retry: () => ref.invalidate(siteProvider(firm)),
       acts: [Act(w.ownerSeePage, EmdIcons.boxArrowUpRight, () => context.toast(w.ownerSeePageWhat))],
-      panes: (context, prices) => [
+      panes: (context, site) => [
         Pane([
           EmdSlab(
             children: [
@@ -36,21 +44,27 @@ class _OwSiteScreenState extends ConsumerState<OwSiteScreen> {
                 w.ownerLive,
                 obj: Obj.website,
                 sub: firm == Firm.own ? 'clinic.example.com/nair' : 'clinic.example.com/asha',
-                end: EmdSwitch(label: w.ownerLive, on: _live, onChanged: (on) => setState(() => _live = on)),
+                end: EmdSwitch(
+                  label: w.ownerLive,
+                  on: site.live,
+                  onChanged: busy ? null : (on) => _turn(firm, on: on),
+                ),
               ),
             ],
           ),
+          if (site.month case final m?) ...[
+            EmdSection(w.ownerMonthWeb),
+            EmdFacts([('${m.opened}', w.ownerOpened), ('${m.tapped}', w.ownerTapped), ('${m.booked}', w.ownerBooked)]),
+          ],
           const Gap.slab(),
-          EmdFacts([('412', w.ownerOpened), ('96', w.ownerTapped), ('61', w.ownerBooked)]),
-          const Gap.slab(),
-          if (!_fixed)
+          if (site.badWord case final word?)
             // For a lawyer to confirm: which words the rules on advertising by doctors forbid.
             EmdNote(
-              w.ownerWordBad('best'),
+              w.ownerWordBad(word),
               title: w.ownerWordTitle,
               tone: Tone.warn,
               action: w.ownerWordFix,
-              onAction: () => setState(() => _fixed = true),
+              onAction: busy ? null : () => attempt(ref.read(siteProvider(firm).notifier).fixWord),
             ),
         ]),
         Pane([
@@ -67,8 +81,8 @@ class _OwSiteScreenState extends ConsumerState<OwSiteScreen> {
               EmdRow(
                 w.ownerAbout,
                 icon: EmdIcons.chatText,
-                sub: _fixed ? w.ownerReady : w.ownerOneWord,
-                subTone: _fixed ? Tone.muted : Tone.warn,
+                sub: site.badWord == null ? w.ownerReady : w.ownerOneWord,
+                subTone: site.badWord == null ? Tone.muted : Tone.warn,
               ),
               EmdRow(w.ownerLanguages, icon: EmdIcons.translate, sub: 'English, हिन्दी, मराठी'),
             ],

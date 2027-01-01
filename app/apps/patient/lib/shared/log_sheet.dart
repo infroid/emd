@@ -12,8 +12,8 @@ import 'measure_words.dart';
 /// What was done with a reading, and how to undo it.
 enum Did { saved, removed }
 
-/// [far]: the value lies far off, and the person said that it is right.
-typedef Logged = ({Did did, bool far, VoidCallback undo});
+/// [danger]: the value lies beyond a published limit.
+typedef Logged = ({Did did, Danger? danger, VoidCallback undo});
 
 /// Types a reading, or with [change] corrects one or takes it back. A value far off is asked about once before it is saved, because
 /// a slip of the finger would spoil the trend and the page for the doctor. Closes with a [Logged].
@@ -64,19 +64,24 @@ class _LogSheetState extends ConsumerState<LogSheet> {
 
   void _save(LogEntry entry, DateTime at) {
     if (!entry.fits || at.isAfter(ref.read(nowProvider))) return setState(() => _tried = true);
-    final far = isFarOff(_m, entry.value!, _before);
-    if (far && !_asking) {
+    if (isFarOff(_m, entry.value!, _before) && !_asking) {
       FocusManager.instance.primaryFocus?.unfocus();
       return setState(() => _asking = true);
     }
     final readings = ref.read(readingsProvider.notifier), source = _change?.source ?? Source.person;
     final undo = readings.add(_m, entry.value!, low: entry.low, source: source, at: at, insteadOf: _change);
-    context.closeSheet<Logged>((did: Did.saved, far: far, undo: undo));
+    // one from last week that is corrected asks for nothing now
+    final now = at.isAfter(ref.read(nowProvider).subtract(const Duration(hours: 12)));
+    context.closeSheet<Logged>((
+      did: Did.saved,
+      danger: now ? dangerOf(_m, entry.value!, entry.low) : null,
+      undo: undo,
+    ));
   }
 
   void _remove() {
     final undo = ref.read(readingsProvider.notifier).remove(_change!);
-    context.closeSheet<Logged>((did: Did.removed, far: false, undo: undo));
+    context.closeSheet<Logged>((did: Did.removed, danger: null, undo: undo));
   }
 
   /// The last one before this, to compare with.

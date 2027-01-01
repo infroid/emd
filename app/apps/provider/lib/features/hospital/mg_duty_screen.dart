@@ -56,7 +56,7 @@ class _MgDutyScreenState extends ConsumerState<MgDutyScreen> with Busy {
             Pane([EmdEmpty(w.hospitalNoWards, obj: Obj.roster)]),
           ];
         }
-        final gap = duty.gaps.firstOrNull;
+        final gap = duty.gaps.firstOrNull, free = [if (gap != null) ...duty.rested(gap.$1, gap.$2)];
         return [
           Pane([
             ...[
@@ -92,23 +92,30 @@ class _MgDutyScreenState extends ConsumerState<MgDutyScreen> with Busy {
               EmdEmpty(w.hospitalAllHere, obj: Obj.smile)
             else ...[
               EmdSection(w.hospitalShort(gap.$1), first: context.wide),
-              EmdSlab(
-                children: [
-                  for (final f in DutyKeeper.free)
-                    EmdRow(
-                      f,
-                      lead: PatientFace(f),
-                      sub: duty.asked ? w.hospitalAsked : w.hospitalRested,
-                      subTone: duty.asked ? Tone.act : Tone.muted,
-                    ),
-                ],
-              ),
-              const Gap(),
-              EmdButton(
-                duty.asked ? w.hospitalFirstYes : w.hospitalAskAll(DutyKeeper.free.length),
-                wide: true,
-                onPressed: busy || duty.asked ? null : () => attempt(ref.read(dutyProvider.notifier).ask),
-              ),
+              if (free.isEmpty)
+                EmdNote(w.hospitalNobodyRested, tone: Tone.warn)
+              else
+                EmdSlab(
+                  children: [
+                    for (final f in free)
+                      EmdRow(
+                        f.person,
+                        lead: PatientFace(f.person),
+                        sub: duty.asked
+                            ? w.hospitalAsked
+                            : (f.hours == null ? w.hospitalRestDays : w.hospitalRestHours(f.hours!)),
+                        subTone: duty.asked ? Tone.act : Tone.muted,
+                      ),
+                  ],
+                ),
+              if (free.isNotEmpty) ...[
+                const Gap(),
+                EmdButton(
+                  duty.asked ? w.hospitalFirstYes : w.hospitalAskAll(free.length),
+                  wide: true,
+                  onPressed: busy || duty.asked ? null : () => attempt(ref.read(dutyProvider.notifier).ask),
+                ),
+              ],
             ],
           ], flex: 2),
         ];

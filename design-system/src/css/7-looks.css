@@ -1,0 +1,27 @@
+/* ---------- the mouse is over it. Only with a real mouse: a finger would leave it hanging ----------
+   What is raised comes up a little and catches more light. What is flat gets a breath of shade. A filled one gets deeper, so its words stay clear. */
+@media (hover: hover) and (pointer: fine) {
+  .e-btn:not(.quiet, .primary, .danger):hover, .e-key:not(.flat, .on, .solid, .end):hover, .e-pill:not(.on):hover, .e-key-item:not(.on):hover > .disc, .e-disc.press:hover, .e-slab.e-tap:not(.violet, .red):hover, .e-ring:hover > .e-mini.raised { --up: 1.25; background: var(--face-hi); }
+  .e-btn:is(.primary, .danger):hover, .e-key:is(.solid, .end):hover, .e-switch.on:hover, .e-slab.e-tap:is(.violet, .red):hover, .e-dome-tab:hover { filter: brightness(.92); }
+  .e-btn.quiet:hover, .e-key.flat:hover, .e-tab:not(.on, .dome):hover, .e-seg-item:not(.on):hover, .e-time:not(.on):hover, .e-date:not(.on, .between):hover, .e-day:not(.on):hover, .e-menu-item:hover, .e-sort:hover::before { background: color-mix(in srgb, var(--fg) 6%, transparent); }
+  .e-sort::before { border-radius: 14px; } .e-sort:not(.on):hover .e-ic { opacity: .6; }
+  .e-row.press:hover::before, .e-table .line.press:not(.on):hover::before { background: color-mix(in srgb, var(--fg) 5%, transparent); }
+  .e-link:hover, .e-under:hover > span { text-decoration: underline 1.5px; text-underline-offset: 4px; }
+  .e-well:hover, .e-check:hover > .e-tick:not(.on, .wrong), .e-switch:not(.on):hover { outline-color: var(--fg); }
+  .e-more > summary:hover .go { color: var(--fg); }
+  .e-wide .e-key:hover:not([data-hush]) > .e-tip, .e-tip-on:hover:not([data-hush]) > .e-tip { display: block; }
+  .e-tap:disabled { filter: none; }
+}
+.e-wide .e-key:focus-visible:not([data-hush]) > .e-tip { display: block; }
+
+/* ---------- the focus: a violet line that follows the shape of the part, as in the apps ---------- */
+:where(.e-link, .e-under, .e-check) { border-radius: 18px; } :where(.e-key-item, .e-ring) { border-radius: 28px; }
+:is(.e-row.press, .e-table .line.press):focus-visible { outline: 0; } :is(.e-row.press, .e-table .line.press):focus-visible::before { outline: 3px solid var(--action-text); outline-offset: -3px; }
+.e-date:focus-visible { border-radius: 22px; } .e-slider:focus-visible { outline: 3px solid var(--action-text); outline-offset: 11px; } .e-field.error .e-well:is(:focus, :focus-within) { outline: 2.5px solid var(--action-text); }
+
+/* ---------- clear edges: a line of 3 to 1 round all that can be pressed. A switch in the app, and what a computer with "more contrast" gets by itself ---------- */
+[data-edges="clear"] :is(.e-btn:not(.primary, .danger, .quiet, :disabled), .e-key:not(.flat, .on, .solid, .end, :disabled), .e-pill:not(.on, :disabled), .e-key-item:not(.on, :disabled) > .disc, .e-disc.press, .e-ring .e-mini.raised, .e-seg-item.on, .e-day.on, .e-rail .e-tab:not(.dome), .e-slab.e-tap:not(.violet, .red)):not(:focus-visible) { outline: 1.5px solid var(--edge); outline-offset: -1.5px; }
+@media (prefers-contrast: more) {
+  :is(.e-btn:not(.primary, .danger, .quiet, :disabled), .e-key:not(.flat, .on, .solid, .end, :disabled), .e-pill:not(.on, :disabled), .e-key-item:not(.on, :disabled) > .disc, .e-disc.press, .e-ring .e-mini.raised, .e-seg-item.on, .e-day.on, .e-slab, .e-tab-bar > nav, .e-rail > nav, .e-toast):not(:focus-visible) { outline: 1.5px solid var(--edge); outline-offset: -1.5px; }
+  .e-menu { border-color: var(--edge); }
+}

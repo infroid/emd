@@ -52,12 +52,7 @@ class _LeaveSheet extends StatelessWidget {
       title: w.abhaLeaveTitle,
       foot: [EmdButton.quiet(w.abhaKeep, onPressed: context.closeSheet<bool>)],
       children: [
-        EmdRow(
-          w.abhaUnlinkHere,
-          sub: w.abhaUnlinkHereSub,
-          icon: EmdIcons.link45deg,
-          onPressed: () => context.closeSheet(true),
-        ),
+        EmdRow(w.abhaUnlinkHere, icon: EmdIcons.link45deg, onPressed: () => context.closeSheet(true)),
         EmdRow(
           w.abhaDeactivate,
           sub: w.abhaDeactivateSub,

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
@@ -10,8 +8,10 @@ import '../../app/words.dart';
 import '../../shared/research_fit.dart';
 import '../../shared/visit_words.dart';
 import 'research_words.dart';
+import 'widgets/papers.dart';
 
-/// One study: how sure it is first, then what it found, in how many people, and what nobody knows yet.
+/// One page that we wrote from several papers: how sure it is, the answer, what was found and in which paper, what nobody knows yet, and
+/// the papers themselves.
 class ResearchDetailScreen extends ConsumerWidget {
   const ResearchDetailScreen({super.key, required this.id});
   final String id;
@@ -19,33 +19,22 @@ class ResearchDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, language = context.say.locale, all = ref.watch(researchProvider(language));
-    final study = all.value?.items.where((s) => s.id == id).firstOrNull;
+    final read = all.value?.items.where((s) => s.id == id).firstOrNull;
     return EmdPage(
-      head: EmdHead(
-        w.researchStudy,
-        leading: const BackKey(),
-        trailing: [
-          if (study != null)
-            EmdKey(
-              EmdIcons.boxArrowUpRight,
-              label: w.researchOpen,
-              onPressed: () => unawaited(ref.read(phoneToolsProvider).openPage(Uri.parse(study.sourceUrl))),
-            ),
-        ],
-      ),
-      foot: study == null ? null : EmdFoot(note: w.researchNeverAlone, children: const [_Ask()]),
+      head: EmdHead(w.researchTitle, leading: const BackKey()),
+      foot: read == null ? null : const EmdFoot(children: [_Ask()]),
       children: [
         AsyncView(
           all,
           onRetry: () => ref.invalidate(researchProvider(language)),
-          builder: (context, _) => study == null
+          builder: (context, _) => read == null
               ? EmdEmpty(
                   w.researchGone,
                   obj: Obj.report,
                   action: w.researchTitle,
                   onAction: () => context.backTo('research'),
                 )
-              : _Study(study),
+              : _Page(read),
         ),
       ],
     );
@@ -68,68 +57,69 @@ class _Ask extends ConsumerWidget {
   }
 }
 
-class _Study extends ConsumerStatefulWidget {
-  const _Study(this.study);
-  final ResearchItem study;
+class _Page extends ConsumerStatefulWidget {
+  const _Page(this.read);
+  final ResearchItem read;
 
   @override
-  ConsumerState<_Study> createState() => _StudyState();
+  ConsumerState<_Page> createState() => _PageState();
 }
 
-class _StudyState extends ConsumerState<_Study> {
+class _PageState extends ConsumerState<_Page> {
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.read(openedStudiesProvider.notifier).opened(widget.study.id);
+      if (mounted) ref.read(openedReadsProvider.notifier).opened(widget.read.id);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, s = widget.study, sure = w.researchSure(s.strength.name), by = s.checkedBy;
-    final level = s.strength.index + 1, levels = EvidenceStrength.values.length, day = context.say.date(s.checkedOn);
+    final w = context.words, say = context.say, r = widget.read, sure = context.sureOf(r), india = r.studiesFromIndia;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(
-          child: EmdDial.plain(
-            label: w.researchSaySure(sure, level, levels),
-            children: [EmdObject(studyObj(s), size: 64), DiscTitle(sure)],
-          ),
-        ),
+        // a server for real patients never sends a page that nobody signed. For a clinician to confirm: the whole page.
+        if (r.checkedBy == null) EmdNote(w.researchDraft, icon: EmdIcons.exclamationTriangle, tone: Tone.warn),
+        EmdDial.plain(label: _sayHowSure(sure), children: [EmdObject(r.obj, size: 64), DiscTitle(sure)]),
         const Gap(),
-        Words.title(context.titleOf(s.title, sample: s.sample), center: true),
+        Words.page(r.title, center: true),
         const Gap.s(),
-        Words(s.summary, tone: Tone.muted, center: true),
-        const Gap(),
+        Words(r.answer, center: true),
+        const Gap.group(),
         EmdFacts([
-          (context.say.number(s.studies), w.researchStudies(s.studies)),
-          (context.say.number(s.people), w.researchPeople),
-          (w.researchOf(s.studiesFromIndia, s.studies), w.researchIndia),
+          (say.number(r.studies), w.researchStudies(r.studies)),
+          (say.number(r.people), w.researchPeople),
+          (india == null ? w.researchNotSaid : w.researchOf(india, r.studies), w.researchIndia),
         ]),
+        if (r.askFirst != null) ...[const Gap.group(), EmdNote(r.askFirst, title: w.researchAskFirst, tone: Tone.warn)],
+        EmdSection(w.researchFound),
+        EmdSlab.pad(children: [for (final p in r.points) Point(p)]),
         const Gap(),
         EmdSlab.pad(
           children: [
             EmdFactLines([
-              FactLine(w.researchNotKnown, s.notKnown),
-              FactLine(w.researchCheckedBy, by == null ? w.researchCheckedNobody : '$by, $day'),
-              if (s.soldInIndia == false) FactLine(w.researchInIndia, w.researchNotSold, Tone.warn),
+              if (r.change != null) FactLine(w.researchChange, r.change!),
+              FactLine(w.researchNotKnown, r.notKnown),
+              FactLine(w.researchWho, r.whoWasStudied),
+              if (r.gradedIn != null) FactLine(w.researchGradedIn, w.researchPaper(r.gradedIn!)),
+              if (r.checkedBy != null) FactLine(w.researchCheckedBy, _checked(context, r)),
             ]),
           ],
         ),
-        EmdMore(
-          w.researchMore,
-          quiet: true,
-          children: [
-            EmdFactLines([
-              FactLine(w.researchWho, s.whoWasStudied),
-              FactLine(w.researchKind, w.researchDesign(s.design.name)),
-              FactLine(w.researchPublished, context.say.date(s.publishedOn, year: true)),
-            ]),
-          ],
-        ),
+        Papers(r.sources),
+        const Gap(),
+        EmdNote(w.researchNeverAlone, tone: Tone.warn),
       ],
     );
   }
+
+  String _sayHowSure(String sure) => switch (widget.read.strength) {
+    null => sure,
+    final s => context.words.researchSaySure(sure, s.index + 1, EvidenceStrength.values.length),
+  };
+
+  String _checked(BuildContext context, ResearchItem r) =>
+      [r.checkedBy!, if (r.checkedOn case final day?) context.say.date(day)].join(', ');
 }

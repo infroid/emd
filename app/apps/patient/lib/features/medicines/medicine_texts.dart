@@ -24,9 +24,19 @@ extension MedicineTexts on BuildContext {
   String unitTitle(MedicineUnit unit) =>
       words.medicineUnit(unit.name, 2).replaceFirstMapped(RegExp('^[a-z](?=[a-z])'), (m) => m[0]!.toUpperCase());
 
-  String leftShort(Medicine m, num left) =>
-      left <= 0 ? words.medicinesNoneLeft : words.medicinesLeft(countShort(m, left));
-  String leftLong(Medicine m, num left) => left <= 0 ? words.medicinesNoneLeft : words.medicinesLeft(counted(m, left));
+  /// "Not counted" without a count: the app never makes one up.
+  String leftShort(Medicine m, num? left) => _left(left, (n) => countShort(m, n));
+  String leftLong(Medicine m, num? left) => _left(left, (n) => counted(m, n));
+  String _left(num? left, String Function(num n) write) => switch (left) {
+    null => words.medicinesNotCounted,
+    <= 0 => words.medicinesNoneLeft,
+    final n => words.medicinesLeft(write(n)),
+  };
+
+  /// When the alert comes: "7 days before" where the plan says how long the count lasts, else "At 20 doses".
+  String alertOf(Medicine m, Stock stock) => usedPerDay(m) == null
+      ? words.medicinesAt(countShort(m, stock.alert))
+      : words.medicinesDaysBefore(stock.alert.round());
 
   /// "1 tablet". Null when it was not recorded.
   String? doseOf(Medicine m) => m.amountPerDose == null ? null : amount(m.amountPerDose!);

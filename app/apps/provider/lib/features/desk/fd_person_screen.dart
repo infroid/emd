@@ -14,6 +14,7 @@ import '../../shared/queue.dart';
 import '../../shared/role.dart';
 import 'week_controller.dart';
 import 'widgets/book_sheet.dart';
+import 'widgets/copy_row.dart';
 import 'widgets/token_sheet.dart';
 
 /// Who somebody is and when they came. The medical record is not here, and no setting brings it here.
@@ -26,10 +27,10 @@ class FdPersonScreen extends ConsumerStatefulWidget {
 }
 
 class _FdPersonScreenState extends ConsumerState<FdPersonScreen> with Busy {
-  /// Takes the person along to a page where they are needed.
-  void _goWith(Person p, String page) {
+  /// The week says whom it is for, and the person can be taken away there.
+  void _book(Person p) {
     ref.read(bookingForProvider.notifier).take(p);
-    page == 'fdWeek' ? context.goTo(page) : context.open(page);
+    context.goTo('fdWeek');
   }
 
   Future<void> _changeNumber(Person p) async {
@@ -95,7 +96,7 @@ class _FdPersonScreenState extends ConsumerState<FdPersonScreen> with Busy {
           ];
         }
         final family = people.where((o) => o.phone == p.phone && o != p);
-        final token = tokens.where((t) => t.name == p.name).firstOrNull;
+        final token = tokens.where((t) => t.person == p.id && t.state != TokenState.done).firstOrNull;
         final booked = ref.watch(weekProvider).value?.openFor(p.name, p.phone);
         return [
           Pane(
@@ -129,6 +130,7 @@ class _FdPersonScreenState extends ConsumerState<FdPersonScreen> with Busy {
                     ),
                   EmdRow('+91 ${p.phone}', obj: Obj.phone, sub: w.deskFileNo(p.file)),
                   if (p.guardian.isNotEmpty) EmdRow(p.guardian, obj: Obj.people, sub: w.deskComesWith),
+                  if (CopyRow.isFor(context, ref, p.name)) CopyRow(p.name),
                 ],
               ),
               if (family.isNotEmpty) ...[
@@ -156,8 +158,9 @@ class _FdPersonScreenState extends ConsumerState<FdPersonScreen> with Busy {
             ],
             foot: [
               EmdButtons([
-                if (token == null) EmdButton.secondary(w.deskGiveToken, onPressed: () => _goWith(p, 'fdWalkIn')),
-                EmdButton(w.deskBookVisit, onPressed: () => _goWith(p, 'fdWeek')),
+                if (token == null)
+                  EmdButton.secondary(w.deskGiveToken, onPressed: () => context.open('fdWalkIn', {'who': p.id})),
+                EmdButton(w.deskBookVisit, onPressed: () => _book(p)),
               ]),
             ],
           ),

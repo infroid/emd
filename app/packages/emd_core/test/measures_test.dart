@@ -36,6 +36,37 @@ void main() {
     expect(state('bp', [(0, 124, 79)], target: pressure).against, Against.inside);
   });
 
+  test('beyond a published limit is a danger, at the limit itself as its source has it', () {
+    Side? side(String id, num value, [num? low]) => dangerOf(measureOf(id), value, low)?.side;
+    expect(
+      [side('glucose', 69), side('glucose', 70), side('glucose', 250), side('glucose', 251)],
+      [Side.low, null, null, Side.high],
+    );
+    expect(
+      [side('bp', 179, 119), side('bp', 180, 80), side('bp', 150, 120), side('bp', 89, 60)],
+      [null, Side.high, Side.high, Side.low],
+    );
+    expect(
+      [side('oxygen', 94), side('oxygen', 93), side('hr', 49), side('hr', 121), side('temp', 39.1)],
+      [null, Side.low, Side.low, Side.high, Side.high],
+    );
+    expect(dangerOf(measureOf('oxygen'), 90)!.urgent, isFalse);
+    expect(dangerOf(measureOf('oxygen'), 82)!.urgent, isTrue);
+    expect(side('weight', 300), isNull, reason: 'no published limit, so the app says nothing');
+  });
+
+  test('a danger counts without a target and for half a day, and not for a heart that a watch counted', () {
+    expect(state('glucose', [(0, 62, null)]).look, Look.off);
+    expect(state('glucose', [(0, 62, null)]).offInARow, 0, reason: 'there is no target to be off');
+    expect(state('glucose', [(1, 62, null)]).look, Look.plain);
+    final running = MeasureNow(
+      measure: measureOf('hr'),
+      now: now,
+      readings: [Reading(measure: 'hr', at: now, value: 150, source: Source.watch)],
+    );
+    expect(running.danger, isNull);
+  });
+
   test('a value is old a quarter after it was expected again', () {
     expect(state('weight', [(8, 78, null)]).old, isFalse);
     expect(state('weight', [(9, 78, null)]).old, isTrue);

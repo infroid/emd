@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
@@ -5,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/allergy.dart';
 import '../../shared/dose_sheet.dart';
 import 'medicine_texts.dart';
 import 'medicines_controller.dart';
@@ -52,6 +54,7 @@ class _RxDetailScreenState extends ConsumerState<RxDetailScreen> {
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (active) AllergyNote(m),
                     MedicineHero(m),
                     if (active) ...[
                       DoseTimes(m),
@@ -79,7 +82,7 @@ class _Foot extends ConsumerWidget {
     if (!await askDose(context, medicine, often: often) || !context.mounted) return;
     final w = context.words, left = ref.read(stockProvider.notifier).of(medicine.id).left, dose = log.newest!;
     context.toast(
-      left > 0
+      left == null || left > 0
           ? w.medicinesDoseSaved(context.leftLong(medicine, left))
           : (dose.used > 0 ? w.medicinesDoseLast : w.medicinesDoseCount),
       action: w.medicinesUndo,
@@ -89,7 +92,7 @@ class _Foot extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, low = (ref.watch(stockProvider)[medicine.id] ?? unknownStock).low;
+    final w = context.words, low = runsLow(medicine, ref.watch(stockProvider)[medicine.id] ?? unknownStock);
     return EmdFoot(
       children: [
         EmdButtons([

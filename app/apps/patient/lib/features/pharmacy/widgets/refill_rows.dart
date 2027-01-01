@@ -28,7 +28,7 @@ class RefillRow extends ConsumerWidget {
       obj: product.obj,
       fact: coming ? w.pharmacyAlreadyComing : left,
       sub: sub,
-      subTone: coming || (shelf?.stock.low ?? false) ? Tone.warn : Tone.muted,
+      subTone: coming || (shelf?.low ?? false) ? Tone.warn : Tone.muted,
       value: price,
       many: true,
       picked: cart.picked.contains(id),
@@ -55,7 +55,6 @@ class AddSheet extends ConsumerWidget {
     final w = context.words, cart = ref.watch(cartProvider(add)).value, keeper = ref.read(cartProvider(add).notifier);
     return EmdSheet(
       title: w.pharmacyMore,
-      sub: w.pharmacyNotDue,
       foot: [EmdButton(w.pharmacyDone, onPressed: () => context.closeSheet<void>())],
       children: [
         if (cart != null)

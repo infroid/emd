@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/file_box.dart';
 import '../licences_controller.dart';
 
 /// One more paper with an end date.
@@ -20,6 +21,7 @@ class LicenceSheet extends ConsumerStatefulWidget {
 class _LicenceSheetState extends ConsumerState<LicenceSheet> with Busy {
   String _name = '', _no = '';
   Day? _ends;
+  String? _paper;
 
   Future<void> _pick() async {
     final today = context.say.now.indiaDay;
@@ -33,7 +35,8 @@ class _LicenceSheetState extends ConsumerState<LicenceSheet> with Busy {
   }
 
   Future<void> _save() async {
-    final ok = await attempt(() => ref.read(licencesProvider.notifier).add(_name.trim(), _no.trim(), _ends!));
+    final keep = ref.read(licencesProvider.notifier);
+    final ok = await attempt(() => keep.add(_name.trim(), _no.trim(), _ends!, paper: _paper));
     if (ok && mounted) context.closeSheet<void>();
   }
 
@@ -57,6 +60,13 @@ class _LicenceSheetState extends ConsumerState<LicenceSheet> with Busy {
           value: _ends == null ? null : context.say.onDay(_ends!),
           hint: w.hospitalChooseDay,
           onPressed: _pick,
+        ),
+        const Gap(),
+        FileBox(
+          w.hospitalDropPaper,
+          button: w.hospitalAddScan,
+          onSent: (file) async => _paper = file.name,
+          onGone: () => _paper = null,
         ),
       ],
     );

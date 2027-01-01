@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/people.dart';
 import '../../shared/sample_desk.dart';
+import '../../shared/without_internet.dart';
 
 /// One place in the timetable of a doctor. Free while [name] is null.
 @immutable
@@ -44,7 +45,8 @@ class DeskWeek {
 
 final weekProvider = AsyncNotifierProvider<WeekKeeper, DeskWeek>(WeekKeeper.new);
 
-class WeekKeeper extends SampleDesk<DeskWeek> {
+/// The bookings can be read without internet. A new one needs it: the app gives away the same times.
+class WeekKeeper extends SampleDesk<DeskWeek> with OnDevice {
   /// "Come again in three months" has to fit.
   static const days = 92;
   static const _lines = ['A', 'B', 'C'];

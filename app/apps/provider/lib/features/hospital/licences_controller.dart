@@ -9,7 +9,7 @@ import '../../shared/sample_desk.dart';
 /// to be asked for again.
 @immutable
 class Licence {
-  const Licence(this.name, this.no, this.ends, {this.obj = Obj.licence, this.asked = false});
+  const Licence(this.name, this.no, this.ends, {this.obj = Obj.licence, this.asked = false, this.paper});
   final String name, no;
   final Day ends;
   final Obj obj;
@@ -17,10 +17,14 @@ class Licence {
   /// The new one was asked for.
   final bool asked;
 
+  /// The name of the file with a scan of it.
+  final String? paper;
+
   int left(Day today) => ends.since(today);
 
+  /// A new day is that of a new paper: the scan of the old one is not it.
   Licence copyWith({Day? ends, bool? asked}) =>
-      Licence(name, no, ends ?? this.ends, obj: obj, asked: asked ?? this.asked);
+      Licence(name, no, ends ?? this.ends, obj: obj, asked: asked ?? this.asked, paper: ends == null ? paper : null);
 }
 
 final licencesProvider = AsyncNotifierProvider<LicencesKeeper, List<Licence>>(LicencesKeeper.new);
@@ -46,5 +50,6 @@ class LicencesKeeper extends SampleDesk<List<Licence>> {
       change((all) => all.withOne((l) => l.name == name, (l) => l.copyWith(asked: true)));
   Future<void> renewed(String name, Day ends) =>
       change((all) => _sorted(all.withOne((l) => l.name == name, (l) => l.copyWith(ends: ends, asked: false))));
-  Future<void> add(String name, String no, Day ends) => change((all) => _sorted([...all, Licence(name, no, ends)]));
+  Future<void> add(String name, String no, Day ends, {String? paper}) =>
+      change((all) => _sorted([...all, Licence(name, no, ends, paper: paper)]));
 }

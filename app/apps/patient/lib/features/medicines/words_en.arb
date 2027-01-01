@@ -13,6 +13,7 @@
       }
     }
   },
+  "medicinesRefill": "Order refills",
   "medicinesPharmacy": "Pharmacy",
   "medicinesWeek": "7 days, {share}% taken",
   "@medicinesWeek": {
@@ -57,6 +58,80 @@
     }
   },
   "medicinesNoneLeft": "None left",
+  "medicinesNotCounted": "Not counted",
+  "medicinesDaysBefore": "{n, plural, =1{1 day before} other{{n} days before}}",
+  "@medicinesDaysBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesSayDaysBefore": "Refill alert {n, plural, =1{1 day} other{{n} days}} before it runs out",
+  "@medicinesSayDaysBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesTellMeDays": "Tell me this many days before",
+  "medicinesDayWord": "{n, plural, =1{day} other{days}}",
+  "@medicinesDayWord": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesAlertDays": "Alert set {n, plural, =1{1 day} other{{n} days}} before",
+  "@medicinesAlertDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesHaveIf": "How many you have, if counted",
+  "medicinesHaveWrong": "Enter a number, or leave it empty",
+  "medicinesAnyway": "You are allergic to {allergy}. Add it anyway?",
+  "@medicinesAnyway": {
+    "placeholders": {
+      "allergy": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesAnywayAdd": "Add it anyway",
+  "medicinesAnywayNot": "Do not add it",
+  "medicinesAllergy": "Allergy",
+  "medicinesTakenMore": "{taken} taken, {planned} planned",
+  "@medicinesTakenMore": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesTakenMany": "{n} taken",
+  "@medicinesTakenMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesPlanned": "{n} planned",
+  "@medicinesPlanned": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "medicinesLow": "Running low",
   "medicinesSayOf": "{left} of {amount} left",
   "@medicinesSayOf": {
@@ -468,15 +543,6 @@
       }
     }
   },
-  "medicinesClash": "You are allergic to {allergy}",
-  "@medicinesClash": {
-    "placeholders": {
-      "allergy": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesClashDo": "Ask your doctor or pharmacist first.",
   "medicinesPackName": "Name on the pack",
   "medicinesPackNameEg": "Such as Paracetamol",
   "medicinesNameMissing": "Enter the medicine name",
@@ -574,14 +640,11 @@
   "medicinesMinutes": "Minutes",
   "medicinesMin": "Min",
   "medicinesNoFixed": "No fixed times",
-  "medicinesNoFixedDo": "Log each dose. We count what is left.",
   "medicinesFoodAsk": "With food?",
   "medicinesHowLong": "How long?",
   "medicinesFirstDay": "First day",
   "medicinesNotesIf": "Notes, if any",
   "medicinesNotesEg": "Such as with a full glass of water",
-  "medicinesHave": "You have",
-  "medicinesAlertAt": "Alert at",
   "medicinesYou": "You",
   "medicinesSayWay": "Your health details would go to {who}. {partner}. Nothing is shared yet",
   "@medicinesSayWay": {
@@ -626,14 +689,16 @@
       }
     }
   },
-  "medicinesOnlyNames": "{who} would see these names.",
-  "@medicinesOnlyNames": {
+  "medicinesAllergies": "{n, plural, =0{No food allergy} =1{1 allergy} other{{n} allergies}}",
+  "@medicinesAllergies": {
     "placeholders": {
-      "who": {
-        "type": "String"
+      "n": {
+        "type": "int"
       }
     }
   },
+  "medicinesNoFoodAllergy": "No food allergy is recorded",
+  "medicinesAddOne": "Add one",
   "medicinesUntil": "{who} can collect them for {time}, and keeps what it has.",
   "@medicinesUntil": {
     "placeholders": {
@@ -645,16 +710,7 @@
       }
     }
   },
-  "medicinesAllergiesNot": "Allergies are not sent. Tell {who}.",
-  "@medicinesAllergiesNot": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
   "medicinesAgree": "Share these, for meal plans that match",
-  "medicinesEveryTime": "We ask every time",
   "medicinesShareOpen": "Share and open",
   "medicinesTickFirst": "Tick this box first",
   "medicinesSharing": "Sharing…",
@@ -682,7 +738,6 @@
     }
   },
   "medicinesNothingToShare": "Nothing to share yet",
-  "medicinesNothingToShareDo": "Add a medicine first. Then a meal plan can match it.",
   "medicinesOnWay": "On its way",
   "medicinesTakenToday": "taken today"
 }

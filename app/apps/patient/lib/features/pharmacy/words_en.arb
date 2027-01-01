@@ -60,16 +60,12 @@
   "pharmacySaySearch": "Medicines, search all",
   "pharmacyNear": "Near you",
   "pharmacySayNear": "Near you, pharmacies",
-  "pharmacyChecked": "Checked by a pharmacist",
-  "pharmacyCheckedWhy": "Your prescriptions go with the order. A registered pharmacist checks them before dispatch. Sold by licensed pharmacies.",
-  "pharmacyFromHome": "Distance from your home",
   "pharmacyFromHere": "Distance from where you are",
   "pharmacyUseHere": "Use your location",
   "pharmacyLocationOff": "Location is off for this app",
   "pharmacyOpenMap": "Open the map",
   "pharmacyOnMap": "Pharmacy",
   "pharmacyNoPlace": "Where should we look?",
-  "pharmacyNoPlaceWhy": "We don''t have your home address yet.",
   "pharmacyNoneNear": "No pharmacy near you",
   "pharmacyKm": "{km} km",
   "@pharmacyKm": {
@@ -106,22 +102,30 @@
   },
   "pharmacySayNeedsRx": "needs a prescription",
   "pharmacyAlreadyComing": "Already on its way",
-  "pharmacySignRx": "Prescription goes along",
-  "pharmacySignPack": "One pack each",
+  "pharmacySignRx": "Prescription included",
+  "pharmacySignPack": "One each",
   "pharmacySignCheck": "Pharmacist checks",
-  "pharmacyMore": "Order more medicines",
-  "pharmacyNotDue": "Not due yet",
-  "pharmacyDone": "Done",
-  "pharmacyWhichRx": "Which need a prescription",
-  "pharmacyOnFile": "{names}. The one on file goes with the order.",
-  "@pharmacyOnFile": {
+  "pharmacyMore": "Order more",
+  "pharmacyNotCounted": "Not counted",
+  "pharmacyMoreLow": "{n, plural, =1{1 more runs low} other{{n} more run low}}",
+  "@pharmacyMoreLow": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacyCannot": "{names} can''t be ordered here",
+  "@pharmacyCannot": {
     "placeholders": {
       "names": {
         "type": "String"
       }
     }
   },
-  "pharmacyChooseShop": "Choose a pharmacy, {amount}",
+  "pharmacyCannotWhy": "You added it yourself. Show the pack at a pharmacy.",
+  "pharmacyDone": "Done",
+  "pharmacyChooseShop": "Choose pharmacy, {amount}",
   "@pharmacyChooseShop": {
     "placeholders": {
       "amount": {
@@ -131,7 +135,6 @@
   },
   "pharmacyPickFirst": "Pick a medicine first",
   "pharmacyNothingToOrder": "Nothing to refill",
-  "pharmacyNothingToOrderWhy": "Medicines you take now show here.",
   "pharmacyPaper": "Add the prescription",
   "pharmacyPaperFor": "For {names}",
   "@pharmacyPaperFor": {
@@ -208,7 +211,6 @@
   "pharmacySoldOut": "Not all in stock",
   "pharmacyAway": "away",
   "pharmacyReadyIn": "ready in about",
-  "pharmacyRated": "rated",
   "pharmacyInStock": "In stock",
   "pharmacyAgo": "{n, plural, =0{just now} =1{a minute ago} other{{n} min ago}}",
   "@pharmacyAgo": {
@@ -427,7 +429,6 @@
       }
     }
   },
-  "pharmacyWeTell": "We tell you when it is ready.",
   "pharmacyPaid": "paid",
   "pharmacyDueAtDoor": "due on delivery",
   "pharmacyCountMedicines": "{n, plural, =1{medicine} other{medicines}}",
@@ -529,9 +530,8 @@
       }
     }
   },
-  "pharmacyCode": "Your code",
-  "pharmacyCodeDoor": "Give it at the door",
-  "pharmacyCodeCounter": "Show it at the counter",
+  "pharmacyCodeDoor": "Code for the door",
+  "pharmacyCodeCounter": "Code for the counter",
   "pharmacyEveryStep": "Every step",
   "pharmacyHelp": "Get help",
   "pharmacyInvoice": "Get the invoice",
@@ -548,7 +548,6 @@
   "pharmacyNotFound": "We can''t find this order",
   "pharmacyEarlier": "Earlier",
   "pharmacyNoOrders": "No orders yet",
-  "pharmacyNoOrdersWhy": "Your refills will show up here.",
   "pharmacyOrderMore": "Order refills",
   "pharmacyCancel": "Cancel this order",
   "pharmacyCancelAsk": "Cancel this order?",

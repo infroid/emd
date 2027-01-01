@@ -135,6 +135,7 @@
   "vitalPressure": "BP",
   "vitalSlip": "Is that right? Type it again.",
   "vitalOff": "Outside the usual range",
+  "vitalOverAge": "Past the limit for this age",
   "vitalName": "{name, select, oxygen{Oxygen} pulse{Pulse} breaths{Breaths a minute} heat{Temperature} upper{Upper BP} lower{Lower BP} sugar{Sugar} weight{Weight} height{Height} other{}}",
   "lineAmount": "How much each time",
   "lineAmountNeeded": "Enter a number, such as 1 or 0.5",
@@ -204,10 +205,9 @@
   "orderNotByPhone": "This cannot be ordered by phone.",
   "orderWhyAnyway": "Why give it anyway?",
   "orderWhyAnywayHint": "The ward reads this",
-  "orderInSpite": "In spite of the allergy: {why}",
+  "orderInSpite": "Given all the same: {why}",
   "orderDose": "Dose",
-  "orderRate": "How fast",
-  "orderRateHint": "Such as 75 ml/h",
+  "orderRate": "How fast, ml/h",
   "orderWayAsk": "Which way",
   "orderOften": "How often",
   "orderOnce": "Once",
@@ -234,6 +234,11 @@
   "chartDose": "{end, select, open{Due} given{Given} held{Held} refused{Refused} other{}}",
   "chartAddNote": "Add a note",
   "chartNote": "Note",
+  "checkShift": "Check of the shift",
+  "checkNoPain": "No pain",
+  "checkFall": "{q, select, fell{Fell this year} walks{Needs help to walk} confused{Confused} other{}}",
+  "checkPain": "Pain {n} of 10",
+  "checkSore": "Sore skin: {where}",
   "chartNoteHint": "What is new?",
   "fluidsToday": "Today, in minus out",
   "fluidsIn": "In",
@@ -337,5 +342,118 @@
   "tillPassBoth": "We both counted it",
   "tillPassed": "{name} has the drawer now",
   "tillPassLast": "{name} took it at {time} with {sum}",
-  "operationBy": "Who operates"
+  "operationBy": "Who operates",
+  "fileChoose": "Choose a file",
+  "fileKinds": "{kinds}, up to {mb} MB",
+  "@fileKinds": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      },
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "fileSending": "{n}% sent",
+  "@fileSending": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fileAdded": "Added",
+  "fileOffline": "Not sent. No internet.",
+  "fileFault": "Not sent. That did not work.",
+  "fileWrongKind": "Only {kinds}",
+  "@fileWrongKind": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "fileTooLarge": "Larger than {mb} MB",
+  "@fileTooLarge": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "fileTakeOut": "Take out {name}",
+  "@fileTakeOut": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fileOneOnly": "One file at a time",
+  "passkeyTitle": "Is it you?",
+  "passkeyUse": "Use the passkey",
+  "logWhere": "{where, select, computer{Computer} other{Phone}}",
+  "logSaid": "{yes, select, yes{Said yes} other{Said no}}, {what}",
+  "logPrice": "New price, {name}, {price}",
+  "logPriceOff": "{name} is off the price list",
+  "logRemoved": "Removed {name}",
+  "logInvited": "Invited {name}",
+  "logHeld": "Stopped the sign-in of {name}",
+  "logLetIn": "Let {name} sign in again",
+  "logJob": "{name}, new job, {job}",
+  "logHours": "New hours for {name}",
+  "logRights": "{n, plural, =1{1 right} other{{n} rights}} changed",
+  "logExport": "Asked for all data as files",
+  "logLookEnded": "Ended the look of EMD",
+  "logMachineOff": "{name} is out of use",
+  "logMachineOn": "{name} is in use again",
+  "logMachineCheck": "{name}, {result}, {by}",
+  "logOrder": "Ordered for {sum}, {from}",
+  "wardAdd": "Add a ward",
+  "wardWhich": "Where are the new beds?",
+  "wardNew": "New ward",
+  "wardName": "Name of the ward",
+  "wardTwice": "This ward is there already",
+  "wardBeds": "Beds",
+  "wardLess": "Fewer beds",
+  "wardMore": "More beds",
+  "wardFirst": "Number of the first bed",
+  "wardTaken": "Bed {no} is there already",
+  "wardRange": "{n, plural, =1{1 bed} other{{n} beds}}, {from} to {to}",
+  "wardAdded": "{name}, {n, plural, =1{1 bed} other{{n} beds}} more",
+  "logWard": "{n, plural, =1{1 new bed} other{{n} new beds}} in {name}",
+  "logRule": "{rule}: asked for {value}",
+  "logSite": "{on, select, yes{Web page on} other{Web page off}}",
+  "logDaysOff": "Days off for {name}",
+  "notSent": "{n, plural, =1{1 thing waits for the internet} other{{n} things wait for the internet}}",
+  "sentAll": "Everything is sent",
+  "payNeedsInternet": "UPI and card need the internet",
+  "reportNotAnswered": "{name} {value}, not answered yet",
+  "reportAnswer": "Act",
+  "personKnown": "Same person, or family?",
+  "personElse": "Somebody else",
+  "seenToday": "Seen today",
+  "checkNotKnown": "Name not known, not checked",
+  "checkInside": "What is inside?",
+  "checkInsideHint": "amoxicillin",
+  "checkTooMuch": "{day} a day, the most is {most}",
+  "checkPerKg": "{day} for each kg a day",
+  "checkPerKgMost": "{day} for each kg a day, the most is {most}",
+  "checkHigh": "Too much in a day",
+  "checkHighAsk": "Why this much {medicine}?",
+  "checkHighWhy": "{why, select, short{For a few days only} specialist{A specialist asked for it} other{Took it before without harm}}",
+  "checkGive": "Give it all the same",
+  "checkDayDose": "Highest dose in a day",
+  "checkInsideOf": "What is inside {name}?",
+  "checkIt": "Check it",
+  "checkGoOn": "Go on, not checked",
+  "checkTwice": "{name} is on it twice",
+  "checkKeepBoth": "Keep both",
+  "checkNot": "Not checked",
+  "checkClashes": "clashes between medicines",
+  "checkDoseOf": "dose of {names}",
+  "orderUnit": "Unit",
+  "orderUnitName": "{unit, select, units{units} puffs{puffs} other{{unit}}}",
+  "orderTakeBack": "Take it back"
 }

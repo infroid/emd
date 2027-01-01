@@ -25,11 +25,7 @@ class StillWorks extends ConsumerWidget {
             KeyItem(w.worksOfflineMedicines, obj: Obj.pillbottle, onPressed: () => context.open('rx')),
             KeyItem(w.worksOfflineMedicalId, obj: Obj.idcard, onPressed: () => context.open('medical')),
           ],
-          KeyItem(
-            w.worksOfflineCall,
-            obj: Obj.phone,
-            onPressed: () => ref.read(phoneToolsProvider).call(EmergencyLine.number),
-          ),
+          KeyItem(w.callNow, obj: Obj.phone, onPressed: () => ref.read(phoneToolsProvider).call(EmergencyLine.number)),
         ]),
       ],
     );

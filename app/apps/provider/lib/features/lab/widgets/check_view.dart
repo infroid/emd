@@ -17,7 +17,7 @@ class CheckView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, t = ref.watch(tubesProvider).requireValue.where((t) => t.id == id).firstOrNull;
-    if (t == null || t.values.isEmpty) return EmdEmpty(w.labNoTube, obj: Obj.lab);
+    if (t == null || !t.hasResult) return EmdEmpty(w.labNoTube, obj: Obj.lab);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

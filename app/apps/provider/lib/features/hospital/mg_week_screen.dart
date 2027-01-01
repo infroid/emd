@@ -42,7 +42,7 @@ class _MgWeekScreenState extends ConsumerState<MgWeekScreen> with Busy {
     final shift = Shift.values.where((s) => s.name == what).firstOrNull;
     final rest = shift == null ? null : r.rest(day, shift);
     // For a lawyer to confirm: how much rest between two shifts the state asks for.
-    if (rest != null && rest < 11) {
+    if (rest != null && rest < RosterLine.enough) {
       final sure = await context.sure(w.hospitalRest(rest), sub: w.hospitalRestWhat, action: w.hospitalPlanAnyway);
       if (!sure || !mounted) return;
     }

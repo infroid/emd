@@ -12,6 +12,7 @@ How it should look: `packages/emd_ui/README.md`. What the server offers: `../con
 | `packages/emd_core` | Rules without a screen: doses, stock, lab results, measures, how times and money are written | emd_api models |
 | `packages/emd_data` | Providers and repositories, the pretend server, what stays on the phone | emd_core |
 | `packages/emd_frame` | What both apps share: routes, bottom bar, sheets, toasts, loading and errors, pictures | emd_ui, emd_data |
+| `packages/emd_body3d` | The body in 3D: how it moves, the view, the models, still pictures for phones that cannot draw it. The patient app uses it | emd_ui |
 | `packages/emd_test` | Opens a screen on a pretend phone, measures it, draws it | all |
 | `apps/<app>/lib/features/<name>` | Screens of one subject | `shared/`, `app/words.dart`, the packages |
 | `apps/<app>/lib/shared` | What several features use | the packages |
@@ -42,9 +43,10 @@ A feature never imports another feature. It opens a screen of another one by nam
 ## Words
 
 - In `words_en.arb` and `words_hi.arb` beside the screens. A key starts with the name of the feature. Then `dart run tool/words.dart`.
-- Few and plain: 45 on a page before scrolling, 60 where someone gives consent or signs. No sentence over 14 words. No dash between parts of a sentence.
+- Few and plain: 45 on a page before scrolling, 60 where someone gives consent or signs, or opens an article to read it (`researchDetail`). No sentence over 14 words. No dash between parts of a sentence.
 - No small line that repeats its title, explains how the app works, or says what the next page holds. Under a title stands a fact about this case
   or nothing. A field gets an example only if its name is not enough.
+- No folding line that hides only one or two things. Show them, or leave them out.
 - Never cut: what is not confirmed yet, call 112 (where somebody in danger lands, so not on Help), who sees what until when, name, amount and time of a dose, "not checked".
 - Hindi is a draft until a native reader has checked it. One word for each thing: `HINDI.md`.
 

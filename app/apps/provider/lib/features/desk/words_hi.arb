@@ -95,8 +95,8 @@
   "deskNoCalls": "किसी को कॉल नहीं करना",
   "deskNoCallsWhat": "जिनके पास ऐप नहीं, वे यहाँ दिखते हैं।",
   "deskThenCall": "फिर",
-  "deskCallWhy": "{kind, select, late{डॉक्टर को देर, बुकिंग {about}} tomorrow{कल मुलाकात, {about}} followUp{दिन {about} का सवाल} missed{आज नहीं आए, {about}} due{{about} बाकी हैं} other{}}",
-  "deskCallSay": "{kind, select, late{“डॉक्टर को 25 मिनट देर है। थोड़ी देर से आएँगे?”} tomorrow{“क्या आप कल {about} पर आ रहे हैं?”} followUp{“मुलाकात के बाद तबीयत कैसी है?”} missed{“क्या नया समय देखें?”} due{“{about} बाकी हैं। UPI से दे सकते हैं।”} other{}}",
+  "deskCallWhy": "{kind, select, worse{तबीयत बिगड़ी, दिन {about}} late{डॉक्टर को देर, बुकिंग {about}} tomorrow{कल मुलाकात, {about}} followUp{दिन {about} का सवाल} missed{आज नहीं आए, {about}} due{{about} बाकी हैं} other{}}",
+  "deskCallSay": "{kind, select, worse{“डॉक्टर को पता है, वे आपको फ़ोन करेंगे। अभी कैसी तबीयत है?”} late{“डॉक्टर को 25 मिनट देर है। थोड़ी देर से आएँगे?”} tomorrow{“क्या आप कल {about} पर आ रहे हैं?”} followUp{“मुलाकात के बाद तबीयत कैसी है?”} missed{“क्या नया समय देखें?”} due{“{about} बाकी हैं। UPI से दे सकते हैं।”} other{}}",
   "deskNoAnswer": "जवाब नहीं",
   "deskNoAnswerTimes": "{n} बार जवाब नहीं",
   "deskTryLater": "{name} बाद में फिर दिखेंगे",
@@ -195,5 +195,12 @@
   "deskWhichInsurer": "कौन सी बीमा कंपनी",
   "deskPolicy": "पॉलिसी नंबर",
   "deskPolicyNeeded": "बीमा चुनें और नंबर लिखें",
-  "deskSchemeWhat": "योजना कार्ड देखें।"
+  "deskSchemeWhat": "योजना कार्ड देखें।",
+  "deskCopySent": "{when} भेजी गई",
+  "deskCopyNo": "मालिक ने मना किया",
+  "deskOpenToken": "{token} खोलें",
+  "deskDueToday": "{n} लोगों का बाकी है",
+  "deskDueNone": "किसी का कुछ बाकी नहीं",
+  "deskCallAloud": "खुद पुकारें: {token}, कमरा {room}",
+  "deskTellYourself": "इंटरनेट नहीं। अभी जाकर डॉक्टर को बताएँ।"
 }

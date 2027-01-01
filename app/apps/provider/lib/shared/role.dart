@@ -79,6 +79,17 @@ enum StaffRole {
 /// The app that is open. Null: the one this build was made for, or the door.
 final roleProvider = NotifierProvider<RoleKeeper, StaffRole?>(RoleKeeper.new);
 
+/// The screen is locked: the app holds the page for the PIN and nothing else, so neither Back nor an address leads behind it. On the
+/// phone it ends with the app. The server has to close the session too: see OPEN.md.
+final lockedProvider = NotifierProvider<LockKeeper, bool>(LockKeeper.new);
+
+class LockKeeper extends Notifier<bool> {
+  @override
+  bool build() => false;
+  void lock() => state = true;
+  void open() => state = false;
+}
+
 class RoleKeeper extends Notifier<StaffRole?> {
   @override
   StaffRole? build() => null;

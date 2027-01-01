@@ -1,7 +1,10 @@
-// Are the colours of Claude Design still those of the app? node design-system/check.mjs
+// Are the colours of Claude Design still those of the app, can they be read, and does every part say when to use it? node design-system/check.mjs
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { guides, inside, soon } from './guide.mjs';
+import { contrast, pairs, tone } from './pages.mjs';
+import { groupOf } from './previews.mjs';
 import { color } from './tokens.mjs';
 
 const TOKENS = join(dirname(fileURLToPath(import.meta.url)), '../app/packages/emd_ui/lib/src/tokens');
@@ -30,5 +33,9 @@ for (const [i, look] of ['light', 'dark'].entries()) {
   for (const name of Object.keys(looks[i] ?? {})) if (!color.tokens.some((t) => camel(t.name) === name)) wrong.push(`${name}, ${look}: not in tokens.mjs`);
 }
 if (looks.length < 2) wrong.push('colors.dart is written in another way now: this check has to learn it');
-console.log(wrong.length ? wrong.join('\n') : `fine: ${color.tokens.length} colours, light and dark, are those of the app`);
+for (const [a, b, least, words] of pairs) for (const look of ['light', 'dark']) { const k = contrast(tone(a, look), tone(b, look)); if (k < least) wrong.push(`${words}, ${look}: ${a} on ${b} has ${k.toFixed(2)}, needs ${least}`); }
+const parts = Object.keys(groupOf), told = [...Object.keys(guides), ...Object.keys(inside)];
+for (const n of parts) if (!told.includes(n)) wrong.push(`${n}: guide.mjs does not say when to use it`);
+for (const n of [...told, ...Object.keys(soon)]) if (!parts.includes(n)) wrong.push(`${n}: in guide.mjs, but there is no such part`);
+console.log(wrong.length ? wrong.join('\n') : `fine: ${color.tokens.length} colours, light and dark, are those of the app, ${pairs.length} pairs can be read, ${parts.length} parts say when to use them`);
 process.exit(wrong.length ? 1 : 0);

@@ -9,6 +9,7 @@ import '../../shared/care_page.dart';
 import '../../shared/money_book.dart';
 import '../../shared/role.dart';
 import '../../shared/rupees.dart';
+import 'bills_controller.dart';
 import 'stock_controller.dart';
 import 'widgets/till_sheet.dart';
 
@@ -28,30 +29,32 @@ class _PmSaleScreenState extends ConsumerState<PmSaleScreen> with Busy {
 
   Future<void> _sell(List<StockItem> all) async {
     final w = context.words, by = seatOf(RoleScope.of(context)).person, sum = _sum(all).round();
-    final end = await context.sheet<TillEnd>((_) => TillSheet(sum));
-    if (end == null || !mounted) return;
+    final way = await context.sheet<PayWay>((_) => TillSheet(sum));
+    if (way == null || !mounted) return;
+    var bill = '';
     final ok = await attempt(() async {
+      final lines = <BilledMedicine>[];
       for (final s in all) {
-        if ((_count[s.id] ?? 0) > 0) await ref.read(stockProvider.notifier).use(s.name, _count[s.id]!, 0);
+        final n = _count[s.id] ?? 0;
+        if (n == 0) continue;
+        final from = s.take(n);
+        lines.addAll(s.billed(from, (s.price * n).round()));
+        await ref.read(stockProvider.notifier).use(s.name, from);
       }
-      final what = [
-        for (final s in all)
-          if ((_count[s.id] ?? 0) > 0) s.name,
-      ].join(', ');
-      await ref
-          .read(moneyProvider(Firm.hospital).notifier)
-          .take(w.pharmacyWalkIn, what, sum, end.way, by: by, no: 'S', part: Part.pharmacy);
+      bill = await ref.read(medicineBillsProvider.notifier).add('', lines, way, by: by, what: w.pharmacyWalkIn);
     });
     if (!ok || !mounted) return;
     context
       ..toast(w.pharmacySold)
-      ..back<void>();
+      ..swap('pmBill', {'id': bill});
   }
 
   @override
   Widget build(BuildContext context) {
     final w = context.words;
-    ref.watch(moneyProvider(Firm.hospital));
+    ref
+      ..watch(moneyProvider(Firm.hospital))
+      ..watch(medicineBillsProvider);
     return CarePage(
       w.pharmacySale,
       value: ref.watch(stockProvider),

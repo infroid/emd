@@ -5,8 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
-import '../../../shared/reason_sheet.dart';
+import '../../../shared/log.dart';
 import '../people_controller.dart';
+import 'serviced_sheet.dart';
 
 class MachineSheet extends StatelessWidget {
   const MachineSheet(this.id, {super.key});
@@ -26,17 +27,14 @@ class MachineView extends ConsumerStatefulWidget {
 }
 
 class _MachineViewState extends ConsumerState<MachineView> with Busy {
-  /// Who did it goes into the past of the machine.
-  Future<void> _serviced(Machine m) async {
-    final w = context.words;
-    final by = await context.askReason(
-      w.hospitalServicedBy,
-      sub: m.name,
-      offered: const ['Kaveri Engineering', 'Biocare Service'],
-      action: w.save,
+  /// Out of use at once, back only after a question.
+  Future<void> _set(Machine m, {required bool off}) async {
+    final w = context.words, keep = ref.read(machinesProvider.notifier);
+    if (!off && !await context.sure(w.hospitalBackInUse, sub: m.name, action: w.hospitalBackInUseYes)) return;
+    await attempt(
+      () => keep.set(m.id, off ? MachineState.stopped : MachineState.ready),
+      log: (LogKind.house, off ? w.logMachineOff(m.name) : w.logMachineOn(m.name)),
     );
-    if (by == null || !mounted) return;
-    await attempt(() => ref.read(machinesProvider.notifier).serviced(m.id, by));
   }
 
   @override
@@ -71,24 +69,32 @@ class _MachineViewState extends ConsumerState<MachineView> with Busy {
               end: EmdSwitch(
                 on: off,
                 label: w.hospitalOutOfUse,
-                onChanged: busy
-                    ? null
-                    : (on) => attempt(() => keep.set(m.id, on ? MachineState.stopped : MachineState.ready)),
+                onChanged: busy || (off && !m.mayReturn) ? null : (on) => _set(m, off: on),
               ),
             ),
           ],
         ),
+        if (off && !m.mayReturn) ...[const Gap.s(), Words.small(w.hospitalStaysOut, center: true)],
         const Gap(),
         if (m.booked == null)
           EmdButton(w.hospitalBookEngineer, wide: true, onPressed: busy ? null : () => attempt(() => keep.book(m.id)))
         else
-          EmdButton(w.hospitalServiced, wide: true, onPressed: busy ? null : () => _serviced(m)),
+          EmdButton(
+            w.hospitalServiced,
+            wide: true,
+            onPressed: busy ? null : () => context.sheet<void>((_) => ServicedSheet(m)),
+          ),
         if (m.past.isNotEmpty) ...[
           EmdSection(w.hospitalPast),
           EmdSlab(
             children: [
               for (final p in m.past)
-                EmdRow(w.hospitalMachineWhy(p.why.name), sub: p.by, value: context.say.date(p.day, year: true)),
+                EmdRow(
+                  w.hospitalMachineWhy(p.why.name),
+                  sub: [p.by, if (p.paper.isNotEmpty) p.paper, if (!p.passed) w.hospitalCheckResult('no')].join(', '),
+                  subTone: p.passed ? Tone.muted : Tone.bad,
+                  value: context.say.date(p.day, year: true),
+                ),
             ],
           ),
         ],

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app/words.dart';
 import 'notices.dart';
 import 'role.dart';
+import 'without_internet.dart';
 
 /// Something to do on a page of staff. On a computer it is a button with words in the bar, and a key or a menu from the fourth on. On a phone the first one is a key in the head
 /// and the rest is a menu, but the [main] one of a page that is no tab is the button at the foot.
@@ -21,13 +22,16 @@ class Act {
 /// One column of a page on a computer. On a phone the columns follow one another.
 @immutable
 class Pane {
-  const Pane(this.children, {this.flex = 1, this.width, this.phone = true, this.foot = const []});
+  const Pane(this.children, {this.flex = 1, this.width, this.phone = true, this.foot = const [], this.stays = false});
   final List<Widget> children, foot;
   final int flex;
   final double? width;
 
   /// Left out on a phone: there it is a page of its own.
   final bool phone;
+
+  /// A place of the menu on a phone: the [foot] stays above the menu instead of scrolling along. For what is pressed all day.
+  final bool stays;
 }
 
 /// The page of someone at work: its name, the numbers of the day, what to do, and one to three panes. It loads, fails and is empty the
@@ -97,6 +101,10 @@ class CarePage<T> extends StatelessWidget {
       body: ready
           ? Column(
               children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: context.side),
+                  child: const NotSentLine(),
+                ),
                 _state(),
                 Expanded(
                   child: EmdPanes([
@@ -124,8 +132,8 @@ class CarePage<T> extends StatelessWidget {
         if (a != main) a,
     ];
     final foot = [
-      if (!root)
-        for (final p in shown) ...p.foot,
+      for (final p in shown)
+        if (!root || p.stays) ...p.foot,
       if (main != null) EmdButton(main.words, icon: main.icon, onPressed: main.onPressed),
     ];
     final bell = root && context.isFirstPlace;
@@ -143,12 +151,13 @@ class CarePage<T> extends StatelessWidget {
           : EmdHead(title, sub: sub, leading: const BackKey(), trailing: keys),
       foot: foot.isEmpty ? null : EmdFoot(note: note, children: foot),
       children: [
+        const NotSentLine(),
         _state(),
         if (count != null && count.isNotEmpty) ...[EmdFacts(count), const Gap.slab()],
         for (final (i, p) in shown.indexed) ...[
           if (i > 0) const Gap.slab(),
           ...p.children,
-          if (root && p.foot.isNotEmpty) ...[const Gap.slab(), ...p.foot],
+          if (root && !p.stays && p.foot.isNotEmpty) ...[const Gap.slab(), ...p.foot],
         ],
       ],
     );

@@ -5,6 +5,7 @@ class ShareForDietRequest {
   const ShareForDietRequest({
     required this.recipientId,
     required this.conditions,
+    required this.allergies,
     required this.medicineIds,
 
     /// The person ticked the box, now and for exactly this. Never ticked beforehand
@@ -15,6 +16,7 @@ class ShareForDietRequest {
   factory ShareForDietRequest.fromJson(Map<String, Object?> json) => ShareForDietRequest(
     recipientId: json["recipientId"] as String,
     conditions: (json["conditions"] as List<Object?>).map((item) => item as String).toList(),
+    allergies: (json["allergies"] as List<Object?>).map((item) => item as String).toList(),
     medicineIds: (json["medicineIds"] as List<Object?>).map((item) => item as String).toList(),
     agreed: json["agreed"] as bool,
     additionalProperties: {
@@ -27,12 +29,14 @@ class ShareForDietRequest {
 
   final List<String> conditions;
 
+  final List<String> allergies;
+
   final List<String> medicineIds;
 
   /// The person ticked the box, now and for exactly this. Never ticked beforehand
   final bool agreed;
 
-  static const _knownKeys = <String>{"recipientId", "conditions", "medicineIds", "agreed"};
+  static const _knownKeys = <String>{"recipientId", "conditions", "allergies", "medicineIds", "agreed"};
 
   final Map<String, Object?> additionalProperties;
 
@@ -41,6 +45,7 @@ class ShareForDietRequest {
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "recipientId": this.recipientId,
     "conditions": this.conditions.map((item) => item).toList(),
+    "allergies": this.allergies.map((item) => item).toList(),
     "medicineIds": this.medicineIds.map((item) => item).toList(),
     "agreed": this.agreed,
   };

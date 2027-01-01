@@ -1,0 +1,46 @@
+// The person as they were painted: face, hair and clothes in one picture, with their soft light already in it. Where a view looks inside, all
+// below the neck goes and the glass body takes its place. The head stays, so one always sees whose body this is.
+material {
+  name: "Person",
+  shading_model: unlit,
+  blending: alpha,
+  depth_write: true,
+  parameters: [
+    { name: "picture", type: sampler2d, hint: default_white },
+    // x: the height of the line between two views. y: 1 while it runs. z: how much the person has gone because a part is looked at.
+    { name: "line", type: vec4, default: [0.0, 0.0, 0.0, 0.0] },
+    // Whether one looks inside, over the line (x) and under it (y).
+    { name: "inside", type: vec4, default: [0.0, 0.0, 0.0, 0.0] },
+    // Where the shirt ends round the neck: the head begins there. x: its height, y: the middle of the neck, to the front. The collar lies on a
+    // cone round the neck, so heights are taken on such cones. z: over this height the chin begins, which stands far out.
+    { name: "collar", type: vec4, default: [0.0, 0.0, 0.0, 0.0] },
+  ],
+  varyings: [
+    { name: "high", type: float },
+    { name: "neck", type: float },
+  ],
+}
+
+vertex {
+  void Vertex(inout VertexInputs vertex) {
+    high = vertex.position.y;
+    neck = high - length(vertex.position.xz - vec2(0.0, material_params.collar.y)) - material_params.collar.x;
+  }
+}
+
+fragment {
+  void Surface(inout MaterialInputs material) {
+    vec4 line = material_params.line;
+    float open = high > line.x ? material_params.inside.x : material_params.inside.y;
+    float chin = material_params.collar.z;
+    float head = max(smoothstep(0.004, 0.045, neck), smoothstep(chin, chin + 0.012, high));
+    float a = (1.0 - open * (1.0 - head)) * (1.0 - line.z);
+    float far = (high - line.x) / 0.022;
+    float ring = line.y * exp(-far * far);
+    if (max(a, ring) < 0.012) discard;
+    vec3 c = texture(picture, GetUV0()).rgb;
+    c = mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
+    c += vec3(0.75, 0.68, 0.95) * ring;
+    material.base_color = vec4(c, a);
+  }
+}

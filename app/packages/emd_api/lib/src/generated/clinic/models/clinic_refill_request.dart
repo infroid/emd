@@ -2,7 +2,7 @@
 
 import 'package:emd_api/src/day.dart' as mapped1;
 
-abstract final class _Scalar715 {
+abstract final class _Scalar740 {
   static mapped1.Day read(Object? value) {
     if (!_matches27(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -23,6 +23,9 @@ class ClinicRefillRequest {
   const ClinicRefillRequest({
     required this.id,
 
+    /// The file of the patient. Left out: no file yet, so nobody can say whether they take it
+    this.patientId,
+
     /// The patient
     required this.name,
     required this.medicine,
@@ -36,10 +39,11 @@ class ClinicRefillRequest {
 
   factory ClinicRefillRequest.fromJson(Map<String, Object?> json) => ClinicRefillRequest(
     id: json["id"] as String,
+    patientId: json.containsKey("patientId") ? json["patientId"] as String : null,
     name: json["name"] as String,
     medicine: json["medicine"] as String,
     strength: json["strength"] as String,
-    lastVisitOn: json.containsKey("lastVisitOn") ? _Scalar715.read(json["lastVisitOn"]) : null,
+    lastVisitOn: json.containsKey("lastVisitOn") ? _Scalar740.read(json["lastVisitOn"]) : null,
     approvedAt: json.containsKey("approvedAt") ? DateTime.parse(json["approvedAt"] as String).toUtc() : null,
     additionalProperties: {
       for (final entry in json.entries)
@@ -48,6 +52,9 @@ class ClinicRefillRequest {
   );
 
   final String id;
+
+  /// The file of the patient. Left out: no file yet, so nobody can say whether they take it
+  final String? patientId;
 
   /// The patient
   final String name;
@@ -61,7 +68,7 @@ class ClinicRefillRequest {
   /// Left out: still open
   final DateTime? approvedAt;
 
-  static const _knownKeys = <String>{"id", "name", "medicine", "strength", "lastVisitOn", "approvedAt"};
+  static const _knownKeys = <String>{"id", "patientId", "name", "medicine", "strength", "lastVisitOn", "approvedAt"};
 
   final Map<String, Object?> additionalProperties;
 
@@ -69,13 +76,14 @@ class ClinicRefillRequest {
     for (final entry in additionalProperties.entries)
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "id": this.id,
+    if (this.patientId != null) "patientId": this.patientId,
     "name": this.name,
     "medicine": this.medicine,
     "strength": this.strength,
     if (this.lastVisitOn != null)
       "lastVisitOn": switch (this.lastVisitOn) {
         null => null,
-        final item => _Scalar715.write(item),
+        final item => _Scalar740.write(item),
       },
     if (this.approvedAt != null) "approvedAt": this.approvedAt?.toUtc().toIso8601String(),
   };

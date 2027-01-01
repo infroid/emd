@@ -1,5 +1,4 @@
-import 'package:emd_core/emd_core.dart';
-import 'package:emd_data/emd_data.dart';
+import 'package:emd_data/emd_data.dart' hide recordsProvider;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -9,6 +8,7 @@ import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
 import '../../shared/prescription_words.dart';
+import '../../shared/records.dart';
 import '../../shared/signed_rx.dart';
 
 /// A signed prescription, opened again. It never changes: a correction makes a new version, and the old one stays readable.
@@ -70,13 +70,19 @@ class _DxSignedScreenState extends ConsumerState<DxSignedScreen> {
         lead: PatientFace(rx.name),
         sub: context.allergyLine(rx.allergies),
         subTone: rx.allergies.status == AllergyStatus.known ? Tone.bad : Tone.muted,
+        onPressed: ref.recordOf(rx.person) == null ? null : () => context.open('dxPatient', {'id': rx.person}),
       ),
       const Gap(),
       if (v.medicines.isNotEmpty) ...[
         EmdSlab(
           children: [
             for (final m in v.medicines)
-              EmdRow(m.fullName, obj: m.obj, sub: [context.doseOf(m), ?context.lengthOf(m)?.toLowerCase()].join(', ')),
+              EmdRow(
+                m.fullName,
+                obj: m.obj,
+                sub: [context.doseOf(m), ?context.lengthOf(m)?.toLowerCase()].join(', '),
+                fact: v.inSpite[m.name],
+              ),
           ],
         ),
         const Gap(),
@@ -90,8 +96,7 @@ class _DxSignedScreenState extends ConsumerState<DxSignedScreen> {
         if (v.tests.isNotEmpty)
           FactLine(v.testsInMonths == null ? w.papersTests : w.papersTestsIn(v.testsInMonths!), v.tests.join(', ')),
         if (v.advice != null) FactLine(w.papersAdvice, v.advice!),
-        if (v.nextVisitInDays != null)
-          FactLine(w.papersNext, context.say.date(v.signedAt.indiaDay.add(v.nextVisitInDays!), weekday: true)),
+        if (v.nextVisit case final day?) FactLine(w.papersNext, context.say.date(day, weekday: true)),
       ]),
     ];
   }

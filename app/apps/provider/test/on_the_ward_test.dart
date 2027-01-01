@@ -34,11 +34,19 @@ void main() {
   Future<void> order(Phone phone, WidgetTester tester, String name) async {
     await tester.enterText(field(w.orderWhat), name);
     await phone.wait();
-    await tester.enterText(field(w.orderDose), '960 mg');
+    await tester.enterText(field(w.orderDose), '960');
     await phone.wait();
+    await phone.press('mg');
     await phone.press(w.orderWay('mouth'));
     await phone.press(w.orderPerDay(3));
   }
+
+  testWidgets('a free bed on the map says what it has', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(role: StaffRole.nurse), size: _tall);
+    await phone.press(RegExp('Ward 24'));
+    await phone.press(RegExp('^302, Free'));
+    expect(find.textContaining('Bed 302, Free, Oxygen'), findsOneWidget);
+  });
 
   testWidgets('a sulfa medicine needs a reason in spite of a sulfa allergy', (tester) async {
     final phone = await openPhone(
@@ -56,6 +64,7 @@ void main() {
     final added = phone.memory.read(wardOrdersProvider).requireValue.last;
     expect((added.what, added.state, added.why), ('Cotrimoxazole', OrderState.unsigned, 'Nothing else works'));
     await phone.press(w.patientsSignOrders(1));
+    await phone.press(w.patientsSignAll);
     expect(phone.memory.read(wardOrdersProvider).requireValue.last.state, OrderState.on);
   });
 
@@ -97,7 +106,7 @@ void main() {
       const ProviderApp(role: StaffRole.nurse, first: '/ward/check/313'),
       size: _tall,
     );
-    await phone.press(w.nurseNoPain);
+    await phone.press(w.checkNoPain);
     expect(isOpen(tester, w.nurseTakeInVitals), isFalse);
     await phone.press(RegExp('^${w.allergyNotAsked}'));
     await phone.press(w.allergyNoneKnown);
@@ -115,10 +124,12 @@ void main() {
     await phone.press(w.nurseGiveTo('Rita'));
     expect(phone.memory.read(handoverProvider).requireValue.step, HandoverStep.waiting);
     await phone.press(w.nurseReadsIt('Rita'));
-    for (final (i, (_, _, what)) in handoverNews.indexed) {
-      expect(isOpen(tester, RegExp('bed')), isFalse, reason: 'bed $i');
-      await phone.press(RegExp('^$what'));
+    await phone.press(w.nurseReadLeft(7));
+    for (var i = 0; i < 6; i++) {
+      await phone.press(RegExp('^Next: '));
     }
+    expect(find.text(w.nurseITake), findsNothing, reason: 'the last one is open and not read yet');
+    await phone.press(w.nurseAllRead);
     await phone.press(w.nurseITake);
     expect(phone.memory.read(handoverProvider).requireValue.step, HandoverStep.taken);
   });

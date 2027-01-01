@@ -18,6 +18,7 @@ final Map<String, WidgetBuilder> gallery = {
   'talk': (_) => const _Talk(),
   'states': (_) => const _States(),
   'work': (_) => const WorkPage(),
+  'papers': (_) => const PapersPage(),
   'camera': (_) => const EmdNight(child: _Camera()),
   'call': (_) => const EmdNight(child: _Call()),
 };
@@ -608,18 +609,24 @@ class _Body extends StatelessWidget {
   @override
   Widget build(BuildContext context) => EmdPage(
     head: const EmdHead('Body map'),
-    children: [
-      EmdBody([
-        for (final shape in BodyShape.values)
-          BodySpot(
-            shape,
-            say: shape.name,
-            on: shape == BodyShape.lungs,
-            watch: shape == BodyShape.heart,
-            onPressed: _nothing,
-          ),
-      ], label: 'Body, front view'),
-    ],
+    foot: EmdFoot(
+      children: [
+        EmdViews(
+          [
+            for (final view in const ['Skin', 'Muscles', 'Bones', 'Organs', 'Vessels', 'Nerves', 'Lymph'])
+              ViewItem(
+                view,
+                picture: AssetImage('assets/obj/${Obj.heart.file}', package: 'emd_ui'),
+                watch: view == 'Organs',
+              ),
+          ],
+          chosen: 3,
+          onChosen: (_) {},
+          label: 'Ways to see the body',
+        ),
+      ],
+    ),
+    children: const [Words.small('One turns the body here', center: true)],
   );
 }
 

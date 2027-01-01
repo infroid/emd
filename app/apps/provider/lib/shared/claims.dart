@@ -96,6 +96,10 @@ class ClaimsKeeper extends SampleDesk<List<Claim>> {
       change((all) => [Claim('c${all.length + 1}', name, why, payer, 0, ClaimStage.asked), ...all]);
 
   Future<void> ask(String id) => change((all) => all.withOne((c) => c.id == id, (c) => c.to(asked: true)));
+
+  /// The missing paper is here.
+  Future<void> found(String id) =>
+      change((all) => all.withOne((c) => c.id == id, (c) => c.to(found: true, asked: false)));
   Future<void> send(String id) =>
       change((all) => all.withOne((c) => c.id == id, (c) => c.to(stage: ClaimStage.sent, asked: true)));
 }

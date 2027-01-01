@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/measure_words.dart';
-import '../track_controller.dart';
+import '../../../shared/open_steps.dart';
 
 /// One measure as the hero of a page: the last value on the disc, the ring says where it lies against its target. No target, no ring.
 class MeasureDial extends StatelessWidget {

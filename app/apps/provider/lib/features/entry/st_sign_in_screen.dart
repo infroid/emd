@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/role.dart';
 import 'widgets/email_sheet.dart';
+import 'widgets/invite_code_sheet.dart';
 
 /// The door of all staff apps. No password anywhere, and no code by text message.
 class StSignInScreen extends ConsumerWidget {
@@ -30,9 +31,9 @@ class StSignInScreen extends ConsumerWidget {
       ),
       foot: EmdFoot(
         children: [
-          // whoever may own a clinic can start one, everybody else is invited
+          // whoever may own a place can start one, everybody else is invited
           if (app == null || app == StaffApp.owner || app == StaffApp.doctor) ...[
-            EmdButton(w.entryNewClinic, icon: EmdIcons.plusLg, onPressed: () => context.open('suHome')),
+            EmdButton(w.entryNewClinic, icon: EmdIcons.plusLg, onPressed: () => _start(context, app)),
             EmdButton.quiet(w.entryHaveInvite, onPressed: () => _invite(context)),
           ] else
             EmdButton(w.entryHaveInvite, onPressed: () => _invite(context)),
@@ -65,5 +66,25 @@ class StSignInScreen extends ConsumerWidget {
     );
   }
 
-  static void _invite(BuildContext context) => context.open('stInvite', {'code': 'K4M7'});
+  /// A doctor starts a clinic of their own. An owner says what it is.
+  static Future<void> _start(BuildContext context, StaffApp? app) async {
+    if (app == StaffApp.doctor) return context.open('suHome');
+    final what = await context.askOne(
+      context.words.entryStartWhat,
+      StaffApp.owner.places,
+      say: (r) => context.words.placeOfWork(r.name),
+      obj: (r) => r.place,
+    );
+    if (what == null || !context.mounted) return;
+    context.open(switch (what) {
+      StaffRole.hospitalOwner => 'suHospital',
+      StaffRole.headOffice => 'suGroup',
+      _ => 'suHome',
+    });
+  }
+
+  static Future<void> _invite(BuildContext context) async {
+    final code = await context.sheet<String>((_) => const InviteCodeSheet());
+    if (code != null && context.mounted) context.open('stInvite', {'code': code});
+  }
 }

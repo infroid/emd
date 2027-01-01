@@ -3,6 +3,7 @@ import 'package:emd_data/emd_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/medical_id.dart';
+import '../../shared/research_fit.dart';
 
 /// The next visit with a time. Null: none is booked, or it could not be loaded. Home does not stop for that.
 final nextVisitProvider = Provider.autoDispose<Visit?>((ref) {
@@ -48,6 +49,13 @@ final nextStepProvider = Provider.autoDispose<NextStep?>((ref) {
   return NextStep.values.where((s) => open[s]! && !skipped.contains(s.name)).firstOrNull;
 });
 
+/// Whether Home offers a short read each day: nobody asked yet, the person is an adult, and the first day is over.
+final offersReadsProvider = Provider.autoDispose<bool>((ref) {
+  if (ref.watch(readTopicsProvider) != null || ref.watch(isAdultProvider).value != true) return false;
+  if (ref.watch(nextStepProvider) != null) return false;
+  return ref.watch(homeReadingsProvider).isNotEmpty || (ref.watch(currentMedicinesProvider)?.isNotEmpty ?? false);
+});
+
 /// The readings for Home: every one off its target, and with the heart at least two.
 final homeReadingsProvider = Provider.autoDispose<List<MeasureNow>>((ref) {
   final all = [for (final topic in ref.watch(topicsProvider)) ...topic.measured]
@@ -78,7 +86,7 @@ final runningLowProvider = Provider.autoDispose<List<Medicine>>((ref) {
   final stocks = ref.watch(stockProvider), all = ref.watch(medicinesProvider).value ?? const [];
   return [
     for (final m in all)
-      if (m.status == MedicineStatus.active && (stocks[m.id] ?? unknownStock).low) m,
+      if (m.status == MedicineStatus.active && runsLow(m, stocks[m.id] ?? unknownStock)) m,
   ];
 });
 

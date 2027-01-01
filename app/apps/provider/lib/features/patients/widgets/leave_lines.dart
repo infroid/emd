@@ -54,7 +54,7 @@ Future<String?> askLeaveLine(BuildContext context, LeaveLine line, String? befor
       final day = await context.askDay(title, start: today.add(7), first: today, last: today.add(180));
       return day == null || !context.mounted ? null : context.say.date(day);
     case LineWay.time:
-      final now = context.say.now, at = await context.askTime(title, start: now.hour * 60 + now.minute, step: 1);
+      final at = await context.askTime(title, start: context.say.now.minuteOfDay, step: 1);
       return at == null || !context.mounted ? null : context.say.clock(at);
     case LineWay.days:
       return context.askOne(title, const ['18 Jun', '20 Jun', '22 Jun'], say: (d) => d, chosen: before);

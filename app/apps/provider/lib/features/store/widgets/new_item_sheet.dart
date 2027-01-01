@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
-import '../items_controller.dart';
+import '../../../shared/store_items.dart';
 
 /// A new thing for the store, from a supplier it knows or a new one. How many are used in a day decides when it has to be bought.
 class NewItemSheet extends ConsumerStatefulWidget {

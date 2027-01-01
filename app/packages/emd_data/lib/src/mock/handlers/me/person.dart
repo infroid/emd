@@ -1,6 +1,7 @@
 import 'package:emd_core/emd_core.dart';
 
 import '../../mock_server.dart';
+import '../abha/link.dart';
 
 /// The person, their Medical ID, the contacts, the settings and the devices.
 final Map<String, Handler> personHandlers = {
@@ -54,8 +55,7 @@ bool isEmail(String text) => RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@.]+$').hasMatch(tex
 
 /// The rows for ABHA and insurance follow their own areas. The main doctor is written here by `setMainDoctor`.
 Object? _person(MockCall c) {
-  if (c.server.switches.empty) return livePerson(c);
-  final abha = c.server.live<Json>('getAbha')['account'] as Json?;
+  final abha = linkedAbha(c);
   final number = abha?['number'] as String?, policy = c.server.list('listInsurancePolicies').firstOrNull;
   return livePerson(c)
     ..remove('abhaNumberEnd')

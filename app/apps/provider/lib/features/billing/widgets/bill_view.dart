@@ -10,11 +10,11 @@ import '../../../shared/busy.dart';
 import '../../../shared/money_book.dart';
 import '../../../shared/money_sheets.dart';
 import '../../../shared/owner_asks.dart';
+import '../../../shared/pay_sheet.dart';
 import '../../../shared/pay_ways.dart';
 import '../../../shared/prices.dart';
 import '../../../shared/role.dart';
 import '../../../shared/rupees.dart';
-import 'pay_sheet.dart';
 
 /// One bill: what is still due on top, then its lines, which fill themselves.
 class BillView extends ConsumerStatefulWidget {

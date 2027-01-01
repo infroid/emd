@@ -50,6 +50,7 @@ extension MeasureWords on BuildContext {
 
   /// What to say about it next to the value: against the target, how old it is, or that there is no target. Null when all is well.
   String? remarkOn(MeasureNow m) => switch (m.look) {
+    _ when m.danger != null => words.dangerSide(m.danger!.side.name),
     Look.never => neverOf(m.measure),
     Look.old => agoOf(m.last!.at),
     Look.off => m.against == Against.above ? words.aboveTarget : words.belowTarget,

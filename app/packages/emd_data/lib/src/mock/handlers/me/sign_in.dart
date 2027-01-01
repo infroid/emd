@@ -5,7 +5,8 @@ import 'person.dart';
 
 /// Signing up and in. The right code by email is 123456, and a Google or Apple proof is any text that was not used before.
 ///
-/// The app starts without an account, so the first sign-in leads to a sign-up. Whoever signs out had an account.
+/// "Create your account" leads to a sign-up and an account with nothing in it. "I already have an account" opens the one with the samples.
+/// Whoever signs out had an account.
 /// Google, Apple and ABHA always show that one person, a code by email only does with the address of the account.
 final Map<String, Handler> signInHandlers = {
   'sendEmailCode': _sendCode,
@@ -63,12 +64,13 @@ Map<String, String> _verified(MockCall c) => c.server.keep('me.codesVerified', (
 
 Object? _signIn(MockCall c) {
   final way = c.body['way'], email = _prove(c), mine = account(c);
-  final known = way != 'email_code' || email == mine['email'];
-  if (known && mine['open'] == true) {
+  final said = c.server.switches.hasAccount, known = said || way != 'email_code' || email == mine['email'];
+  final eraseOn = mine['eraseOn'] as String?;
+  if (known && (mine['open'] == true || (said && eraseOn == null))) {
+    mine['open'] = true;
     openDevice(c, c.body['deviceName']);
     return c.server.sample('signIn', 'signedIn');
   }
-  final eraseOn = mine['eraseOn'] as String?;
   final back = known && eraseOn != null && today(c).compareTo(eraseOn) < 0;
   final sample = back ? 'comingBack' : {'abha': 'abha', 'email_code': 'emailCode'}[way] ?? '';
   final answer = c.server.sample('signIn', sample) as Json, signUp = answer['signUp'] as Json;
@@ -89,6 +91,7 @@ Object? _signIn(MockCall c) {
       ...signUp,
       'checkedPhone': signUp['phoneChecked'] == true ? signUp['phone'] : null,
       'back': back,
+      'abha': way == 'abha' ? linkedAbha(c) : null,
       'deviceName': c.body['deviceName'],
     });
   return answer;
@@ -133,6 +136,8 @@ Object? _finish(MockCall c) {
 
 /// A new person has only what they just wrote. One who comes back finds their details as they were.
 void _openAccount(MockCall c, Json signUp) {
+  if (signUp['back'] != true) c.server.startEmpty();
+  if (signUp['abha'] case final Json abha) linkAbha(c, abha);
   final person = livePerson(c), settings = c.server.live<Json>('getSettings');
   if (signUp['back'] != true) person.removeWhere((field, _) => field != 'id');
   person.addAll({'name': signUp['name'], 'email': ?signUp['email'], 'phone': signUp['phone']});

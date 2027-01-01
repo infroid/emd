@@ -1,3 +1,4 @@
+import 'package:emd_data/emd_data.dart' show clockProvider;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,7 +7,19 @@ import 'sample_desk.dart';
 /// A report that came in and that nobody has read yet.
 @immutable
 class NewReport {
-  const NewReport(this.id, this.person, this.patient, this.name, this.at, this.results, {this.seen = false, this.did});
+  const NewReport(
+    this.id,
+    this.person,
+    this.patient,
+    this.name,
+    this.at,
+    this.results, {
+    this.seen = false,
+    this.did,
+    this.by,
+    this.doneAt,
+    this.told = false,
+  });
 
   /// The id of the report, and of the patient.
   final String id, person;
@@ -18,6 +31,11 @@ class NewReport {
   /// What the doctor did about a dangerous value, in words. It stays open until this is written.
   final String? did;
 
+  /// The doctor who has read it, when, and whether the patient was told.
+  final String? by;
+  final DateTime? doneAt;
+  final bool told;
+
   int get off => results.where((r) => r.off).length;
   LabResult? get danger => results.where((r) => r.urgent).firstOrNull;
   bool get urgent => danger != null;
@@ -25,8 +43,8 @@ class NewReport {
   /// Still in front of the doctor.
   bool get open => urgent ? did == null : !seen;
 
-  NewReport copyWith({bool? seen, String? did}) =>
-      NewReport(id, person, patient, name, at, results, seen: seen ?? this.seen, did: did ?? this.did);
+  NewReport _done(String by, DateTime at, {String? did, bool told = false}) =>
+      NewReport(id, person, patient, name, this.at, results, seen: true, did: did, by: by, doneAt: at, told: told);
 }
 
 /// One value with the range that the lab has printed beside it.
@@ -62,9 +80,15 @@ class ReportsKeeper extends SampleDesk<List<NewReport>> {
   @override
   List<NewReport> empty() => const [];
 
-  Future<void> read(String id) => change((all) => all.withOne((r) => r.id == id, (r) => r.copyWith(seen: true)));
+  /// [by] has read it. It goes to the file of the patient.
+  Future<void> read(String id, {required String by, bool told = false}) {
+    final now = ref.read(clockProvider).now();
+    return change((all) => all.withOne((r) => r.id == id, (r) => r._done(by, now, told: told)));
+  }
 
   /// Closes a dangerous one with what was done.
-  Future<void> answer(String id, String did) =>
-      change((all) => all.withOne((r) => r.id == id, (r) => r.copyWith(seen: true, did: did)));
+  Future<void> answer(String id, String did, {required String by}) {
+    final now = ref.read(clockProvider).now();
+    return change((all) => all.withOne((r) => r.id == id, (r) => r._done(by, now, did: did)));
+  }
 }

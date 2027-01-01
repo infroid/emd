@@ -48,10 +48,10 @@ class LbFormFScreen extends ConsumerWidget {
               rows: all,
               onOpen: open,
               columns: [
-                EmdCol(w.labNo, (f) => EmdCell('${f.no}', strong: true)),
-                EmdCol(w.labPatient, (f) => EmdCell(f.name), flex: 3),
-                EmdCol(w.labDay, (f) => EmdCell(context.say.date(f.day))),
-                EmdCol(w.labWeek, (f) => EmdCell('${f.week}')),
+                EmdCol(w.labNo, (f) => EmdCell('${f.no}', strong: true), by: (f) => f.no),
+                EmdCol(w.labPatient, (f) => EmdCell(f.name), flex: 3, by: (f) => f.name),
+                EmdCol(w.labDay, (f) => EmdCell(context.say.date(f.day)), by: (f) => f.day.iso),
+                EmdCol(w.labWeek, (f) => EmdCell('${f.week}'), by: (f) => f.week),
                 EmdCol(
                   w.labFormShort,
                   (f) => f.whole ? EmdCell(w.labWhole, tone: Tone.muted) : EmdCell(gap(f), tone: Tone.warn),

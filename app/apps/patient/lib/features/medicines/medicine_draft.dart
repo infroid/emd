@@ -65,7 +65,10 @@ class MedicineDraft {
   int? courseDays;
   Day? startsOn;
 
-  num left = 30, alertAt = 7;
+  /// How many there are at home. Null: not counted, and then no alert is promised.
+  num? left;
+  String leftTyped = '';
+  num alert = usualAlert;
 
   /// The amount as a number above 0. Null when it is not one.
   num? get amountValue {
@@ -101,6 +104,19 @@ class MedicineDraft {
   }
 
   void moveTime(int from, int to) => times = {...times.where((t) => t != from), to}.toList()..sort();
+
+  /// How many days the count lasts. Null: not counted, or the answers do not say what a day takes.
+  num? get lasts {
+    final left = this.left, dose = amountValue;
+    if (left == null || unknown || dose == null) return null;
+    final doses = switch (kind) {
+      MedicineScheduleKind.timesOfDay => times.length,
+      MedicineScheduleKind.interval => Duration.minutesPerDay / everyMinutes,
+      MedicineScheduleKind.asNeeded => 0,
+    };
+    final each = (unit == unitOfForm(form!) ? dose : 1) * (side == MedicineSide.both ? 2 : 1);
+    return doses > 0 ? left / (doses * each) : null;
+  }
 
   /// What stops [step], in the order of the page.
   List<Missing> missingIn(NewStep step) => switch (step) {
@@ -146,18 +162,3 @@ class MedicineDraft {
 
   static String? _orNull(String text) => text.trim().isEmpty ? null : text.trim();
 }
-
-/// The allergies a medicine may touch. Only names can be compared here, so finding none proves nothing. The names that belong together are
-/// for a clinician to confirm.
-List<String> clashesOf(MedicineDraft draft, List<String> allergies) {
-  final typed = '${draft.name} ${draft.ingredient}'.toLowerCase();
-  if (typed.trim().isEmpty) return const [];
-  return [
-    for (final allergy in allergies)
-      if (allergy.trim().toLowerCase() case final a when a.isNotEmpty && (typed.contains(a) || _sameFamily(a, typed)))
-        allergy.trim(),
-  ];
-}
-
-final _penicillins = RegExp('cillin|augmentin|amoxyclav|co-amoxiclav');
-bool _sameFamily(String allergy, String typed) => allergy.contains('penicillin') && _penicillins.hasMatch(typed);

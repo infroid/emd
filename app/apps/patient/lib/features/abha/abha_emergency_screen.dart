@@ -79,7 +79,7 @@ class _SettingState extends ConsumerState<_Setting> {
         EmdMoment(
           on ? w.abhaEmergencyOpen : w.abhaEmergencyClosed,
           obj: on ? Obj.unlock : Obj.lock,
-          words: on ? w.abhaEmergencyOpenSub : w.abhaEmergencyClosedSub,
+          words: on ? w.abhaEmergencyOpenSub : null,
           small: true,
         ),
         const Gap(),
@@ -94,12 +94,9 @@ class _SettingState extends ConsumerState<_Setting> {
         ),
         EmdSection(on ? w.abhaEmergencyCanRead : w.abhaEmergencyIfAllowed),
         const EmergencyFacts(),
-        const Gap(),
-        Words.small(w.abhaEmergencyNotThese, center: true),
         const Gap.slab(),
-        EmdNote(w.abhaEmergencyTold, icon: EmdIcons.bell),
+        EmdNote(w.abhaEmergencyAlwaysTold, icon: EmdIcons.bell),
         const Gap(),
-        EmdNote(on ? w.abhaConsentRecall : w.abhaConsentRecallLater, icon: EmdIcons.infoCircle),
         EmdSection(
           w.abhaEmergencyChanges,
           action: w.abhaConsentHistory,

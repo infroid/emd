@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'sample_desk.dart';
+import 'without_internet.dart';
 
 /// What the desk may know of a patient: who it is and when they came. Never why, and never what was found.
 @immutable
@@ -39,6 +40,10 @@ class Person {
 
 String _digits(String words) => words.replaceAll(RegExp(r'\D'), '');
 
+/// The server writes `pt-` before the id of a person. Everywhere in this app a patient is this one id, never a name or a phone number.
+String? personOf(String? patientId) => patientId?.replaceFirst(RegExp('^pt-'), '');
+String patientIdOf(String person) => 'pt-$person';
+
 extension FindPeople on List<Person> {
   /// Everybody on one phone number. One phone is often shared by a family.
   List<Person> onNumber(String typed) => _digits(typed).length < 4
@@ -64,7 +69,7 @@ extension FindPeople on List<Person> {
 
 final peopleProvider = AsyncNotifierProvider<PeopleKeeper, List<Person>>(PeopleKeeper.new);
 
-class PeopleKeeper extends SampleDesk<List<Person>> {
+class PeopleKeeper extends SampleDesk<List<Person>> with OnDevice {
   static const _arjun = 'Dr. Arjun Kulkarni', _neha = 'Dr. Neha Sheikh', _priya = 'Dr. Priya Joseph';
 
   static Person _of(
@@ -122,16 +127,17 @@ class PeopleKeeper extends SampleDesk<List<Person>> {
   @override
   List<Person> empty() => const [];
 
-  /// Somebody new, or the same one when name and number are there already. It answers with the person that is kept.
+  /// Somebody new, or the same one when name, age and number are there already. It answers with the person that is kept.
   Future<Person> add(String name, int age, String sex, String phone, {String guardian = ''}) async {
-    final all = await future, same = all.where((p) => p.name == name && _digits(p.phone) == _digits(phone)).firstOrNull;
-    if (same != null) return same;
+    final all = await future;
+    bool isSame(Person p) => p.name == name && p.age == age && p.sex == sex && _digits(p.phone) == _digits(phone);
+    if (all.where(isSame).firstOrNull case final same?) return same;
     final file = '${312 + all.length}'.padLeft(4, '0');
     final who = Person('p$file', name, age, sex, phone, file: file, guardian: guardian);
-    await change((all) => [...all, who]);
+    await write((all) => [...all, who]);
     return who;
   }
 
   Future<void> newNumber(String id, String phone) =>
-      change((all) => all.withOne((p) => p.id == id, (p) => p.withPhone(phone)));
+      write(waits: 'number $id', (all) => all.withOne((p) => p.id == id, (p) => p.withPhone(phone)));
 }

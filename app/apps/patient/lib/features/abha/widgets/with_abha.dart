@@ -28,13 +28,7 @@ class NoAbha extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = context.words;
-    return EmdEmpty(
-      w.abhaNone,
-      obj: Obj.abha,
-      words: w.abhaNoneDo,
-      action: w.abhaCreateOrLink,
-      onAction: () => context.open('abhaCreate'),
-    );
+    return EmdEmpty(w.abhaNone, obj: Obj.abha, action: w.abhaCreateOrLink, onAction: () => context.open('abhaCreate'));
   }
 }
 

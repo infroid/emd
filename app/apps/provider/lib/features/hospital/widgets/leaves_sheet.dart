@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/duty.dart';
+import '../../../shared/log.dart';
 import '../../../shared/patient_words.dart';
 
 /// Who asks for free days, or gives a shift to somebody else. A yes changes the plan of the week at once, and the person sees it.
@@ -18,8 +19,13 @@ class LeavesSheet extends ConsumerStatefulWidget {
 }
 
 class _LeavesSheetState extends ConsumerState<LeavesSheet> with Busy {
-  Future<void> _say(LeaveAsk ask, {required bool yes}) =>
-      attempt(() => ref.read(dutyProvider.notifier).decide(ask, context.say.now.indiaDay, yes: yes));
+  Future<void> _say(LeaveAsk ask, {required bool yes}) {
+    final w = context.words, today = context.say.now.indiaDay;
+    return attempt(
+      () => ref.read(dutyProvider.notifier).decide(ask, today, yes: yes),
+      log: (LogKind.access, w.logSaid(yes ? 'yes' : 'no', w.logDaysOff(ask.person))),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

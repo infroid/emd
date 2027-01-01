@@ -20,7 +20,6 @@ class StopFoot extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, stopping = ref.watch(consentAnswerProvider(consent.id));
     return EmdFoot(
-      note: w.abhaConsentRecall,
       children: [
         EmdButton.secondary(
           stopping ? w.abhaConsentStopping : w.abhaConsentStop,
@@ -58,7 +57,6 @@ class _StopSheet extends StatelessWidget {
     final w = context.words;
     return EmdSheet(
       title: w.abhaConsentStopSure,
-      sub: w.abhaConsentStopsNow,
       foot: [
         EmdButtons([
           EmdButton.secondary(w.abhaConsentKeep, onPressed: context.closeSheet<bool>),

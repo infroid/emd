@@ -74,5 +74,7 @@
   "storeBatch": "Batch number",
   "storeEnds": "End date",
   "storeEndsSoon": "Ends in under 90 days. You can send it back.",
-  "storeNeverEnds": "It has no end date"
+  "storeNeverEnds": "It has no end date",
+  "storeRefused": "The answer was no",
+  "storeLowSoon": "{n, plural, =1{1 thing lasts} other{{n} things last}} under a week"
 }

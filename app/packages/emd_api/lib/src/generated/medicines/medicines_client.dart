@@ -412,7 +412,7 @@ class MedicinesClient {
   /// Hand the shown details to MyFoodCraving, with consent
   ///
   /// One consent for one handover: the next one asks again. Only the details that were on the screen are shared.
-  /// Codes: `consent_missing` (`agreed` is not true), `details_changed` (the conditions, the medicines or the recipient are no longer
+  /// Codes: `consent_missing` (`agreed` is not true), `details_changed` (the conditions, the allergies, the medicines or the recipient are no longer
   /// what was shown, so load the preview again and ask again), `partner_unavailable`. After each of them nothing was shared.
   Future<models.DietShare> shareForDiet({
     Map<String, Object?> extra = const {

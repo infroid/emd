@@ -95,8 +95,8 @@
   "deskNoCalls": "No one to call",
   "deskNoCallsWhat": "People without the app show up here.",
   "deskThenCall": "Then",
-  "deskCallWhy": "{kind, select, late{Doctor is late, booked {about}} tomorrow{Visit tomorrow, {about}} followUp{Question on day {about}} missed{Missed today, {about}} due{Still owes {about}} other{}}",
-  "deskCallSay": "{kind, select, late{“The doctor is 25 minutes late. Come a little later?”} tomorrow{“Are you coming tomorrow at {about}?”} followUp{“How are you feeling since the visit?”} missed{“Shall we find a new time?”} due{“{about} is still open. You can pay by UPI.”} other{}}",
+  "deskCallWhy": "{kind, select, worse{Feels worse, day {about}} late{Doctor is late, booked {about}} tomorrow{Visit tomorrow, {about}} followUp{Question on day {about}} missed{Missed today, {about}} due{Still owes {about}} other{}}",
+  "deskCallSay": "{kind, select, worse{“The doctor knows and calls you back. How are you now?”} late{“The doctor is 25 minutes late. Come a little later?”} tomorrow{“Are you coming tomorrow at {about}?”} followUp{“How are you feeling since the visit?”} missed{“Shall we find a new time?”} due{“{about} is still open. You can pay by UPI.”} other{}}",
   "deskNoAnswer": "No answer",
   "deskNoAnswerTimes": "{n, plural, =1{No answer once} other{No answer {n} times}}",
   "deskTryLater": "{name} comes up again later",
@@ -195,5 +195,12 @@
   "deskWhichInsurer": "Which insurer",
   "deskPolicy": "Policy number",
   "deskPolicyNeeded": "Choose the insurer and write the number",
-  "deskSchemeWhat": "Check the scheme card."
+  "deskSchemeWhat": "Check the scheme card.",
+  "deskCopySent": "Sent {when}",
+  "deskCopyNo": "The owner said no",
+  "deskOpenToken": "Open {token}",
+  "deskDueToday": "{n, plural, =1{1 person owes} other{{n} people owe}}",
+  "deskDueNone": "Nobody owes anything",
+  "deskCallAloud": "Call it yourself: {token}, room {room}",
+  "deskTellYourself": "No internet. Go and tell the doctor now."
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'money_book.dart';
 import 'sample_desk.dart';
+import 'without_internet.dart';
 
 /// The clinic of the samples, for pages that show how to get there.
 const sampleClinic = (name: 'Asha Clinic', phone: '+910000000200', address: 'Shop 4, Lakshmi Road, Pune');
@@ -15,6 +16,7 @@ class Token {
   const Token(
     this.id,
     this.name, {
+    this.person = '',
     this.at,
     this.why = '',
     this.state = TokenState.waiting,
@@ -32,6 +34,9 @@ class Token {
 
   /// "A12": the letter of the doctor and a number. The only thing that is shown and called out in public.
   final String id, name, why;
+
+  /// The id of the person in the list of patients. Two people can have one name. Empty: not in the list.
+  final String person;
 
   /// Minutes since midnight. Null: walked in.
   final int? at;
@@ -59,6 +64,9 @@ class Token {
   final bool unwell;
 
   String get line => id[0];
+
+  /// What stands in lists and books that others read.
+  String get shown => private ? id : name;
   bool get here => const {TokenState.waiting, TokenState.called}.contains(state);
   int get total => fee + extras.fold<int>(0, (n, e) => n + e.$2) - less;
   int get paid => got ?? total;
@@ -71,6 +79,7 @@ class Token {
       Token(
         id,
         name,
+        person: person,
         at: at,
         why: why,
         state: state ?? this.state,
@@ -146,6 +155,18 @@ class DeskDay {
       if (t.state != TokenState.inside && t.state != TokenState.done) t,
   ];
 
+  /// Everybody who is done and has left without paying all of it.
+  List<Token> owing(DoctorLine d) => [
+    for (final t in of(d))
+      if (t.state == TokenState.done && t.owes) t,
+  ];
+
+  /// What somebody has open today. One token for each doctor, never two.
+  List<Token> openOf(String person) => [
+    for (final t in tokens)
+      if (person.isNotEmpty && t.person == person && t.state != TokenState.done) t,
+  ];
+
   /// Who is called next: the first one who is in the waiting room.
   Token? next(DoctorLine d) => of(d).where((t) => t.here).firstOrNull;
   int waiting(DoctorLine d) => of(d).where((t) => t.here).length;
@@ -166,7 +187,7 @@ const _h11 = 11 * 60, _h12 = 12 * 60, _h13 = 13 * 60;
 
 final deskProvider = AsyncNotifierProvider<DeskKeeper, DeskDay>(DeskKeeper.new);
 
-class DeskKeeper extends SampleDesk<DeskDay> {
+class DeskKeeper extends SampleDesk<DeskDay> with OnDevice {
   static const _doctors = [
     DoctorLine(
       'A',
@@ -207,19 +228,19 @@ class DeskKeeper extends SampleDesk<DeskDay> {
 
   @override
   DeskDay filled() => const DeskDay(_doctors, [
-    Token('A11', 'Vikas Shinde', at: _h12 + 40, state: TokenState.inside),
-    Token('A12', 'Meena Joshi', at: _h12 + 50, why: 'Follow-up'),
-    Token('A13', 'Farhan Qureshi', why: 'Fever', got: 0),
-    Token('A14', 'Lata Pawar', at: _h13, why: 'BP, sugar'),
-    Token('A15', 'Sushma Kadam', at: _h13 + 10, why: 'Report', state: TokenState.booked, got: 0),
-    Token('B6', 'Neha Kale', at: _h12 + 10, state: TokenState.inside),
-    Token('B7', 'Sameer Gaikwad', at: _h12 + 25, why: 'Rash'),
-    Token('B8', 'Anita Bhosale', at: _h12 + 40, why: 'Review'),
+    Token('A11', 'Vikas Shinde', person: 'vikas', at: _h12 + 40, state: TokenState.inside),
+    Token('A12', 'Meena Joshi', person: 'meena', at: _h12 + 50, why: 'Follow-up'),
+    Token('A13', 'Farhan Qureshi', person: 'farhan', why: 'Fever', got: 0),
+    Token('A14', 'Lata Pawar', person: 'lata', at: _h13, why: 'BP, sugar'),
+    Token('A15', 'Sushma Kadam', person: 'sushma', at: _h13 + 10, why: 'Report', state: TokenState.booked, got: 0),
+    Token('B6', 'Neha Kale', person: 'neha', at: _h12 + 10, state: TokenState.inside),
+    Token('B7', 'Sameer Gaikwad', person: 'sameer', at: _h12 + 25, why: 'Rash'),
+    Token('B8', 'Anita Bhosale', person: 'anita', at: _h12 + 40, why: 'Review'),
     Token('B9', 'Private visit', at: _h12 + 55, private: true),
-    Token('C8', 'Aarohi Patil', at: _h12 + 45, state: TokenState.inside, fee: 600),
-    Token('C9', 'Kabir Sawant', at: _h12 + 55, why: 'Vaccine', got: 0, fee: 600),
-    Token('C10', 'Ishaan Rao', why: 'Cough', got: 0, fee: 600),
-    Token('C5', 'Tara Mane', at: _h11 + 50, why: 'Review', state: TokenState.late, calls: 2, fee: 600),
+    Token('C8', 'Aarohi Patil', person: 'aarohi', at: _h12 + 45, state: TokenState.inside, fee: 600),
+    Token('C9', 'Kabir Sawant', person: 'kabir', at: _h12 + 55, why: 'Vaccine', got: 0, fee: 600),
+    Token('C10', 'Ishaan Rao', person: 'ishaan', why: 'Cough', got: 0, fee: 600),
+    Token('C5', 'Tara Mane', person: 'tara', at: _h11 + 50, why: 'Review', state: TokenState.late, calls: 2, fee: 600),
   ]);
 
   @override
@@ -238,7 +259,7 @@ class DeskKeeper extends SampleDesk<DeskDay> {
   ], []);
 
   /// The one inside is done, and the next one is called in.
-  Future<void> callNext(DoctorLine d) => change((day) {
+  Future<void> callNext(DoctorLine d) => write(waits: 'call ${d.id}', (day) {
     final inside = day.inside(d), next = day.next(d);
     var now = day;
     if (inside != null) now = now.withToken(inside.id, (t) => t.copyWith(state: TokenState.done));
@@ -246,24 +267,32 @@ class DeskKeeper extends SampleDesk<DeskDay> {
     return now;
   });
 
-  Future<void> set(String id, {TokenState? state, bool? unwell}) =>
-      change((day) => day.withToken(id, (t) => t.copyWith(state: state, unwell: unwell)));
+  Future<void> set(String id, {required TokenState state}) =>
+      write(waits: '${state.name} $id', (day) => day.withToken(id, (t) => t.copyWith(state: state)));
 
-  /// All of what is due, or a part of it. It goes into the book of [firm] in the same step.
+  /// Doctor and nurse hear it now, or whoever pressed it is told that they do not: this never waits for the internet.
+  Future<void> alarm(String id) => change((day) => day.withToken(id, (t) => t.copyWith(unwell: true)));
+
+  /// All of what is due, or a part of it. It goes into the book of [firm] in the same step. Only cash can be taken without internet: nobody
+  /// sees there whether the rest has arrived.
   Future<void> pay(String id, int rupees, PayWay way, {required Firm firm, required String by}) async {
     final t = state.requireValue.tokens.firstWhere((t) => t.id == id);
-    await change((day) => day.withToken(id, (t) => t.copyWith(got: t.paid + rupees)));
-    await ref.read(moneyProvider(firm).notifier).take(t.name, t.why, rupees, way, by: by, no: t.id);
+    DeskDay paid(DeskDay day) => day.withToken(id, (t) => t.copyWith(got: t.paid + rupees));
+    await (way == PayWay.cash ? write(paid, waits: 'cash $id') : change(paid));
+    await ref.read(moneyProvider(firm).notifier).take(t.shown, t.why, rupees, way, by: by, no: t.id);
   }
 
-  Future<void> discount(String id, int rupees) => change((day) => day.withToken(id, (t) => t.copyWith(less: rupees)));
+  Future<void> discount(String id, int rupees) =>
+      write(waits: 'discount $id', (day) => day.withToken(id, (t) => t.copyWith(less: rupees)));
 
   /// Something from the price list on top of the visit.
-  Future<void> addLine(String id, String name, int rupees) =>
-      change((day) => day.withToken(id, (t) => t.copyWith(got: t.paid, extras: [...t.extras, (name, rupees)])));
+  Future<void> addLine(String id, String name, int rupees) => write(
+    waits: 'line $id',
+    (day) => day.withToken(id, (t) => t.copyWith(got: t.paid, extras: [...t.extras, (name, rupees)])),
+  );
 
   /// To the front. The reason goes into the log with the name of whoever moved it.
-  Future<void> moveUp(String id) => change((day) {
+  Future<void> moveUp(String id) => write(waits: 'up $id', (day) {
     final t = day.tokens.firstWhere((t) => t.id == id), rest = [...day.tokens]..remove(t);
     final at = rest.indexWhere((o) => o.line == t.line && o.state != TokenState.inside);
     return DeskDay(day.doctors, rest..insert(at < 0 ? rest.length : at, t));
@@ -279,23 +308,29 @@ class DeskKeeper extends SampleDesk<DeskDay> {
   Future<void> runLate(String line, int minutes) =>
       change((day) => DeskDay(day.doctors.withOne((d) => d.id == line, (d) => d.running(minutes)), day.tokens));
 
-  /// Puts somebody at the end of a queue and answers with the token.
+  /// Puts somebody at the end of a queue and answers with the token. Whoever waits for this doctor already keeps the token they have.
   Future<String> add(
     DoctorLine d,
     String name,
     String why, {
     required int fee,
+    String person = '',
     String phone = '',
     int? age,
     String? sex,
+    bool private = false,
   }) async {
     var id = '';
-    await change((day) {
+    await write(waits: 'token', (day) {
+      if (day.openOf(person).where((t) => t.line == d.id).firstOrNull case final t?) {
+        id = t.id;
+        return day;
+      }
       final last = [for (final t in day.of(d)) int.parse(t.id.substring(1))].fold(d.seen, (a, b) => a > b ? a : b);
       id = '${d.id}${last + 1}';
       return DeskDay(day.doctors, [
         ...day.tokens,
-        Token(id, name, why: why, got: 0, fee: fee, phone: phone, age: age, sex: sex),
+        Token(id, name, person: person, why: why, got: 0, fee: fee, phone: phone, age: age, sex: sex, private: private),
       ]);
     });
     return id;

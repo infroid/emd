@@ -4,6 +4,7 @@ const TAG = { hero: 'p', page: 'h1', title: 'h2', head: 'h3' };
 // parts that look different when they can be pressed: without a place to go they still have to look so
 const PRESS = new Set(['Row', 'Dial', 'Ring', 'Line']);
 const LEADS = new Set(['Section', 'Link', 'Under', 'Button', 'Key', 'KeyItem', 'SosDome', 'Slab', 'Row', 'Note', 'StateLine', 'Dial', 'Ring', 'Tab', 'Head', 'WideHead', 'Line', 'Place', 'Pill', 'Picker', 'Search', 'MenuItem', 'Empty', 'Failed', 'NoPermission']);
+const PROSE = { head: 'h2', part: 'h3', words: 'p', quote: 'blockquote' };
 const WORDS = new Set(['p', 'h1', 'h2', 'h3']);
 const middle = (cls) => (cls.split(' ').includes('center') ? cls : `${cls} center`);
 const stack = (s) => s?.display === 'flex' && s.flexDirection === 'column';
@@ -23,6 +24,7 @@ export function trees(nodes, where = () => undefined) {
       case 'night': night = true; return all(n.k, ctx);
       case 'gap': return [['div', { className: GAP[n.p.size] || 'gap' }]];
       case 'p': return [keep(words(n), n)];
+      case 'prose': return n.p.points?.length ? [['ul', {}, ...n.p.points.map((t) => ['li', {}, t])]] : [[PROSE[n.p.kind], {}, n.p.words]];
       case 'body': return body(all(n.k, {}));
       case 'PaneFoot': return [['div', { style: { display: 'grid', gap: 12, marginTop: 'auto', paddingTop: 24 } }, ...all(n.k)]];
       case 'div': return box(n, ctx);

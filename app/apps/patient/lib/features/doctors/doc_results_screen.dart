@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/warning_call.dart';
 import 'doctors_controller.dart';
 import 'widgets/filter_sheet.dart';
 import 'widgets/found_doctor.dart';
@@ -56,6 +57,7 @@ class _DocResultsScreenState extends ConsumerState<DocResultsScreen> {
         ],
       ),
       children: [
+        WarningCall(_query.text),
         if (failed && before != null && before.items.isNotEmpty) ...[
           EmdStateLine(
             w.doctorsLastResults,
@@ -118,7 +120,6 @@ class _DocResultsScreenState extends ConsumerState<DocResultsScreen> {
     return EmdEmpty(
       w.doctorsNoMatch,
       icon: EmdIcons.search,
-      words: filtered ? w.doctorsNoMatchWhy : null,
       action: filtered ? w.doctorsClearFilters : (_query == const DoctorQuery() ? null : w.doctorsAllDoctors),
       onAction: () => _ask(filtered ? _query.withoutFilters : const DoctorQuery()),
     );

@@ -22,7 +22,13 @@ class _NuWardScreenState extends ConsumerState<NuWardScreen> with Picks {
 
   void _open(WardBed b) {
     if (b.name != null) return pick(b.no, 'nuBed');
-    if (b.state == PlaceState.cleaning) context.sheet<void>((_) => _CleanSheet(b.no));
+    if (b.state == PlaceState.cleaning) {
+      context.sheet<void>((_) => _CleanSheet(b.no));
+      return;
+    }
+    // the map of a phone has no room for what a free bed has, such as oxygen
+    final w = context.words;
+    context.toast([w.nurseBed(b.no), w.bedState(b.state.name), ?b.news].join(', '));
   }
 
   @override
@@ -43,7 +49,11 @@ class _NuWardScreenState extends ConsumerState<NuWardScreen> with Picks {
           : const [],
       acts: [
         if (context.wide && picked != null)
-          Act(w.nurseBedMore, EmdIcons.threeDots, () => openBedMore(context, picked!)),
+          Act(
+            w.nurseBedMore,
+            EmdIcons.threeDots,
+            () => openBedMore(context, picked!, onMoved: (to) => setState(() => picked = to)),
+          ),
         Act(w.nurseSupplies, EmdIcons.boxSeam, () => context.open('nuAsk')),
       ],
       panes: (context, all) {
@@ -57,7 +67,7 @@ class _NuWardScreenState extends ConsumerState<NuWardScreen> with Picks {
             if (b.mine) b,
         ];
         final open =
-            all.where((b) => b.no == picked).firstOrNull ??
+            all.where((b) => b.no == picked && b.name != null).firstOrNull ??
             mine.where((b) => b.state == PlaceState.bad).firstOrNull ??
             mine.firstOrNull ??
             all.firstWhere((b) => b.isUsed, orElse: () => all.first);

@@ -1,6 +1,7 @@
 import 'package:emd_api/emd_api.dart' show Day;
 
 import '../india_time.dart';
+import 'limits.dart';
 import 'measure.dart';
 
 /// How a value lies against the target. It never says what that means: that is for a clinician.
@@ -63,7 +64,16 @@ class MeasureNow {
     return t.low != null && r.value < t.low! ? Against.below : Against.inside;
   }
 
-  bool get off => alerts && (against == Against.above || against == Against.below);
+  /// The last value lies beyond a published limit, and is not older than half a day: later only the target counts. A heart that a watch
+  /// counted does not ask, because a watch also counts while its owner runs.
+  Danger? get danger {
+    final r = last;
+    if (!alerts || r == null || now.difference(r.at) > const Duration(hours: 12)) return null;
+    if (measure.id == 'hr' && (r.source == Source.watch || r.source == Source.phone)) return null;
+    return dangerOf(measure, r.value, r.low);
+  }
+
+  bool get off => danger != null || alerts && (against == Against.above || against == Against.below);
 
   /// An alert stays an alert, even when the value is old. A check-up has a day and no target: done in time it is fine.
   Look get look => off
@@ -88,8 +98,8 @@ class MeasureNow {
 
   /// How many of the newest values in a row lie outside the band on the same side.
   int get offInARow {
-    if (!off) return 0;
     final side = against;
+    if (!off || side == Against.noBand || side == Against.inside) return 0;
     var count = 0;
     for (var i = readings.length; i > 0; i--) {
       final then = MeasureNow(
@@ -106,15 +116,13 @@ class MeasureNow {
   }
 }
 
-/// Whether a typed value lies off the dial and more than a quarter away from the last one: a slip of the finger, or a reading to act on.
-/// The app can not know which, so it asks. It is no limit of health, and what a day adds up to has none.
-///
-/// For a clinician to confirm. The real limits of each measure, and what to do beyond them, are theirs to set.
+/// Whether a typed value lies off the dial and more than a quarter away from the last one: it may be a slip of the finger, so the app
+/// asks. It is no limit of health, those are in `limits.dart`. What a day adds up to has none.
 bool isFarOff(Measure measure, num value, Reading? last) {
   return isOffDial(measure, value) && (last == null || (value - last.value).abs() > last.value.abs() / 4);
 }
 
-/// Whether a single value is lower or higher than the dial of its measure can show. For a clinician to confirm.
+/// Whether a single value is lower or higher than the dial of its measure can show.
 bool isOffDial(Measure measure, num value) {
   final dial = measure.scale;
   if (dial == null || measure.shape != Shape.number && measure.shape != Shape.pair) return false;

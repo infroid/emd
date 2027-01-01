@@ -1,3 +1,4 @@
+import 'package:emd_data/emd_data.dart' show connectionProvider;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/services.dart';
@@ -27,7 +28,7 @@ class FdFeeScreen extends ConsumerStatefulWidget {
 }
 
 class _FdFeeScreenState extends ConsumerState<FdFeeScreen> with Busy {
-  PayWay _way = PayWay.upi;
+  late PayWay _way = ref.read(connectionProvider).offline ? PayWay.cash : PayWay.upi;
   bool _enough = true;
 
   /// Only a part of it. Null: all.
@@ -67,7 +68,7 @@ class _FdFeeScreenState extends ConsumerState<FdFeeScreen> with Busy {
             role,
             '${t.id}, $percent%',
             why,
-            about: t.name,
+            about: t.shown,
             no: t.id,
             sum: less,
           ),

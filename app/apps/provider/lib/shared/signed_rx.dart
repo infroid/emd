@@ -1,8 +1,11 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'people.dart';
 import 'sample_desk.dart';
+import 'signed_samples.dart';
 import 'vitals.dart';
 
 /// What was signed once. It never changes: a correction is a version of its own.
@@ -12,6 +15,7 @@ class RxVersion {
     this.number,
     this.signedAt, {
     required this.medicines,
+    this.inSpite = const {},
     this.diagnoses = const [],
     this.tests = const [],
     this.testsInMonths,
@@ -22,10 +26,16 @@ class RxVersion {
   final int number;
   final DateTime signedAt;
   final List<PrescribedMedicine> medicines;
+
+  /// What was given although the check said no, by the name of the medicine, and why.
+  final Map<String, String> inSpite;
   final List<VisitDiagnosis> diagnoses;
   final List<String> tests;
   final int? testsInMonths, nextVisitInDays;
   final String? advice;
+
+  /// The day of the next visit. The days count from this version, not from the first one.
+  Day? get nextVisit => nextVisitInDays == null ? null : signedAt.indiaDay.add(nextVisitInDays!);
 
   /// What was wrong with the version before. Null: the first one.
   final String? why;
@@ -55,7 +65,7 @@ class SignedRx {
     final d = v.draft;
     return SignedRx(
       v.id,
-      v.patientId?.replaceFirst('pt-', '') ?? v.id,
+      personOf(v.patientId) ?? v.id,
       v.name,
       age: v.age,
       sex: v.sex,
@@ -71,6 +81,11 @@ class SignedRx {
           1,
           v.signedAt!,
           medicines: [for (final m in d.medicines) m.medicine],
+          inSpite: {
+            for (final m in d.medicines)
+              if (m.allergyReason != null || m.doseReason != null)
+                m.medicine.name: [?m.allergyReason, ?m.doseReason].join('. '),
+          },
           diagnoses: d.diagnoses,
           tests: d.tests,
           testsInMonths: d.testsInMonths,
@@ -93,6 +108,10 @@ class SignedRx {
   /// A pharmacy has worked with it. Then a correction needs a call too.
   final DateTime? openedByPharmacy;
   RxVersion get now => versions.last;
+  DateTime get signedAt => versions.first.signedAt;
+
+  /// Why they came, or what it turned out to be.
+  String get what => complaint.isEmpty ? now.diagnoses.firstOrNull?.name ?? '' : complaint;
 
   SignedRx corrected(RxVersion v) => SignedRx(
     id,
@@ -116,83 +135,7 @@ final signedRxProvider = AsyncNotifierProvider<SignedRxKeeper, List<SignedRx>>(S
 
 class SignedRxKeeper extends SampleDesk<List<SignedRx>> {
   @override
-  List<SignedRx> filled() => [
-    SignedRx(
-      'rx-sunita',
-      'sunita',
-      'Sunita Deshmukh',
-      age: 52,
-      sex: PatientSex.female,
-      doctor: 'Dr. Meera Nair',
-      registration: 'MMC-2011/XXXX',
-      clinic: 'Nair Family Clinic',
-      allergies: const PatientAllergies(status: AllergyStatus.known, names: ['penicillin']),
-      vitals: const {Vital.upper: 142, Vital.lower: 88, Vital.weight: 68.4},
-      complaint: 'BP check',
-      openedByPharmacy: DateTime.utc(2026, 5, 22, 12, 35),
-      versions: [
-        RxVersion(
-          1,
-          DateTime.utc(2026, 5, 22, 7, 42),
-          medicines: const [
-            PrescribedMedicine(
-              name: 'Metformin',
-              strength: '500 mg',
-              amount: 1,
-              unit: PrescribedUnit.tablet,
-              times: [PrescribedTime.morning],
-              food: PrescribedFood.afterFood,
-              ongoing: true,
-            ),
-            PrescribedMedicine(
-              name: 'Telmisartan',
-              strength: '40 mg',
-              amount: 1,
-              unit: PrescribedUnit.tablet,
-              times: [PrescribedTime.morning],
-              ongoing: true,
-            ),
-          ],
-          diagnoses: const [
-            VisitDiagnosis(name: 'Type 2 diabetes', suspected: false),
-            VisitDiagnosis(name: 'Hypertension', suspected: false),
-          ],
-          nextVisitInDays: 21,
-        ),
-      ],
-    ),
-    SignedRx(
-      'rx-arjun',
-      'arjun',
-      'Arjun Mehta',
-      age: 34,
-      sex: PatientSex.male,
-      doctor: 'Dr. Meera Nair',
-      registration: 'MMC-2011/XXXX',
-      clinic: 'Nair Family Clinic',
-      allergies: const PatientAllergies(status: AllergyStatus.notAsked, names: []),
-      vitals: const {Vital.oxygen: 97, Vital.pulse: 84},
-      complaint: 'Cough at night',
-      versions: [
-        RxVersion(
-          1,
-          DateTime.utc(2026, 6, 3, 6, 20),
-          medicines: const [
-            PrescribedMedicine(
-              name: 'Budesonide inhaler',
-              strength: '200 mcg',
-              amount: 2,
-              unit: PrescribedUnit.puff,
-              times: [PrescribedTime.morning, PrescribedTime.night],
-              ongoing: true,
-            ),
-          ],
-          diagnoses: const [VisitDiagnosis(name: 'Asthma', suspected: false)],
-          advice: 'Rinse the mouth after the inhaler',
-        ),
-      ],
-    ),
-  ];
+  List<SignedRx> filled() => signedSamples;
   @override
   List<SignedRx> empty() => const [];
 

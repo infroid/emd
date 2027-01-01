@@ -143,5 +143,19 @@
   "patientsSignNote": "नोट पर हस्ताक्षर करें",
   "patientsNoteSigned": "नोट पर हस्ताक्षर हो गए",
   "patientsNoteSignedAt": "हस्ताक्षर: {when}",
-  "patientsMetByPerson": "परिवार से कोई ख़ुद मिलेगा।"
+  "patientsMetByPerson": "परिवार से कोई ख़ुद मिलेगा।",
+  "patientsVisitFor": "मुलाकात, {what}",
+  "patientsVisitPlain": "मुलाकात",
+  "patientsSeenBy": "{who} ने देखा, {when}",
+  "patientsWasTold": "मरीज़ को बताया गया",
+  "patientsFromDay": "{day} से",
+  "patientsNewReport": "{name}, अभी नहीं देखी",
+  "patientsInstead": "{dose} की जगह",
+  "patientsSignAll": "हस्ताक्षर करें",
+  "patientsOffRound": "राउंड से हटे",
+  "patientsNotOnRound": "आपके राउंड पर नहीं",
+  "patientsSignedBy": "{name} ने हस्ताक्षर किए, {when}",
+  "patientsSignFor": "{name} के लिए हस्ताक्षर करें?",
+  "patientsEnds": "{kind, select, died{सारे निर्देश अभी ख़त्म} other{बेड छोड़ने पर निर्देश ख़त्म होंगे}}",
+  "patientsComesOff": "आपके राउंड से हटेगा"
 }

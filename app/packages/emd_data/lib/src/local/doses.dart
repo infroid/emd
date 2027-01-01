@@ -61,8 +61,8 @@ class Stocks extends Notifier<Map<String, Stock>> {
   @override
   Map<String, Stock> build() => ref.watch(samplesProvider) ? sampleStock : const {};
 
-  void setLeft(String medicineId, num left) => _put(medicineId, Stock(left: left, alertAt: of(medicineId).alertAt));
-  void setAlert(String medicineId, num at) => _put(medicineId, of(medicineId).withAlertAt(at));
+  void setLeft(String medicineId, num left) => _put(medicineId, Stock(left: left, alert: of(medicineId).alert));
+  void setAlert(String medicineId, num at) => _put(medicineId, of(medicineId).withAlert(at));
   void forget(String medicineId) => state = {...state}..remove(medicineId);
 
   Stock of(String medicineId) => state[medicineId] ?? unknownStock;
@@ -70,7 +70,7 @@ class Stocks extends Notifier<Map<String, Stock>> {
 }
 
 /// A medicine nobody counted yet.
-const unknownStock = Stock(left: 30, alertAt: 7);
+const unknownStock = Stock();
 
 /// The doses of today and what became of them.
 final doseDayProvider = Provider.autoDispose<AsyncValue<DoseDay>>((ref) {
@@ -91,8 +91,8 @@ class DoseLog {
   TakenDose? _newest;
 
   /// Logs one dose and takes it off the count. Works without a connection. [planned] is the dose of the plan it was for. Left out, the
-  /// rule in `emd_core` finds it. Answers how many are left.
-  num log(Medicine medicine, DateTime at, {PlannedDose? planned}) {
+  /// rule in `emd_core` finds it. Answers how many are left, null if nobody counted them.
+  num? log(Medicine medicine, DateTime at, {PlannedDose? planned}) {
     assert(canLogDose(medicine), 'A dose without an amount or a route is never logged.');
     final day = DoseDay(
       now: _ref.read(clockProvider).now(),
@@ -102,9 +102,14 @@ class DoseLog {
     final slot = planned ?? doseFor(medicine.id, at, day);
     final stocks = _ref.read(stockProvider.notifier), had = stocks.of(medicine.id);
     final left = had.after(packUnitsPerDose(medicine));
-    final dose = _newest = TakenDose(medicineId: medicine.id, at: at, planned: slot?.id, used: had.left - left.left);
+    final dose = _newest = TakenDose(
+      medicineId: medicine.id,
+      at: at,
+      planned: slot?.id,
+      used: (had.left ?? 0) - (left.left ?? 0),
+    );
     _ref.read(takenDosesProvider.notifier)._add(dose);
-    stocks._put(medicine.id, left);
+    if (had.left != null) stocks._put(medicine.id, left);
     return left.left;
   }
 
@@ -113,7 +118,7 @@ class DoseLog {
     if (!_ref.read(takenDosesProvider).contains(dose)) return;
     _ref.read(takenDosesProvider.notifier)._remove(dose);
     final stocks = _ref.read(stockProvider.notifier);
-    stocks.setLeft(dose.medicineId, stocks.of(dose.medicineId).left + dose.used);
+    if (stocks.of(dose.medicineId).left case final left?) stocks.setLeft(dose.medicineId, left + dose.used);
   }
 
   /// The last dose of this medicine today, or last night when it is just past midnight. Null: none.

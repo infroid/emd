@@ -1,6 +1,12 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../../shared/money_book.dart';
 
 enum Payer { family, insurer, government }
+
+/// The papers that are still open, for each request that has a bed: whoever goes on later finds every answer. Kept on the device. On the
+/// server they belong to the request, so that another desk can go on: see OPEN.md.
+final openPapersProvider = Provider((ref) => <String, Admission>{});
 
 /// What the desk writes down while somebody is admitted.
 class Admission {

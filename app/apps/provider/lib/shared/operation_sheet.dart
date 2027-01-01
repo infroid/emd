@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/services.dart';
@@ -71,8 +72,8 @@ class _OperationSheetState extends ConsumerState<OperationSheet> with Busy {
       for (final b in ref.watch(myWardProvider).value ?? const <WardBed>[])
         if (b.isUsed && (b.no == _bed || !all.any((o) => o.bed == b.no))) b,
     ];
-    final who = beds.where((b) => b.no == _bed).firstOrNull, now = context.say.now;
-    final past = _at != null && _at! < now.hour * 60 + now.minute;
+    final who = beds.where((b) => b.no == _bed).firstOrNull, now = context.say.now.minuteOfDay;
+    final past = _at != null && _at! < now;
     final other = _at == null ? null : inTheWay(all, at: _at!, minutes: _minutes, room: _room, but: _bed);
     return EmdSheet(
       title: widget.now == null ? w.operationNew : w.operationMove,

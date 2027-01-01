@@ -36,7 +36,6 @@ class AiAccessScreen extends ConsumerWidget {
           AsyncData(value: null) => EmdEmpty(
             w.privacyAiBorn,
             obj: Obj.calendar,
-            words: w.privacyAiBornWhy,
             action: w.privacyAiBornAdd,
             onAction: () => context.open('account'),
           ),

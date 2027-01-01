@@ -41,11 +41,16 @@ class _BlStaysScreenState extends ConsumerState<BlStaysScreen> with Picks {
               isOpen: context.wide ? (s) => s == now : null,
               onOpen: (s) => pick(s.bed, 'blStay'),
               columns: [
-                EmdCol(w.billingBed, (s) => EmdCell(s.bed, strong: true), flex: 1),
-                EmdCol(w.billingWho, (s) => EmdCell(s.name)),
-                EmdCol(w.billingPayer, (s) => EmdCell(s.payer ?? w.billingFamily)),
-                EmdCol(w.billingSoFar, (s) => EmdCell(context.say.rupees(s.sum), end: true), end: true),
-                EmdCol(w.billingUsed, UsedBar.new),
+                EmdCol(w.billingBed, (s) => EmdCell(s.bed, strong: true), flex: 1, by: (s) => s.bed),
+                EmdCol(w.billingWho, (s) => EmdCell(s.name), by: (s) => s.name),
+                EmdCol(w.billingPayer, (s) => EmdCell(s.payer ?? w.billingFamily), by: (s) => s.payer ?? ''),
+                EmdCol(
+                  w.billingSoFar,
+                  (s) => EmdCell(context.say.rupees(s.sum), end: true),
+                  end: true,
+                  by: (s) => s.sum,
+                ),
+                EmdCol(w.billingUsed, UsedBar.new, by: (s) => s.used),
               ],
               row: (s) => EmdRow(
                 s.name,

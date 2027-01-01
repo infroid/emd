@@ -94,10 +94,7 @@ class _CancelSheetState extends ConsumerState<CancelSheet> {
         EmdButton.quiet(w.emergencyKeepOpen, onPressed: () => context.closeSheet<EmergencyRequest>()),
       ],
       children: [
-        EmdSigns([
-          SignItem(w.emergencyCallGoesOn, obj: Obj.phone),
-          SignItem(w.emergencyWhoHasIt(phase.name), obj: Obj.headset),
-        ]),
+        EmdSigns([SignItem(w.emergencyWhoHasIt(phase.name), obj: Obj.headset)]),
         const Gap(),
         if (_failed)
           EmdNote(w.emergencyNotCancelledSub, title: w.emergencyNotCancelled, tone: Tone.bad, alert: true)

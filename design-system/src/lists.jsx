@@ -1,4 +1,4 @@
-import { h, Fragment, cx, px, yes, Tap, Ic, Obj, Pic, isFace, OneOf, useChosen } from './core.jsx';
+import { h, Fragment, cx, px, yes, Tap, Ic, Obj, Pic, isFace, OneOf, useChosen, useLive } from './core.jsx';
 
 /** One raised group. What lies in it is flat: rows, facts, a chart. pad: for anything but rows. tone: violet, red. choice: one of its rows is picked. */
 export function Slab({ pad, tone, choice, label, href, children }) {
@@ -7,7 +7,7 @@ export function Slab({ pad, tone, choice, label, href, children }) {
 }
 
 /** One line of a list, in a Slab. In front: icon, obj, a face or a place (pic, initials, avatar) or a day (day, month). At the end: value and unit, when, or children (a Switch, a Status). */
-export function Row({ title, fact, sub, subTone, icon, obj, pic, picSize, initials, avatar, day, month, value, unit, valueSub, valueTone, when, press, href, acts, opens, danger, picked, many, news, say, lang, children }) {
+export function Row({ title, fact, sub, subTone, icon, obj, pic, picSize, initials, avatar, day, month, value, unit, valueSub, valueTone, when, press, href, acts, opens, danger, picked, many, news, say, lang, off, children }) {
   const choice = picked != null && picked !== '', [on, turn] = useChosen(picked, yes(many));
   const pressed = href || yes(press) || choice || yes(acts);
   const arrow = opens != null ? yes(opens) : pressed && !children && !choice && !yes(acts);
@@ -15,7 +15,7 @@ export function Row({ title, fact, sub, subTone, icon, obj, pic, picSize, initia
   const front = day ? <Leaf day={day} month={month} /> : pic || initials || avatar ? <Avatar pic={pic} initials={initials} icon={avatar} size={picSize} /> : obj ? <Obj name={obj} /> : icon ? <span className="icon"><Ic name={icon} /></span> : null;
   const right = value != null || when || children || choice || arrow;
   return (
-    <Box className={cx('e-row', pressed && 'press', yes(acts) && !choice && 'acts', choice && on && 'picked', yes(danger) && 'danger', news != null && news !== '' && (yes(news) ? 'news' : 'seen'))} {...(pressed ? { href, say, role: choice ? (yes(many) ? 'checkbox' : 'radio') : undefined, 'aria-checked': choice ? on : undefined, onClick: choice && !href ? turn : undefined } : {})}>
+    <Box className={cx('e-row', pressed && 'press', yes(acts) && !choice && 'acts', choice && on && 'picked', yes(danger) && 'danger', yes(off) && 'off', news != null && news !== '' && (yes(news) ? 'news' : 'seen'))} {...(pressed ? { href, say, off, role: choice ? (yes(many) ? 'checkbox' : 'radio') : undefined, 'aria-checked': choice ? on : undefined, onClick: choice && !href ? turn : undefined } : {})}>
       {front}
       <span className="m">
         <span className="t" lang={lang}>{title}</span>
@@ -48,8 +48,11 @@ export function Line({ href, press, on, say, children }) {
   const cls = cx('line', (href || yes(press)) && 'press', yes(on) && 'on');
   return href || yes(press) ? <Tap className={cls} href={href} say={say}>{children}</Tap> : <div className={cls} role="row">{children}</div>;
 }
-/** Words or a number in a Line, with a quiet second line. flex: how wide next to the others. head: the name of the column. */
-export function Cell({ words, sub, tone, subTone, strong, end, flex = 2, head, children }) {
+const TURN = { up: 'ascending', down: 'descending' };
+/** Words or a number in a Line, with a quiet second line. flex: how wide next to the others. head: the name of the column. sort: up, down, or can (a press sorts by it). */
+export function Cell({ words, sub, tone, subTone, strong, end, flex = 2, head, sort, children }) {
+  const [way, turn] = useLive(sort);
+  if (sort) return <div className={cx('e-cell top', yes(end) && 'end')} style={{ '--flex': flex }} role="columnheader" aria-sort={TURN[way] || 'none'}><Tap className={cx('e-sort', TURN[way] && 'on')} onClick={() => turn(way === 'up' ? 'down' : 'up')}><span>{words}</span><Ic name={way === 'up' ? 'arrow-up' : 'arrow-down'} /></Tap></div>;
   return <div className={cx('e-cell', tone, yes(strong) && 'strong', yes(end) && 'end', yes(head) && 'top')} style={{ '--flex': flex }} role={yes(head) ? 'columnheader' : 'cell'}>{words}{sub && <small className={subTone}>{sub}</small>}{children}</div>;
 }
 

@@ -1,4 +1,4 @@
-import { h, cx, px, yes, Tap, Ic, Obj, Pic, useChosen , Whole } from './core.jsx';
+import { h, cx, px, yes, Tap, Ic, Obj, Pic, hush, useChosen, Whole } from './core.jsx';
 
 /** A button with words: a verb and what it acts on. kind: primary (one a screen), danger, secondary, quiet. */
 export function Button({ words, kind = 'primary', icon, iconAfter, small, red, wide, off, href, say, onClick, children }) {
@@ -14,8 +14,8 @@ export function Buttons({ children }) { return <div className="e-btns">{children
 export function Key({ icon, letters, say, kind = 'raised', on, news, size, off, href, onClick }) {
   const [own, turn] = useChosen(on, true), toggles = on != null && on !== '' && !href;
   return (
-    <Tap className={cx('e-key e-relief', kind, letters && 'letters', on != null && own && 'on')} style={size ? { '--size': px(size) } : undefined} href={href} off={off} say={say || letters || icon} aria-pressed={toggles ? own : undefined} onClick={onClick || (toggles ? turn : undefined)}>
-      {letters || <Ic name={icon} />}{yes(news) && <span className="e-news" />}
+    <Tap {...hush} className={cx('e-key e-relief', kind, letters && 'letters', on != null && own && 'on')} style={size ? { '--size': px(size) } : undefined} href={href} off={off} say={say || letters || icon} aria-pressed={toggles ? own : undefined} onClick={onClick || (toggles ? turn : undefined)}>
+      {letters || <Ic name={icon} />}{yes(news) && <span className="e-news" />}{say && <span className="e-tip" aria-hidden="true">{say}</span>}
     </Tap>
   );
 }
@@ -25,11 +25,11 @@ export function Back({ href, close, say = 'Back' }) { return <Key icon={yes(clos
 /** Round keys with a word under each. The whole group counts as one raised part. Put KeyItem inside. */
 export function Keys({ columns = 4, children }) { return <div className="e-grid" style={{ '--cols': columns }}>{children}</div>; }
 /** One key with its word. big: an object you choose by sight, three to a row. */
-export function KeyItem({ label, sub, tone, icon, obj, big, on, news, href, say }) {
+export function KeyItem({ label, sub, tone, icon, obj, big, on, news, off, href, say }) {
   const [own, turn] = useChosen(on);
   const chosen = on != null && own;
   return (
-    <Tap className={cx('e-key-item', yes(big) && 'big', chosen && 'on')} href={href} say={say} aria-pressed={on != null ? chosen : undefined} onClick={on != null && !href ? turn : undefined}>
+    <Tap className={cx('e-key-item', yes(big) && 'big', chosen && 'on')} href={href} say={say} off={off} aria-pressed={on != null ? chosen : undefined} onClick={on != null && !href ? turn : undefined}>
       <span className="disc e-relief e-sinks"><Pic obj={obj} icon={icon} />{yes(news) && <span className="e-news" />}{chosen && <span className="e-chosen"><Ic name="check2" /></span>}</span>
       <Whole className={tone === 'bad' ? 'bad' : undefined}>{label}{sub && <small className={tone}>{sub}</small>}</Whole>
     </Tap>

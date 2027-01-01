@@ -1,3 +1,5 @@
+import 'package:emd_core/emd_core.dart';
+
 import '../../mock_server.dart';
 import '../me/person.dart' show phoneFault;
 
@@ -18,7 +20,7 @@ Json dayOf(MockCall c) {
 
 /// Every visit the clinic can open, by its id.
 Map<String, Json> visitsOf(MockCall c) => c.server.keep('clinicVisits', () {
-  final cases = ['', 'v-arjun', 'v-kavya', 'v-rohit', 'v-walkin'];
+  final cases = ['', 'v-arjun', 'v-kavya', 'v-rohit', 'v-walkin', 'v-meena-june'];
   final visits = [for (final of in cases) c.server.sample('getClinicVisit', of) as Json];
   return {for (final v in visits) v['id'] as String: v};
 });
@@ -52,6 +54,26 @@ Json queueUp(MockCall c, Json place, {Json onFile = const {}}) {
   return queued;
 }
 
+/// What the clinic knows of a patient, from their newest visit: who it is, the allergies, and what the last signed prescription holds.
+Json onFileOf(MockCall c, Object? patientId) {
+  final all = patientId == null ? const <Json>[] : [...visitsOf(c).values.where((v) => v['patientId'] == patientId)];
+  final last = all.lastOrNull, signed = all.where((v) => v['signedAt'] != null).lastOrNull, before = last?['history'];
+  return {
+    'patientId': ?patientId,
+    'allergies': ?last?['allergies'],
+    if (signed != null)
+      'history': {
+        'conditions': <String>[],
+        'readings': <Json>[],
+        ...?before as Json?,
+        'lastVisitOn': DateTime.parse(signed['signedAt'] as String).indiaDay.iso,
+        'medicines': [for (final m in jsons((signed['draft'] as Json)['medicines'])) m['medicine']],
+      }
+    else
+      'history': ?before,
+  };
+}
+
 Object? _addWalkIn(MockCall c) {
   final name = words(c.body['name']), reason = words(c.body['reason']), guardian = words(c.body['guardian']);
   final phone = c.body['phone'], age = c.body['age'] as int?;
@@ -61,7 +83,8 @@ Object? _addWalkIn(MockCall c) {
     if (age != null && (age < 0 || age > 120)) 'age': 'invalid',
   };
   if (fields.isNotEmpty) throw No.fields(fields);
-  return queueUp(c, {
+  return queueUp(c, onFile: onFileOf(c, c.body['patientId']), {
+    'patientId': ?c.body['patientId'],
     'startsAt': takeTime(c),
     'name': name,
     'phone': ?phone,

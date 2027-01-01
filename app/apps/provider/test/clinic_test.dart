@@ -1,6 +1,7 @@
 import 'package:emd_provider/app/app.dart';
 import 'package:emd_provider/features/setup/setup_controller.dart';
 import 'package:emd_provider/l10n/gen/app_words_en.dart';
+import 'package:emd_provider/shared/money_book.dart';
 import 'package:emd_provider/shared/people.dart';
 import 'package:emd_provider/shared/queue.dart';
 import 'package:emd_provider/shared/role.dart';
@@ -23,11 +24,12 @@ void main() {
   testWidgets('a new clinic opens after the four steps that count', (tester) async {
     final phone = await openPhone(tester, const ProviderApp(), signedIn: false);
     await phone.press(w.entryNewClinic);
+    await phone.press(w.placeOfWork('owner'));
     expect(phone.page, 'suHome');
     expect(find.text(w.setupOpen), findsNothing);
-    final keeper = phone.memory.read(setupProvider.notifier);
+    final keeper = phone.memory.read(setupProvider(Firm.own).notifier);
     for (final s in SetupStep.values.where((s) => s.needed)) {
-      await phone.answer(keeper.finish(s, (now) => now));
+      await phone.answer(keeper.finish(s, (now) => now, isNew: true));
     }
     await phone.press(w.setupOpen);
     expect(phone.page, 'dxToday');
@@ -44,7 +46,12 @@ void main() {
     final before = phone.memory.read(deskProvider).requireValue;
     await tester.enterText(find.byType(EditableText).first, '90000 04417');
     await phone.wait();
-    final who = phone.memory.read(peopleProvider).requireValue.onNumber('90000 04417').firstWhere((p) => p.age >= 18);
+    // an adult who is not in a queue already: that person would keep their token
+    final who = phone.memory
+        .read(peopleProvider)
+        .requireValue
+        .onNumber('90000 04417')
+        .firstWhere((p) => p.age >= 18 && before.openOf(p.id).isEmpty);
     await phone.press(RegExp('^${who.name}'));
     await phone.press(w.deskWhy('fever'));
     final free = before.doctors.firstWhere((d) => !d.childrenOnly),

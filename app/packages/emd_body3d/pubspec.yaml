@@ -1,0 +1,54 @@
+name: emd_body3d
+description: The body in 3D. The figure, its organs, how they move, and the still pictures for phones that cannot draw them.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  emd_ui:
+    path: ../emd_ui
+  flutter:
+    sdk: flutter
+  flutter_scene: ^0.25.1
+  hooks: ^2.0.0
+  vector_math: ^2.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  assets:
+    - assets/f_person.body
+    - assets/f_person.webp
+    - assets/f_glass.body
+    - assets/f_organs.body
+    - assets/f_muscles.body
+    - assets/f_bones.body
+    - assets/f_vessels.body
+    - assets/f_nerves.body
+    - assets/f_lymph.body
+    - assets/m_person.body
+    - assets/m_person.webp
+    - assets/m_glass.body
+    - assets/m_organs.body
+    - assets/m_muscles.body
+    - assets/m_bones.body
+    - assets/m_vessels.body
+    - assets/m_nerves.body
+    - assets/m_lymph.body
+    - assets/true/
+    - assets/stills/
+    - assets/views/
+    - flutter_scene_generated/
+    - path: flutter_scene_generated/metal_ios/
+      platforms: [ios]
+    - path: flutter_scene_generated/metal_desktop/
+      platforms: [macos]
+    - path: flutter_scene_generated/opengl_es_vulkan/
+      platforms: [android, linux, windows]
+    - path: flutter_scene_generated/opengl_es/
+      platforms: [web]

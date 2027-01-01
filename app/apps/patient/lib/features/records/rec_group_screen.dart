@@ -58,14 +58,14 @@ class RecGroupScreen extends ConsumerWidget {
   }
 }
 
-/// The last record of each category, and whether ABHA has a part in them.
+/// The last record of each category.
 class _Newest extends ConsumerWidget {
   const _Newest(this.group);
   final RecordGroupId group;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, newest = ref.watch(newestOfEachProvider(group)), own = group == RecordGroupId.keptInApp;
+    final w = context.words, newest = ref.watch(newestOfEachProvider(group));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -73,11 +73,6 @@ class _Newest extends ConsumerWidget {
           EmdSection(w.recordsNewest),
           EmdSlab(children: [for (final r in newest) _row(context, r)]),
         ],
-        const Gap(),
-        if (own)
-          EmdStateLine(w.recordsOnlyHere, icon: EmdIcons.phone)
-        else if (ref.watch(fromAbhaProvider(group)))
-          EmdStateLine(w.recordsSomeFromAbha, icon: EmdIcons.link45deg),
       ],
     );
   }

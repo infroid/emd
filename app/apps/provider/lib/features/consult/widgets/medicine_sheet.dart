@@ -10,7 +10,10 @@ import '../../../shared/line_form.dart';
 import '../../../shared/patient_words.dart';
 import '../../../shared/prescription_words.dart';
 import '../../../shared/reason_sheet.dart';
+import '../../../shared/rx_ask.dart';
+import '../../../shared/rx_check.dart';
 import '../consult_controller.dart';
+import 'checks.dart';
 import 'medicine_line.dart';
 
 /// Opens one line of the draft, or an empty form for another medicine.
@@ -34,6 +37,7 @@ class _MedicineSheetState extends ConsumerState<_MedicineSheet> with Busy {
 
   /// The form has said once that the patient is allergic to it. Pressed again, the sheet shows the line and what can be done.
   bool _warned = false;
+  String _inside = '';
 
   Future<void> _confirm(DraftMedicine line) async {
     if (!await attempt(() => ref.changeDraft(widget.visitId, (d) => d.confirm(line))) || !mounted) return;
@@ -56,6 +60,18 @@ class _MedicineSheetState extends ConsumerState<_MedicineSheet> with Busy {
     context.closeSheet<void>();
   }
 
+  /// More in a day than the limit: the doctor says why, and the reason stays with the line.
+  Future<void> _giveThisMuch(DraftMedicine line) async {
+    final visit = ref.read(clinicVisitProvider(widget.visitId)).requireValue;
+    final why = await context.askWhyHigh(visit.check(line, ref.weightOf(visit, once: true)));
+    if (why == null || !mounted) return;
+    if (!await attempt(() => ref.changeDraft(widget.visitId, (d) => d.giveThisMuch(line, why))) || !mounted) return;
+    context.closeSheet<void>();
+  }
+
+  /// What is inside goes into the name. Then it is checked like any other.
+  Future<void> _sayInside(DraftMedicine line) => _save(line.medicine.named(withInside(line.medicine.name, _inside)));
+
   Future<void> _keepBoth(DraftMedicine line) async {
     if (!await attempt(() => ref.changeDraft(widget.visitId, (d) => d.keepBoth(line))) || !mounted) return;
     context.closeSheet<void>();
@@ -63,6 +79,7 @@ class _MedicineSheetState extends ConsumerState<_MedicineSheet> with Busy {
 
   Future<void> _remove(DraftMedicine line) async {
     if (!await attempt(() => ref.changeDraft(widget.visitId, (d) => d.remove(line.id))) || !mounted) return;
+    ref.read(takenOffProvider(widget.visitId).notifier).add(line.medicine.name);
     context.toast(context.words.consultRemoved(line.medicine.name), icon: EmdIcons.trash3);
     context.closeSheet<void>();
   }
@@ -82,7 +99,12 @@ class _MedicineSheetState extends ConsumerState<_MedicineSheet> with Busy {
     if (!saved || !mounted) return;
     final line = now.medicines.where((m) => id == null ? !before.contains(m.id) : m.id == id).firstOrNull;
     final hit = now.problems.any((p) => p.code == DraftProblemCode.allergyHit && p.draftMedicineId == line?.id);
-    final stopped = now.problems.any((p) => p.draftMedicineId == line?.id && p.code != DraftProblemCode.lineIncomplete);
+    final visit = await ref.read(clinicVisitProvider(widget.visitId).future);
+    if (!mounted) return;
+    final stopped = whatStops(
+      visit,
+      kg: ref.weightOf(visit, once: true),
+    ).any((p) => p.draftMedicineId == line?.id && p.code != DraftProblemCode.lineIncomplete);
     if (line == null || !stopped) return context.closeSheet<void>();
     setState(() {
       _id = line.id;
@@ -112,18 +134,20 @@ class _MedicineSheetState extends ConsumerState<_MedicineSheet> with Busy {
     final twice = visit.draft.problems
         .where((p) => p.code == DraftProblemCode.medicineTwice && p.draftMedicineId == _id)
         .firstOrNull;
-    return _look(context, line, allergic, hit.firstOrNull?.allergy, twice, visit.lineOf(twice?.otherMedicineId));
+    return _look(context, visit, line, allergic, hit.firstOrNull?.allergy, twice);
   }
 
   Widget _look(
     BuildContext context,
+    ClinicVisit visit,
     DraftMedicine line,
     String? allergic,
     String? allergy,
     DraftProblem? twice,
-    DraftMedicine? other,
   ) {
-    final w = context.words, m = line.medicine, change = line.change;
+    final w = context.words, m = line.medicine, change = line.change, other = visit.lineOf(twice?.otherMedicineId);
+    final check = visit.check(line, ref.weightOf(visit)), high = check.tooMuch && line.doseReason == null;
+    final ask = allergic == null && !check.known;
     return EmdSheet(
       title: m.fullName,
       sub: switch (line.source) {
@@ -136,14 +160,20 @@ class _MedicineSheetState extends ConsumerState<_MedicineSheet> with Busy {
           EmdButton(w.consultConfirmDose, onPressed: busy ? null : () => _confirm(line))
         else if (allergic == null && other != null)
           EmdButton(w.consultKeepBoth, onPressed: busy ? null : () => _keepBoth(line))
-        else if (allergic == null)
+        else if (ask && _inside.trim().isNotEmpty)
+          EmdButton(w.checkIt, onPressed: busy ? null : () => _sayInside(line))
+        else if (ask && visit.draft.problems.any((p) => p.code == DraftProblemCode.medicineNotChecked))
+          EmdButton(w.consultLookUnchecked, onPressed: () => context.sheet<void>((_) => ChecksSheet(visit.id)))
+        else if (allergic == null && !high)
           EmdButton(w.done, onPressed: context.closeSheet<void>),
         EmdButtons([
           EmdButton.secondary(w.consultChange, onPressed: busy ? null : () => setState(() => _changing = true)),
           EmdButton.secondary(w.consultRemove, red: true, onPressed: busy ? null : () => _remove(line)),
         ]),
         if (allergy != null)
-          EmdButton.quiet(w.consultGiveAllTheSame, onPressed: busy ? null : () => _giveAllTheSame(line, allergy)),
+          EmdButton.quiet(w.consultGiveAllTheSame, onPressed: busy ? null : () => _giveAllTheSame(line, allergy))
+        else if (high && !line.toConfirm && other == null)
+          EmdButton.quiet(w.checkGive, onPressed: busy ? null : () => _giveThisMuch(line)),
       ],
       children: [
         if (m.parts.isNotEmpty) ...[
@@ -159,6 +189,19 @@ class _MedicineSheetState extends ConsumerState<_MedicineSheet> with Busy {
           center: true,
         ),
         if (allergic != null) ...[const Gap(), EmdNote(w.consultChangeOrRemove, title: allergic, tone: Tone.bad)],
+        if (ask) ...[
+          const Gap(),
+          EmdStateLine(w.checkNotKnown, icon: EmdIcons.exclamationTriangle, tone: Tone.warn),
+          InsideField(onChanged: (t) => setState(() => _inside = t)),
+        ],
+        if (check.tooMuch) ...[
+          const Gap(),
+          EmdNote(
+            [context.tooMuch(check.dose!), if (check.perKg != null) context.perKgOf(check)].join('\n'),
+            title: line.doseReason ?? w.checkHigh,
+            tone: high ? Tone.bad : Tone.warn,
+          ),
+        ],
         if (line.allergyReason != null) ...[
           const Gap(),
           EmdNote(line.allergyReason!, title: w.consultInSpite, tone: Tone.warn),

@@ -14,6 +14,7 @@ import 'models/clinic_refill_request.dart' as models show ClinicRefillRequest;
 import 'models/clinic_visit.dart' as models show ClinicVisit;
 import 'models/follow_up_consent.dart' as models show FollowUpConsent;
 import 'models/follow_ups.dart' as models show FollowUps;
+import 'models/identify_patient_request.dart' as models show IdentifyPatientRequest;
 import 'models/my_visit.dart' as models show MyVisit;
 import 'models/my_visit_check_in.dart' as models show MyVisitCheckIn;
 import 'models/my_visit_share.dart' as models show MyVisitShare;
@@ -326,6 +327,57 @@ class ClinicClient {
     return models.ClinicVisit.fromJson(response.data as Map<String, Object?>);
   }
 
+  /// Say who the patient of a visit is
+  ///
+  /// For somebody who walked in and whose name nobody has asked yet. Without a name and an age nothing can be signed. With `patientId`
+  /// the visit gets the allergies and the history that the clinic has, unless somebody asked about allergies in this visit already.
+  /// Codes: `clinic_not_found`, `visit_not_found`, `visit_signed`, `patient_known` (the visit has a file already), `invalid_fields` with
+  /// `fields` holding `required` (name) or `invalid` (age).
+  Future<models.ClinicVisit> identifyPatient({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "/"},
+      ],
+      "openapi.security": [
+        {"session": []},
+      ],
+      "openapi.securitySchemes": {
+        "session": {"type": "http", "scheme": "bearer"},
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String clinicId,
+    required String visitId,
+    required models.IdentifyPatientRequest body,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(clinicId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(visitId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "PUT",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      contentType: "application/json",
+      headers: {
+        for (final entry in (options?.headers ?? const <String, Object?>{}).entries)
+          if (entry.key.toLowerCase() != 'content-type') entry.key: entry.value,
+        'Accept': "application/json",
+      },
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/clinics/" + Uri.encodeComponent(clinicId) + "/visits/" + Uri.encodeComponent(visitId) + "/patient",
+      options: _options,
+      data: convert.jsonEncode(body),
+      cancelToken: cancelToken,
+    );
+    return models.ClinicVisit.fromJson(response.data as Map<String, Object?>);
+  }
+
   /// Write down what the patient says about allergies
   ///
   /// Replaces what the clinic had, and the draft is checked again.
@@ -432,8 +484,8 @@ class ClinicClient {
   /// Only the doctor can do this, after seeing every line. It cannot be taken back. The patient gets the link to the visit, the next
   /// visit is booked, the audio is deleted, and the visit leaves the queue and counts as seen.
   /// Codes, in this order: `clinic_not_found`, `visit_not_found`, `not_the_doctor` (the person signed in is not the doctor of this
-  /// visit), `visit_signed`, `draft_changed` (not the version that was on the screen, so show the draft again), then the codes of
-  /// `DraftProblemCode`. After each of them nothing was signed or sent.
+  /// visit), `visit_signed`, `draft_changed` (not the version that was on the screen, so show the draft again),
+  /// `patient_not_known` (no name or no age, see `identifyPatient`), then the codes of `DraftProblemCode`. After each of them nothing was signed or sent.
   Future<models.ClinicVisit> signPrescription({
     Map<String, Object?> extra = const {
       "openapi.servers": [

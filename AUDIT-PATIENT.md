@@ -1,0 +1,333 @@
+# Audit of the Patient app (EaseMyDisease)
+
+_1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infroid/emd/pull/23)), with made-up data and a pretend server. Everybody in this text is made up. The findings describe build 8. What was fixed since stands under [Fixed since build 8](#fixed-since-build-8). It goes on from [`AUDIT.md`](AUDIT.md#5-patient-app), section 5, and its numbers: P1 to P20 are there, P21 to P62 are new here._
+
+**Who it is for:** Aarav, 35, with diabetes and asthma, on nine medicines, one of them insulin. One app, 101 screens.
+
+## Short answer
+
+- **It looks finished, calm and made by one hand.** The 3D body, the dose ring and the SOS page are the best parts.
+- **Nothing crashes, and no button opens a wrong page.** 1,895 presses on 101 screens, 50 tasks with typing, and a run in a real browser.
+- **It is not safe yet for a real patient.** Dangerous readings, an allergy and the medicine count are handled as if nothing had happened.
+- **42 new findings:** 10 could harm somebody or stop the task, 29 slow the person down or cost trust, 3 can wait. Of the 20 earlier patient points 14 hold, 3 hold in part, 1 is open and 2 wait for a later phase ([below](#the-earlier-points-looked-at-again)).
+
+| Judged for | Out of 10 | Why |
+|---|---|---|
+| Ease of use | 7 | One question on a page, few words, daily things in 2 or 3 presses. Body map, To do and Medicines are hard to find (P48, P49) |
+| Look | 8 | Own 3D objects, one style, a complete dark mode. Held back by half-empty pages and a crowded Body map (P56, P57) |
+| Links and buttons | 8 | 93 of 101 screens are reached from Home, the other 8 need a special moment. Some ways end nowhere (P37) |
+| Right logic | 5 | The 10 findings that stop, and dates and counts that disagree |
+| Words | 8 | Short, plain, honest about what is not known. Some things have two names (P41) |
+| Access for all | 6 | Contrast and touch sizes pass. Large letters and small phones do not (P59) |
+
+_The marks are my judgement, not a measurement._
+
+**Fix these ten first.** They are in the order of harm, not of work.
+
+| | What happens today | No. |
+|---|---|---|
+| 1 | Oxygen of 82 % is saved like any other number, without a question or a word about help ⚕ | P21 |
+| 2 | Sugar of 45 asks to measure again. The second one, 42, is saved in silence ⚕ | P22 |
+| 3 | A medicine the person is allergic to is added in one press, and carries no mark afterwards ⚕ | P23 |
+| 4 | "Order refill" on one medicine puts three into the order, one of them already on its way | P24 |
+| 5 | "Chest pain" finds nothing in Search, Doctors and Help ⚕ | P30 |
+| 6 | Eye drops for three and a half days do not count as running low ⚕ | P25 |
+| 7 | "30 left" stands on medicines nobody has counted ⚕ | P26 |
+| 8 | The meal partner gets all nine medicines, but not the peanut allergy ⚕ ⚖ | P31 |
+| 9 | After three doses of a medicine for two a day, the page still says "1 of 2 doses taken" ⚕ | P27 |
+| 10 | A new account shows somebody else's heart values in the Body map | P28 |
+
+## Fixed since build 8
+
+State of 1 January 2027, on the branch of [PR #31](https://github.com/infroid/emd/pull/31), not yet on a phone. The findings below stay as they were written.
+
+| No. | Now | Still open |
+|---|---|---|
+| P21, P22 ⚕ ⚖ | Each dangerous reading opens a page that says "Low" or "High", one thing to do now and the signs for 112, also the second time in a row. Oxygen stands under _Breathing_. The limits are published Indian ones, each with its source: [`warning-limits.md`](docs/findings/warning-limits.md) | A clinician confirms the limits and words, a lawyer the question of medical software |
+| P23 ⚕ | The last step asks "You are allergic to penicillin. Add it anyway?" The mark stays on the list, on the page and in the dose sheet | A licensed list of Indian medicines. Until then a medicine the app does not know says "Not checked against your allergies" |
+| P24 | Only the medicine that was pressed is in the order. What is on its way or cannot be ordered says so | |
+| P25 ⚕ | Where the plan is known, running low counts in days, 7 before the last dose | A clinician confirms the 7 days |
+| P26 ⚕ | The count starts empty. Without one the page says "Not counted" and promises no alert | |
+| P27 ⚕ | Extra doses count: "3 taken, 2 planned". One more than planned gets its own question | A clinician confirms the words |
+| P28 | Signing up leads to an empty account. The Body map says "No values yet" and offers "Add a record" | |
+| P30 ⚕ | Words of danger show "Call 112" and SOS on top in Search, Doctors and Help, in English, Hindi and Hindi in Latin letters. Thoughts of suicide lead to Tele-MANAS, 14416. Common complaints lead to a kind of doctor | A clinician completes the lists |
+| P31 ⚕ ⚖ | The meal partner gets the food allergies, and only the medicines a diet depends on. Without a food allergy on record the page asks for it | A clinician confirms the lists, a lawyer what may be sent |
+| P33 | A dose without an amount is not counted, so the day can be done. Home says "No dose recorded, ask your prescriber" when it comes near | It is still missing in _Reminders_ |
+| P48, P49 | The 3D body stands on Home, with the readings on one side, _Your health_ and _To do_ on the other. "Take" is a key. _Medicines_ is one press away, which also answers P9 | Memory and battery on a real phone |
+
+## Where the patient's day breaks
+
+Red: somebody could be harmed, or the task cannot be finished. Amber: it can be done, with a detour or a doubt.
+
+```mermaid
+flowchart LR
+  subgraph First day
+    A[Sign up] --> B[Add a medicine] --> C[See my body]
+  end
+  subgraph Every day
+    D[Take a dose] --> E[Write a reading] --> F[What is to do] --> G[Refill]
+  end
+  subgraph Something is wrong
+    H[Search a symptom] --> I[Book a visit] --> J[At the clinic] --> K[Result comes in]
+    L[SOS]
+  end
+  A:::slow
+  B:::bad
+  C:::bad
+  D:::bad
+  E:::bad
+  F:::slow
+  G:::bad
+  H:::bad
+  I:::slow
+  K:::slow
+  classDef bad fill:#f7c9c9,stroke:#b22,color:#000
+  classDef slow fill:#fbe6b8,stroke:#a70,color:#000
+```
+
+## From each side
+
+| Person | Works well | Breaks |
+|---|---|---|
+| Takes medicines every day | The ring says what is due, late is red, one press and a check of the amount | P23 to P27, P33 |
+| Measures at home | Wrong numbers are refused: 2000, 98.6 as °C, a blood pressure typed the wrong way round | P21, P22 |
+| Opens the app for the first time | Six presses and a phone number, no SMS, consent in plain words | P28, P40, P51 |
+| Wants a doctor | Registration number, fee and free time before booking, no stars | P30, P38, P52 |
+| Is in an emergency | "No help is confirmed. Do not wait, call 112", big red key, works without internet | P30, P39 |
+| Is offline | The page says which things still work: Medicines, Medical ID, Call 112 | Three equal lines in a row on Family (P62) |
+| Needs large letters | The page grows and nothing overlaps | P59 |
+| Reads Hindi | Every key, title and consent | P61 |
+| Looks after somebody | Sees only what was allowed, until a date | P37 |
+
+**How many taps, on a phone, from Home**
+
+| Task | Taps | |
+|---|---|---|
+| Take the dose that is due | 2 | Very good |
+| Ask for help | 1, then hold for 3 seconds | Very good |
+| Open the newest lab result | 2 | Good |
+| Open the 3D body | 2 | Good, once you know where (P49) |
+| Write down a sugar reading | 3 and the number | Good |
+| Share a result with a doctor | 4 | Good, it has to ask until when |
+| Book and pay for a visit | 5 and the UPI app | Good |
+| Order what runs low | 6 | One too many: step 1 and 2 could be one page |
+| See what is to do | 5 | Too many (P48) |
+| Add a medicine | 11 and three fields | Too many (P54) |
+
+**Good, keep it**
+
+- A dose is never assumed. Without a written amount it cannot be logged: "We never assume a dose".
+- "Not marked" instead of "missed", and no blame.
+- SOS never claims that help is coming. The payment never claims that it is paid: "never charged twice".
+- Each consent says who, what, why and until when, in two languages, and can be taken back.
+- No target means no colour. No score out of 100.
+- Each empty page has one next step.
+- The sources of the short reads are real ([checked](#links-numbers-and-sources)).
+
+## Findings
+
+**Level** is the same as in [`AUDIT.md`](AUDIT.md#how-to-read-this): **Stops** means the person cannot finish, or somebody could be harmed. _Slows_ means a workaround or lost trust. _Later_ is nice to have. ⚕ a clinician decides. ⚖ a lawyer decides.
+
+**Seen by:** _ran_, done step by step in the app. _picture_, seen on the screen. _code_, read in the code and not tried.
+
+### Safety
+
+| No. | Level | What the patient meets | Complete when | Seen |
+|---|---|---|---|---|
+| P21 ⚕ | **Stops** | **Oxygen of 82 % is saved without a word.** No "Is this right?", no 112. Your health then says "Heart, Below target" in amber, and _Breathing_ says nothing. The person in the sample has asthma. Partly known: [`app/OPEN.md`](app/OPEN.md) says that oxygen has no lower end yet | A lower limit set by a clinician opens the same page as a very low sugar. The value stands under _Breathing_ | ran |
+| P22 ⚕ ⚖ | **Stops** | **Low sugar. Three faults:** (1) 62 mg/dL is saved with "Below target" only. (2) 45 offers "Measure again", "Message Dr. Rao" and 112, but never says that it is low or what to do now. (3) **The second reading is silent.** After "Measure again", 42 is saved without a question, because it is close to the last one (`isFarOff`, `measures/state.dart:113`). The same with blood pressure: 210/130, then 205/128. The [CDC](https://cdc.gov/diabetes/basics/low-blood-sugar-treatment.html) calls below 70 low: 15 g of sugar, then measure again after 15 minutes. Below 55 is severe. This person uses insulin | A value off the limit opens the page each time. The page says "Low" or "High" and one thing to do now, in words a clinician has approved. A lawyer says whether that makes the app medical software | ran |
+| P23 ⚕ | **Stops** | **Allergic to penicillin, and amoxicillin is added in one press.** The warning stands on each step, and the last key is the normal "Add a medicine". Afterwards no list, no page and no dose sheet mentions the allergy (the only use of the words is `rx_new_screen.dart:180`) | The last step asks "You are allergic to penicillin. Add it anyway?" The mark stays on the list, on the page and above "I took it" | ran |
+| P24 | **Stops** | **"Order refill" orders more than was asked.** On Metformin it opens a cart with Metformin, Cetirizine and Salbutamol, all ticked, ₹550. Metformin itself says "Already on its way". On a medicine the person added, the cart opens without that medicine and with the other two ticked (`pharmacy_controller.dart:95`) | Only the medicine that was pressed is ticked. What is on its way is not ticked. If it cannot be ordered, the page says why | ran |
+| P25 ⚕ | **Stops** | **Running low counts pieces, not days.** Latanoprost has 7 drops, one for each eye each night, which is three and a half days. The alert is at 6 drops, so it is not "running low" and not in "Order 2 refills" | Where the plan is known, the alert is in days. The default is at least the time a pharmacy needs | ran |
+| P26 ⚕ | **Stops** | **A made-up count looks like a fact.** A new medicine starts with "You have 30, alert at 7". Whoever presses on, reads "30 capsules left" from then on. A medicine without a count is 30 as well, for example one that came from a clinic (`doses.dart:73`, `medicine_draft.dart:68`) | The field starts empty. Without a count the page says "Not counted", and no alert is promised | ran, code |
+| P27 ⚕ | **Stops** | **Extra doses do not count.** Metformin is for two a day. After three by 1:05 PM the page still says "1 of 2 doses taken", and the dose at 8 PM stays due. The only hint is a small line, "You took this at 8:06 AM today". The same page is used for insulin | The page says "3 taken, 2 planned". A dose more than the plan gets its own question, in words a clinician has approved | ran |
+| P28 | **Stops** | **A new account shows another person's values.** With the test panel on "a new account", the Body map says "Ask a doctor about Triglycerides", 172, LDL 92, while Records says "Nothing here yet". The body has no answer for a new account (`listBodyParts`, `getBodyPart` in `mock.json`). And whoever signs up in the preview as "Kiran" lands on Aarav's Home: a late Omeprazole, 70 records, blood group O+. Only the pretend server does this, but the planned test with 5 patients uses it | Sign-up leads to an empty account by itself. The Body map then shows the body, "No values yet" and one way to add some | ran |
+| P29 ⚕ | Slows | **HbA1c: a test that is at the lab is asked for again.** Lab reports: "A1c (HbA1c), Pending", added on 10 June. To do: "HbA1c blood test, by 21 Jun", not done. Fasting sugar: "HbA1c, was due 13 May". Doctors: "HbA1c is due. See doctors" | One state for one test: due, taken, result in. All four places read it | ran |
+| P30 ⚕ | **Stops** | **"Chest pain" finds nothing** in Search, in the doctor search and in Help: "Nothing for chest pain", "No answer found". The same for stroke and piles. "Fever" finds doctors. The chat with a doctor does it right: "Chest pain, breathless, heavy bleeding? Do not wait" | Warning words show "Call 112" and SOS on top, in English and Hindi. Common complaints lead to a kind of doctor. The list comes from a clinician | ran |
+| P31 ⚕ ⚖ | **Stops** | **MyFoodCraving gets too much and too little.** It gets two illnesses and all nine medicines, eye drops and skin patch included. It does not get the peanut allergy: "Allergies are not sent. Tell MyFoodCraving." A meal plan without the allergy is not safe. The project's own rule is to send only what the diet needs | Food allergies are sent, or no plan is made without them. Medicines only where the diet depends on them | ran |
+| P39 ⚕ | Slows | **Edit Medical ID** says "Shared in every SOS and emergency access". On the page before, each part can be hidden, and emergency access can be off | The line says what is shared now | picture |
+
+### Dates, counts and money
+
+| No. | Level | What the patient meets | Complete when | Seen |
+|---|---|---|---|---|
+| P32 | Slows | **The foot check is late in three ways.** Its page: "Was due 20 Feb", which is 112 days ago. Morning brief: "60 days late". To do: "2 months late" (`plan_samples.dart:45`) | One date, one unit, counted from the last check | ran |
+| P33 ⚕ | Slows | **The ring can never be full.** Cetirizine has no amount, so it cannot be logged. Home still counts it: "2 of 7 doses". It has no reminder and is missing in _Reminders, Medicines_ | What cannot be logged is not counted, and Home says "1 medicine needs its dose" | ran |
+| P34 | Slows | **Video visits are off, and the app still speaks of them** (goes on from [A4](AUDIT.md#all-apps)). Help: "How do video visits work? Pick a time, pay in the app", and "A video visit is paid first". Terms and the refund rule name online visits and calls | No page names them while the switch is off | ran |
+| P35 | Slows | **Counts do not agree.** ABHA: 6 records linked, and one press further 35 records. Data sources: 3 lab reports, Records has 11. What we keep: 14 medicines, the list has 9. Insurance: ₹1.8 lakh used, one paid claim alone is ₹1.84 lakh | One sheet of sample people that all pages read, as for the staff apps | picture |
+| P36 | Slows | **The price changes between two pages.** "Continue, ₹600", then "Pay ₹500". Refill: ₹508, then ₹457. The insurance took something off, and only a small row says so. Lower is nice, but a changed price looks like a mistake | The lower price and "insurance pays ₹100" stand on the first key already | ran |
+| P45 ⚕ | Slows | **Sample values a doctor would stumble over.** LDL 92, HDL 64 and triglycerides 172 give a total near 190 and a ratio near 3.0 (Friedewald). The app shows 3.4. Insulin glargine has the "strength" 20 units, which is a dose. Oxygen is 97 and 98 on one page. An adult takes cetirizine as a syrup. HbA1c stands under _Digestion_. Vision is "20/20", in India it is 6/6 | A clinician reads the sample sheet once | picture |
+| P47 | Slows | Salbutamol: "No refills left, ask for more". "Order refill" works all the same, and the old prescription goes along | The key says "Ask for a new prescription" | ran |
+| P55 | Later | _Your week_ reports changes without meaning: "7 min less" sleep, "79 less" steps | Under a limit it says "About the same" | picture |
+
+### Links and ways
+
+| No. | Level | What the patient meets | Complete when | Seen |
+|---|---|---|---|---|
+| P37 | Slows | **Ways that end nowhere.** Aanya's shared records are a list nobody can open. Without insurance there is only "Chat with us", no way to add a policy. A visit or record that does not exist says "The fault is on our side". An order that cannot be found keeps the key "Track the order" | Each page has one way on that works | ran |
+| P38 | Slows | **"Book the foot check" opens the Doctors tab with nothing chosen.** The check-up is forgotten. Goes on from [P7](AUDIT.md#5-patient-app) | It opens doctors who do foot checks, with the reason filled in | ran |
+| P42 | Slows | **One result has two pages.** From Records the lipid panel opens with each value and its range. From ABHA, a notice or the Body map it opens as a plain record. "All tests" in _Lungs_ opens all lab reports, without the spirometry shown above it | One page for a lab result. "All tests" shows those of this organ | ran |
+| P43 ⚖ | Slows | **"Share Lipid panel" shares more than the lipid panel:** "Every test report dated 10 Jun 2026". The HbA1c came in on the same day | The title names what is shared, or only that one is shared | picture |
+| P46 | Slows | On the ABHA scan, pressing the light and leaving ends in an error in the robot's test. Seen in the earlier audit too, cause still not found. "Point at the ABHA QR code" can be read as one's own card. It is the hospital's code | The light goes off without an error. "Point at the code at the counter" | ran, in a test |
+| P44 ⚖ | Slows | **Privacy.** The list of companies still names "Sample SMS", though the app sends none (goes on from [A9](AUDIT.md#all-apps)). The page for a doctor is a link: whoever has it can read it for up to 30 days. Consent to health data can only be withdrawn by deleting the account | The company is gone. The link asks for a code or opens once. A lawyer says whether withdrawing has to be as easy as agreeing | picture |
+
+### Ease of use
+
+| No. | Level | What the patient meets | Complete when | Seen |
+|---|---|---|---|---|
+| P48 | Slows | **Home hides its best key.** "Take" is a small violet word inside the ring, not a key shape. _To do_ is five presses away, only through the morning brief. _Medicines_ is behind "2 of 7 doses taken" (goes on from [P9](AUDIT.md#5-patient-app)) | "Take" looks like a key. One line on Home says "2 things to do" | picture |
+| P49 | Slows | **The best part of the app is hidden.** The Body map opens from Records and from Search, never from Home. Typing "body" in the search of Records finds "Body composition". For a new person, Records has no Body at all | The figure stands on Home | ran |
+| P40 | Slows | **"I already have an account" starts a new one in silence** when the address is not known. It opens "Confirm your details, step 1 of 2". And "9876501234" is taken as a full name | "We do not know this address. Create an account?" A name needs letters | ran |
+| P41 | Slows | **Two names for one thing:** Appointments, Visits. Spouse, Husband or wife. Sibling, Brother or sister. Type II, Type 2. A1c, HbA1c. Lipid panel, Lipid profile. 60 days, 2 months. Pediatrics, Paediatrician | One word each, as [`app/HINDI.md`](app/HINDI.md) does for Hindi. Indian spelling | picture |
+| P50 | Slows | **_You_ has 18 entries.** "Laws and rules we design for" and "For developers, raw record" on consent pages are not for a patient | The first page holds what people use each month. The rest goes under Settings | picture |
+| P51 | Slows | **Forms behave in two ways.** Some keys are grey until all is filled in, others are live and then complain. Example values (98765 43210, K7Q2 48) look like filled ones | One way: live key, and the error at the field. Examples say "for example" | picture |
+| P52 | Slows | **Rows of doctors say less than before.** P5 added clinic, distance and language. Now a row has the speciality or the distance, the time and the fee. "All 83 doctors" is one long list, and _Clear_ in the filters is live with nothing to clear | The clinic's name is back in the row | picture, code |
+| P53 | Slows | **Search does not know the app.** "Reminder", "insurance" and "SOS" find nothing, though these are pages (`hits.dart:61` knows readings, _Your health_ and _Meal plan_) | The pages of _You_ are found too | ran, code |
+| P54 | Later | Adding a medicine takes 11 presses and three fields, and there is no "take a photo of the strip" | Photo first, then the person checks each line | ran |
+
+### Look
+
+| No. | Level | What the patient meets | Complete when | Seen |
+|---|---|---|---|---|
+| P56 | Slows | **The Body map is crowded below and weak from the side.** Three organs are cut by the row of layers at normal size, and hidden on a small phone. From the side the man's fringe stands off his face, his nose is dark red, and the neck ends in a hard edge | The figure gets the full height. "Also ask about" is a sheet to pull up. The side faces are painted again | picture |
+| P57 | Slows | **Large empty areas** on Scan, Language, _5 to look at_ and pages with one card. Everything hangs on top, and the lower half is bare | The one thing on the page stands in the middle, or the picture grows | picture |
+| P58 | Slows | **One picture for several things.** The running shoe is foot check, moving, steps and walk. The sad face is pain and "badly". The clipboard is reads, reports, papers and lab. A dental X-ray shows a flask | One picture for one thing. First a foot, a tooth and a book | picture |
+| P60 | Later | The first page shows an old woman in a wheelchair, though the app is for everybody. Small heads have no face, while the body has a lively one. In dark mode black hair melts into the dark circle | Somebody of any age on the first page. A light edge around heads in dark mode. _A matter of taste, for Aman_ | picture |
+| P62 | Slows | Small marks: "Not checked by a doctor" touches the circle on a read. Family offline has the same line three times. "Paid" and "Insurer is checking the payment" stand twice on a claim. The profile of a doctor says "3.4 km" twice | Each is said once, with room around it | picture |
+
+### Access and language
+
+| No. | Level | What the patient meets | Complete when | Seen |
+|---|---|---|---|---|
+| P59 | Slows | **Large letters and small phones.** With letters at 1.5 the words in the ring get smaller, not larger. At 320 wide, words break in the middle: "Omeprazol-e", "Prescriptio-n". On four pages with a fixed key at the bottom it hides choices, such as how long to share | The ring grows with the letters, or the text moves below it. Long names shrink before they break. The list scrolls free of the key | picture |
+| P61 ⚕ | Slows | **Hindi stops where it matters most.** "Go to a hospital if you have chest pain" in the doctor's note stays English. So do the to-do lines, the names of illnesses and "Your AI assistant". The six reads are English only, which is [known](app/OPEN.md) | The safety lines and to-do lines are in Hindi first | picture |
+
+## What would make it impressive
+
+No more words, only better use of what is there. In this order:
+
+1. **Put the figure on Home**, where _Your health_ is now: the person's own 3D body, with a small dot where something needs a look. One press opens the map.
+2. **Give the Body map the whole page.** Lists come up when pulled. The head from the side needs new paint.
+3. **Show what the person just did.** After saving a reading the app goes back to a list. Open the chart instead, and let the new dot land on it. The ring on Home already does this well.
+4. **Fill the lower half** of the pages with one card: larger picture, in the middle.
+5. **Own pictures for the eight most used things**: a foot, a tooth, a book, a lab sheet, pain, sleep badly, walk, steps. Each clear at once.
+
+## Each screen
+
+**Good:** no finding of its own. _See_ means that it works, with the points named.
+
+| Screens | The patient comes to | Result |
+|---|---|---|
+| `splash`, `language`, `confirm` | start | Good: six presses, no SMS. See P40, P60 |
+| `code`, `codeFound` | bring a prescription from a clinic | Good. See P26 for the count |
+| `home`, `notifications`, `activity` | see what matters now | One thing first. See P33, P48 |
+| `search` | find anything | See P30, P53 |
+| `rx`, `rxDetail` | take medicines right | See P23 to P27, P47 |
+| `rxNew` | add one | See P23, P26, P54 |
+| `reminders` | be reminded | Good on the screen, nothing rings yet ([known](app/OPEN.md)). See P33 |
+| `ehr`, `recGroup`, `catDetail`, `upload` | find a paper | Good. See P35, P58 |
+| `labDetail` | understand a result | Very good: the lab's own range, one value to look at. See P45 |
+| `recordDetail` | read what the doctor wrote | Good: what to do comes first. See P42, P61 |
+| `share` | show a doctor one thing | Good. See P43, P59 |
+| `anatomy`, `organ` | see the own body | The best part. See P28, P49, P56 |
+| `doctors`, `specialties`, `specialtyDocs`, `docResults` | find a doctor | Good. See P30, P38, P52 |
+| `docProfile`, `pcpPicker` | trust a doctor | Good: registration number and when it was checked |
+| `chat` | ask the doctor | Good: says when an answer comes, and what not to wait for |
+| `booking`, `payment`, `bookingDone` | book | Good: a full day is marked, the reason can be given. See P36 |
+| `appointments`, `apptDetail`, `queue` | get ready, and wait | Very good: address, number, when to come, who is before me. See P37 |
+| `video` | see the doctor | Switched off. Opened by its address it says "This visit is over". See P34 |
+| `pharmacy`, `refillCart`, `pharmacyPick`, `pharmacyCheckout` | get medicines | Good prices and choice. See P24, P36, P47 |
+| `orders`, `orderDone`, `orderTrack` | know where it is | Good. See P37 |
+| `insurance`, `claims` | use the insurance | Good, PM-JAY beside the private one. See P35, P37, P62 |
+| `track`, `trackTopic`, `measure` | follow the health | Good: no target, no colour. See P21, P22, P32, P57 |
+| `trackPlan`, `sources` | choose what to follow | Good. See P35 |
+| `todo`, `brief`, `briefAsk`, `weekly` | know the next step | Good pages, hard to find. See P29, P32, P48, P55 |
+| `doctorView` | one page for the doctor | Good. See P44 |
+| `research`, `researchDetail` | learn | Good: asks first, real sources. See P61, P62 |
+| `sos`, `sosPending`, `sosActive` | get help | Very good. Call 112 is always the largest key |
+| `incidents`, `incidentDetail`, `emergencyAuth` | see what happened | Good |
+| `contacts`, `addContact` | be ready | Good. See P41 |
+| `medical`, `editMedical` | tell helpers what matters | See P39 |
+| `family`, `inviteCarer`, `carer`, `careInvite` | let somebody look after me | Good: nothing shows before the sender confirms who it is. See P59, P62 |
+| `caredPerson`, `familyMember`, `sharedRecords` | look after somebody | Good. See P37 |
+| `abhaHub`, `abhaCreate`, `abhaCard`, `abhaProfile` | have an ABHA | Good, Hindi on each page. See P35 |
+| `abhaScan` | check in at a counter | See P46, P57 |
+| `abhaRecords`, `abhaFacilities`, `abhaDependents`, `abhaEmergency` | join up records | Good. See P42, P57 |
+| `abhaConsent`, `abhaConsentReq`, `abhaConsentDetail`, `consentArtefact` | decide who sees what | Good. See P50, P59 |
+| `privacy`, `accessLog`, `aiAccess`, `dataRights` | stay in charge | Good: who looked, and when. See P35 |
+| `privacyNotice`, `compliance`, `grievance` | know the rules | Good. See P12, P34, P44 |
+| `profile`, `account`, `notifPrefs`, `onPhone` | change settings | See P50 |
+| `helpCenter`, `supportChat` | get help | Good: answers open in place. See P30, P34 |
+| `dietSheet` | get a meal plan | See P31 |
+
+## Access
+
+| Checked | Result |
+|---|---|
+| Contrast | Passes. The project's tests hold each text colour at 4.5 to 1 or more, in light and dark |
+| Touch size | Passes. The project's tests ask for 48 by 48 |
+| Names for a screen reader | Each key the robot pressed has a name. After "Show the other figure" it is not said which figure is shown now |
+| Typing with screen-reader mode on, in a browser | Works now. This was [A10](AUDIT.md#all-apps). A real screen reader was not tried |
+| Large letters, small phone | Does not pass, see P59 |
+| Less motion | The body and the pages follow the setting (_code_) |
+| Dark mode | Complete on all 101 screens |
+
+## Links, numbers and sources
+
+| Checked | Result |
+|---|---|
+| 112 and 108 | Right as far as I know: 112 for every emergency, 108 for an ambulance in most states. Not looked up again |
+| ABDM helpline 14477 | Right, [named by ABDM](https://doctorsbx.abdm.gov.in/contactus) |
+| `nmc.org.in` | Opens, and leads to the register of doctors |
+| `abha.abdm.gov.in` | Could not be opened from here. Try it on the phone |
+| 13 sources behind the six reads | All real. 12 are in PubMed under the DOI the app links, and their numbers agree with the abstracts. The [WHO guideline](https://www.who.int/publications/i/item/9789240105591) opens |
+| All other addresses | `example.com` stand-ins: files, payments, invitations. They cannot open before there is a real server |
+
+<details>
+<summary>The 12 papers</summary>
+
+Looked up in PubMed on 1 January 2027: [walk after meals](https://doi.org/10.1007/s40279-022-01808-7), [yoga and walking](https://doi.org/10.15605/jafes.038.02.20), [salt, review](https://doi.org/10.1111/jch.14562), [salt, India](https://doi.org/10.1093/ajcn/nqab054), [salt, China](https://doi.org/10.1056/NEJMoa2105675), [remission](https://doi.org/10.2337/dc25-0562), [diets](https://doi.org/10.1007/s00125-021-05577-2), [South Asians](https://doi.org/10.1111/jhn.13279), [blood pressure at home](https://doi.org/10.1371/journal.pmed.1002389), [breathing](https://doi.org/10.1002/14651858.CD001277.pub4), [yoga, 28 trials](https://doi.org/10.3389/fendo.2026.1889124), [yoga, 14 trials](https://doi.org/10.2174/0115733998383494250827215758). Compared with the abstracts, not with the full papers. No clinician has read the six reads ⚕.
+
+</details>
+
+## The earlier points, looked at again
+
+What each number means stands in [`AUDIT.md`](AUDIT.md#5-patient-app).
+
+| No. | Now |
+|---|---|
+| P1, P18 | **Hold.** No page is about anybody but the user. Others stand only under _Family_ |
+| P2, P3, P4 | **Hold.** The note is there, the visit has address, number and queue, and the reason can be given |
+| P5 | **In part.** The city is there. Clinic and language are gone from the rows again (P52) |
+| P6, P8 | **Hold.** No fee on top, no stars. The price still changes, downwards (P36) |
+| P7, P14 | Later, as decided. P38 is a small step for P7 |
+| P9 | **Answered.** Medicines are not in the bar, but one press from Home since P48 |
+| P10, P13, P15, P16, P17, P19 | **Hold** |
+| P11 | **In part.** Neighbour and friend are there, but the words differ from page to page (P41) |
+| P12 | **In part.** The topics have answers, two of them about video (P34). The Grievance Officer is still "To be added" ⚖ |
+| P20 | **Holds.** Nothing is shown before the sender has confirmed who accepted |
+| A1, A2, A12 | **Hold** for the patient app |
+| A4, A8, A9 | **In part:** video in the help (P34), Pediatrics, Orthopedics and "ER" (P41), one SMS company in the list (P44) |
+| A10 | Typing works in Chromium. A real screen reader is still to be tried |
+| A11 | **Open.** Nobody who reads Hindi has checked it (P61) |
+
+## For people to decide
+
+- **Clinician ⚕:** limits and words for dangerous readings (P21, P22), allergy and extra doses (P23, P27), when a medicine is running low (P25), the list of warning words (P30), the sample values (P45).
+- **Lawyer ⚖:** whether "Low, take sugar now" makes the app medical software (P22), what may go to MyFoodCraving (P31), the open link and withdrawing consent (P44), sharing by day (P43).
+- **Aman:** ~~whether the 3D figure goes on Home (P49)~~, decided on 1 January 2027: yes. Whose picture is on the first page (P60). Name of the Grievance Officer (P12).
+
+## How this was checked
+
+| Step | Result |
+|---|---|
+| A robot opened all 101 screens on a phone, 412 wide, and pressed each key two levels deep | 1,895 presses, no crash, no wrong page |
+| All 101 screens as pictures in nine states: light, full length, dark, new account, offline, server failing, letters at 1.5, 320 wide, Hindi | Looked at all in light, and nearly all in dark, new account, offline, large, small and Hindi. Of the failing state the first 24 |
+| 50 tasks with typing: sign up, add a medicine, odd readings, refill, book and pay, SOS, invite, search | Marked **ran** |
+| The real web build in Chromium: sign-up, 3D body, payment, SOS | Works, no error in the console. The pictures of the body come from a browser without a graphics chip |
+| The project's own patient tests, once | All 932 pass. None of them catches P21 to P31 |
+| Outside facts, 1 January 2027 | Linked where used |
+
+**Not checked:** a real phone, a screen reader, speed, the Hindi by somebody who reads it well, real patients, a clinician, a lawyer.
+
+**Pretend, and not counted as a fault:** sign-in, calls, camera, files, payments, notifications and the server. Data is gone after a restart. They are listed in [`app/OPEN.md`](app/OPEN.md).

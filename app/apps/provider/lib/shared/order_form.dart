@@ -6,12 +6,16 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/words.dart';
-import 'allergy_sheet.dart';
 import 'busy.dart';
+import 'order_allergy.dart';
 import 'orders.dart';
 import 'patient_words.dart';
 import 'role.dart';
+import 'rx_ask.dart';
+import 'rx_check.dart';
+import 'vitals.dart';
 import 'ward.dart';
+import 'ward_dose.dart';
 
 /// Writes an order for a bed: what, how much, which way, how often. A medicine is held against the allergies of the patient and against
 /// what they already get. The ward sees it once the doctor has signed.
@@ -32,7 +36,8 @@ class OrderForm extends ConsumerStatefulWidget {
 
 class _OrderFormState extends ConsumerState<OrderForm> with Busy {
   OrderKind _kind = OrderKind.medicine;
-  String _what = '', _dose = '', _how = '', _days = '', _need = '', _why = '';
+  String _what = '', _how = '', _days = '', _need = '', _why = '';
+  WardDose? _dose;
   OrderWay? _way;
 
   /// How often in a day. 0: once. -1: only when needed.
@@ -42,81 +47,112 @@ class _OrderFormState extends ConsumerState<OrderForm> with Busy {
 
   bool get _medicine => _kind == OrderKind.medicine || _kind == OrderKind.drip;
 
-  String? _allergyHit(WardBed? b) =>
-      _medicine ? allergiesOf(b?.allergy).names.where((a) => allergyHits(a, _what)).firstOrNull : null;
+  /// The name that the app has written into its field, with what is inside.
+  String _named = '';
+
+  /// The order as it stands in the form.
+  WardOrder _draft([String why = '']) => WardOrder(
+    '${widget.bed} ${DateTime.now().microsecondsSinceEpoch}',
+    widget.bed,
+    _kind,
+    _what.trim(),
+    dose: _medicine ? '${_dose ?? ''}' : '',
+    way: _kind == OrderKind.drip ? OrderWay.drip : (_medicine ? _way : null),
+    perDay: _kind == OrderKind.medicine && (_often ?? 0) > 0 ? _often : null,
+    whenNeeded: _kind == OrderKind.medicine && _often == -1 ? _need.trim() : '',
+    how: _medicine ? '' : _how.trim(),
+    days: _kind == OrderKind.medicine ? int.tryParse(_days) : null,
+    by: _doctor ?? seatOf(RoleScope.of(context)).person,
+    at: ref.read(clockProvider).now(),
+    state: OrderState.unsigned,
+    why: why,
+    byPhone: widget.byPhone,
+  );
+
+  RxCheck _check(WardBed? b) => checkOrder(
+    _draft(),
+    ref.read(wardOrdersProvider).value ?? const [],
+    b,
+    ref.read(vitalsProvider).value?[widget.bed]?.values[Vital.weight],
+  );
 
   bool _ready(WardBed? b) {
     if (_what.trim().isEmpty || (widget.byPhone && (_doctor == null || !_readBack))) return false;
     if (!_medicine) return _how.trim().isNotEmpty;
-    if (b?.allergy == null || _dose.trim().isEmpty) return false;
-    if (_allergyHit(b) != null && (widget.byPhone || _why.trim().isEmpty)) return false;
+    if (b?.allergy == null || _dose == null) return false;
+    final check = _check(b);
+    if (widget.byPhone && check.tooMuch) return false;
+    if (check.hits.isNotEmpty && (widget.byPhone || _why.trim().isEmpty)) return false;
     return _kind == OrderKind.drip || (_way != null && _often != null && (_often != -1 || _need.trim().isNotEmpty));
   }
 
-  Future<void> _add() async {
+  /// What the app cannot say yes to by itself: what is inside an unknown name, the same medicine twice, more than the limit. Null: not added.
+  /// Otherwise the reasons for the record.
+  Future<String?> _asked(WardBed? b) async {
     final w = context.words;
+    if (!_medicine) return '';
+    if (_check(b) case RxCheck(known: false, hits: [])) {
+      final name = await context.askInside(_what.trim());
+      if (name == null || !mounted) return null;
+      setState(() => _what = _named = name);
+      // now the form shows the allergy, and asks for a reason
+      if (_check(b).hits.isNotEmpty) return null;
+    }
     final twice = (ref.read(wardOrdersProvider).value ?? const <WardOrder>[])
-        .where((o) => _medicine && o.bed == widget.bed && o.runs && o.isMedicine && sameMedicine(o.what, _what))
+        .where((o) => o.bed == widget.bed && o.runs && o.isMedicine && sameMedicine(o.what, _what))
         .firstOrNull;
     if (twice != null &&
         !await context.sure(w.orderTwice(twice.what), sub: context.orderHow(twice), action: w.orderAddAnyway)) {
-      return;
+      return null;
     }
-    if (!mounted) return;
-    final order = WardOrder(
-      '${widget.bed} ${DateTime.now().microsecondsSinceEpoch}',
-      widget.bed,
-      _kind,
-      _what.trim(),
-      dose: _medicine ? _dose.trim() : '',
-      way: _kind == OrderKind.drip ? OrderWay.drip : (_medicine ? _way : null),
-      perDay: _kind == OrderKind.medicine && (_often ?? 0) > 0 ? _often : null,
-      whenNeeded: _kind == OrderKind.medicine && _often == -1 ? _need.trim() : '',
-      how: _medicine ? '' : _how.trim(),
-      days: _kind == OrderKind.medicine ? int.tryParse(_days) : null,
-      by: _doctor ?? seatOf(RoleScope.of(context)).person,
-      at: ref.read(clockProvider).now(),
-      state: OrderState.unsigned,
-      why: _why.trim(),
-      byPhone: widget.byPhone,
-    );
+    if (!mounted) return null;
+    final check = _check(b), high = check.tooMuch ? await context.askWhyHigh(check) : '';
+    return high == null ? null : [_why.trim(), high].where((t) => t.isNotEmpty).join('. ');
+  }
+
+  Future<void> _add(WardBed? b) async {
+    final why = await _asked(b);
+    if (why == null || !mounted) return;
+    final order = _draft(why);
     if (!await attempt(() => ref.read(wardOrdersProvider.notifier).add(order)) || !mounted) return;
     context.closeSheet<void>();
   }
 
-  void _askAllergies(WardBed b) => context.sheet<void>(
-    (_) => AllergySheet(
-      b.name,
-      allergiesOf(b.allergy),
-      save: (now) => ref.read(wardProvider.notifier).allergies(b.no, now),
-    ),
-  );
-
   @override
   Widget build(BuildContext context) {
     final w = context.words, b = ref.watch(wardProvider).value?.where((b) => b.no == widget.bed).firstOrNull;
-    ref.watch(wardOrdersProvider);
+    ref
+      ..watch(wardOrdersProvider)
+      ..watch(vitalsProvider);
     return EmdSheet(
       title: widget.byPhone ? w.orderPhoneTitle : w.orderNew,
       sub: [w.orderBed(widget.bed), ?b?.name].join(', '),
-      foot: [EmdButton(widget.byPhone ? w.orderWriteDown : w.orderAdd, onPressed: busy || !_ready(b) ? null : _add)],
+      foot: [
+        EmdButton(widget.byPhone ? w.orderWriteDown : w.orderAdd, onPressed: busy || !_ready(b) ? null : () => _add(b)),
+      ],
       children: [
         EmdPills<OrderKind>(
           label: w.orderWhat,
           options: [for (final k in OrderKind.values) (k, w.orderKind(k.name))],
           chosen: {_kind},
-          onChanged: (k) => setState(() => _kind = k),
+          onChanged: (k) => setState(() {
+            if ((k == OrderKind.drip) != (_kind == OrderKind.drip)) _dose = null;
+            _kind = k;
+          }),
         ),
         const Gap(),
-        if (_medicine && b != null) ..._allergy(context, b),
+        if (_medicine && b != null)
+          OrderAllergy(b, _check(b).hits.firstOrNull, byPhone: widget.byPhone, onWhy: (t) => setState(() => _why = t)),
         EmdField(
+          key: ValueKey(_named),
           w.orderWhat,
+          start: _named,
           hint: w.orderWhatHint(_kind.name),
           capitals: TextCapitalization.sentences,
           onChanged: (t) => setState(() => _what = t),
         ),
         const Gap(),
-        if (_medicine) ..._howMuch(w) else _text(w.orderWhen, w.orderWhenHint(_kind.name), (t) => _how = t),
+        if (_medicine) ..._howMuch(context, b) else _text(w.orderWhen, w.orderWhenHint(_kind.name), (t) => _how = t),
         if (widget.byPhone) ..._said(context),
       ],
     );
@@ -125,70 +161,49 @@ class _OrderFormState extends ConsumerState<OrderForm> with Busy {
   Widget _text(String name, String? hint, ValueChanged<String> set) =>
       EmdField(name, hint: hint, capitals: TextCapitalization.sentences, onChanged: (t) => setState(() => set(t)));
 
-  /// What the patient cannot have, before the name is typed. A medicine that belongs to it needs a reason, and cannot be taken by phone.
-  List<Widget> _allergy(BuildContext context, WardBed b) {
-    final w = context.words, a = allergiesOf(b.allergy), hit = _allergyHit(b);
-    final unknown = a.names.where((n) => !allergyIsOnList(n)).toList();
+  List<Widget> _howMuch(BuildContext context, WardBed? b) {
+    final w = context.words, check = _check(b);
     return [
-      EmdStateLine(
-        hit != null ? w.orderAllergyHit(hit) : context.allergyLine(a),
-        icon: a.status == AllergyStatus.noneKnown ? EmdIcons.check2 : EmdIcons.exclamationTriangle,
-        tone: switch (a.status) {
-          AllergyStatus.noneKnown => Tone.muted,
-          AllergyStatus.notAsked => Tone.warn,
-          AllergyStatus.known => Tone.bad,
-        },
-        action: a.status == AllergyStatus.notAsked ? w.orderAskAllergy : null,
-        onAction: a.status == AllergyStatus.notAsked ? () => _askAllergies(b) : null,
+      DoseField(
+        key: ValueKey(_kind == OrderKind.drip),
+        rate: _kind == OrderKind.drip,
+        onChanged: (d) => setState(() => _dose = d),
       ),
-      if (unknown.isNotEmpty) Words.small(w.orderNotOnList(unknown.join(', ')), tone: Tone.warn),
-      if (hit != null && widget.byPhone) Words.small(w.orderNotByPhone, tone: Tone.bad),
-      if (hit != null && !widget.byPhone) ...[
-        const Gap.s(),
-        _text(w.orderWhyAnyway, w.orderWhyAnywayHint, (t) => _why = t),
-      ],
+      if (check.tooMuch || check.perKg != null) ...[const Gap.s(), ...context.checkMarks(check)],
+      if (check.tooMuch && widget.byPhone) Words.small(w.orderNotByPhone, tone: Tone.bad),
       const Gap(),
+      if (_kind == OrderKind.medicine) ...[
+        EmdPills<OrderWay>(
+          label: w.orderWayAsk,
+          options: [for (final way in OrderWay.values) (way, w.orderWay(way.name))],
+          chosen: {?_way},
+          onChanged: (way) => setState(() => _way = way),
+        ),
+        const Gap(),
+        EmdPills<int>(
+          label: w.orderOften,
+          options: [
+            (0, w.orderOnce),
+            for (final n in const [1, 2, 3, 4]) (n, w.orderPerDay(n)),
+            (-1, w.orderIfNeeded),
+          ],
+          chosen: {?_often},
+          onChanged: (n) => setState(() => _often = n),
+        ),
+        const Gap(),
+        if (_often == -1)
+          _text(w.orderNeededFor, w.orderNeededHint, (t) => _need = t)
+        else if (_often != null && _often != 0)
+          EmdField(
+            w.orderDays,
+            hint: w.orderDaysHint,
+            keyboard: TextInputType.number,
+            formatters: [FilteringTextInputFormatter.digitsOnly],
+            onChanged: (t) => setState(() => _days = t),
+          ),
+      ],
     ];
   }
-
-  List<Widget> _howMuch(AppWords w) => [
-    _text(
-      _kind == OrderKind.drip ? w.orderRate : w.orderDose,
-      _kind == OrderKind.drip ? w.orderRateHint : w.lineStrengthHint,
-      (t) => _dose = t,
-    ),
-    const Gap(),
-    if (_kind == OrderKind.medicine) ...[
-      EmdPills<OrderWay>(
-        label: w.orderWayAsk,
-        options: [for (final way in OrderWay.values) (way, w.orderWay(way.name))],
-        chosen: {?_way},
-        onChanged: (way) => setState(() => _way = way),
-      ),
-      const Gap(),
-      EmdPills<int>(
-        label: w.orderOften,
-        options: [
-          (0, w.orderOnce),
-          for (final n in const [1, 2, 3, 4]) (n, w.orderPerDay(n)),
-          (-1, w.orderIfNeeded),
-        ],
-        chosen: {?_often},
-        onChanged: (n) => setState(() => _often = n),
-      ),
-      const Gap(),
-      if (_often == -1)
-        _text(w.orderNeededFor, w.orderNeededHint, (t) => _need = t)
-      else if (_often != null && _often != 0)
-        EmdField(
-          w.orderDays,
-          hint: w.orderDaysHint,
-          keyboard: TextInputType.number,
-          formatters: [FilteringTextInputFormatter.digitsOnly],
-          onChanged: (t) => setState(() => _days = t),
-        ),
-    ],
-  ];
 
   List<Widget> _said(BuildContext context) {
     final w = context.words;

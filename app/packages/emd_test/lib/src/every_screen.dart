@@ -23,7 +23,8 @@ String addressOf(EmdScreen screen) {
 /// Opens every screen on a usual, a small and a large phone, light and dark, with large letters, offline and with a new account.
 /// Nothing may overflow, every target is large enough and has a name, and what is seen first keeps to the limits of the look.
 ///
-/// `--dart-define=ONLY=rx,rxDetail` does only these. [signs] are the screens where someone gives consent or signs: they may have more words.
+/// `--dart-define=ONLY=rx,rxDetail` does only these. [signs] are the screens where someone gives consent or signs, or opens an
+/// article to read it: they may have more words.
 void testEveryScreen(List<EmdScreen> screens, Widget Function(String first) app, {Set<String> signs = const {}}) {
   setUpAll(loadLetters);
   for (final screen in chosenScreens(screens)) {

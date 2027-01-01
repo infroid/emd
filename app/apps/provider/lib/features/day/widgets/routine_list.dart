@@ -1,4 +1,4 @@
-import 'package:emd_data/emd_data.dart';
+import 'package:emd_data/emd_data.dart' hide recordsProvider;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -6,7 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/danger_line.dart';
 import '../../../shared/patient_words.dart';
+import '../../../shared/people.dart';
+import '../../../shared/prescription_words.dart';
+import '../../../shared/records.dart';
 import '../day_controller.dart';
 import 'call_list_sheet.dart';
 
@@ -91,6 +95,23 @@ class _RefillsSheet extends ConsumerStatefulWidget {
 class _RefillsSheetState extends ConsumerState<_RefillsSheet> with Busy {
   final _picked = <String>{};
 
+  /// A medicine that is not in the file is picked only after a second look, with what they take now beside it.
+  Future<void> _pick(ClinicRefillRequest r) async {
+    if (_picked.contains(r.id)) return setState(() => _picked.remove(r.id));
+    final file = ref.read(recordsProvider).value?.where((p) => p.id == personOf(r.patientId)).firstOrNull;
+    if (file == null || !file.takes(r.medicine)) {
+      final w = context.words, asked = '${r.medicine} ${r.strength}';
+      final go = await context.sure(
+        w.dayNotInFile(context.firstNameOf(r.name)),
+        sub: w.dayNotInFileAsk(asked),
+        signs: [for (final t in file?.taken ?? const <Taken>[]) SignItem(t.medicine.fullName, obj: t.medicine.obj)],
+        action: w.dayRefillAnyway,
+      );
+      if (!go || !mounted) return;
+    }
+    setState(() => _picked.add(r.id));
+  }
+
   Future<void> _approve() async {
     if (!await attempt(() => ref.read(clinicRepository).approveRefills([..._picked])) || !mounted) return;
     context.toast(context.words.dayApproved(_picked.length));
@@ -105,6 +126,7 @@ class _RefillsSheetState extends ConsumerState<_RefillsSheet> with Busy {
       sub: w.dayRefillsNote,
       foot: [EmdButton(w.dayApprove(_picked.length), onPressed: busy || _picked.isEmpty ? null : _approve)],
       children: [
+        for (final person in {for (final r in widget.refills) personOf(r.patientId)}) DangerLine(person),
         EmdSlab(
           label: w.dayRefills,
           children: [
@@ -117,7 +139,7 @@ class _RefillsSheetState extends ConsumerState<_RefillsSheet> with Busy {
                     : w.dayRefillOf(r.name, context.say.date(r.lastVisitOn!)),
                 many: true,
                 picked: _picked.contains(r.id),
-                onPressed: () => setState(() => _picked.contains(r.id) ? _picked.remove(r.id) : _picked.add(r.id)),
+                onPressed: () => _pick(r),
               ),
           ],
         ),

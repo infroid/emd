@@ -7,8 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
-import 'items_controller.dart';
-import 'orders_controller.dart';
+import '../../shared/store_items.dart';
+import '../../shared/store_orders.dart';
 import 'widgets/goods_sheet.dart';
 
 /// Goods at the door: count each thing, take a picture of the bill, done. What was ordered shows only after the count.

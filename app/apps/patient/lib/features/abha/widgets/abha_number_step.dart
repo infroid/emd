@@ -53,7 +53,7 @@ class _AbhaNumberStepState extends ConsumerState<AbhaNumberStep> {
         ],
       ),
       children: [
-        EmdMoment(w.abhaAsk(way), obj: wayObjects[form.way] ?? Obj.abha, words: w.abhaAskWhy(way), small: true),
+        EmdMoment(w.abhaAsk(way), obj: wayObjects[form.way] ?? Obj.abha, small: true),
         const Gap(),
         if (form.linking) ...[_numberOrAddress(w, form), const Gap()],
         EmdField(

@@ -23,20 +23,23 @@ abstract class SampleDesk<T> extends AsyncNotifier<T> {
     state = AsyncData(next(state.requireValue));
   }
 
-  Future<MockSwitches> _ask() async {
-    if (!usesMock) throw const ServerDown();
-    final s = ref.read(mockServerProvider).switches;
-    await Future<void>.delayed(s.delay);
-    // the line on top of every page says that there is no internet
-    final connection = ref.mounted ? ref.read(connectionProvider.notifier) : null;
-    if (s.offline) {
-      connection?.lost();
-      throw const Offline();
-    }
-    connection?.answered('$runtimeType');
-    if (s.failing) throw const ServerDown();
-    return s;
+  Future<MockSwitches> _ask() => askPretend(ref, '$runtimeType');
+}
+
+/// One question to the pretend server about something that has no call in `contract/` yet. It takes its time, and fails when a switch says so.
+Future<MockSwitches> askPretend(Ref ref, String what) async {
+  if (!usesMock) throw const ServerDown();
+  final s = ref.read(mockServerProvider).switches;
+  await Future<void>.delayed(s.delay);
+  // the line on top of every page says that there is no internet
+  final connection = ref.mounted ? ref.read(connectionProvider.notifier) : null;
+  if (s.offline) {
+    connection?.lost();
+    throw const Offline();
   }
+  connection?.answered(what);
+  if (s.failing) throw const ServerDown();
+  return s;
 }
 
 extension ChangeOne<E> on List<E> {

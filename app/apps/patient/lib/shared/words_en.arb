@@ -71,6 +71,28 @@
   },
   "doseStop": "This dose can''t be logged yet",
   "doseStopWhy": "Ask your prescriber to add what is missing. We never assume a dose.",
+  "allergyTo": "You are allergic to {allergy}",
+  "@allergyTo": {
+    "placeholders": {
+      "allergy": {
+        "type": "String"
+      }
+    }
+  },
+  "allergyDo": "Ask your doctor or pharmacist first.",
+  "doseMore": "That is more than your plan",
+  "doseMoreTaken": "Today: {taken} taken, {planned} planned",
+  "@doseMoreTaken": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "doseMoreWhy": "Not taken yet? Leave it. Already taken? Ask your doctor now.",
   "doseTaken": "Taken",
   "aboveTarget": "Above target",
   "belowTarget": "Below target",
@@ -169,7 +191,7 @@
   },
   "codeLocked": "Too many wrong codes. Ask for a new one.",
   "codeEnded": "This code has run out. Ask for a new one.",
-  "codeNewIn": "New code in {time}, it cancels this one",
+  "codeNewIn": "New code in {time}",
   "@codeNewIn": {
     "placeholders": {
       "time": {
@@ -178,18 +200,22 @@
     }
   },
   "codeNew": "Send a new code",
-  "codeCancels": "It cancels this one",
   "codeNewSent": "A new code is on its way",
   "codeTooSoon": "Wait a little, then ask again",
   "codeTooMany": "Too many codes today. Try again tomorrow.",
   "codeCheck": "Check the code",
   "codeChecking": "Checking the code…",
   "codeAsking": "Asking for a new code…",
-  "previewOnly": "Preview",
-  "codePreview": "No message is sent. The code is 123456.",
+  "codeFill": "Fill in the code {code}",
+  "@codeFill": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "call112": "In an emergency, call 112",
   "fileAdd": "Add a file",
-  "fileKinds": "JPG, PNG, HEIC or PDF, up to 25 MB",
   "fileTakePhoto": "Take a photo",
   "fileChoosePhoto": "Choose a photo",
   "fileChooseFile": "Choose a file",
@@ -212,9 +238,6 @@
     }
   },
   "specialityShort": "{id, select, general_medicine{General} dentistry{Teeth} dermatology{Skin} pediatrics{Children} cardiology{Heart} orthopedics{Bones} ent{Ear, nose, throat} ophthalmology{Eyes} psychiatry{Mind} gastroenterology{Stomach} pulmonology{Lungs} neurology{Brain} endocrinology{Diabetes} nutrition{Diet} physiotherapy{Muscles} general_surgery{Operations} nephrology{Kidneys} allergy{Allergy} rheumatology{Arthritis} hepatology{Liver} oncology{Cancer} hematology{Blood} immunology{Immunity} radiology{Scans} pathology{Lab tests} anaesthesiology{Anaesthesia} vascular{Blood vessels} neurosurgery{Brain surgery} speech_therapy{Speech} geriatrics{Older people} other{{id}}}",
-  "specialityDoctor": "{id, select, general_medicine{General physician} dentistry{Dentist} dermatology{Dermatologist} pediatrics{Paediatrician} cardiology{Cardiologist} orthopedics{Orthopaedic doctor} ent{ENT doctor} ophthalmology{Ophthalmologist} psychiatry{Psychiatrist} gastroenterology{Gastroenterologist} pulmonology{Pulmonologist} neurology{Neurologist} endocrinology{Endocrinologist} nutrition{Nutritionist} physiotherapy{Physiotherapist} general_surgery{General surgeon} nephrology{Nephrologist} allergy{Allergy doctor} rheumatology{Rheumatologist} hepatology{Hepatologist} oncology{Oncologist} hematology{Hematologist} immunology{Immunologist} radiology{Radiologist} pathology{Pathologist} anaesthesiology{Anaesthetist} vascular{Vascular surgeon} neurosurgery{Neurosurgeon} speech_therapy{Speech therapist} geriatrics{Geriatrician} other{{id}}}",
-  "doctorNotVerified": "Not verified yet",
-  "doctorAway": "{km} km away",
   "@specialityShort": {
     "placeholders": {
       "id": {
@@ -222,6 +245,7 @@
       }
     }
   },
+  "specialityDoctor": "{id, select, general_medicine{General physician} dentistry{Dentist} dermatology{Dermatologist} pediatrics{Paediatrician} cardiology{Cardiologist} orthopedics{Orthopaedic doctor} ent{ENT doctor} ophthalmology{Ophthalmologist} psychiatry{Psychiatrist} gastroenterology{Gastroenterologist} pulmonology{Pulmonologist} neurology{Neurologist} endocrinology{Endocrinologist} nutrition{Nutritionist} physiotherapy{Physiotherapist} general_surgery{General surgeon} nephrology{Nephrologist} allergy{Allergy doctor} rheumatology{Rheumatologist} hepatology{Hepatologist} oncology{Oncologist} hematology{Hematologist} immunology{Immunologist} radiology{Radiologist} pathology{Pathologist} anaesthesiology{Anaesthetist} vascular{Vascular surgeon} neurosurgery{Neurosurgeon} speech_therapy{Speech therapist} geriatrics{Geriatrician} other{{id}}}",
   "@specialityDoctor": {
     "placeholders": {
       "id": {
@@ -229,6 +253,8 @@
       }
     }
   },
+  "doctorNotVerified": "Not verified yet",
+  "doctorAway": "{km} km away",
   "@doctorAway": {
     "placeholders": {
       "km": {
@@ -237,14 +263,6 @@
     }
   },
   "recordGroup": "{group, select, tests{Tests} medicines{Medicines} visits{Visits} stays{Stays} vaccines{Vaccines} wellness{Wellness} papers{Papers} keptInApp{Kept in this app} other{{group}}}",
-  "recordCategory": "{category, select, labReports{Lab reports} imaging{Imaging reports} biopsies{Biopsy results} prescriptions{Prescriptions} visitNotes{Doctor''s notes} dischargeSummaries{Discharge summaries} admissions{Intake forms} surgeries{Surgery notes} vaccinations{Vaccination records} vitals{Vitals} mentalHealth{Mental health notes} therapy{Therapy notes} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family history} insurance{Insurance and billing} emergencyContacts{Emergency contacts} directives{Advance directives} consentForms{Consent forms} selfTracking{Personal tracking} other{{category}}}",
-  "recordCategoryShort": "{category, select, labReports{Lab} imaging{Imaging} biopsies{Biopsy} prescriptions{Medicines} visitNotes{Notes} dischargeSummaries{Discharge} admissions{Intake} surgeries{Surgery} vaccinations{Vaccines} vitals{Vitals} mentalHealth{Mental health} therapy{Therapy} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family} insurance{Insurance} emergencyContacts{Emergency contacts} directives{Directives} consentForms{Consent} selfTracking{Tracking} other{{category}}}",
-  "recordState": "{state, select, onFile{On file} signed{Signed} active{Active} ended{Ended} originalOnly{Original only} other{{state}}}",
-  "resultFlag": "{flag, select, normal{In range} negative{Negative} benign{Benign} borderline{Borderline} low{Low} high{High} positive{Positive} abnormal{Not in range} critical{Critical} pending{Pending} notReviewed{Not reviewed} other{{flag}}}",
-  "recordResults": "{flag, select, borderline{{n, plural, =1{1 borderline result} other{{n} borderline results}}} low{{n, plural, =1{1 low result} other{{n} low results}}} high{{n, plural, =1{1 high result} other{{n} high results}}} positive{{n, plural, =1{1 positive result} other{{n} positive results}}} abnormal{{n, plural, =1{1 result not in range} other{{n} results not in range}}} critical{{n, plural, =1{1 critical result} other{{n} critical results}}} pending{{n, plural, =1{1 result pending} other{{n} results pending}}} other{{n, plural, =1{1 result not reviewed} other{{n} results not reviewed}}}}",
-  "recordsNeedLook": "{n, plural, =1{1 needs a look} other{{n} need a look}}",
-  "recordNextDue": "Next due {date}",
-  "recordWasDue": "Was due {date}",
   "@recordGroup": {
     "placeholders": {
       "group": {
@@ -252,6 +270,7 @@
       }
     }
   },
+  "recordCategory": "{category, select, labReports{Lab reports} imaging{Imaging reports} biopsies{Biopsy results} prescriptions{Prescriptions} visitNotes{Doctor''s notes} dischargeSummaries{Discharge summaries} admissions{Intake forms} surgeries{Surgery notes} vaccinations{Vaccination records} vitals{Vitals} mentalHealth{Mental health notes} therapy{Therapy notes} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family history} insurance{Insurance and billing} emergencyContacts{Emergency contacts} directives{Advance directives} consentForms{Consent forms} selfTracking{Personal tracking} other{{category}}}",
   "@recordCategory": {
     "placeholders": {
       "category": {
@@ -259,6 +278,7 @@
       }
     }
   },
+  "recordCategoryShort": "{category, select, labReports{Lab} imaging{Imaging} biopsies{Biopsy} prescriptions{Medicines} visitNotes{Notes} dischargeSummaries{Discharge} admissions{Intake} surgeries{Surgery} vaccinations{Vaccines} vitals{Vitals} mentalHealth{Mental health} therapy{Therapy} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family} insurance{Insurance} emergencyContacts{Emergency contacts} directives{Directives} consentForms{Consent} selfTracking{Tracking} other{{category}}}",
   "@recordCategoryShort": {
     "placeholders": {
       "category": {
@@ -266,6 +286,7 @@
       }
     }
   },
+  "recordState": "{state, select, onFile{On file} signed{Signed} active{Active} ended{Ended} originalOnly{Original only} other{{state}}}",
   "@recordState": {
     "placeholders": {
       "state": {
@@ -273,6 +294,7 @@
       }
     }
   },
+  "resultFlag": "{flag, select, normal{In range} negative{Negative} benign{Benign} borderline{Borderline} low{Low} high{High} positive{Positive} abnormal{Not in range} critical{Critical} pending{Pending} notReviewed{Not reviewed} other{{flag}}}",
   "@resultFlag": {
     "placeholders": {
       "flag": {
@@ -280,6 +302,7 @@
       }
     }
   },
+  "recordResults": "{flag, select, borderline{{n, plural, =1{1 borderline result} other{{n} borderline results}}} low{{n, plural, =1{1 low result} other{{n} low results}}} high{{n, plural, =1{1 high result} other{{n} high results}}} positive{{n, plural, =1{1 positive result} other{{n} positive results}}} abnormal{{n, plural, =1{1 result not in range} other{{n} results not in range}}} critical{{n, plural, =1{1 critical result} other{{n} critical results}}} pending{{n, plural, =1{1 result pending} other{{n} results pending}}} other{{n, plural, =1{1 result not reviewed} other{{n} results not reviewed}}}}",
   "@recordResults": {
     "placeholders": {
       "flag": {
@@ -290,6 +313,7 @@
       }
     }
   },
+  "recordsNeedLook": "{n, plural, =1{1 needs a look} other{{n} need a look}}",
   "@recordsNeedLook": {
     "placeholders": {
       "n": {
@@ -297,6 +321,7 @@
       }
     }
   },
+  "recordNextDue": "Next due {date}",
   "@recordNextDue": {
     "placeholders": {
       "date": {
@@ -304,6 +329,7 @@
       }
     }
   },
+  "recordWasDue": "Was due {date}",
   "@recordWasDue": {
     "placeholders": {
       "date": {
@@ -951,7 +977,6 @@
   "worksOffline": "These still work",
   "worksOfflineMedicines": "Medicines",
   "worksOfflineMedicalId": "Medical ID",
-  "worksOfflineCall": "Call 112",
   "moneyYou": "You",
   "moneyNotCharged": "Nothing was charged",
   "moneyNotSent": "Nothing was sent",
@@ -987,7 +1012,6 @@
     }
   },
   "moneyAskBank": "Ask your bank",
-  "moneyRule": "A rule of the Reserve Bank for UPI and cards",
   "moneyRuleNone": "Your bank decides how long it takes.",
   "moneyAskAgain": "Check the payment again",
   "logMessage": "Message {name}",
@@ -1013,6 +1037,50 @@
   "logYesSave": "Yes, save it",
   "logChangeIt": "Change it",
   "logAgain": "Measure again",
+  "dangerTitle": "{name} is {side, select, low{low} other{high}}",
+  "@dangerTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "dangerSide": "{side, select, low{Low} other{High}}",
+  "@dangerSide": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "dangerDo": "{what, select, sugarLow{Take one tablespoon of sugar now. Measure again in 15 minutes.} sugarHigh{Ask a doctor today what to do.} bpLow{Lie down, then measure again.} tempLow{Get warm and dry. Have a warm drink.} tempHigh{Rest, drink water and ask a doctor today.} oxygenLow{Sit up, warm your finger and measure again. Still under 94? See a doctor today.} oxygenUrgent{Call 112 now. Sit up while you wait.} breaths{Sit still, then count again for a full minute.} other{Sit still for 5 minutes, then measure again.}}",
+  "@dangerDo": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "dangerSigns": "{what, select, sugarLow{Cannot swallow, confused or fainting? Call 112.} sugarHigh{Vomiting, belly pain, fast breathing or very sleepy? Call 112.} bpHigh{Chest pain, short of breath, confused, weak, or trouble seeing or speaking? Call 112.} bpLow{Fainting, confused or bleeding? Call 112.} tempLow{Very sleepy, stiff or hard to speak? Call 112.} tempHigh{Confused, fainting, a fit or a stiff neck? Call 112.} other{Chest pain, confused or hard to breathe? Call 112.}}",
+  "@dangerSigns": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "callNow": "Call 112",
+  "warningTitle": "This can be an emergency",
+  "warningDo": "Do not wait. Call 112, or send an SOS.",
+  "warningMind": "You do not have to be alone with this",
+  "warningMindDo": "Tele-MANAS listens now, free, day and night. In danger, call 112.",
+  "warningCallMind": "Call 14416",
+  "bodyWhich": "Which body shall we show?",
+  "bodyWoman": "Woman",
+  "bodyMan": "Man",
   "careItem": "{item, select, doses{Today’s medicines} missedDose{Missed dose} visits{Next visit} lowStock{Running low} readings{Readings} sos{SOS} other{{item}}}",
   "@careItem": {
     "placeholders": {

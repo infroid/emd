@@ -6,6 +6,9 @@ import 'sample_desk.dart';
 /// Where an operation stands.
 enum TheatreStage { ward, theatre, recovery, back }
 
+/// What the team says to one line of a stop. "No" stops the team, "not needed" does not.
+enum StopAnswer { yes, no, notNeeded }
+
 @immutable
 class Operation {
   const Operation(
@@ -20,6 +23,8 @@ class Operation {
     this.minutes = 90,
     this.agreed = false,
     this.note,
+    this.said = const {},
+    this.closed = 0,
   });
   static const nair = 'Dr. Meera Nair';
   static const surgeons = [nair, 'Dr. Vivek Rao', 'Dr. Neha Sheikh'];
@@ -42,17 +47,24 @@ class Operation {
   /// Written after the operation. Null: not written yet.
   final OperationNote? note;
 
+  /// What the team has said so far, by line of [theatreStops], and how many of the three stops are closed.
+  final Map<String, StopAnswer> said;
+  final int closed;
+
   bool get isOver => stage == TheatreStage.recovery || stage == TheatreStage.back;
 
   Operation copyWith({
+    String? bed,
     int? at,
     int? room,
     TheatreStage? stage,
     Set<String>? ready,
     bool? agreed,
     OperationNote? note,
+    Map<String, StopAnswer>? said,
+    int? closed,
   }) => Operation(
-    bed,
+    bed ?? this.bed,
     name,
     what,
     at ?? this.at,
@@ -63,6 +75,8 @@ class Operation {
     minutes: minutes,
     agreed: agreed ?? this.agreed,
     note: note ?? this.note,
+    said: said ?? this.said,
+    closed: closed ?? this.closed,
   );
 }
 
@@ -76,6 +90,10 @@ const theatreStops = {
   'cut': ['names', 'side', 'antibiotic', 'scans', 'blood'],
   'out': ['count', 'label', 'machine', 'plan'],
 };
+
+/// Lines that do not fit every operation: no side, no antibiotic, no scans, no sample. The first three may be "not applicable" in the manual
+/// of the World Health Organization, the last one is ours. For a clinician to confirm.
+const mayBeNotNeeded = {'mark', 'antibiotic', 'scans', 'label'};
 
 /// What the ward checks before the porter comes.
 const wardChecks = ['fasting', 'consent', 'band', 'rings', 'line'];
@@ -121,6 +139,15 @@ class TheatreKeeper extends SampleDesk<List<Operation>> {
   );
 
   Future<void> move(String bed, TheatreStage stage) => _set(bed, (o) => o.copyWith(stage: stage));
+
+  Future<void> answer(String bed, String line, StopAnswer said) =>
+      _set(bed, (o) => o.copyWith(said: {...o.said, line: said}));
+
+  /// One of the three stops is over. After the last one the patient wakes up.
+  Future<void> closeStop(String bed) => _set(bed, (o) {
+    final last = o.closed + 1 == theatreStops.length;
+    return o.copyWith(closed: o.closed + 1, stage: last ? TheatreStage.recovery : null);
+  });
 
   Future<void> add(Operation o) => change((all) => [...all, o]);
 

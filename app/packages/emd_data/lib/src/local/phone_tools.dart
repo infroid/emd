@@ -34,7 +34,9 @@ abstract interface class PhoneTools {
   /// Null when the person changed their mind.
   Future<PickedFile?> takePhoto();
   Future<PickedFile?> choosePhoto();
-  Future<PickedFile?> chooseFile();
+
+  /// [kinds]: the endings that are of use.
+  Future<PickedFile?> chooseFile({List<String> kinds = const ['pdf']});
 
   /// What a QR code in front of the camera says.
   Future<String?> scanCode();
@@ -108,8 +110,9 @@ class PretendPhone implements PhoneTools {
   Future<PickedFile?> choosePhoto() async =>
       PickedFile(name: 'report photo.png', mime: 'image/png', bytes: _pixel, pages: 1);
   @override
-  Future<PickedFile?> chooseFile() async =>
-      PickedFile(name: 'lab report.pdf', mime: 'application/pdf', bytes: utf8.encode('%PDF-1.4 sample'), pages: 2);
+  Future<PickedFile?> chooseFile({List<String> kinds = const ['pdf']}) async => kinds.contains('pdf')
+      ? PickedFile(name: 'lab report.pdf', mime: 'application/pdf', bytes: utf8.encode('%PDF-1.4 sample'), pages: 2)
+      : PickedFile(name: 'patients.${kinds.first}', mime: 'text/csv', bytes: utf8.encode('Name,Phone'));
   @override
   Future<String?> scanCode() async => refuses.contains(PhonePermission.camera) ? null : code;
   @override

@@ -30,7 +30,7 @@ class AbhaWayStep extends ConsumerWidget {
         children: [EmdButton.secondary(w.abhaHaveOne, onPressed: () => form.choose(AbhaCheckMethod.abhaNumber))],
       ),
       children: [
-        EmdMoment(w.abhaHow, obj: Obj.idcard, words: w.abhaIsFree, small: true),
+        EmdMoment(w.abhaHow, obj: Obj.idcard, small: true),
         const Gap(),
         EmdKeys.big([
           for (final MapEntry(key: way, value: obj) in wayObjects.entries)

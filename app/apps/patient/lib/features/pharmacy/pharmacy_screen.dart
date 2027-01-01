@@ -57,8 +57,6 @@ class PharmacyScreen extends ConsumerWidget {
           KeyItem(w.pharmacyNear, obj: Obj.shop, say: w.pharmacySayNear, onPressed: () => _near(context)),
         ]),
         if (known?.live case final live?) ...[const Gap.slab(), LiveOrder(live)],
-        const Gap(),
-        EmdMore(w.pharmacyChecked, children: [Words(w.pharmacyCheckedWhy)]),
       ],
     );
   }

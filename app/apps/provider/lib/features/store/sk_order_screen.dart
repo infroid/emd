@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
-import 'orders_controller.dart';
+import '../../shared/store_orders.dart';
 import 'widgets/order_view.dart';
 
 class SkOrderScreen extends ConsumerWidget {

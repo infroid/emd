@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/money_book.dart';
 import '../../shared/role.dart';
 import 'setup_controller.dart';
 
@@ -24,7 +25,7 @@ class SuHomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, loaded = ref.watch(setupProvider), now = loaded.value;
+    final w = context.words, loaded = ref.watch(setupProvider(Firm.own)), now = loaded.value;
     final next = now?.nextStep, open = now?.canOpen ?? false;
     return EmdPage(
       head: EmdHead(now == null || now.name.isEmpty ? w.setupTitle : now.name, leading: const BackKey()),
@@ -44,7 +45,7 @@ class SuHomeScreen extends ConsumerWidget {
       children: [
         AsyncView(
           loaded,
-          onRetry: () => ref.invalidate(setupProvider),
+          onRetry: () => ref.invalidate(setupProvider(Firm.own)),
           rows: 7,
           builder: (context, now) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -83,7 +84,8 @@ class SuHomeScreen extends ConsumerWidget {
 
   void _open(BuildContext context, WidgetRef ref) {
     // the pretend server has one clinic with patients, and this one becomes it
-    if (usesMock) ref.read(roleProvider.notifier).go(StaffRole.doctor);
+    final owner = RoleScope.buildOf(context) == StaffApp.owner;
+    if (usesMock) ref.read(roleProvider.notifier).go(owner ? StaffRole.owner : StaffRole.doctor);
   }
 }
 

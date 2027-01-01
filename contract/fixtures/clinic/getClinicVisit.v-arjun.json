@@ -16,6 +16,26 @@
     "status": "not_asked",
     "names": []
   },
+  "history": {
+    "lastVisitOn": "2026-06-09",
+    "conditions": [
+      "Asthma"
+    ],
+    "medicines": [
+      {
+        "name": "Budesonide inhaler",
+        "strength": "200 mcg",
+        "amount": 2,
+        "unit": "puff",
+        "times": [
+          "morning",
+          "night"
+        ],
+        "ongoing": true
+      }
+    ],
+    "readings": []
+  },
   "recordedSeconds": 0,
   "transcript": [],
   "offeredDiagnoses": [],

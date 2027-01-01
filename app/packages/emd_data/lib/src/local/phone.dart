@@ -18,6 +18,7 @@ class PhoneSettings {
     this.seenBriefOn,
     this.openedVisits = const {},
     this.skippedSteps = const {},
+    this.figure,
   });
   final LookChoice look;
 
@@ -45,6 +46,9 @@ class PhoneSettings {
   /// What Home offered as the next step and the person did not want.
   final Set<String> skippedSteps;
 
+  /// The figure of the body map that the person chose there, by its letter. Null: as they gave their sex.
+  final String? figure;
+
   PhoneSettings copyWith({
     LookChoice? look,
     bool? clearEdges,
@@ -55,6 +59,7 @@ class PhoneSettings {
     Day? seenBriefOn,
     Set<String>? openedVisits,
     Set<String>? skippedSteps,
+    String? figure,
   }) => PhoneSettings(
     look: look ?? this.look,
     clearEdges: clearEdges ?? this.clearEdges,
@@ -65,6 +70,7 @@ class PhoneSettings {
     seenBriefOn: seenBriefOn ?? this.seenBriefOn,
     openedVisits: openedVisits ?? this.openedVisits,
     skippedSteps: skippedSteps ?? this.skippedSteps,
+    figure: figure ?? this.figure,
   );
 }
 
@@ -75,9 +81,13 @@ final phoneSettingsProvider = NotifierProvider<PhoneSettingsKeeper, PhoneSetting
 
 class PhoneSettingsKeeper extends Notifier<PhoneSettings> {
   @override
-  PhoneSettings build() => ref.watch(samplesProvider)
-      ? const PhoneSettings(searches: ['Lipid panel', 'Heart', 'Metformin'])
-      : const PhoneSettings();
+  PhoneSettings build() {
+    final samples = ref.watch(samplesProvider);
+    // the look that was chosen before signing up stays
+    return (stateOrNull ?? const PhoneSettings()).copyWith(
+      searches: samples ? const ['Lipid panel', 'Heart', 'Metformin'] : const [],
+    );
+  }
 
   void setLook(LookChoice look) => state = state.copyWith(look: look);
   void setClearEdges(bool on) => state = state.copyWith(clearEdges: on);
@@ -88,6 +98,8 @@ class PhoneSettingsKeeper extends Notifier<PhoneSettings> {
 
   void openedVisit(String id) => state = state.copyWith(openedVisits: {...state.openedVisits, id});
   void skipStep(String step) => state = state.copyWith(skippedSteps: {...state.skippedSteps, step});
+
+  void setFigure(String letter) => state = state.copyWith(figure: letter);
 
   /// Keeps the last six, each once.
   void searchedFor(String words) => state = state.copyWith(
