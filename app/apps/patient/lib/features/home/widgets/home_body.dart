@@ -73,13 +73,8 @@ class _HomeBodyState extends ConsumerState<HomeBody> {
     );
   }
 
-  Widget _side(RingItem key, {double? left, double? right}) => Positioned(
-    left: left,
-    right: right,
-    top: 0,
-    width: 92,
-    child: EmdRings([key], columns: 1, size: 72),
-  );
+  Widget _side(RingItem key, {double? left, double? right}) =>
+      Positioned(left: left, right: right, top: 0, width: 92, child: EmdRings([key], columns: 1, size: 72));
 
   Widget _stage(BuildContext context, BodyFigure figure) {
     final parts = ref.watch(bodyPartsProvider).value ?? const <BodyPart>[];

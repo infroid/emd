@@ -40,7 +40,11 @@ void main() {
     expect(find.text('Fasting sugar'), findsNothing, reason: 'single readings are under Your health');
     expect(find.text('Blood pressure'), findsNothing);
     expect(tester.getTopLeft(take()).dy, greaterThan(stage.bottom));
-    expect(tester.getBottomLeft(find.text('Dr. Amita Rao')).dy, lessThan(740), reason: 'the next visit is in the first view');
+    expect(
+      tester.getBottomLeft(find.text('Dr. Amita Rao')).dy,
+      lessThan(740),
+      reason: 'the next visit is in the first view',
+    );
     await phone.press('Medicines');
     expect(phone.page, 'rx');
   });

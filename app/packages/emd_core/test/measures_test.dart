@@ -74,7 +74,11 @@ void main() {
     );
     expect(state('glucose', [(0, 100, null)], target: sugar).beyond, 0);
     expect(state('glucose', [(0, 72, null)], target: sugar).beyond, closeTo(.1, .001));
-    expect(state('bp', [(0, 120, 102)], target: pressure).beyond, closeTo(.2, .001), reason: 'the second number counts too');
+    expect(
+      state('bp', [(0, 120, 102)], target: pressure).beyond,
+      closeTo(.2, .001),
+      reason: 'the second number counts too',
+    );
   });
 
   test('a danger counts without a target and for half a day, and not for a heart that a watch counted', () {

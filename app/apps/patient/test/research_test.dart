@@ -70,6 +70,7 @@ void main() {
 
   testWidgets('"Not now" is an answer: no topic, and Home does not ask again', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/home'));
+    await tester.ensureVisible(find.text('Short reads for you'));
     await phone.press('Short reads for you');
     await phone.press('Not now');
     expect(phone.page, 'home');
@@ -91,13 +92,15 @@ void main() {
     final phone = await openPhone(tester, const PatientApp(first: '/home'));
     phone.memory.read(readTopicsProvider.notifier).useMedicalId();
     await phone.wait();
+    await tester.ensureVisible(find.text('Today’s read'));
     await phone.press(RegExp('^Does yoga help'));
     expect(phone.page, 'researchDetail');
     expect(find.bySemanticsLabel('How sure is this? Early signs, 1 of 3'), findsOneWidget);
     expect(find.text('Not checked by a doctor'), findsOneWidget);
     await phone.press('Back');
     expect(find.text('Today’s read'), findsNothing, reason: 'it was read');
-    await phone.press('Your health');
+    await tester.ensureVisible(find.text('Your health'));
+    await phone.press(RegExp('^Your health'));
     await tester.ensureVisible(find.text('Research'));
     await phone.press('Research');
     expect(find.text('Read again'), findsOneWidget);
