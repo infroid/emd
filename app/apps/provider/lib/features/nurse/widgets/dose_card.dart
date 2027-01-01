@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart' show sameMedicine;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
@@ -54,11 +55,9 @@ class _DoseCardState extends ConsumerState<DoseCard> with Busy {
       why = said;
     }
     if (!mounted) return;
-    final now = context.say.now, extra = _extra != null;
+    final now = context.say.now.minuteOfDay, extra = _extra != null;
     final ok = await attempt(
-      () => extra
-          ? keep.addGiven(d.ended(end, why: why, by: by, at: now.hour * 60 + now.minute))
-          : keep.end(d, end, why: why, by: by),
+      () => extra ? keep.addGiven(d.ended(end, why: why, by: by, at: now)) : keep.end(d, end, why: why, by: by),
     );
     if (!ok || !mounted) return;
     context.toast(end == DoseEnd.given ? w.nurseGiven(d.name) : w.nurseNotGiven(d.name));
@@ -92,7 +91,7 @@ class _DoseCardState extends ConsumerState<DoseCard> with Busy {
         ],
       );
     }
-    final late = context.say.now.hour * 60 + context.say.now.minute - d.at;
+    final late = context.say.now.minuteOfDay - d.at;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
