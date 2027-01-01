@@ -6,6 +6,7 @@
   "medicinesPastTitle": "पुरानी दवाएँ",
   "medicinesNone": "अभी कोई दवा नहीं",
   "medicinesOrder": "{n, plural, =1{1 दवा मँगाएँ} other{{n} दवाएँ मँगाएँ}}",
+  "medicinesRefill": "दवाएँ मँगाएँ",
   "medicinesPharmacy": "दवा की दुकान",
   "medicinesWeek": "7 दिन, {share}% ली गईं",
   "medicinesSayWeek": "हर दिन ली गई खुराकें: {days}",

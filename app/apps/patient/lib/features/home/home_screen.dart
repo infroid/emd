@@ -9,16 +9,18 @@ import '../../app/words.dart';
 import '../../shared/cared_person.dart';
 import '../../shared/measure_words.dart';
 import '../../shared/medical_id.dart';
+import '../../shared/open_steps.dart';
 import '../../shared/research_fit.dart';
 import '../../shared/visit_words.dart';
 import 'home_controller.dart';
-import 'widgets/dose_dial.dart';
+import 'widgets/dose_now.dart';
 import 'widgets/first_day.dart';
+import 'widgets/home_body.dart';
 import 'widgets/read_row.dart';
 
-/// What should I do now? The dial is the day's doses and its disc is the button. On the first day it is one thing: open the prescription of
-/// today, or add a medicine. After that one next step at a time. It is about the person who is signed in: only an SOS of somebody they look
-/// after comes in front.
+/// How am I, and what should I do now? The own body stands in the middle with the readings beside it. Under it the dose that is due, then the
+/// next visit and the read of the day. On the first day it is one thing: open the prescription of today, or add a medicine. After that one
+/// next step at a time. It is about the person who is signed in: only an SOS of somebody they look after comes in front.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -54,21 +56,34 @@ class HomeScreen extends ConsumerWidget {
       if (visit != null) VisitRow(visit),
       if (read != null) ReadRow(read) else if (ref.watch(offersReadsProvider)) const ReadOffer(),
     ];
+    final rings = [
+      for (final m in readings) context.measureRing(m, onPressed: () => context.open('measure', {'id': m.measure.id})),
+    ];
+    final ways = step == null && (any || rings.isNotEmpty) ? _ways(context, ref) : const <RingItem>[];
+    final beside = HomeBody.hasRoom(context), below = beside ? [...rings.skip(2)] : [...rings, ...ways];
     return [
+      HomeBody(left: beside ? [...rings.take(2)] : const [], right: beside ? ways : const []),
+      const Gap(),
       AsyncView(
         day,
+        part: true,
+        rows: 1,
         onRetry: () => ref.invalidate(medicinesProvider),
-        builder: (_, day) => DoseDial(day, any: any),
+        builder: (_, day) => day.plan.isEmpty && !any ? const FirstMedicine() : DoseNow(day),
       ),
-      if (rows.isNotEmpty) ...[EmdSlab(children: rows), const Gap.group()],
-      if (step != null)
-        NextStepRow(step)
-      else if (any || readings.isNotEmpty)
-        EmdRings([
-          for (final m in readings)
-            context.measureRing(m, onPressed: () => context.open('measure', {'id': m.measure.id})),
-          RingItem(context.words.homeHealth, obj: Obj.heartmonitor, onPressed: () => context.open('track')),
-        ]),
+      if (rows.isNotEmpty) ...[const Gap.slab(), EmdSlab(children: rows)],
+      if (below.isNotEmpty) ...[const Gap.group(), EmdRings(below)],
+      if (step != null) ...[const Gap.group(), NextStepRow(step)],
+    ];
+  }
+
+  /// To all readings, and to what is left to do as long as there is something.
+  List<RingItem> _ways(BuildContext context, WidgetRef ref) {
+    final w = context.words, todo = ref.watch(openStepsProvider).length;
+    return [
+      RingItem(w.homeHealth, obj: Obj.heartmonitor, onPressed: () => context.open('track')),
+      if (todo > 0)
+        RingItem(w.homeTodo, number: '$todo', say: w.homeSayTodo(todo), onPressed: () => context.open('todo')),
     ];
   }
 }

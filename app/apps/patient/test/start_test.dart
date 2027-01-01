@@ -83,7 +83,7 @@ void main() {
     await phone.press('I already have an account');
     await phone.press('Continue with Google');
     expect(phone.page, 'home');
-    expect(find.text('2 of 7 doses taken'), findsOneWidget);
+    expect(find.text('2 of 6 doses taken'), findsOneWidget);
   });
 
   testWidgets('a number with a digit missing is found before anything is sent', (tester) async {

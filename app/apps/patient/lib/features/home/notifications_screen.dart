@@ -67,7 +67,7 @@ class _News extends ConsumerWidget {
         before = page.items.where((n) => n.at.indiaDay != today);
     final rows = [
       ...now.where((n) => !n.at.isBefore(morning)).map(NewsRow.new),
-      ...low.map(LowRow.new),
+      if (low.isNotEmpty) LowRow(low),
       if (brief != null) BriefRow(brief),
       ...now.where((n) => n.at.isBefore(morning)).map(NewsRow.new),
     ];

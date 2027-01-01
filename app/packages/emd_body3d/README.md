@@ -9,6 +9,8 @@ finger, keys ──► BodyMotion (springs, heartbeat, no drawing) ──► Bod
 
 - `BodyStage` shows a still picture at once. The living body takes its place as soon as it is ready. Where it cannot be drawn, the picture stays,
   its parts can still be touched, and `instead` stands for a part that is out. Tests have no graphics, so they always see the pictures.
+- Without the words `closer` and `further` the stage is a glance, as on Home: one view, no keys, no pinch, and only the files of that view are read.
+  A touch beside every part calls `onTouch(null)`.
 - `BodyMark`: a part that has something to say. It has words for a screen reader, and an amber dot when there is something to ask a doctor about.
 - `BodyChoice` asks whose body to show, where nobody has said it.
 - `BodyPlace` names a part before any file is read: view, name, side. `BodyMotion.ask(place)` goes there as soon as it can.

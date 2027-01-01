@@ -3,8 +3,8 @@ import 'dart:typed_data';
 
 import 'package:emd_body3d/emd_body3d.dart';
 import 'package:emd_data/emd_data.dart' show BodyPartId;
-import 'package:emd_patient/features/records/body_places.dart';
 import 'package:emd_patient/features/records/widgets/piece_words.dart';
+import 'package:emd_patient/shared/body_places.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 List<Piece> _read(BodyFigure figure, BodyNetKind kind) {

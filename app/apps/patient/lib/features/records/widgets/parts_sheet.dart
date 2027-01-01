@@ -5,7 +5,7 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
-import '../body_controller.dart';
+import '../../../shared/body_health.dart';
 import 'body_words.dart';
 import 'piece_words.dart';
 

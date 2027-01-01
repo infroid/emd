@@ -5,9 +5,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
+import '../../../shared/body_health.dart';
 import '../../../shared/measure_words.dart';
 import '../../../shared/record_row.dart';
-import '../body_controller.dart';
 import 'body_words.dart';
 
 /// The values and the records behind a part of the body, and what to ask a doctor. Its score only once a clinician has approved how it is

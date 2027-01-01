@@ -13,6 +13,7 @@
       }
     }
   },
+  "medicinesRefill": "Order refills",
   "medicinesPharmacy": "Pharmacy",
   "medicinesWeek": "7 days, {share}% taken",
   "@medicinesWeek": {

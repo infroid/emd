@@ -93,7 +93,12 @@ class DoseDay {
       _all.where((t) => t.medicineId == medicineId && t.at.indiaDay == now.indiaDay).length;
   int plannedOn(String medicineId) => plan.where((d) => d.medicine.id == medicineId).length;
 
-  int get takenCount => plan.where((d) => _taken.containsKey(d.id)).length;
+  /// The doses that can be marked. One whose amount nobody wrote down cannot, so it is not counted: else the day is never done.
+  List<PlannedDose> get counted => [
+    for (final d in plan)
+      if (canLogDose(d.medicine)) d,
+  ];
+  int get takenCount => counted.where((d) => _taken.containsKey(d.id)).length;
 
   DoseState stateOf(PlannedDose d) => _taken.containsKey(d.id)
       ? DoseState.taken

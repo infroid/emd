@@ -4,7 +4,7 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
-import '../body_controller.dart';
+import '../../../shared/body_health.dart';
 
 /// How a part of the body is named and drawn on the map, in the list and on its own page.
 extension BodyWords on BuildContext {

@@ -49,7 +49,8 @@ class _DietSheetScreenState extends ConsumerState<DietSheetScreen> {
     );
   }
 
-  static bool _isEmpty(DietSharePreview seen) => seen.conditions.isEmpty && seen.allergies.isEmpty && seen.medicines.isEmpty;
+  static bool _isEmpty(DietSharePreview seen) =>
+      seen.conditions.isEmpty && seen.allergies.isEmpty && seen.medicines.isEmpty;
 }
 
 class _Consent extends ConsumerWidget {

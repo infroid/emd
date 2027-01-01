@@ -3806,6 +3806,11 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String homeNewsLowMany(int n) {
+    return '$n दवाएँ ख़त्म होने वाली हैं';
+  }
+
+  @override
   String homeConsentEnds(String day) {
     return 'सहमति $day तक';
   }
@@ -3932,6 +3937,20 @@ class AppWordsHi extends AppWords {
 
   @override
   String get homeHealth => 'आपकी सेहत';
+
+  @override
+  String get homeTodo => 'करना है';
+
+  @override
+  String homeSayTodo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n काम करने हैं');
+    return '$_temp0';
+  }
+
+  @override
+  String homeAskAbout(String part) {
+    return 'डॉक्टर से पूछें: $part';
+  }
 
   @override
   String homeDoseLateAt(String strength, String time) {
@@ -4344,6 +4363,9 @@ class AppWordsHi extends AppWords {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दवाएँ मँगाएँ', one: '1 दवा मँगाएँ');
     return '$_temp0';
   }
+
+  @override
+  String get medicinesRefill => 'दवाएँ मँगाएँ';
 
   @override
   String get medicinesPharmacy => 'दवा की दुकान';
@@ -8160,15 +8182,6 @@ class AppWordsHi extends AppWords {
   String get recordsOtherFigure => 'दूसरी आकृति दिखाएँ';
 
   @override
-  String get recordsWhichBody => 'किसका शरीर दिखाएँ?';
-
-  @override
-  String get recordsWoman => 'महिला';
-
-  @override
-  String get recordsMan => 'पुरुष';
-
-  @override
   String get recordsCloser => 'पास से देखें';
 
   @override
@@ -11640,6 +11653,15 @@ class AppWordsHi extends AppWords {
 
   @override
   String get warningCallMind => '14416 पर कॉल करें';
+
+  @override
+  String get bodyWhich => 'किसका शरीर दिखाएँ?';
+
+  @override
+  String get bodyWoman => 'महिला';
+
+  @override
+  String get bodyMan => 'पुरुष';
 
   @override
   String careItem(String item) {

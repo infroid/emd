@@ -105,6 +105,14 @@
       }
     }
   },
+  "homeNewsLowMany": "{n} medicines run low",
+  "@homeNewsLowMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "homeConsentEnds": "Consent ends {day}",
   "@homeConsentEnds": {
     "placeholders": {
@@ -202,6 +210,23 @@
     }
   },
   "homeHealth": "Your health",
+  "homeTodo": "To do",
+  "homeSayTodo": "{n, plural, =1{1 thing to do} other{{n} things to do}}",
+  "@homeSayTodo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAskAbout": "Ask a doctor about: {part}",
+  "@homeAskAbout": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
   "homeDoseLateAt": "{strength}, late, {time}",
   "@homeDoseLateAt": {
     "placeholders": {

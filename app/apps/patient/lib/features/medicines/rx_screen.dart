@@ -44,7 +44,7 @@ class RxScreen extends ConsumerWidget {
     return EmdFoot(
       children: [
         EmdButtons([
-          EmdButton(w.medicinesOrder(low), onPressed: () => context.open('refillCart')),
+          EmdButton(w.medicinesRefill, label: w.medicinesOrder(low), onPressed: () => context.open('refillCart')),
           EmdKey(EmdIcons.shop, label: w.medicinesPharmacy, onPressed: pharmacy),
         ]),
       ],

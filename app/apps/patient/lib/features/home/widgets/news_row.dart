@@ -88,22 +88,31 @@ class _Message extends StatelessWidget {
   }
 }
 
-/// A medicine that has to be ordered again.
+/// Medicines that have to be ordered again: one with its amount, more of them in one row.
 class LowRow extends ConsumerWidget {
-  const LowRow(this.medicine, {super.key});
-  final Medicine medicine;
+  const LowRow(this.medicines, {super.key});
+  final List<Medicine> medicines;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final left = ref.watch(stockProvider)[medicine.id]?.left ?? 0, unit = countUnitOf(medicine);
-    final amount = context.words.homeLeft(context.amount(MedicineQuantity(amount: left, unit: unit)));
+    final w = context.words, first = medicines.first;
+    if (medicines.length > 1) {
+      return EmdRow(
+        w.homeNewsLowMany(medicines.length),
+        sub: medicines.map((m) => m.name).join(', '),
+        obj: Obj.pillbottle,
+        onPressed: () => context.open('refillCart'),
+      );
+    }
+    final left = ref.watch(stockProvider)[first.id]?.left ?? 0;
+    final amount = w.homeLeft(context.amount(MedicineQuantity(amount: left, unit: countUnitOf(first))));
     return EmdRow(
-      medicine.name,
+      first.name,
       sub: amount,
       subTone: Tone.warn,
-      say: '${context.words.homeNewsLow(medicine.name)}, $amount',
-      obj: medicine.obj,
-      onPressed: () => context.open('rxDetail', {'id': medicine.id}),
+      say: '${w.homeNewsLow(first.name)}, $amount',
+      obj: first.obj,
+      onPressed: () => context.open('rxDetail', {'id': first.id}),
     );
   }
 }

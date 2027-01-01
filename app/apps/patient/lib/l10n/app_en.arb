@@ -2834,6 +2834,14 @@
       }
     }
   },
+  "homeNewsLowMany": "{n} medicines run low",
+  "@homeNewsLowMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "homeConsentEnds": "Consent ends {day}",
   "@homeConsentEnds": {
     "placeholders": {
@@ -2931,6 +2939,23 @@
     }
   },
   "homeHealth": "Your health",
+  "homeTodo": "To do",
+  "homeSayTodo": "{n, plural, =1{1 thing to do} other{{n} things to do}}",
+  "@homeSayTodo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAskAbout": "Ask a doctor about: {part}",
+  "@homeAskAbout": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
   "homeDoseLateAt": "{strength}, late, {time}",
   "@homeDoseLateAt": {
     "placeholders": {
@@ -3238,6 +3263,7 @@
       }
     }
   },
+  "medicinesRefill": "Order refills",
   "medicinesPharmacy": "Pharmacy",
   "medicinesWeek": "7 days, {share}% taken",
   "@medicinesWeek": {
@@ -4067,10 +4093,10 @@
   },
   "pharmacySayNeedsRx": "needs a prescription",
   "pharmacyAlreadyComing": "Already on its way",
-  "pharmacySignRx": "Prescription goes along",
-  "pharmacySignPack": "One pack each",
+  "pharmacySignRx": "Prescription included",
+  "pharmacySignPack": "One each",
   "pharmacySignCheck": "Pharmacist checks",
-  "pharmacyMore": "Order more medicines",
+  "pharmacyMore": "Order more",
   "pharmacyNotCounted": "Not counted",
   "pharmacyMoreLow": "{n, plural, =1{1 more runs low} other{{n} more run low}}",
   "@pharmacyMoreLow": {
@@ -4090,7 +4116,7 @@
   },
   "pharmacyCannotWhy": "You added it yourself. Show the pack at a pharmacy.",
   "pharmacyDone": "Done",
-  "pharmacyChooseShop": "Choose a pharmacy, {amount}",
+  "pharmacyChooseShop": "Choose pharmacy, {amount}",
   "@pharmacyChooseShop": {
     "placeholders": {
       "amount": {
@@ -6081,9 +6107,6 @@
     }
   },
   "recordsOtherFigure": "Show the other figure",
-  "recordsWhichBody": "Which body shall we show?",
-  "recordsWoman": "Woman",
-  "recordsMan": "Man",
   "recordsCloser": "Closer",
   "recordsFurther": "Further away",
   "recordsItsParts": "Its parts",
@@ -8606,6 +8629,9 @@
   "warningMind": "You do not have to be alone with this",
   "warningMindDo": "Tele-MANAS listens now, free, day and night. In danger, call 112.",
   "warningCallMind": "Call 14416",
+  "bodyWhich": "Which body shall we show?",
+  "bodyWoman": "Woman",
+  "bodyMan": "Man",
   "careItem": "{item, select, doses{Today’s medicines} missedDose{Missed dose} visits{Next visit} lowStock{Running low} readings{Readings} sos{SOS} other{{item}}}",
   "@careItem": {
     "placeholders": {

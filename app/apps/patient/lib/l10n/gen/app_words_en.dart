@@ -3855,6 +3855,11 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String homeNewsLowMany(int n) {
+    return '$n medicines run low';
+  }
+
+  @override
   String homeConsentEnds(String day) {
     return 'Consent ends $day';
   }
@@ -3981,6 +3986,20 @@ class AppWordsEn extends AppWords {
 
   @override
   String get homeHealth => 'Your health';
+
+  @override
+  String get homeTodo => 'To do';
+
+  @override
+  String homeSayTodo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n things to do', one: '1 thing to do');
+    return '$_temp0';
+  }
+
+  @override
+  String homeAskAbout(String part) {
+    return 'Ask a doctor about: $part';
+  }
 
   @override
   String homeDoseLateAt(String strength, String time) {
@@ -4391,6 +4410,9 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Order $n refills', one: 'Order 1 refill');
     return '$_temp0';
   }
+
+  @override
+  String get medicinesRefill => 'Order refills';
 
   @override
   String get medicinesPharmacy => 'Pharmacy';
@@ -5318,16 +5340,16 @@ class AppWordsEn extends AppWords {
   String get pharmacyAlreadyComing => 'Already on its way';
 
   @override
-  String get pharmacySignRx => 'Prescription goes along';
+  String get pharmacySignRx => 'Prescription included';
 
   @override
-  String get pharmacySignPack => 'One pack each';
+  String get pharmacySignPack => 'One each';
 
   @override
   String get pharmacySignCheck => 'Pharmacist checks';
 
   @override
-  String get pharmacyMore => 'Order more medicines';
+  String get pharmacyMore => 'Order more';
 
   @override
   String get pharmacyNotCounted => 'Not counted';
@@ -5351,7 +5373,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String pharmacyChooseShop(String amount) {
-    return 'Choose a pharmacy, $amount';
+    return 'Choose pharmacy, $amount';
   }
 
   @override
@@ -8255,15 +8277,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get recordsOtherFigure => 'Show the other figure';
-
-  @override
-  String get recordsWhichBody => 'Which body shall we show?';
-
-  @override
-  String get recordsWoman => 'Woman';
-
-  @override
-  String get recordsMan => 'Man';
 
   @override
   String get recordsCloser => 'Closer';
@@ -11790,6 +11803,15 @@ class AppWordsEn extends AppWords {
 
   @override
   String get warningCallMind => 'Call 14416';
+
+  @override
+  String get bodyWhich => 'Which body shall we show?';
+
+  @override
+  String get bodyWoman => 'Woman';
+
+  @override
+  String get bodyMan => 'Man';
 
   @override
   String careItem(String item) {

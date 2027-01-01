@@ -7,8 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/measure_words.dart';
+import '../../../shared/open_steps.dart';
 import '../measure_controller.dart';
-import '../track_controller.dart';
 import 'goal_sheet.dart';
 import 'readings_sheet.dart';
 import 'source_words.dart';

@@ -5753,6 +5753,12 @@ abstract class AppWords {
   /// **'{medicine} running low'**
   String homeNewsLow(String medicine);
 
+  /// No description provided for @homeNewsLowMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} medicines run low'**
+  String homeNewsLowMany(int n);
+
   /// No description provided for @homeConsentEnds.
   ///
   /// In en, this message translates to:
@@ -5956,6 +5962,24 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Your health'**
   String get homeHealth;
+
+  /// No description provided for @homeTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get homeTodo;
+
+  /// No description provided for @homeSayTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 thing to do} other{{n} things to do}}'**
+  String homeSayTodo(int n);
+
+  /// No description provided for @homeAskAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a doctor about: {part}'**
+  String homeAskAbout(String part);
 
   /// No description provided for @homeDoseLateAt.
   ///
@@ -6508,6 +6532,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{n, plural, =1{Order 1 refill} other{Order {n} refills}}'**
   String medicinesOrder(int n);
+
+  /// No description provided for @medicinesRefill.
+  ///
+  /// In en, this message translates to:
+  /// **'Order refills'**
+  String get medicinesRefill;
 
   /// No description provided for @medicinesPharmacy.
   ///
@@ -7886,13 +7916,13 @@ abstract class AppWords {
   /// No description provided for @pharmacySignRx.
   ///
   /// In en, this message translates to:
-  /// **'Prescription goes along'**
+  /// **'Prescription included'**
   String get pharmacySignRx;
 
   /// No description provided for @pharmacySignPack.
   ///
   /// In en, this message translates to:
-  /// **'One pack each'**
+  /// **'One each'**
   String get pharmacySignPack;
 
   /// No description provided for @pharmacySignCheck.
@@ -7904,7 +7934,7 @@ abstract class AppWords {
   /// No description provided for @pharmacyMore.
   ///
   /// In en, this message translates to:
-  /// **'Order more medicines'**
+  /// **'Order more'**
   String get pharmacyMore;
 
   /// No description provided for @pharmacyNotCounted.
@@ -7940,7 +7970,7 @@ abstract class AppWords {
   /// No description provided for @pharmacyChooseShop.
   ///
   /// In en, this message translates to:
-  /// **'Choose a pharmacy, {amount}'**
+  /// **'Choose pharmacy, {amount}'**
   String pharmacyChooseShop(String amount);
 
   /// No description provided for @pharmacyPickFirst.
@@ -12244,24 +12274,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Show the other figure'**
   String get recordsOtherFigure;
-
-  /// No description provided for @recordsWhichBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Which body shall we show?'**
-  String get recordsWhichBody;
-
-  /// No description provided for @recordsWoman.
-  ///
-  /// In en, this message translates to:
-  /// **'Woman'**
-  String get recordsWoman;
-
-  /// No description provided for @recordsMan.
-  ///
-  /// In en, this message translates to:
-  /// **'Man'**
-  String get recordsMan;
 
   /// No description provided for @recordsCloser.
   ///
@@ -16906,6 +16918,24 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Call 14416'**
   String get warningCallMind;
+
+  /// No description provided for @bodyWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which body shall we show?'**
+  String get bodyWhich;
+
+  /// No description provided for @bodyWoman.
+  ///
+  /// In en, this message translates to:
+  /// **'Woman'**
+  String get bodyWoman;
+
+  /// No description provided for @bodyMan.
+  ///
+  /// In en, this message translates to:
+  /// **'Man'**
+  String get bodyMan;
 
   /// No description provided for @careItem.
   ///
