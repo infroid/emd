@@ -5129,13 +5129,26 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String medicinesUntil(String who, String time) {
-    return '$who can collect them for $time, and keeps what it has.';
+  String medicinesAllergies(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n allergies',
+      one: '1 allergy',
+      zero: 'No food allergy',
+    );
+    return '$_temp0';
   }
 
   @override
-  String medicinesAllergiesNot(String who) {
-    return 'Allergies are not sent. Tell $who.';
+  String get medicinesNoFoodAllergy => 'No food allergy is recorded';
+
+  @override
+  String get medicinesAddOne => 'Add one';
+
+  @override
+  String medicinesUntil(String who, String time) {
+    return '$who can collect them for $time, and keeps what it has.';
   }
 
   @override

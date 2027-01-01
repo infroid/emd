@@ -688,6 +688,16 @@
       }
     }
   },
+  "medicinesAllergies": "{n, plural, =0{No food allergy} =1{1 allergy} other{{n} allergies}}",
+  "@medicinesAllergies": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesNoFoodAllergy": "No food allergy is recorded",
+  "medicinesAddOne": "Add one",
   "medicinesUntil": "{who} can collect them for {time}, and keeps what it has.",
   "@medicinesUntil": {
     "placeholders": {
@@ -695,14 +705,6 @@
         "type": "String"
       },
       "time": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesAllergiesNot": "Allergies are not sent. Tell {who}.",
-  "@medicinesAllergiesNot": {
-    "placeholders": {
-      "who": {
         "type": "String"
       }
     }

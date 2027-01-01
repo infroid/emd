@@ -10,12 +10,12 @@ class DietSharePreview {
     /// As in the person's Medical ID
     required this.conditions,
 
-    /// Those taken now
-    required this.medicines,
+    /// As in the Medical ID, without those that are known to be to a medicine. What the server does not know goes along: one too many
+    /// costs a dish, one missing can harm. Empty: the app says that none is recorded. A clinician has to check this rule.
+    required this.allergies,
 
-    /// How many allergies the person has recorded. They are not handed over, and a meal plan made without them can harm. So above 0 the
-    /// app asks the person to tell the recipient about them. A clinician has to check this rule.
-    required this.allergiesNotShared,
+    /// Of those taken now only the ones that change what or when the person eats. A clinician has to confirm the list
+    required this.medicines,
 
     /// How long the recipient can collect the details after the person agreed. The app says so before it asks
     required this.collectMinutes,
@@ -25,10 +25,10 @@ class DietSharePreview {
   factory DietSharePreview.fromJson(Map<String, Object?> json) => DietSharePreview(
     recipient: DietRecipient.fromJson(json["recipient"] as Map<String, Object?>),
     conditions: (json["conditions"] as List<Object?>).map((item) => item as String).toList(),
+    allergies: (json["allergies"] as List<Object?>).map((item) => item as String).toList(),
     medicines: (json["medicines"] as List<Object?>)
         .map((item) => DietShareMedicine.fromJson(item as Map<String, Object?>))
         .toList(),
-    allergiesNotShared: json["allergiesNotShared"] as int,
     collectMinutes: json["collectMinutes"] as int,
     additionalProperties: {
       for (final entry in json.entries)
@@ -41,17 +41,17 @@ class DietSharePreview {
   /// As in the person's Medical ID
   final List<String> conditions;
 
-  /// Those taken now
-  final List<DietShareMedicine> medicines;
+  /// As in the Medical ID, without those that are known to be to a medicine. What the server does not know goes along: one too many
+  /// costs a dish, one missing can harm. Empty: the app says that none is recorded. A clinician has to check this rule.
+  final List<String> allergies;
 
-  /// How many allergies the person has recorded. They are not handed over, and a meal plan made without them can harm. So above 0 the
-  /// app asks the person to tell the recipient about them. A clinician has to check this rule.
-  final int allergiesNotShared;
+  /// Of those taken now only the ones that change what or when the person eats. A clinician has to confirm the list
+  final List<DietShareMedicine> medicines;
 
   /// How long the recipient can collect the details after the person agreed. The app says so before it asks
   final int collectMinutes;
 
-  static const _knownKeys = <String>{"recipient", "conditions", "medicines", "allergiesNotShared", "collectMinutes"};
+  static const _knownKeys = <String>{"recipient", "conditions", "allergies", "medicines", "collectMinutes"};
 
   final Map<String, Object?> additionalProperties;
 
@@ -60,8 +60,8 @@ class DietSharePreview {
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "recipient": this.recipient.toJson(),
     "conditions": this.conditions.map((item) => item).toList(),
+    "allergies": this.allergies.map((item) => item).toList(),
     "medicines": this.medicines.map((item) => item.toJson()).toList(),
-    "allergiesNotShared": this.allergiesNotShared,
     "collectMinutes": this.collectMinutes,
   };
 }

@@ -8,6 +8,7 @@ import '../net/kept.dart';
 import 'consents.dart';
 import 'doctors.dart';
 import 'family.dart';
+import 'medicines.dart';
 import 'record_shares.dart';
 import 'rights.dart';
 import 'visits.dart';
@@ -114,7 +115,7 @@ class PersonRepository {
 
   /// Replaces all of it but what responders may see.
   Future<MedicalId> saveMedicalId(MedicalIdRequest medicalId) =>
-      _change([medicalIdProvider], () => _api.saveMedicalId(body: medicalId));
+      _change([medicalIdProvider, dietSharePreviewProvider], () => _api.saveMedicalId(body: medicalId));
 
   /// What the people who answer an SOS may read.
   Future<MedicalId> setMedicalIdShown(MedicalIdShown shown) =>

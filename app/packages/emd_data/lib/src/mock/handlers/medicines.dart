@@ -20,7 +20,7 @@ final Map<String, Handler> medicinesHandlers = {
       if (_active(c, o['medicineId'])) o,
   ],
   'chooseGeneric': _choose,
-  'previewDietShare': (c) => {...c.server.live<Json>('previewDietShare'), 'medicines': _taken(c)},
+  'previewDietShare': _forDiet,
   'shareForDiet': _shareForDiet,
 };
 
@@ -30,9 +30,50 @@ const _kept = {'id', 'status', 'refillsLeft', 'pack', 'addedAt'};
 List<Json> _all(MockCall c) => c.server.list('listMedicines');
 Json _medicine(MockCall c) => c.server.find(_all(c), c.path['medicineId'], 'medicine_not_found');
 bool _active(MockCall c, Object? id) => _all(c).any((m) => m['id'] == id && m['status'] == 'active');
-List<Json> _taken(MockCall c) => [
-  for (final m in _all(c))
-    if (m['status'] == 'active') {'medicineId': m['id'], 'name': m['name']},
+
+/// What a meal plan depends on: the conditions, every allergy but those to a medicine, and the medicines that change what or when one eats.
+Json _forDiet(MockCall c) {
+  final medicalId = c.server.live<Json>('getMedicalId');
+  bool has(Object? text, List<String> words) => words.any('$text'.toLowerCase().contains);
+  return {
+    ...c.server.live<Json>('previewDietShare'),
+    'conditions': medicalId['conditions'],
+    'allergies': [
+      for (final a in medicalId['allergies'] as List)
+        if (!has(a, _allergyToMedicine)) a,
+    ],
+    'medicines': [
+      for (final m in _all(c))
+        if (m['status'] == 'active' && has(m['name'], _dietMatters)) {'medicineId': m['id'], 'name': m['name']},
+    ],
+  };
+}
+
+/// Samples. For a clinician to confirm.
+const _allergyToMedicine = [
+  'cillin',
+  'sulfa',
+  'sulpha',
+  'aspirin',
+  'ibuprofen',
+  'diclofenac',
+  'cephal',
+  'iodine',
+  'पेनिसिलिन',
+  'सल्फा',
+  'एस्पिरिन', //
+];
+const _dietMatters = [
+  'insulin',
+  'metformin',
+  'glimepiride',
+  'gliclazide',
+  'gliptin',
+  'gliflozin',
+  'warfarin',
+  'acenocoumarol',
+  'thyroxine', //
+  'spironolactone', 'prednisolone',
 ];
 
 Object? _add(MockCall c) {
@@ -71,17 +112,18 @@ Object? _choose(MockCall c) {
 
 Object? _shareForDiet(MockCall c) {
   if (c.body['agreed'] != true) throw const No('consent_missing', status: 422);
-  final now = _taken(c), seen = c.server.live<Json>('previewDietShare');
+  final now = _forDiet(c);
   final same =
-      c.body['recipientId'] == (seen['recipient'] as Json)['id'] &&
-      _sameList(c.body['conditions'], seen['conditions']) &&
-      _sameList(c.body['medicineIds'], [for (final m in now) m['medicineId']]);
+      c.body['recipientId'] == (now['recipient'] as Json)['id'] &&
+      _sameList(c.body['conditions'], now['conditions']) &&
+      _sameList(c.body['allergies'], now['allergies']) &&
+      _sameList(c.body['medicineIds'], [for (final m in now['medicines'] as List) (m as Json)['medicineId']]);
   if (!same) throw const No('details_changed');
   return {
     ...c.server.sample('shareForDiet') as Json,
-    'medicines': now,
+    for (final what in const ['conditions', 'allergies', 'medicines']) what: now[what],
     'sharedAt': stamp(c.now),
-    'endsAt': stamp(c.now.add(Duration(minutes: seen['collectMinutes'] as int))),
+    'endsAt': stamp(c.now.add(Duration(minutes: now['collectMinutes'] as int))),
   };
 }
 

@@ -7577,17 +7577,29 @@ abstract class AppWords {
   /// **'{n, plural, =0{No medicines} =1{1 medicine} other{{n} medicines}}'**
   String medicinesMedicines(int n);
 
+  /// No description provided for @medicinesAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No food allergy} =1{1 allergy} other{{n} allergies}}'**
+  String medicinesAllergies(int n);
+
+  /// No description provided for @medicinesNoFoodAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'No food allergy is recorded'**
+  String get medicinesNoFoodAllergy;
+
+  /// No description provided for @medicinesAddOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one'**
+  String get medicinesAddOne;
+
   /// No description provided for @medicinesUntil.
   ///
   /// In en, this message translates to:
   /// **'{who} can collect them for {time}, and keeps what it has.'**
   String medicinesUntil(String who, String time);
-
-  /// No description provided for @medicinesAllergiesNot.
-  ///
-  /// In en, this message translates to:
-  /// **'Allergies are not sent. Tell {who}.'**
-  String medicinesAllergiesNot(String who);
 
   /// No description provided for @medicinesAgree.
   ///

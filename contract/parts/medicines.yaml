@@ -152,7 +152,7 @@ paths:
       summary: Hand the shown details to MyFoodCraving, with consent
       description: |
         One consent for one handover: the next one asks again. Only the details that were on the screen are shared.
-        Codes: `consent_missing` (`agreed` is not true), `details_changed` (the conditions, the medicines or the recipient are no longer
+        Codes: `consent_missing` (`agreed` is not true), `details_changed` (the conditions, the allergies, the medicines or the recipient are no longer
         what was shown, so load the preview again and ask again), `partner_unavailable`. After each of them nothing was shared.
       parameters:
         - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
@@ -373,36 +373,42 @@ components:
         name: { type: string }
     DietSharePreview:
       type: object
-      required: [recipient, conditions, medicines, allergiesNotShared, collectMinutes]
+      required: [recipient, conditions, allergies, medicines, collectMinutes]
       properties:
         recipient: { $ref: "#/components/schemas/DietRecipient" }
         conditions: { type: array, items: { type: string }, description: "As in the person's Medical ID" }
-        medicines: { type: array, items: { $ref: "#/components/schemas/DietShareMedicine" }, description: Those taken now }
-        allergiesNotShared:
-          type: integer
+        allergies:
+          type: array
+          items: { type: string }
           description: |
-            How many allergies the person has recorded. They are not handed over, and a meal plan made without them can harm. So above 0 the
-            app asks the person to tell the recipient about them. A clinician has to check this rule.
+            As in the Medical ID, without those that are known to be to a medicine. What the server does not know goes along: one too many
+            costs a dish, one missing can harm. Empty: the app says that none is recorded. A clinician has to check this rule.
+        medicines:
+          type: array
+          items: { $ref: "#/components/schemas/DietShareMedicine" }
+          description: Of those taken now only the ones that change what or when the person eats. A clinician has to confirm the list
         collectMinutes:
           type: integer
           description: How long the recipient can collect the details after the person agreed. The app says so before it asks
     ShareForDietRequest:
       type: object
       description: The consent. It names everything the person saw, so nothing else can go along with it
-      required: [recipientId, conditions, medicineIds, agreed]
+      required: [recipientId, conditions, allergies, medicineIds, agreed]
       properties:
         recipientId: { type: string }
         conditions: { type: array, items: { type: string } }
+        allergies: { type: array, items: { type: string } }
         medicineIds: { type: array, items: { type: string } }
         agreed: { type: boolean, description: "The person ticked the box, now and for exactly this. Never ticked beforehand" }
     DietShare:
       type: object
       description: One handover to the recipient
-      required: [id, recipient, conditions, medicines, sharedAt, endsAt, openUrl]
+      required: [id, recipient, conditions, allergies, medicines, sharedAt, endsAt, openUrl]
       properties:
         id: { type: string }
         recipient: { $ref: "#/components/schemas/DietRecipient" }
         conditions: { type: array, items: { type: string } }
+        allergies: { type: array, items: { type: string } }
         medicines: { type: array, items: { $ref: "#/components/schemas/DietShareMedicine" } }
         sharedAt: { type: string, format: date-time }
         endsAt: { type: string, format: date-time, description: The recipient can collect the details until then. What it has collected cannot be called back from here }

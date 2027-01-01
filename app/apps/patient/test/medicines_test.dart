@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
+import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_patient/app/app.dart';
 import 'package:emd_patient/features/medicines/medicines_controller.dart' show medicineActions;
-import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_test/emd_test.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -294,7 +294,7 @@ void main() {
 
     // a medicine is finished meanwhile: the list that was agreed to is no longer the one that would go
     phone.server.switches.offline = false;
-    unawaited(phone.memory.read(medicinesRepository).setStatus('med9', MedicineStatus.finished));
+    unawaited(phone.memory.read(medicinesRepository).setStatus('med6', MedicineStatus.finished));
     await phone.wait();
     await phone.press('Share and open');
     expect(find.text('Your details have changed. Check them again'), findsOneWidget);
@@ -304,10 +304,25 @@ void main() {
     expect(phone.tools.done, isEmpty);
 
     await phone.wait(const Duration(seconds: 8));
-    expect(find.text('8 medicines'), findsOneWidget);
+    expect(find.text('1 medicine'), findsOneWidget);
+    expect(find.bySemanticsLabel('1 allergy: Peanuts'), findsOneWidget);
     await phone.reach(RegExp('^Share these'));
     await phone.press('Share and open');
     expect(find.text('Shared with MyFoodCraving until 1:20 PM'), findsOneWidget);
     expect(phone.tools.done, hasLength(1));
+  });
+
+  testWidgets('a meal plan is not asked for without a word about food allergies', (tester) async {
+    final phone = await _open(tester, '/medicines/diet-sheet');
+    expect(find.text('No food allergy is recorded'), findsNothing);
+    final me = await phone.answer(phone.memory.read(medicalIdProvider.future));
+    await phone.answer(
+      phone.memory
+          .read(personRepository)
+          .saveMedicalId(MedicalIdRequest(allergies: const ['Penicillin'], conditions: me.conditions)),
+    );
+    expect(find.text('No food allergy is recorded'), findsOneWidget);
+    await phone.press('Add one');
+    expect(phone.page, 'medical');
   });
 }
