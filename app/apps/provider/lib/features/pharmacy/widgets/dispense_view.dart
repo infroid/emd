@@ -75,17 +75,21 @@ class _DispenseViewState extends ConsumerState<DispenseView> with Busy {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         EmdRow('${v.name}, ${v.age}', lead: EmdAvatar(v.token), sub: w.pharmacySignedBy(v.doctor)),
-        EmdStateLine(
-          context.allergyLine(v.allergies),
-          icon: v.allergies.status == AllergyStatus.noneKnown ? EmdIcons.check2 : EmdIcons.exclamationTriangle,
-          tone: switch (v.allergies.status) {
-            AllergyStatus.known => Tone.bad,
-            AllergyStatus.noneKnown => Tone.muted,
-            AllergyStatus.notAsked => Tone.warn,
-          },
-          action: v.asked ? null : w.orderAskAllergy,
-          onAction: () => _askAllergies(context, ref, v),
-        ),
+        if (v.allergies.status == AllergyStatus.known)
+          EmdRow(
+            context.allergyLine(v.allergies),
+            obj: Obj.allergy,
+            danger: true,
+            onPressed: () => _askAllergies(context, ref, v),
+          )
+        else
+          EmdStateLine(
+            context.allergyLine(v.allergies),
+            icon: v.asked ? EmdIcons.check2 : EmdIcons.exclamationTriangle,
+            tone: v.asked ? Tone.muted : Tone.warn,
+            action: v.asked ? null : w.orderAskAllergy,
+            onAction: () => _askAllergies(context, ref, v),
+          ),
         const Gap(),
         EmdSlab(
           children: [

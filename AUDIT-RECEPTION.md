@@ -28,17 +28,17 @@ _1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infr
 
 ## What is fixed
 
-State of 1 January 2027, on sample data. Each line but R24 has a test that failed before the fix. What only a real server can do, and what a clinician or a lawyer has to say, is in [`app/OPEN.md`](app/OPEN.md).
+State of 1 January 2027, on sample data. Each line has a test that failed before the fix. What only a real server can do, and what a clinician or a lawyer has to say, is in [`app/OPEN.md`](app/OPEN.md).
 
 | No. | Now | Test |
 |---|---|---|
-| R18 ⚕ | Three answers: none, to what, not asked. "Not asked" stops "Hand over" | `pharmacy_test` |
+| R18 ⚕ | Three answers: none, to what, not asked. "Not asked" stops "Hand over". The answer comes from the one record of the patient, and goes back into it | `pharmacy_test` |
 | R19 ⚕ | Red and on top of the notices and the calls, with the 112 sign. The doctor has the call at once | `reception_test` |
 | R20 | The lock has no Back and no way round. Five wrong tries, then 30 seconds. The field takes digits at once | `reception_test` |
 | R21 ⚕ | "Add a walk-in" opens with nobody, unless it is opened from a patient | `reception_test` |
 | R22 | "In the queue, A15", and that token opens. No second one for the same doctor | `reception_test` |
 | R23 | "Private visit", without name and reason | `reception_test` |
-| R24 ⚕ | The allergy is red and on top. "Interactions not checked" stands where the question was | pictures |
+| R24 ⚕ | The allergy is red, on top and as big as the name. "Interactions not checked" stands where the question was | `pharmacy_test` |
 | R28 | Whoever owes stays under "Still due" in the queue, and "Still due" of the day end lists the names | `reception_test` |
 | R29 | The bill, the papers and the way home belong to the patient and go along to another bed | `admission_test`, `move_bed_test` |
 | R39 ⚖ | A numbered bill with seller, licence, batch and expiry. It can be found and shown again | `pharmacy_test` |

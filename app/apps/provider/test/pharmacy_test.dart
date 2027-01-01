@@ -8,6 +8,7 @@ import 'package:emd_provider/shared/allergies.dart';
 import 'package:emd_provider/shared/money_book.dart';
 import 'package:emd_provider/shared/role.dart';
 import 'package:emd_test/emd_test.dart';
+import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 /// What must be right when a medicine leaves the pharmacy: the allergy, the batch, the bill, the register, the shelf.
@@ -86,6 +87,11 @@ void main() {
     const now = PatientAllergies(status: AllergyStatus.known, names: ['ACE inhibitors']);
     await phone.answer(phone.memory.read(allergiesProvider.notifier).write('rohit', now));
     expect(find.textContaining('ACE inhibitors'), findsOneWidget);
+  });
+
+  testWidgets('a known allergy is red and as big as a name', (tester) async {
+    await open(tester, '/pharmacy/give/A9');
+    expect(tester.widget<EmdRow>(find.widgetWithText(EmdRow, 'Sulfa allergy')).danger, isTrue);
   });
 
   testWidgets('what somebody says at the counter stands in the file', (tester) async {
