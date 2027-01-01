@@ -1,6 +1,6 @@
 # Audit of EMD Reception
 
-_1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infroid/emd/pull/23)). Everybody in this text is made up. Nothing in the app was changed for this audit._
+_1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infroid/emd/pull/23)). Everybody in this text is made up. The findings describe that build. The 16 that stop the work or could harm are fixed since, and R24 and R60 with them: see [What is fixed](#what-is-fixed)._
 
 **Who it is for:** Sana at the desk of a clinic with three doctors, the reception of a hospital, the billing desk, the pharmacist. One app, four places of work, 49 screens.
 
@@ -25,6 +25,33 @@ _1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infr
 | 8 | The H1 register asks for the wrong address ⚖ | R42 |
 | 9 | After "Papers later" the relative, the phone and the police case are empty again ⚖ | R49 |
 | 10 | "Call A12", the most used button, lies under the bar on a phone | R60 |
+
+## What is fixed
+
+State of 1 January 2027, on sample data. Each line but R24 has a test that failed before the fix. What only a real server can do, and what a clinician or a lawyer has to say, is in [`app/OPEN.md`](app/OPEN.md).
+
+| No. | Now | Test |
+|---|---|---|
+| R18 ⚕ | Three answers: none, to what, not asked. "Not asked" stops "Hand over" | `pharmacy_test` |
+| R19 ⚕ | Red and on top of the notices and the calls, with the 112 sign. The doctor has the call at once | `reception_test` |
+| R20 | The lock has no Back and no way round. Five wrong tries, then 30 seconds. The field takes digits at once | `reception_test` |
+| R21 ⚕ | "Add a walk-in" opens with nobody, unless it is opened from a patient | `reception_test` |
+| R22 | "In the queue, A15", and that token opens. No second one for the same doctor | `reception_test` |
+| R23 | "Private visit", without name and reason | `reception_test` |
+| R24 ⚕ | The allergy is red and on top. "Interactions not checked" stands where the question was | pictures |
+| R28 | Whoever owes stays under "Still due" in the queue, and "Still due" of the day end lists the names | `reception_test` |
+| R29 | The bill, the papers and the way home belong to the patient and go along to another bed | `admission_test`, `move_bed_test` |
+| R39 ⚖ | A numbered bill with seller, licence, batch and expiry. It can be found and shown again | `pharmacy_test` |
+| R40 ⚕ | One scan for each batch. The bill and the stock show each of them | `pharmacy_test` |
+| R41 ⚖ | What goes to a ward leaves the stock and stands in the H1 register | `pharmacy_test` |
+| R42 ⚖ | The register asks for the address of the doctor | `pharmacy_test` |
+| R43 | The count is blind, kept line by line, and changes the stock | `pharmacy_test` |
+| R44 | A packed refill waits at the counter: paid, handed over, in the stock and the register | `pharmacy_test` |
+| R49 ⚖ | Relative, phone, ID card and police case stay when the papers come later, and stand with the stay | `admission_test` |
+| R60 | "Call A12" stays above the menu and is the violet key | `reception_test` |
+| R64 | Calls, tokens and cash go on. The app counts what still has to be sent, and nobody signs out before. UPI, card, bookings and "Unwell now" need the internet and say so | `without_internet_test` |
+
+Still open from this audit: 35 that slow the work down and 3 that can wait. First among them: R25, "Move up" because somebody feels unwell should tell the doctor as well ⚕.
 
 ## Where the day breaks
 
