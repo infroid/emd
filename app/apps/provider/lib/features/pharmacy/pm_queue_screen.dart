@@ -10,7 +10,7 @@ import '../../shared/money_book.dart';
 import '../../shared/money_sheets.dart';
 import '../../shared/owner_asks.dart';
 import 'counter_controller.dart';
-import 'stock_controller.dart';
+import 'wards_controller.dart';
 import 'widgets/dispense_view.dart';
 import 'widgets/return_sheet.dart';
 
@@ -58,6 +58,7 @@ class _PmQueueScreenState extends ConsumerState<PmQueueScreen> with Picks {
         Act(w.pharmacyScanRx, EmdIcons.qrCodeScan, () => pick('A9', 'pmDispense')),
         Act(w.pharmacySale, EmdIcons.bag, () => context.open('pmSale')),
         Act(w.pharmacyPaper, EmdIcons.fileMedical, () => context.open('pmPaper')),
+        Act(w.pharmacyBills, EmdIcons.receipt, () => context.open('pmBills')),
         Act(w.pharmacyReturn, EmdIcons.arrowCounterclockwise, _takeBack),
       ],
       panes: (context, all) {
@@ -82,7 +83,8 @@ class _PmQueueScreenState extends ConsumerState<PmQueueScreen> with Picks {
                     v.name,
                     lead: EmdAvatar(v.token),
                     sub: w.pharmacyLines(v.lines.length),
-                    value: w.pharmacyMin(v.waits),
+                    // a packed refill waits for the patient, not the patient for it
+                    value: v.refill == null ? w.pharmacyMin(v.waits) : w.pharmacyPackedShort,
                     opens: true,
                     onPressed: () => pick(v.token, 'pmDispense'),
                   ),

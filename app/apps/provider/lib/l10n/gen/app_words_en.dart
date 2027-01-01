@@ -7686,8 +7686,9 @@ class AppWordsEn extends AppWords {
   @override
   String pharmacyRefillState(String state) {
     String _temp0 = intl.Intl.selectLogic(state, {
-      'packed': 'Packed, patient told',
+      'packed': 'Packed, at the counter',
       'toDoctor': 'Waits for the doctor',
+      'given': 'Handed over',
       'other': '',
     });
     return '$_temp0';
@@ -7985,12 +7986,6 @@ class AppWordsEn extends AppWords {
   String get pharmacySealedWhat => 'It does not go on the shelf again.';
 
   @override
-  String get pharmacyAddress => 'Address of the patient';
-
-  @override
-  String get pharmacyAddressWhat => 'The register needs it';
-
-  @override
   String get pharmacyAddedLater => 'Added later by';
 
   @override
@@ -8007,6 +8002,92 @@ class AppWordsEn extends AppWords {
     });
     return '$_temp0';
   }
+
+  @override
+  String get pharmacyAskAllergy => 'Ask about allergies';
+
+  @override
+  String get pharmacyShelfEmpty => 'No more on the shelf';
+
+  @override
+  String pharmacyBill(Object no) {
+    return 'Bill $no';
+  }
+
+  @override
+  String get pharmacyBills => 'Bills';
+
+  @override
+  String get pharmacyNoBills => 'No bills yet';
+
+  @override
+  String pharmacyBillLine(Object n, Object batch, Object when) {
+    return '$n, batch $batch, ends $when';
+  }
+
+  @override
+  String pharmacyLicence(Object no) {
+    return 'Licence $no';
+  }
+
+  @override
+  String get pharmacyPaid => 'Paid';
+
+  @override
+  String get pharmacyDoctorAddress => 'Address of the doctor';
+
+  @override
+  String get pharmacyDoctorAddressNeeded => 'The H1 register needs it';
+
+  @override
+  String get pharmacyCountAgain => 'Count again';
+
+  @override
+  String get pharmacyCountedWord => 'counted';
+
+  @override
+  String pharmacyCountGaps(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n differences saved',
+      one: '1 difference saved',
+      zero: 'Everything fits',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pharmacyCountLess(Object n) {
+    return '$n less';
+  }
+
+  @override
+  String pharmacyCountMore(Object n) {
+    return '$n more';
+  }
+
+  @override
+  String get pharmacyPackedShort => 'Packed';
+
+  @override
+  String pharmacyTakeFrom(Object n, Object batch) {
+    return 'Take $n from batch $batch';
+  }
+
+  @override
+  String get pharmacyToCounter => 'To the counter';
+
+  @override
+  String get pharmacySendPart => 'Send what is here';
+
+  @override
+  String pharmacyOrderedBy(Object doctor) {
+    return 'Ordered by $doctor';
+  }
+
+  @override
+  String get pharmacyBillsHint => 'Name, number or batch';
 
   @override
   String get setupTitle => 'Your clinic';

@@ -143,7 +143,7 @@ final roleApps = <StaffRole, RoleApp>{
   StaffRole.scan: const RoleApp(['lbScans', 'lbFormF', 'stMe'], [..._me, ..._shift, 'lbScanReport', 'lbForm']),
   StaffRole.pharmacy: const RoleApp(
     ['pmQueue', 'pmRefills', 'pmStock', 'pmRegister', 'stMe'],
-    [..._me, ..._shift, 'pmDispense', 'pmSale', 'pmPaper', 'pmItem', 'pmCount', 'pmWard'],
+    [..._me, ..._shift, 'pmDispense', 'pmSale', 'pmPaper', 'pmBills', 'pmBill', 'pmItem', 'pmCount', 'pmWard'],
   ),
   StaffRole.billing: const RoleApp(['blBills', 'blStays', 'blClaims', 'blDay', 'stMe'], [..._me, ..._shift, ..._bills]),
   StaffRole.store: const RoleApp(['skStock', 'skOrders', 'skAsks', 'stMe'], [..._me, ..._shift, ..._store]),

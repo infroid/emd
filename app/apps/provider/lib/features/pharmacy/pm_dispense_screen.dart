@@ -18,7 +18,7 @@ class PmDispenseScreen extends ConsumerWidget {
     value: ref.watch(counterProvider),
     retry: () => ref.invalidate(counterProvider),
     panes: (context, _) => [
-      Pane([DispenseView(id)], foot: [DispenseActs(id)]),
+      Pane([DispenseView(id)], foot: [DispenseActs(id, page: true)]),
     ],
   );
 }

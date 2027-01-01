@@ -29,6 +29,15 @@ class _ItemViewState extends ConsumerState<ItemView> with Busy {
     context.toast(context.words.pharmacyOrdered(1));
   }
 
+  /// "4 less, Broken strip, Vaishali More": only when the last count did not fit.
+  static String? _count(AppWords w, ShelfCount? c) => c == null || c.gap == 0
+      ? null
+      : [
+          c.gap < 0 ? w.pharmacyCountLess(-c.gap) : w.pharmacyCountMore(c.gap),
+          if (c.why case final why?) w.pharmacyGapReason(why),
+          c.by,
+        ].join(', ');
+
   @override
   Widget build(BuildContext context) {
     final w = context.words, s = ref.watch(stockProvider).requireValue.where((s) => s.id == widget.id).firstOrNull;
@@ -53,7 +62,7 @@ class _ItemViewState extends ConsumerState<ItemView> with Busy {
               for (final b in s.batches)
                 EmdRow(
                   b.no,
-                  sub: b.held ? w.pharmacyHeldBack : w.pharmacyEnds(b.ends),
+                  sub: [b.held ? w.pharmacyHeldBack : w.pharmacyEnds(b.ends), ?_count(w, b.counted)].join(', '),
                   subTone: b.held
                       ? Tone.bad
                       : b.months <= 2

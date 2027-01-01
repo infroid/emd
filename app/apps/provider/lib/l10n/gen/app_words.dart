@@ -11504,7 +11504,7 @@ abstract class AppWords {
   /// No description provided for @pharmacyRefillState.
   ///
   /// In en, this message translates to:
-  /// **'{state, select, packed{Packed, patient told} toDoctor{Waits for the doctor} other{}}'**
+  /// **'{state, select, packed{Packed, at the counter} toDoctor{Waits for the doctor} given{Handed over} other{}}'**
   String pharmacyRefillState(String state);
 
   /// No description provided for @pharmacyPacked.
@@ -11999,18 +11999,6 @@ abstract class AppWords {
   /// **'It does not go on the shelf again.'**
   String get pharmacySealedWhat;
 
-  /// No description provided for @pharmacyAddress.
-  ///
-  /// In en, this message translates to:
-  /// **'Address of the patient'**
-  String get pharmacyAddress;
-
-  /// No description provided for @pharmacyAddressWhat.
-  ///
-  /// In en, this message translates to:
-  /// **'The register needs it'**
-  String get pharmacyAddressWhat;
-
   /// No description provided for @pharmacyAddedLater.
   ///
   /// In en, this message translates to:
@@ -12028,6 +12016,132 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{kind, select, antibiotic{Antibiotics} controlled{Also controlled} other{}}'**
   String pharmacyH1Kind(String kind);
+
+  /// No description provided for @pharmacyAskAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about allergies'**
+  String get pharmacyAskAllergy;
+
+  /// No description provided for @pharmacyShelfEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No more on the shelf'**
+  String get pharmacyShelfEmpty;
+
+  /// No description provided for @pharmacyBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill {no}'**
+  String pharmacyBill(Object no);
+
+  /// No description provided for @pharmacyBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get pharmacyBills;
+
+  /// No description provided for @pharmacyNoBills.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills yet'**
+  String get pharmacyNoBills;
+
+  /// No description provided for @pharmacyBillLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}, batch {batch}, ends {when}'**
+  String pharmacyBillLine(Object n, Object batch, Object when);
+
+  /// No description provided for @pharmacyLicence.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence {no}'**
+  String pharmacyLicence(Object no);
+
+  /// No description provided for @pharmacyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get pharmacyPaid;
+
+  /// No description provided for @pharmacyDoctorAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address of the doctor'**
+  String get pharmacyDoctorAddress;
+
+  /// No description provided for @pharmacyDoctorAddressNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'The H1 register needs it'**
+  String get pharmacyDoctorAddressNeeded;
+
+  /// No description provided for @pharmacyCountAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Count again'**
+  String get pharmacyCountAgain;
+
+  /// No description provided for @pharmacyCountedWord.
+  ///
+  /// In en, this message translates to:
+  /// **'counted'**
+  String get pharmacyCountedWord;
+
+  /// No description provided for @pharmacyCountGaps.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Everything fits} =1{1 difference saved} other{{n} differences saved}}'**
+  String pharmacyCountGaps(num n);
+
+  /// No description provided for @pharmacyCountLess.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} less'**
+  String pharmacyCountLess(Object n);
+
+  /// No description provided for @pharmacyCountMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} more'**
+  String pharmacyCountMore(Object n);
+
+  /// No description provided for @pharmacyPackedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Packed'**
+  String get pharmacyPackedShort;
+
+  /// No description provided for @pharmacyTakeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {n} from batch {batch}'**
+  String pharmacyTakeFrom(Object n, Object batch);
+
+  /// No description provided for @pharmacyToCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'To the counter'**
+  String get pharmacyToCounter;
+
+  /// No description provided for @pharmacySendPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Send what is here'**
+  String get pharmacySendPart;
+
+  /// No description provided for @pharmacyOrderedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered by {doctor}'**
+  String pharmacyOrderedBy(Object doctor);
+
+  /// No description provided for @pharmacyBillsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, number or batch'**
+  String get pharmacyBillsHint;
 
   /// No description provided for @setupTitle.
   ///

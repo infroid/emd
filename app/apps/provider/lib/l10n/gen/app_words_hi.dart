@@ -7592,8 +7592,9 @@ class AppWordsHi extends AppWords {
   @override
   String pharmacyRefillState(String state) {
     String _temp0 = intl.Intl.selectLogic(state, {
-      'packed': 'पैक, मरीज़ को बताया',
+      'packed': 'पैक, काउंटर पर',
       'toDoctor': 'डॉक्टर का इंतज़ार',
+      'given': 'दे दिया',
       'other': '',
     });
     return '$_temp0';
@@ -7888,12 +7889,6 @@ class AppWordsHi extends AppWords {
   String get pharmacySealedWhat => 'यह फिर शेल्फ़ पर नहीं जाती।';
 
   @override
-  String get pharmacyAddress => 'मरीज़ का पता';
-
-  @override
-  String get pharmacyAddressWhat => 'रजिस्टर के लिए ज़रूरी';
-
-  @override
   String get pharmacyAddedLater => 'बाद में जोड़ा';
 
   @override
@@ -7910,6 +7905,86 @@ class AppWordsHi extends AppWords {
     });
     return '$_temp0';
   }
+
+  @override
+  String get pharmacyAskAllergy => 'एलर्जी के बारे में पूछें';
+
+  @override
+  String get pharmacyShelfEmpty => 'शेल्फ़ पर और नहीं';
+
+  @override
+  String pharmacyBill(Object no) {
+    return 'बिल $no';
+  }
+
+  @override
+  String get pharmacyBills => 'बिल';
+
+  @override
+  String get pharmacyNoBills => 'अभी कोई बिल नहीं';
+
+  @override
+  String pharmacyBillLine(Object n, Object batch, Object when) {
+    return '$n, बैच $batch, $when तक';
+  }
+
+  @override
+  String pharmacyLicence(Object no) {
+    return 'लाइसेंस $no';
+  }
+
+  @override
+  String get pharmacyPaid => 'भुगतान';
+
+  @override
+  String get pharmacyDoctorAddress => 'डॉक्टर का पता';
+
+  @override
+  String get pharmacyDoctorAddressNeeded => 'H1 रजिस्टर के लिए ज़रूरी';
+
+  @override
+  String get pharmacyCountAgain => 'फिर से गिनें';
+
+  @override
+  String get pharmacyCountedWord => 'गिनी';
+
+  @override
+  String pharmacyCountGaps(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n अंतर सेव हुए', zero: 'सब ठीक है');
+    return '$_temp0';
+  }
+
+  @override
+  String pharmacyCountLess(Object n) {
+    return '$n कम';
+  }
+
+  @override
+  String pharmacyCountMore(Object n) {
+    return '$n ज़्यादा';
+  }
+
+  @override
+  String get pharmacyPackedShort => 'पैक';
+
+  @override
+  String pharmacyTakeFrom(Object n, Object batch) {
+    return 'बैच $batch से $n लें';
+  }
+
+  @override
+  String get pharmacyToCounter => 'काउंटर पर';
+
+  @override
+  String get pharmacySendPart => 'जो है वह भेजें';
+
+  @override
+  String pharmacyOrderedBy(Object doctor) {
+    return '$doctor का आदेश';
+  }
+
+  @override
+  String get pharmacyBillsHint => 'नाम, नंबर या बैच';
 
   @override
   String get setupTitle => 'आपका क्लिनिक';
