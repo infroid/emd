@@ -28,7 +28,7 @@ _1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infr
 
 ## What was done since
 
-On the same day, after Aman's go-ahead: **the 16 points that stop the work are fixed**, each with a test that failed before. The tables below still tell what was found in build 8. The other 31 points are open, and O29 is fixed with the Nurse app.
+On the same day, after Aman's go-ahead: **the 16 points that stop the work are fixed**, with tests that were written first. The tables below still tell what was found in build 8. The other 31 points are open, and O29 is fixed with the Nurse app.
 
 | No. | Now |
 |---|---|
