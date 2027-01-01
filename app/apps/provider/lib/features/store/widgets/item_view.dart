@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/rupees.dart';
-import '../items_controller.dart';
+import '../../../shared/store_items.dart';
 
 /// The next two weeks, a piece for each day: as long as it lasts.
 class LastsBar extends StatelessWidget {

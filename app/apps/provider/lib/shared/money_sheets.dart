@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/services.dart';
@@ -40,7 +41,7 @@ extension AskDiscount on BuildContext {
   );
 }
 
-/// One line from the price list. It closes with the [Price].
+/// One line from the price list. It closes with the [Price] as it is today.
 class PricePick extends ConsumerStatefulWidget {
   const PricePick(this.firm, {super.key});
   final Firm firm;
@@ -54,10 +55,10 @@ class _PricePickState extends ConsumerState<PricePick> {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, typed = _typed.trim().toLowerCase();
+    final w = context.words, typed = _typed.trim().toLowerCase(), today = context.say.now.indiaDay;
     final found = [
       for (final p in ref.watch(pricesProvider(widget.firm)).value ?? const <Price>[])
-        if (p.price > 0 && p.name.toLowerCase().contains(typed)) p,
+        if (p.price > 0 && p.name.toLowerCase().contains(typed)) p.asOf(today),
     ];
     return EmdSheet(
       title: w.pricePick,

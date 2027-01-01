@@ -12,6 +12,7 @@ import '../../shared/move_bed.dart';
 import '../../shared/patient_words.dart';
 import '../../shared/role.dart';
 import '../../shared/ward.dart';
+import 'widgets/adds_wards.dart';
 
 /// Which bed for the next person? A free bed is one press away from whoever waits for it.
 class MgBedsScreen extends ConsumerStatefulWidget {
@@ -21,7 +22,7 @@ class MgBedsScreen extends ConsumerStatefulWidget {
   ConsumerState<MgBedsScreen> createState() => _MgBedsScreenState();
 }
 
-class _MgBedsScreenState extends ConsumerState<MgBedsScreen> with Busy {
+class _MgBedsScreenState extends ConsumerState<MgBedsScreen> with Busy, AddsWards {
   String _ward = WardBed.three;
   String? _bed;
 
@@ -118,16 +119,28 @@ class _MgBedsScreenState extends ConsumerState<MgBedsScreen> with Busy {
       root: true,
       value: ref.watch(wardProvider),
       retry: () => ref.invalidate(wardProvider),
+      acts: [
+        if (ref.watch(wardProvider).value case final house? when house.isNotEmpty)
+          Act(w.wardAdd, EmdIcons.plusLg, () => newWard(house)),
+      ],
       panes: (context, house) {
-        final all = [
-          for (final b in house)
-            if (b.ward == _ward) b,
-        ];
-        if (all.isEmpty) {
+        if (house.isEmpty) {
           return [
-            Pane([EmdEmpty(w.hospitalNoWards, obj: Obj.bed)]),
+            Pane([
+              EmdEmpty(
+                w.hospitalNoWards,
+                obj: Obj.bed,
+                action: w.wardAdd,
+                onAction: busy ? null : () => newWard(house),
+              ),
+            ]),
           ];
         }
+        final ward = house.any((b) => b.ward == _ward) ? _ward : house.first.ward;
+        final all = [
+          for (final b in house)
+            if (b.ward == ward) b,
+        ];
         final now =
             all.where((b) => b.no == _bed).firstOrNull ??
             all.firstWhere((b) => b.state == PlaceState.free, orElse: () => all.first);
@@ -142,7 +155,7 @@ class _MgBedsScreenState extends ConsumerState<MgBedsScreen> with Busy {
                     w.hospitalWardFree(name, house.where((b) => b.ward == name && b.state == PlaceState.free).length),
                   ),
               ],
-              chosen: {_ward},
+              chosen: {ward},
               slide: true,
               onChanged: (name) => setState(() {
                 _ward = name;

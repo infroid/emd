@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/rupees.dart';
-import '../orders_controller.dart';
+import '../../../shared/store_orders.dart';
 
 class OrderWay extends StatelessWidget {
   const OrderWay(this.order, {super.key});
@@ -17,8 +17,17 @@ class OrderWay extends StatelessWidget {
     at: order.stage == OrderStage.paid ? OrderStage.values.length : order.stage.index,
     of: OrderStage.values.length,
     bad: order.clash,
-    label: context.words.storeStage(order.stage.name),
+    label: order.says(context.words),
   );
+}
+
+extension OrderWords on StoreOrder {
+  /// Where the order is, in words.
+  String says(AppWords w) => clash
+      ? w.storeClash
+      : refused
+      ? w.storeRefused
+      : w.storeStage(stage.name);
 }
 
 /// What we ordered, what came, and what is on the bill, side by side. The goods go to the shelf at once. Only the money waits.
@@ -38,12 +47,7 @@ class OrderView extends ConsumerWidget {
         Row(
           children: [
             SizedBox(width: 88, child: OrderWay(o)),
-            Expanded(
-              child: Words.small(
-                o.clash ? w.storeClash : w.storeStage(o.stage.name),
-                tone: o.clash ? Tone.bad : Tone.muted,
-              ),
-            ),
+            Expanded(child: Words.small(o.says(w), tone: o.clash ? Tone.bad : Tone.muted)),
           ],
         ),
         const Gap(),

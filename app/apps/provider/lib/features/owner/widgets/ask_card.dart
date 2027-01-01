@@ -20,10 +20,23 @@ class AskCard extends ConsumerStatefulWidget {
   ConsumerState<AskCard> createState() => _AskCardState();
 }
 
-class _AskCardState extends ConsumerState<AskCard> with Busy {
+class _AskCardState extends ConsumerState<AskCard> with Busy, Settling {
+  /// The next request comes to the place that was just pressed.
+  @override
+  void didUpdateWidget(AskCard old) {
+    super.didUpdateWidget(old);
+    if (old.ask.id != widget.ask.id) settle();
+  }
+
   Future<void> _answer({required bool yes}) async {
-    final w = context.words, a = widget.ask;
-    if (!await attempt(() => ref.read(asksProvider(widget.firm).notifier).answer(a.id, yes: yes)) || !mounted) return;
+    if (settling) return;
+    final w = context.words, a = widget.ask, sum = a.sum;
+    final what = [w.ownerAsk(a.kind.name), if (sum != null) context.say.rupees(sum)].join(', ');
+    final ok = await attempt(
+      () => ref.read(asksProvider(widget.firm).notifier).answer(a.id, yes: yes),
+      log: (a.kind.log, w.logSaid(yes ? 'yes' : 'no', what)),
+    );
+    if (!ok || !mounted) return;
     context.toast(yes ? w.ownerAllowed(a.who) : w.ownerRefused(a.who), kind: yes ? ToastKind.done : ToastKind.news);
   }
 

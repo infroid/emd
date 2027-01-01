@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/busy.dart';
+import '../../shared/money_book.dart';
 import '../../shared/role.dart';
 import 'setup_controller.dart';
 
@@ -21,14 +22,15 @@ class _SuPosterScreenState extends ConsumerState<SuPosterScreen> with Busy {
   String _language = 'en';
 
   Future<void> _done(String said) async {
-    final keeper = ref.read(setupProvider.notifier);
-    if (await attempt(() => keeper.finish(SetupStep.poster, (now) => now)) && mounted) context.toast(said);
+    final role = RoleScope.of(context), keeper = ref.read(setupProvider(role.firm).notifier);
+    final done = await attempt(() => keeper.finish(SetupStep.poster, (now) => now, isNew: role == StaffRole.door));
+    if (done && mounted) context.toast(said);
   }
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, loaded = ref.watch(setupProvider);
-    final now = draftOf(loaded, isNew: RoleScope.of(context) == StaffRole.door);
+    final w = context.words, role = RoleScope.of(context), loaded = ref.watch(setupProvider(role.firm));
+    final now = draftOf(loaded.value, role.firm, isNew: role == StaffRole.door), named = now.name.isNotEmpty;
     return EmdPage(
       head: EmdHead(w.setupStep('poster'), leading: const BackKey()),
       foot: EmdFoot(
@@ -37,16 +39,16 @@ class _SuPosterScreenState extends ConsumerState<SuPosterScreen> with Busy {
             EmdButton.secondary(
               w.setupShareLink,
               icon: EmdIcons.share,
-              onPressed: busy ? null : () => _done(w.setupLinkCopied),
+              onPressed: busy || !named ? null : () => _done(w.setupLinkCopied),
             ),
-            EmdButton(w.print, icon: EmdIcons.printer, onPressed: busy ? null : () => _done(w.printing)),
+            EmdButton(w.print, icon: EmdIcons.printer, onPressed: busy || !named ? null : () => _done(w.printing)),
           ]),
         ],
       ),
       children: [
         AsyncView(
           loaded,
-          onRetry: () => ref.invalidate(setupProvider),
+          onRetry: () => ref.invalidate(setupProvider(role.firm)),
           builder: (context, _) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -58,16 +60,19 @@ class _SuPosterScreenState extends ConsumerState<SuPosterScreen> with Busy {
                     child: EmdQr('https://clinic.example.com/book?from=Q1', label: w.setupQr, size: 190, onSlab: true),
                   ),
                   const Gap(),
-                  Words.head(now.name.isEmpty ? ClinicSetup.sample.name : now.name, center: true),
-                  Words.small(
-                    w.setupDoctorReg(
-                      now.doctor.isEmpty ? ClinicSetup.sample.doctor : now.doctor,
-                      now.number.isEmpty ? ClinicSetup.sample.number : now.number,
-                    ),
-                    center: true,
-                  ),
+                  if (named) Words.head(now.name, center: true),
+                  if (now.doctor.isNotEmpty) Words.small(w.setupDoctorReg(now.doctor, now.number), center: true),
                 ],
               ),
+              if (!named) ...[
+                const Gap(),
+                EmdNote(
+                  w.setupNameFirst,
+                  tone: Tone.warn,
+                  action: w.setupStep('clinic'),
+                  onAction: () => context.open('suClinic'),
+                ),
+              ],
               const Gap.slab(),
               EmdSeg(
                 label: w.setupPosterLanguage,

@@ -14,6 +14,7 @@ import '../../shared/queue.dart';
 import '../../shared/role.dart';
 import 'week_controller.dart';
 import 'widgets/book_sheet.dart';
+import 'widgets/copy_row.dart';
 import 'widgets/token_sheet.dart';
 
 /// Who somebody is and when they came. The medical record is not here, and no setting brings it here.
@@ -129,6 +130,7 @@ class _FdPersonScreenState extends ConsumerState<FdPersonScreen> with Busy {
                     ),
                   EmdRow('+91 ${p.phone}', obj: Obj.phone, sub: w.deskFileNo(p.file)),
                   if (p.guardian.isNotEmpty) EmdRow(p.guardian, obj: Obj.people, sub: w.deskComesWith),
+                  if (CopyRow.isFor(context, ref, p.name)) CopyRow(p.name),
                 ],
               ),
               if (family.isNotEmpty) ...[

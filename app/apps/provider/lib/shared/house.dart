@@ -7,7 +7,7 @@ import 'sample_desk.dart';
 typedef WardCount = ({String name, int taken, int free, int cleaning, int held});
 
 /// What waits for a person: which page helps, and for how long it has waited.
-enum NeedKind { bed, clean, insurer, nurse, machine, order }
+enum NeedKind { bed, clean, insurer, nurse, machine }
 
 typedef Need = ({NeedKind kind, String about, int? minutes});
 
@@ -45,7 +45,6 @@ class HouseKeeper extends SampleDesk<House> {
       (kind: NeedKind.clean, about: '312', minutes: 47),
       (kind: NeedKind.nurse, about: 'ICU', minutes: null),
       (kind: NeedKind.machine, about: 'Autoclave 1', minutes: null),
-      (kind: NeedKind.order, about: '₹56,900', minutes: 25),
     ],
     leaving: 4,
   );
@@ -58,4 +57,14 @@ class HouseKeeper extends SampleDesk<House> {
         if (n.kind != kind) n,
     ], leaving: h.leaving),
   );
+
+  /// New beds are free. A [ward] that is new comes last.
+  Future<void> add(String ward, int beds) => change((h) {
+    WardCount more(WardCount c) =>
+        (name: c.name, taken: c.taken, free: c.free + beds, cleaning: c.cleaning, held: c.held);
+    final wards = h.wards.any((c) => c.name == ward)
+        ? h.wards.withOne((c) => c.name == ward, more)
+        : [...h.wards, more((name: ward, taken: 0, free: 0, cleaning: 0, held: 0))];
+    return House(wards, h.needs, leaving: h.leaving);
+  });
 }

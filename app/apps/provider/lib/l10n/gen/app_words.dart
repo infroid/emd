@@ -932,7 +932,7 @@ abstract class AppWords {
   /// No description provided for @chainSecond.
   ///
   /// In en, this message translates to:
-  /// **'waits for a second yes'**
+  /// **'Needs a yes'**
   String get chainSecond;
 
   /// No description provided for @chainOther.
@@ -952,12 +952,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{n, plural, =1{1 person} other{{n} people}}'**
   String chainPeople(num n);
-
-  /// No description provided for @chainPreview.
-  ///
-  /// In en, this message translates to:
-  /// **'It would have touched {n} bills last month.'**
-  String chainPreview(Object n);
 
   /// No description provided for @chainChange.
   ///
@@ -1204,6 +1198,48 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'It is done'**
   String get chainStepDone;
+
+  /// No description provided for @chainWants.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} wants {value}'**
+  String chainWants(Object who, Object value);
+
+  /// No description provided for @chainYouWant.
+  ///
+  /// In en, this message translates to:
+  /// **'You want {value}'**
+  String chainYouWant(Object value);
+
+  /// No description provided for @chainSomebodyElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else at head office says yes'**
+  String get chainSomebodyElse;
+
+  /// No description provided for @chainTakeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it back'**
+  String get chainTakeBack;
+
+  /// No description provided for @chainCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} counts from now'**
+  String chainCounts(Object value);
+
+  /// No description provided for @chainStays.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} stays'**
+  String chainStays(Object value);
+
+  /// No description provided for @chainWanted.
+  ///
+  /// In en, this message translates to:
+  /// **'Wanted'**
+  String get chainWanted;
 
   /// No description provided for @consoleChecks.
   ///
@@ -4487,6 +4523,18 @@ abstract class AppWords {
   /// **'Check the scheme card.'**
   String get deskSchemeWhat;
 
+  /// No description provided for @deskCopySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent {when}'**
+  String deskCopySent(Object when);
+
+  /// No description provided for @deskCopyNo.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner said no'**
+  String get deskCopyNo;
+
   /// No description provided for @deskOpenToken.
   ///
   /// In en, this message translates to:
@@ -4544,7 +4592,7 @@ abstract class AppWords {
   /// No description provided for @entryNewClinic.
   ///
   /// In en, this message translates to:
-  /// **'Start a new clinic'**
+  /// **'Start a clinic or hospital'**
   String get entryNewClinic;
 
   /// No description provided for @entryHaveInvite.
@@ -4694,7 +4742,7 @@ abstract class AppWords {
   /// No description provided for @entryAccept.
   ///
   /// In en, this message translates to:
-  /// **'Join the clinic'**
+  /// **'Join'**
   String get entryAccept;
 
   /// No description provided for @entryNotMe.
@@ -4706,7 +4754,7 @@ abstract class AppWords {
   /// No description provided for @entryTold.
   ///
   /// In en, this message translates to:
-  /// **'We told the clinic'**
+  /// **'We told them'**
   String get entryTold;
 
   /// No description provided for @entryLogged.
@@ -4844,19 +4892,19 @@ abstract class AppWords {
   /// No description provided for @entryMay.
   ///
   /// In en, this message translates to:
-  /// **'{role, select, hospital{Beds and duty} desk{Sees the queue} clinicDoctor{Sees the queue} nurse{Sees the ward} other{}}'**
+  /// **'{role, select, hospital{Beds and duty} desk{Sees the queue} clinicDoctor{Sees the queue} consultant{Sees the ward} nurse{Sees the ward} clinicNurse{Sees the queue} billing{Makes bills} pharmacy{Gives medicines} lab{Tests samples} scan{Sees scans} store{Orders supplies} other{Sees their work}}'**
   String entryMay(String role);
 
   /// No description provided for @entryMayToo.
   ///
   /// In en, this message translates to:
-  /// **'{role, select, hospital{Gives beds} desk{Takes the fee} clinicDoctor{Signs prescriptions} nurse{Gives medicines} other{}}'**
+  /// **'{role, select, hospital{Gives beds} desk{Takes the fee} clinicDoctor{Signs prescriptions} consultant{Signs prescriptions} nurse{Gives medicines} clinicNurse{Writes vitals} billing{Takes payments} pharmacy{Counts the stock} lab{Writes results} scan{Writes reports} store{Counts the stock} other{Writes their part}}'**
   String entryMayToo(String role);
 
   /// No description provided for @entryNever.
   ///
   /// In en, this message translates to:
-  /// **'{role, select, hospital{No prescriptions} desk{No prescriptions} clinicDoctor{No money pages} nurse{No bills} other{}}'**
+  /// **'{role, select, hospital{No prescriptions} desk{No prescriptions} clinicDoctor{No money pages} consultant{No money pages} nurse{No bills} clinicNurse{No bills} billing{No prescriptions} pharmacy{Never signs} store{No patients} other{No bills}}'**
   String entryNever(String role);
 
   /// No description provided for @entryOwn.
@@ -5123,6 +5171,36 @@ abstract class AppWords {
   /// **'Ask the manager'**
   String get entryAskManager;
 
+  /// No description provided for @entryInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your invite code'**
+  String get entryInviteCode;
+
+  /// No description provided for @entryInviteUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This code does not open anything. Ask for a new one.'**
+  String get entryInviteUnknown;
+
+  /// No description provided for @entryInviteOther.
+  ///
+  /// In en, this message translates to:
+  /// **'This seat is in the {app} app.'**
+  String entryInviteOther(Object app);
+
+  /// No description provided for @entrySampleInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample code: {code}'**
+  String entrySampleInvite(Object code);
+
+  /// No description provided for @entryStartWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you start?'**
+  String get entryStartWhat;
+
   /// No description provided for @entryPinWait.
   ///
   /// In en, this message translates to:
@@ -5237,12 +5315,6 @@ abstract class AppWords {
   /// **'Order for {sum}?'**
   String hospitalOrderOf(Object sum);
 
-  /// No description provided for @hospitalOrderWhat.
-  ///
-  /// In en, this message translates to:
-  /// **'Over ₹25,000'**
-  String get hospitalOrderWhat;
-
   /// No description provided for @hospitalYes.
   ///
   /// In en, this message translates to:
@@ -5252,7 +5324,7 @@ abstract class AppWords {
   /// No description provided for @hospitalNo.
   ///
   /// In en, this message translates to:
-  /// **'Not now'**
+  /// **'No'**
   String get hospitalNo;
 
   /// No description provided for @hospitalOrderYes.
@@ -5411,12 +5483,6 @@ abstract class AppWords {
   /// **'Asked'**
   String get hospitalAsked;
 
-  /// No description provided for @hospitalRested.
-  ///
-  /// In en, this message translates to:
-  /// **'Trained and rested'**
-  String get hospitalRested;
-
   /// No description provided for @hospitalFirstYes.
   ///
   /// In en, this message translates to:
@@ -5426,8 +5492,8 @@ abstract class AppWords {
   /// No description provided for @hospitalAskAll.
   ///
   /// In en, this message translates to:
-  /// **'Ask all {n}'**
-  String hospitalAskAll(Object n);
+  /// **'{n, plural, =1{Ask them} other{Ask all {n}}}'**
+  String hospitalAskAll(num n);
 
   /// No description provided for @hospitalHere.
   ///
@@ -5830,6 +5896,78 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Add the paper'**
   String get hospitalAddScan;
+
+  /// No description provided for @hospitalStaysOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of use until an engineer has passed it'**
+  String get hospitalStaysOut;
+
+  /// No description provided for @hospitalBackInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it again?'**
+  String get hospitalBackInUse;
+
+  /// No description provided for @hospitalBackInUseYes.
+  ///
+  /// In en, this message translates to:
+  /// **'It can be used'**
+  String get hospitalBackInUseYes;
+
+  /// No description provided for @hospitalCheckResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{passed, select, yes{Passed} no{Failed} other{}}'**
+  String hospitalCheckResult(String passed);
+
+  /// No description provided for @hospitalCheckAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'How did it go?'**
+  String get hospitalCheckAsk;
+
+  /// No description provided for @hospitalCheckDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the check'**
+  String get hospitalCheckDay;
+
+  /// No description provided for @hospitalCheckPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Number on the certificate'**
+  String get hospitalCheckPaper;
+
+  /// No description provided for @hospitalOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else'**
+  String get hospitalOther;
+
+  /// No description provided for @hospitalCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the company'**
+  String get hospitalCompany;
+
+  /// No description provided for @hospitalRestHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} hours of rest'**
+  String hospitalRestHours(Object n);
+
+  /// No description provided for @hospitalRestDays.
+  ///
+  /// In en, this message translates to:
+  /// **'No shift tomorrow'**
+  String get hospitalRestDays;
+
+  /// No description provided for @hospitalNobodyRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody of this ward is free and rested.'**
+  String get hospitalNobodyRested;
 
   /// No description provided for @labSamples.
   ///
@@ -8972,7 +9110,7 @@ abstract class AppWords {
   /// No description provided for @ownerAsk.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, refund{Refund} discount{Discount} access{EMD wants to look} stock{Stock correction} copy{Record copy} price{New price} other{}}'**
+  /// **'{kind, select, refund{Refund} discount{Discount} access{EMD wants to look} stock{Stock correction} copy{Record copy} price{New price} order{Order for the store} other{}}'**
   String ownerAsk(String kind);
 
   /// No description provided for @ownerDue.
@@ -9155,12 +9293,6 @@ abstract class AppWords {
   /// **'Send the invite'**
   String get ownerSendInvite;
 
-  /// No description provided for @ownerIsInvited.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} has an invite'**
-  String ownerIsInvited(Object name);
-
   /// No description provided for @ownerDoctorCheck.
   ///
   /// In en, this message translates to:
@@ -9202,12 +9334,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'They have not joined yet.'**
   String get ownerInvitedWhat;
-
-  /// No description provided for @ownerInviteAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Send again'**
-  String get ownerInviteAgain;
 
   /// No description provided for @ownerNoPasskeyWhat.
   ///
@@ -9494,7 +9620,7 @@ abstract class AppWords {
   /// No description provided for @ownerLogKind.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, records{Records} money{Money} access{Access} other{}}'**
+  /// **'{kind, select, records{Records} money{Money} access{Access} house{Hospital} other{}}'**
   String ownerLogKind(String kind);
 
   /// No description provided for @ownerWhen.
@@ -9911,11 +10037,11 @@ abstract class AppWords {
   /// **'You said no'**
   String get ownerYouNo;
 
-  /// No description provided for @ownerMoneyBack.
+  /// No description provided for @ownerDid.
   ///
   /// In en, this message translates to:
-  /// **'The money went back'**
-  String get ownerMoneyBack;
+  /// **'{kind, select, refund{The money went back} discount{The bill is smaller} access{EMD could look for 30 minutes} stock{The stock is corrected} copy{The copy went to the patient} price{The new price counts} order{The order went out} other{}}'**
+  String ownerDid(String kind);
 
   /// No description provided for @ownerDaysOff.
   ///
@@ -10210,6 +10336,60 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Licences'**
   String get ownerLicences;
+
+  /// No description provided for @ownerLookUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'EMD can look until {time}'**
+  String ownerLookUntil(Object time);
+
+  /// No description provided for @ownerLookEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End it now'**
+  String get ownerLookEnd;
+
+  /// No description provided for @ownerShareInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the invite'**
+  String get ownerShareInvite;
+
+  /// No description provided for @ownerInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code to join'**
+  String get ownerInviteCode;
+
+  /// No description provided for @ownerInviteText.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {place} on EMD. Code {code}. https://clinic.example.com/join/{code}'**
+  String ownerInviteText(Object place, Object code);
+
+  /// No description provided for @ownerSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{say, select, yes{{who} said yes} other{{who} said no}}'**
+  String ownerSaid(String say, Object who);
+
+  /// No description provided for @ownerMonthWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get ownerMonthWeb;
+
+  /// No description provided for @ownerSiteOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The web page is off'**
+  String get ownerSiteOff;
+
+  /// No description provided for @ownerSiteOn.
+  ///
+  /// In en, this message translates to:
+  /// **'The web page is live'**
+  String get ownerSiteOn;
 
   /// No description provided for @papersPrescription.
   ///
@@ -12899,6 +13079,60 @@ abstract class AppWords {
   /// **'Drop the list here'**
   String get setupDropList;
 
+  /// No description provided for @setupNameFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'The poster needs the name of the clinic.'**
+  String get setupNameFirst;
+
+  /// No description provided for @setupHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'New hospital'**
+  String get setupHospital;
+
+  /// No description provided for @setupHospitalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the hospital'**
+  String get setupHospitalName;
+
+  /// No description provided for @setupHospitalOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the hospital'**
+  String get setupHospitalOpen;
+
+  /// No description provided for @setupGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Several branches'**
+  String get setupGroup;
+
+  /// No description provided for @setupGroupName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the group'**
+  String get setupGroupName;
+
+  /// No description provided for @setupGroupOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the branches'**
+  String get setupGroupOpen;
+
+  /// No description provided for @setupWards.
+  ///
+  /// In en, this message translates to:
+  /// **'Wards'**
+  String get setupWards;
+
+  /// No description provided for @setupWardOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out {name}'**
+  String setupWardOff(Object name);
+
   /// No description provided for @storeStock.
   ///
   /// In en, this message translates to:
@@ -13354,6 +13588,18 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'It has no end date'**
   String get storeNeverEnds;
+
+  /// No description provided for @storeRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer was no'**
+  String get storeRefused;
+
+  /// No description provided for @storeLowSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 thing lasts} other{{n} things last}} under a week'**
+  String storeLowSoon(num n);
 
   /// No description provided for @visitsToday.
   ///
@@ -15826,6 +16072,216 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'One file at a time'**
   String get fileOneOnly;
+
+  /// No description provided for @passkeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it you?'**
+  String get passkeyTitle;
+
+  /// No description provided for @passkeyUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the passkey'**
+  String get passkeyUse;
+
+  /// No description provided for @logWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'{where, select, computer{Computer} other{Phone}}'**
+  String logWhere(String where);
+
+  /// No description provided for @logSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{yes, select, yes{Said yes} other{Said no}}, {what}'**
+  String logSaid(String yes, Object what);
+
+  /// No description provided for @logPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'New price, {name}, {price}'**
+  String logPrice(Object name, Object price);
+
+  /// No description provided for @logPriceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is off the price list'**
+  String logPriceOff(Object name);
+
+  /// No description provided for @logRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {name}'**
+  String logRemoved(Object name);
+
+  /// No description provided for @logInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited {name}'**
+  String logInvited(Object name);
+
+  /// No description provided for @logHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped the sign-in of {name}'**
+  String logHeld(Object name);
+
+  /// No description provided for @logLetIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Let {name} sign in again'**
+  String logLetIn(Object name);
+
+  /// No description provided for @logJob.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, new job, {job}'**
+  String logJob(Object name, Object job);
+
+  /// No description provided for @logHours.
+  ///
+  /// In en, this message translates to:
+  /// **'New hours for {name}'**
+  String logHours(Object name);
+
+  /// No description provided for @logRights.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 right} other{{n} rights}} changed'**
+  String logRights(num n);
+
+  /// No description provided for @logExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked for all data as files'**
+  String get logExport;
+
+  /// No description provided for @logLookEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended the look of EMD'**
+  String get logLookEnded;
+
+  /// No description provided for @logMachineOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is out of use'**
+  String logMachineOff(Object name);
+
+  /// No description provided for @logMachineOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in use again'**
+  String logMachineOn(Object name);
+
+  /// No description provided for @logMachineCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {result}, {by}'**
+  String logMachineCheck(Object name, Object result, Object by);
+
+  /// No description provided for @logOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered for {sum}, {from}'**
+  String logOrder(Object sum, Object from);
+
+  /// No description provided for @wardAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a ward'**
+  String get wardAdd;
+
+  /// No description provided for @wardWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are the new beds?'**
+  String get wardWhich;
+
+  /// No description provided for @wardNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New ward'**
+  String get wardNew;
+
+  /// No description provided for @wardName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the ward'**
+  String get wardName;
+
+  /// No description provided for @wardTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'This ward is there already'**
+  String get wardTwice;
+
+  /// No description provided for @wardBeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Beds'**
+  String get wardBeds;
+
+  /// No description provided for @wardLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer beds'**
+  String get wardLess;
+
+  /// No description provided for @wardMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More beds'**
+  String get wardMore;
+
+  /// No description provided for @wardFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of the first bed'**
+  String get wardFirst;
+
+  /// No description provided for @wardTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed {no} is there already'**
+  String wardTaken(Object no);
+
+  /// No description provided for @wardRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 bed} other{{n} beds}}, {from} to {to}'**
+  String wardRange(num n, Object from, Object to);
+
+  /// No description provided for @wardAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {n, plural, =1{1 bed} other{{n} beds}} more'**
+  String wardAdded(Object name, num n);
+
+  /// No description provided for @logWard.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 new bed} other{{n} new beds}} in {name}'**
+  String logWard(num n, Object name);
+
+  /// No description provided for @logRule.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule}: asked for {value}'**
+  String logRule(Object rule, Object value);
+
+  /// No description provided for @logSite.
+  ///
+  /// In en, this message translates to:
+  /// **'{on, select, yes{Web page on} other{Web page off}}'**
+  String logSite(String on);
+
+  /// No description provided for @logDaysOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Days off for {name}'**
+  String logDaysOff(Object name);
 
   /// No description provided for @notSent.
   ///

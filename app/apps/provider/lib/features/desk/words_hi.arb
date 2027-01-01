@@ -196,6 +196,8 @@
   "deskPolicy": "पॉलिसी नंबर",
   "deskPolicyNeeded": "बीमा चुनें और नंबर लिखें",
   "deskSchemeWhat": "योजना कार्ड देखें।",
+  "deskCopySent": "{when} भेजी गई",
+  "deskCopyNo": "मालिक ने मना किया",
   "deskOpenToken": "{token} खोलें",
   "deskDueToday": "{n} लोगों का बाकी है",
   "deskDueNone": "किसी का कुछ बाकी नहीं",

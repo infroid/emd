@@ -1,3 +1,5 @@
+import 'package:emd_core/emd_core.dart';
+import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -39,7 +41,7 @@ class _SuFeeScreenState extends ConsumerState<SuFeeScreen> {
         if (prices != null) ...[
           EmdField(
             w.setupFirstVisit,
-            start: '${prices.firstVisit()}',
+            start: '${prices.firstVisit(context.say.now.indiaDay)}',
             keyboard: TextInputType.number,
             formatters: [FilteringTextInputFormatter.digitsOnly],
             onChanged: (t) => setState(() => _fee = int.tryParse(t) ?? 0),

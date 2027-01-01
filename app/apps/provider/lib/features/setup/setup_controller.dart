@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/money_book.dart';
 import '../../shared/sample_desk.dart';
 
 /// What has to be done before a clinic can see its first patient, in this order. The last three can wait.
@@ -46,8 +47,24 @@ class ClinicSetup {
     this.helper = '',
   });
 
-  /// The clinic of the samples, for everybody who opens a step from the settings later on.
-  static const sample = ClinicSetup(
+  /// The places of the samples, for everybody who opens a step from the settings later on.
+  static ClinicSetup sampleOf(Firm firm) => firm == Firm.own ? _nair : _asha;
+
+  static const _asha = ClinicSetup(
+    done: {...SetupStep.values},
+    doctor: 'Dr. Arjun Kulkarni',
+    council: 'Maharashtra Medical Council',
+    number: '00001',
+    degree: 'MBBS, MD',
+    field: 'General medicine',
+    photo: true,
+    name: 'Asha Clinic',
+    city: 'Pune',
+    address: '12 Baner Road',
+    upi: 'ashaclinic@example',
+    helper: 'Sana Shaikh',
+  );
+  static const _nair = ClinicSetup(
     done: {...SetupStep.values},
     doctor: 'Dr. Meera Nair',
     council: 'Maharashtra Medical Council',
@@ -124,22 +141,26 @@ class ClinicSetup {
   );
 }
 
-/// Begins empty at the door, and is the sample clinic for somebody who already has a seat.
-final setupProvider = AsyncNotifierProvider<SetupKeeper, ClinicSetup>(SetupKeeper.new);
+/// The set-up of one place. The one of a doctor alone begins empty, because the door fills the same one: see [draftOf].
+final setupProvider = AsyncNotifierProvider.family<SetupKeeper, ClinicSetup, Firm>(SetupKeeper.new);
 
 class SetupKeeper extends SampleDesk<ClinicSetup> {
+  SetupKeeper(this.firm);
+  final Firm firm;
+
   @override
-  ClinicSetup filled() => const ClinicSetup();
+  ClinicSetup filled() => firm == Firm.own ? const ClinicSetup() : ClinicSetup.sampleOf(firm);
   @override
   ClinicSetup empty() => const ClinicSetup();
 
-  /// Saves one step and ticks it.
-  Future<void> finish(SetupStep step, ClinicSetup Function(ClinicSetup now) next) =>
-      change((now) => next(now).copyWith(done: {...now.done, step}));
+  /// Saves one step and ticks it. Somebody who [isNew] begins with nothing, see [draftOf].
+  Future<void> finish(SetupStep step, ClinicSetup Function(ClinicSetup now) next, {required bool isNew}) =>
+      change((saved) {
+        final after = next(draftOf(saved, firm, isNew: isNew));
+        return after.copyWith(done: {...after.done, step});
+      });
 }
 
-/// The step as somebody opens it: what they saved, or the sample clinic when they came from its settings.
-ClinicSetup draftOf(AsyncValue<ClinicSetup> value, {required bool isNew}) {
-  final now = value.value ?? const ClinicSetup();
-  return !isNew && now.done.isEmpty ? ClinicSetup.sample : now;
-}
+/// The set-up as somebody opens it: what they saved, or the sample of their place when they came from its settings.
+ClinicSetup draftOf(ClinicSetup? saved, Firm firm, {required bool isNew}) =>
+    !isNew && (saved?.done.isEmpty ?? true) ? ClinicSetup.sampleOf(firm) : saved ?? const ClinicSetup();

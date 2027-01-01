@@ -51,7 +51,7 @@ class _StartBranchSheetState extends ConsumerState<StartBranchSheet> with Busy {
   Future<void> _start() async {
     final name = _name.trim(), days = _opens!.since(context.say.now.indiaDay);
     final ok = await attempt(
-      () => ref.read(openingProvider.notifier).start(name, like: _like!, days: days, who: _who.trim()),
+      () => ref.read(openingProvider.notifier).start(name, like: _like ?? '', days: days, who: _who.trim()),
     );
     if (ok && mounted) context.closeSheet(name);
   }
@@ -59,15 +59,17 @@ class _StartBranchSheetState extends ConsumerState<StartBranchSheet> with Busy {
   @override
   Widget build(BuildContext context) {
     final w = context.words, all = ref.watch(groupProvider).value ?? const <Branch>[];
-    final ready = _name.trim().isNotEmpty && _who.trim().isNotEmpty && _like != null && _opens != null;
+    final ready = _name.trim().isNotEmpty && _who.trim().isNotEmpty && (_like != null || all.isEmpty) && _opens != null;
     return EmdSheet(
       title: w.chainStart,
       foot: [EmdButton(w.chainStartIt, onPressed: ready && !busy ? _start : null)],
       children: [
         EmdField(w.chainCity, capitals: TextCapitalization.words, onChanged: (t) => setState(() => _name = t)),
         const Gap(),
-        EmdPicker(w.chainLike, value: _like, hint: w.chainLikeWhat, onPressed: () => _pickLike(all)),
-        const Gap(),
+        if (all.isNotEmpty) ...[
+          EmdPicker(w.chainLike, value: _like, hint: w.chainLikeWhat, onPressed: () => _pickLike(all)),
+          const Gap(),
+        ],
         EmdField(w.chainWho, capitals: TextCapitalization.words, onChanged: (t) => setState(() => _who = t)),
         const Gap(),
         EmdPicker(

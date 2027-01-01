@@ -33,7 +33,9 @@ class _ChBoardScreenState extends ConsumerState<ChBoardScreen> with Picks {
       panes: (context, all) {
         if (all.isEmpty) {
           return [
-            Pane([EmdEmpty(w.chainNone, obj: Obj.hospital)]),
+            Pane([
+              EmdEmpty(w.chainNone, obj: Obj.hospital, action: w.chainStart, onAction: () => context.open('chNew')),
+            ]),
           ];
         }
         final now = all.where((b) => b.id == picked).firstOrNull ?? all.where((b) => b.news).firstOrNull ?? all.first;

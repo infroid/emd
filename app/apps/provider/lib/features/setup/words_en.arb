@@ -92,5 +92,14 @@
   "setupOnNumber": "On this number already",
   "setupTyped": "{n, plural, =1{1 added} other{{n} added}}",
   "setupSaveNext": "Save, then the next",
-  "setupDropList": "Drop the list here"
+  "setupDropList": "Drop the list here",
+  "setupNameFirst": "The poster needs the name of the clinic.",
+  "setupHospital": "New hospital",
+  "setupHospitalName": "Name of the hospital",
+  "setupHospitalOpen": "Open the hospital",
+  "setupGroup": "Several branches",
+  "setupGroupName": "Name of the group",
+  "setupGroupOpen": "Go to the branches",
+  "setupWards": "Wards",
+  "setupWardOff": "Leave out {name}"
 }

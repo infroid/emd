@@ -207,11 +207,10 @@
   "chainModeName": "{mode, select, locked{Locked} usual{Usual} open{Open} other{}}",
   "chainModeWhat": "{mode, select, locked{Every branch copies it} usual{A branch may change it} open{Each branch sets its own} other{}}",
   "chainGroup": "Group",
-  "chainSecond": "waits for a second yes",
+  "chainSecond": "Needs a yes",
   "chainOther": "{branch} has its own",
   "chainDays": "{n} days",
   "chainPeople": "{n, plural, =1{1 person} other{{n} people}}",
-  "chainPreview": "It would have touched {n} bills last month.",
   "chainChange": "Change it",
   "chainItems": "One list",
   "chainJoined": "Joined",
@@ -283,6 +282,19 @@
   "chainOpensOn": "Opens on",
   "chainChooseDay": "Choose a day",
   "chainStepDone": "It is done",
+  "chainWants": "{who} wants {value}",
+  "@chainWants": {
+    "placeholders": {
+      "who": {},
+      "value": {}
+    }
+  },
+  "chainYouWant": "You want {value}",
+  "chainSomebodyElse": "Somebody else at head office says yes",
+  "chainTakeBack": "Take it back",
+  "chainCounts": "{value} counts from now",
+  "chainStays": "{value} stays",
+  "chainWanted": "Wanted",
   "consoleChecks": "Doctors to check",
   "consoleNoChecks": "No doctor is waiting",
   "consoleHealth": "How we run",
@@ -1489,6 +1501,8 @@
   "deskPolicy": "Policy number",
   "deskPolicyNeeded": "Choose the insurer and write the number",
   "deskSchemeWhat": "Check the scheme card.",
+  "deskCopySent": "Sent {when}",
+  "deskCopyNo": "The owner said no",
   "deskOpenToken": "Open {token}",
   "deskDueToday": "{n, plural, =1{1 person owes} other{{n} people owe}}",
   "deskDueNone": "Nobody owes anything",
@@ -1504,7 +1518,7 @@
   "entryWelcome": "Welcome to work",
   "entryPasskey": "Passkey",
   "entryEmail": "Email",
-  "entryNewClinic": "Start a new clinic",
+  "entryNewClinic": "Start a clinic or hospital",
   "entryHaveInvite": "I have an invite",
   "entrySamples": "All sample apps",
   "entryYourEmail": "Your email",
@@ -1529,9 +1543,9 @@
   "entrySamplePin": "Sample PIN: {pin}",
   "entryInvite": "You are invited",
   "entryInvitedAs": "wants you to join as: {role}",
-  "entryAccept": "Join the clinic",
+  "entryAccept": "Join",
   "entryNotMe": "This is not for me",
-  "entryTold": "We told the clinic",
+  "entryTold": "We told them",
   "entryLogged": "What you do is saved under your name.",
   "entryMe": "Me",
   "entrySwitch": "Where I work",
@@ -1554,9 +1568,9 @@
   "entryOtherJobs": "Other jobs",
   "entryBeside": "Beside the apps",
   "entrySettings": "{role, select, doctor{Clinic settings} other{My visits and hours}}",
-  "entryMay": "{role, select, hospital{Beds and duty} desk{Sees the queue} clinicDoctor{Sees the queue} nurse{Sees the ward} other{}}",
-  "entryMayToo": "{role, select, hospital{Gives beds} desk{Takes the fee} clinicDoctor{Signs prescriptions} nurse{Gives medicines} other{}}",
-  "entryNever": "{role, select, hospital{No prescriptions} desk{No prescriptions} clinicDoctor{No money pages} nurse{No bills} other{}}",
+  "entryMay": "{role, select, hospital{Beds and duty} desk{Sees the queue} clinicDoctor{Sees the queue} consultant{Sees the ward} nurse{Sees the ward} clinicNurse{Sees the queue} billing{Makes bills} pharmacy{Gives medicines} lab{Tests samples} scan{Sees scans} store{Orders supplies} other{Sees their work}}",
+  "entryMayToo": "{role, select, hospital{Gives beds} desk{Takes the fee} clinicDoctor{Signs prescriptions} consultant{Signs prescriptions} nurse{Gives medicines} clinicNurse{Writes vitals} billing{Takes payments} pharmacy{Counts the stock} lab{Writes results} scan{Writes reports} store{Counts the stock} other{Writes their part}}",
+  "entryNever": "{role, select, hospital{No prescriptions} desk{No prescriptions} clinicDoctor{No money pages} consultant{No money pages} nurse{No bills} clinicNurse{No bills} billing{No prescriptions} pharmacy{Never signs} store{No patients} other{No bills}}",
   "entryOwn": "My details",
   "entryHelp": "Help",
   "entryName": "Name",
@@ -1607,6 +1621,11 @@
   "entryWrongWhereHint": "Such as Ward 3",
   "entryWrongHow": "What happened",
   "entryAskManager": "Ask the manager",
+  "entryInviteCode": "Your invite code",
+  "entryInviteUnknown": "This code does not open anything. Ask for a new one.",
+  "entryInviteOther": "This seat is in the {app} app.",
+  "entrySampleInvite": "Sample code: {code}",
+  "entryStartWhat": "What do you start?",
   "entryPinWait": "Five wrong tries. Wait {n} seconds.",
   "hospitalLeaving": "Leaving today",
   "hospitalTheatre": "Theatre",
@@ -1639,9 +1658,8 @@
   "hospitalMin": "{n} min",
   "hospitalCleanerCalled": "Cleaning is on its way",
   "hospitalOrderOf": "Order for {sum}?",
-  "hospitalOrderWhat": "Over ₹25,000",
   "hospitalYes": "Yes, order it",
-  "hospitalNo": "Not now",
+  "hospitalNo": "No",
   "hospitalOrderYes": "The store can order",
   "hospitalOrderNo": "The store knows",
   "hospitalBed": "Bed {no}",
@@ -1674,9 +1692,8 @@
   "hospitalAllHere": "Everybody is here",
   "hospitalShort": "{ward} tonight, 1 short",
   "hospitalAsked": "Asked",
-  "hospitalRested": "Trained and rested",
   "hospitalFirstYes": "The first yes gets it",
-  "hospitalAskAll": "Ask all {n}",
+  "hospitalAskAll": "{n, plural, =1{Ask them} other{Ask all {n}}}",
   "hospitalHere": "{here} of {need} here",
   "@hospitalHere": {
     "placeholders": {
@@ -1769,6 +1786,18 @@
     }
   },
   "hospitalAddScan": "Add the paper",
+  "hospitalStaysOut": "Out of use until an engineer has passed it",
+  "hospitalBackInUse": "Use it again?",
+  "hospitalBackInUseYes": "It can be used",
+  "hospitalCheckResult": "{passed, select, yes{Passed} no{Failed} other{}}",
+  "hospitalCheckAsk": "How did it go?",
+  "hospitalCheckDay": "Day of the check",
+  "hospitalCheckPaper": "Number on the certificate",
+  "hospitalOther": "Someone else",
+  "hospitalCompany": "Name of the company",
+  "hospitalRestHours": "{n} hours of rest",
+  "hospitalRestDays": "No shift tomorrow",
+  "hospitalNobodyRested": "Nobody of this ward is free and rested.",
   "labSamples": "Samples",
   "labOpen": "in the lab",
   "labToSign": "to sign",
@@ -2640,7 +2669,7 @@
   "ownerWaiting": "waiting",
   "ownerMissed": "missed",
   "ownerNeedYou": "{n, plural, =1{1 thing needs you} other{{n} things need you}}",
-  "ownerAsk": "{kind, select, refund{Refund} discount{Discount} access{EMD wants to look} stock{Stock correction} copy{Record copy} price{New price} other{}}",
+  "ownerAsk": "{kind, select, refund{Refund} discount{Discount} access{EMD wants to look} stock{Stock correction} copy{Record copy} price{New price} order{Order for the store} other{}}",
   "ownerDue": "Still due",
   "ownerWeek": "This week",
   "ownerWeekSay": "Taken on the last 7 days, in thousand rupees: {days}",
@@ -2671,7 +2700,6 @@
   "ownerAway": "Not here",
   "ownerUntil": "Until {time}",
   "ownerSendInvite": "Send the invite",
-  "ownerIsInvited": "{name} has an invite",
   "ownerDoctorCheck": "EMD checks the registration before they can sign.",
   "ownerRemoveSure": "Take {name} off?",
   "ownerSignedOutNow": "Signed out at once",
@@ -2679,7 +2707,6 @@
   "ownerRemove": "Remove",
   "ownerRemoved": "{name} has no access any more",
   "ownerInvitedWhat": "They have not joined yet.",
-  "ownerInviteAgain": "Send again",
   "ownerNoPasskeyWhat": "Signs in with a code by email",
   "ownerRegistered": "Registration checked",
   "ownerRegisteredWhat": "By EMD, may sign",
@@ -2727,7 +2754,7 @@
   "ownerLanguages": "Languages",
   "ownerShow": "Show",
   "ownerAll": "All",
-  "ownerLogKind": "{kind, select, records{Records} money{Money} access{Access} other{}}",
+  "ownerLogKind": "{kind, select, records{Records} money{Money} access{Access} house{Hospital} other{}}",
   "ownerWhen": "When",
   "ownerWho": "Who",
   "ownerWhat": "What",
@@ -2816,7 +2843,7 @@
   "ownerAskedIt": "{name} asked",
   "ownerYouYes": "You said yes",
   "ownerYouNo": "You said no",
-  "ownerMoneyBack": "The money went back",
+  "ownerDid": "{kind, select, refund{The money went back} discount{The bill is smaller} access{EMD could look for 30 minutes} stock{The stock is corrected} copy{The copy went to the patient} price{The new price counts} order{The order went out} other{}}",
   "ownerDaysOff": "Days off",
   "ownerLeaveYes": "{name} has the days off",
   "ownerFirstDay": "First day",
@@ -2878,6 +2905,27 @@
   "ownerToBeSet": "To be set",
   "ownerQuality": "Quality",
   "ownerLicences": "Licences",
+  "ownerLookUntil": "EMD can look until {time}",
+  "ownerLookEnd": "End it now",
+  "ownerShareInvite": "Share the invite",
+  "ownerInviteCode": "Code to join",
+  "ownerInviteText": "Join {place} on EMD. Code {code}. https://clinic.example.com/join/{code}",
+  "@ownerInviteText": {
+    "placeholders": {
+      "place": {},
+      "code": {}
+    }
+  },
+  "ownerSaid": "{say, select, yes{{who} said yes} other{{who} said no}}",
+  "@ownerSaid": {
+    "placeholders": {
+      "say": {},
+      "who": {}
+    }
+  },
+  "ownerMonthWeb": "This month",
+  "ownerSiteOff": "The web page is off",
+  "ownerSiteOn": "The web page is live",
   "papersPrescription": "Prescription",
   "papersSignedAt": "Signed {when}",
   "papersNotFound": "This prescription was not found",
@@ -3469,6 +3517,15 @@
   "setupTyped": "{n, plural, =1{1 added} other{{n} added}}",
   "setupSaveNext": "Save, then the next",
   "setupDropList": "Drop the list here",
+  "setupNameFirst": "The poster needs the name of the clinic.",
+  "setupHospital": "New hospital",
+  "setupHospitalName": "Name of the hospital",
+  "setupHospitalOpen": "Open the hospital",
+  "setupGroup": "Several branches",
+  "setupGroupName": "Name of the group",
+  "setupGroupOpen": "Go to the branches",
+  "setupWards": "Wards",
+  "setupWardOff": "Leave out {name}",
   "storeStock": "Store",
   "storeBasket": "{n, plural, =0{Nothing to buy} other{{n} to buy}}",
   "storeNoItems": "No things in the store yet",
@@ -3551,6 +3608,8 @@
   "storeEnds": "End date",
   "storeEndsSoon": "Ends in under 90 days. You can send it back.",
   "storeNeverEnds": "It has no end date",
+  "storeRefused": "The answer was no",
+  "storeLowSoon": "{n, plural, =1{1 thing lasts} other{{n} things last}} under a week",
   "visitsToday": "Home visits",
   "visitsOne": "Home visit",
   "visitsNone": "No visits today",
@@ -4157,6 +4216,97 @@
     }
   },
   "fileOneOnly": "One file at a time",
+  "passkeyTitle": "Is it you?",
+  "passkeyUse": "Use the passkey",
+  "logWhere": "{where, select, computer{Computer} other{Phone}}",
+  "logSaid": "{yes, select, yes{Said yes} other{Said no}}, {what}",
+  "@logSaid": {
+    "placeholders": {
+      "yes": {},
+      "what": {}
+    }
+  },
+  "logPrice": "New price, {name}, {price}",
+  "@logPrice": {
+    "placeholders": {
+      "name": {},
+      "price": {}
+    }
+  },
+  "logPriceOff": "{name} is off the price list",
+  "logRemoved": "Removed {name}",
+  "logInvited": "Invited {name}",
+  "logHeld": "Stopped the sign-in of {name}",
+  "logLetIn": "Let {name} sign in again",
+  "logJob": "{name}, new job, {job}",
+  "@logJob": {
+    "placeholders": {
+      "name": {},
+      "job": {}
+    }
+  },
+  "logHours": "New hours for {name}",
+  "logRights": "{n, plural, =1{1 right} other{{n} rights}} changed",
+  "logExport": "Asked for all data as files",
+  "logLookEnded": "Ended the look of EMD",
+  "logMachineOff": "{name} is out of use",
+  "logMachineOn": "{name} is in use again",
+  "logMachineCheck": "{name}, {result}, {by}",
+  "@logMachineCheck": {
+    "placeholders": {
+      "name": {},
+      "result": {},
+      "by": {}
+    }
+  },
+  "logOrder": "Ordered for {sum}, {from}",
+  "@logOrder": {
+    "placeholders": {
+      "sum": {},
+      "from": {}
+    }
+  },
+  "wardAdd": "Add a ward",
+  "wardWhich": "Where are the new beds?",
+  "wardNew": "New ward",
+  "wardName": "Name of the ward",
+  "wardTwice": "This ward is there already",
+  "wardBeds": "Beds",
+  "wardLess": "Fewer beds",
+  "wardMore": "More beds",
+  "wardFirst": "Number of the first bed",
+  "wardTaken": "Bed {no} is there already",
+  "wardRange": "{n, plural, =1{1 bed} other{{n} beds}}, {from} to {to}",
+  "@wardRange": {
+    "placeholders": {
+      "n": {},
+      "from": {},
+      "to": {}
+    }
+  },
+  "wardAdded": "{name}, {n, plural, =1{1 bed} other{{n} beds}} more",
+  "@wardAdded": {
+    "placeholders": {
+      "name": {},
+      "n": {}
+    }
+  },
+  "logWard": "{n, plural, =1{1 new bed} other{{n} new beds}} in {name}",
+  "@logWard": {
+    "placeholders": {
+      "n": {},
+      "name": {}
+    }
+  },
+  "logRule": "{rule}: asked for {value}",
+  "@logRule": {
+    "placeholders": {
+      "rule": {},
+      "value": {}
+    }
+  },
+  "logSite": "{on, select, yes{Web page on} other{Web page off}}",
+  "logDaysOff": "Days off for {name}",
   "notSent": "{n, plural, =1{1 thing waits for the internet} other{{n} things wait for the internet}}",
   "sentAll": "Everything is sent",
   "payNeedsInternet": "UPI and card need the internet",

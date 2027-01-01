@@ -72,7 +72,7 @@ const _store = ['skItem', 'skOrder', 'skReceive', 'skBuy'];
 final roleApps = <StaffRole, RoleApp>{
   StaffRole.door: const RoleApp(
     ['stSignIn'],
-    ['stCode', 'stInvite', 'stWhich', 'stPin', 'stApps', 'suHome', ..._clinicSetup],
+    ['stCode', 'stInvite', 'stWhich', 'stPin', 'stApps', 'suHome', 'suHospital', 'suGroup', ..._clinicSetup],
   ),
   StaffRole.doctor: const RoleApp(
     ['dxToday', 'dxPatients', 'dxInbox', 'owDay', 'stMe'],

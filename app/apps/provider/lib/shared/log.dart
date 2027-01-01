@@ -2,10 +2,17 @@ import 'package:emd_core/emd_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../shared/money_book.dart';
-import '../../shared/sample_desk.dart';
+import 'money_book.dart';
+import 'sample_desk.dart';
 
-enum LogKind { records, money, access }
+enum LogKind {
+  records,
+  money,
+  access,
+
+  /// Machines and orders of a hospital.
+  house,
+}
 
 @immutable
 class LogLine {
@@ -23,6 +30,20 @@ class LogLine {
   final List<String> more;
 }
 
+/// What was done since the app was opened, the newest first. `Busy.attempt` writes here in the same step as the act itself, so that an act
+/// without its line cannot happen. With a real server the line is written there.
+final loggedProvider = NotifierProvider.family<Logged, List<LogLine>, Firm>(Logged.new);
+
+class Logged extends Notifier<List<LogLine>> {
+  Logged(this.firm);
+  final Firm firm;
+
+  @override
+  List<LogLine> build() => const [];
+  void add(LogLine line) => state = [line, ...state];
+}
+
+/// What the log held before.
 final logProvider = AsyncNotifierProvider.family<LogKeeper, List<LogLine>, Firm>(LogKeeper.new);
 
 class LogKeeper extends SampleDesk<List<LogLine>> {

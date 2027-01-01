@@ -97,8 +97,11 @@ class _DecisionSheet extends StatelessWidget {
         ],
         EmdTimeline([
           Stop(w.ownerAskedIt(a.who), sub: '${context.say.dayTime(a.at)}. ${a.why}'),
-          Stop(a.yes! ? w.ownerYouYes : w.ownerYouNo, sub: context.say.dayTime(a.saidAt!)),
-          if (a.yes! && a.kind == AskKind.refund) Stop(w.ownerMoneyBack, sub: w.payWay(a.way.name)),
+          Stop(
+            a.by.isNotEmpty ? w.ownerSaid(a.yes! ? 'yes' : 'no', a.by) : (a.yes! ? w.ownerYouYes : w.ownerYouNo),
+            sub: context.say.dayTime(a.saidAt!),
+          ),
+          if (a.yes!) Stop(w.ownerDid(a.kind.name), sub: a.kind == AskKind.refund ? w.payWay(a.way.name) : null),
         ]),
       ],
     );

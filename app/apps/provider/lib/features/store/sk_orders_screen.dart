@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/rupees.dart';
-import 'orders_controller.dart';
+import '../../shared/store_orders.dart';
 import 'widgets/order_view.dart';
 
 /// Where is each order? One whose bill does not match stands on top.
@@ -40,7 +40,7 @@ class _SkOrdersScreenState extends ConsumerState<SkOrdersScreen> with Picks {
                 for (final o in all)
                   EmdRow(
                     o.from,
-                    sub: o.clash ? w.storeClash : w.storeStage(o.stage.name),
+                    sub: o.says(w),
                     subTone: o.clash ? Tone.bad : Tone.muted,
                     under: [const Gap(), OrderWay(o)],
                     value: context.say.rupees(o.sum),

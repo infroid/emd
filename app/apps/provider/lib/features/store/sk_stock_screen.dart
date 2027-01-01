@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
-import 'items_controller.dart';
+import '../../shared/store_items.dart';
 import 'widgets/item_view.dart';
 import 'widgets/new_item_sheet.dart';
 

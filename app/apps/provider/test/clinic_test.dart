@@ -1,6 +1,7 @@
 import 'package:emd_provider/app/app.dart';
 import 'package:emd_provider/features/setup/setup_controller.dart';
 import 'package:emd_provider/l10n/gen/app_words_en.dart';
+import 'package:emd_provider/shared/money_book.dart';
 import 'package:emd_provider/shared/people.dart';
 import 'package:emd_provider/shared/queue.dart';
 import 'package:emd_provider/shared/role.dart';
@@ -23,11 +24,12 @@ void main() {
   testWidgets('a new clinic opens after the four steps that count', (tester) async {
     final phone = await openPhone(tester, const ProviderApp(), signedIn: false);
     await phone.press(w.entryNewClinic);
+    await phone.press(w.placeOfWork('owner'));
     expect(phone.page, 'suHome');
     expect(find.text(w.setupOpen), findsNothing);
-    final keeper = phone.memory.read(setupProvider.notifier);
+    final keeper = phone.memory.read(setupProvider(Firm.own).notifier);
     for (final s in SetupStep.values.where((s) => s.needed)) {
-      await phone.answer(keeper.finish(s, (now) => now));
+      await phone.answer(keeper.finish(s, (now) => now, isNew: true));
     }
     await phone.press(w.setupOpen);
     expect(phone.page, 'dxToday');

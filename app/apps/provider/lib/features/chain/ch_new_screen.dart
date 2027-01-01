@@ -81,8 +81,10 @@ class _ChNewScreenState extends ConsumerState<ChNewScreen> with Busy {
             const Gap(),
             Words.title(o.name, center: true),
             Words.small(w.chainOpensIn(o.days), center: true),
-            const Gap(),
-            EmdStateLine(w.chainCopied(o.copied, o.like), icon: EmdIcons.check2All, tone: Tone.act),
+            if (o.copied > 0) ...[
+              const Gap(),
+              EmdStateLine(w.chainCopied(o.copied, o.like), icon: EmdIcons.check2All, tone: Tone.act),
+            ],
           ], flex: 2),
           Pane(
             [

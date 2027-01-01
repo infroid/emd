@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
-import '../orders_controller.dart';
+import '../../../shared/store_orders.dart';
 
 /// One thing that came: how many, and the batch and end date as they stand on the box. What was ordered shows only after the count.
 class GoodsSheet extends StatefulWidget {

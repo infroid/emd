@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/money_book.dart';
 import '../../../shared/role.dart';
 import '../setup_controller.dart';
 
@@ -42,10 +43,10 @@ class _StepPageState extends ConsumerState<StepPage> with Busy {
   ClinicSetup? _draft;
 
   Future<void> _save(ClinicSetup draft) async {
-    final keeper = ref.read(setupProvider.notifier);
+    final role = RoleScope.of(context), keeper = ref.read(setupProvider(role.firm).notifier);
     final ok = await attempt(() async {
       await widget.also?.call();
-      await keeper.finish(widget.step, (saved) => widget.save(saved, draft));
+      await keeper.finish(widget.step, (saved) => widget.save(saved, draft), isNew: role == StaffRole.door);
     });
     if (!ok) return;
     if (!mounted) return;
@@ -55,8 +56,8 @@ class _StepPageState extends ConsumerState<StepPage> with Busy {
 
   @override
   Widget build(BuildContext context) {
-    final loaded = ref.watch(setupProvider), isNew = RoleScope.of(context) == StaffRole.door;
-    final draft = _draft ?? draftOf(loaded, isNew: isNew);
+    final role = RoleScope.of(context), loaded = ref.watch(setupProvider(role.firm));
+    final draft = _draft ?? draftOf(loaded.value, role.firm, isNew: role == StaffRole.door);
     return EmdPage(
       head: EmdHead(widget.title, leading: const BackKey()),
       foot: EmdFoot(
@@ -70,7 +71,7 @@ class _StepPageState extends ConsumerState<StepPage> with Busy {
       children: [
         AsyncView(
           loaded,
-          onRetry: () => ref.invalidate(setupProvider),
+          onRetry: () => ref.invalidate(setupProvider(role.firm)),
           builder: (context, _) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: widget.children(context, draft, (next) => setState(() => _draft = next)),

@@ -196,6 +196,8 @@
   "deskPolicy": "Policy number",
   "deskPolicyNeeded": "Choose the insurer and write the number",
   "deskSchemeWhat": "Check the scheme card.",
+  "deskCopySent": "Sent {when}",
+  "deskCopyNo": "The owner said no",
   "deskOpenToken": "Open {token}",
   "deskDueToday": "{n, plural, =1{1 person owes} other{{n} people owe}}",
   "deskDueNone": "Nobody owes anything",
