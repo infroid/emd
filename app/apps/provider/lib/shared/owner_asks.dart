@@ -1,3 +1,4 @@
+import 'package:emd_data/emd_data.dart' hide ordersProvider;
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
