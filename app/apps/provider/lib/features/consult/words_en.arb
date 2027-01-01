@@ -412,7 +412,6 @@
   "consultInSpite": "Given in spite of the allergy",
   "consultNoClash": "Nothing found for {names}",
   "consultNoClashShort": "Nothing found",
-  "consultNotChecked": "Not checked",
   "consultClashes": "Clashes between medicines",
   "consultSameTwice": "Same medicine twice",
   "consultNo": "No",
@@ -471,6 +470,5 @@
   "consultNotKnownMany": "{n, plural, =1{One name is not known} other{{n} names are not known}}",
   "consultTooMuchMany": "{n, plural, =1{One dose is too high} other{{n} doses are too high}}",
   "consultWithin": "Within the limit",
-  "consultNotKnown": "Name not known",
-  "consultDoseOf": "dose of {names}"
+  "consultNotKnown": "Name not known"
 }

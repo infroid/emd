@@ -1524,9 +1524,6 @@ class AppWordsEn extends AppWords {
   String get consultNoClashShort => 'Nothing found';
 
   @override
-  String get consultNotChecked => 'Not checked';
-
-  @override
   String get consultClashes => 'Clashes between medicines';
 
   @override
@@ -1753,11 +1750,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get consultNotKnown => 'Name not known';
-
-  @override
-  String consultDoseOf(Object names) {
-    return 'dose of $names';
-  }
 
   @override
   String dayOver(String date, int seen, int waiting) {
@@ -7675,6 +7667,42 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String patientsInstead(Object dose) {
+    return 'Instead of $dose';
+  }
+
+  @override
+  String get patientsSignAll => 'Sign';
+
+  @override
+  String get patientsOffRound => 'Off the round';
+
+  @override
+  String get patientsNotOnRound => 'Not on your round';
+
+  @override
+  String patientsSignedBy(Object name, Object when) {
+    return 'Signed by $name, $when';
+  }
+
+  @override
+  String patientsSignFor(Object name) {
+    return 'Sign for $name?';
+  }
+
+  @override
+  String patientsEnds(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'died': 'All orders end now',
+      'other': 'Orders end when they leave the bed',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get patientsComesOff => 'Comes off your round';
+
+  @override
   String get pharmacyCounter => 'Counter';
 
   @override
@@ -9926,17 +9954,14 @@ class AppWordsEn extends AppWords {
 
   @override
   String orderInSpite(Object why) {
-    return 'In spite of the allergy: $why';
+    return 'Given all the same: $why';
   }
 
   @override
   String get orderDose => 'Dose';
 
   @override
-  String get orderRate => 'How fast';
-
-  @override
-  String get orderRateHint => 'Such as 75 ml/h';
+  String get orderRate => 'How fast, ml/h';
 
   @override
   String get orderWayAsk => 'Which way';
@@ -10616,4 +10641,27 @@ class AppWordsEn extends AppWords {
 
   @override
   String get checkKeepBoth => 'Keep both';
+
+  @override
+  String get checkNot => 'Not checked';
+
+  @override
+  String get checkClashes => 'clashes between medicines';
+
+  @override
+  String checkDoseOf(Object names) {
+    return 'dose of $names';
+  }
+
+  @override
+  String get orderUnit => 'Unit';
+
+  @override
+  String orderUnitName(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {'units': 'units', 'puffs': 'puffs', 'other': '$unit'});
+    return '$_temp0';
+  }
+
+  @override
+  String get orderTakeBack => 'Take it back';
 }

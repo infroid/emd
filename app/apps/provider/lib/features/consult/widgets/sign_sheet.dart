@@ -114,7 +114,7 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
           FactLine(w.consultAllergies, context.allergyLine(_visit.allergies)),
           for (final m in d.medicines)
             if (m.allergyReason case final reason?) FactLine(m.medicine.name, reason, Tone.warn),
-          if (d.medicines.isNotEmpty) FactLine(w.consultNotChecked, notChecked(w, _visit, kg), Tone.warn),
+          if (notChecked(context, _visit, kg) case final not?) FactLine(w.checkNot, not, Tone.warn),
           if (d.diagnoses.isNotEmpty) FactLine(w.consultDiagnosis, d.diagnoses.map(context.diagnosisOf).join(', ')),
           if (d.tests.isNotEmpty) FactLine(context.testsWhen(d.testsInMonths), d.tests.join(', ')),
           if (d.advice != null) FactLine(w.consultAdvice, d.advice!),

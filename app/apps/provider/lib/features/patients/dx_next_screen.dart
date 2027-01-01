@@ -14,6 +14,7 @@ import '../../shared/patient_words.dart';
 import '../../shared/role.dart';
 import '../../shared/stays.dart';
 import 'dx_discharge_screen.dart';
+import 'ended_stays.dart';
 
 /// What happens next with somebody in a bed: home, another ward, another doctor, another hospital, or the end.
 class DxNextScreen extends ConsumerWidget {
@@ -33,7 +34,7 @@ class DxNextScreen extends ConsumerWidget {
       retry: () => ref.invalidate(roundProvider),
       panes: (context, _) => [
         if (s == null)
-          Pane([EmdEmpty(w.patientsNoBeds, obj: Obj.bed)])
+          Pane([EndedRows(bed: id)])
         else
           Pane([
             EmdSlab(

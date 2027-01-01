@@ -118,10 +118,9 @@
   "orderNotByPhone": "यह आदेश फ़ोन पर नहीं हो सकता।",
   "orderWhyAnyway": "फिर भी क्यों दें?",
   "orderWhyAnywayHint": "वार्ड इसे पढ़ेगा",
-  "orderInSpite": "एलर्जी के बावजूद: {why}",
+  "orderInSpite": "फिर भी दिया: {why}",
   "orderDose": "मात्रा",
-  "orderRate": "कितनी तेज़",
-  "orderRateHint": "जैसे 75 ml/h",
+  "orderRate": "कितनी तेज़, ml/h",
   "orderWayAsk": "किस तरह",
   "orderOften": "कितनी बार",
   "orderOnce": "एक बार",
@@ -287,5 +286,11 @@
   "checkIt": "जाँचें",
   "checkGoOn": "जाँचे बिना आगे बढ़ें",
   "checkTwice": "{name} दो बार लिखी है",
-  "checkKeepBoth": "दोनों रखें"
+  "checkKeepBoth": "दोनों रखें",
+  "checkNot": "जाँचा नहीं गया",
+  "checkClashes": "दवाओं के आपसी टकराव",
+  "checkDoseOf": "{names} की खुराक",
+  "orderUnit": "इकाई",
+  "orderUnitName": "{unit, select, units{यूनिट} puffs{पफ़} other{{unit}}}",
+  "orderTakeBack": "वापस लें"
 }

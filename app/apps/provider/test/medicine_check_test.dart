@@ -119,9 +119,9 @@ void main() {
       final phone = await openPhone(tester, const ProviderApp(first: sunita));
       await confirmFirst(phone);
       await add(tester, phone, 'Atorvastatin', strength: '10 mg');
-      expect(has('dose of Atorvastatin'), findsOne);
+      expect(has(RegExp('dose of Atorvastatin', caseSensitive: false)), findsOne);
       await phone.press('Sign');
-      expect(has('dose of Atorvastatin'), findsWidgets);
+      expect(has(RegExp('dose of Atorvastatin', caseSensitive: false)), findsWidgets);
     });
 
     testWidgets('for a child the line says how much it is for each kg', (tester) async {

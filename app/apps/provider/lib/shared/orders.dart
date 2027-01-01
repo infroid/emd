@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/words.dart';
+import 'order_samples.dart';
 import 'patient_words.dart';
 import 'sample_desk.dart';
 
@@ -42,6 +43,7 @@ class WardOrder {
     this.state = OrderState.on,
     this.why = '',
     this.byPhone = false,
+    this.replaces,
   });
   final String id, bed, what, dose;
   final OrderKind kind;
@@ -68,6 +70,9 @@ class WardOrder {
   /// Said on the phone and read back by a nurse. A doctor signs it later.
   final bool byPhone;
 
+  /// The order that ends when this one is signed. Until then the old one goes on, so that there is no gap in the treatment.
+  final String? replaces;
+
   bool get isMedicine => kind == OrderKind.medicine || kind == OrderKind.drip;
   bool get runs => state == OrderState.on || (state == OrderState.unsigned && byPhone);
 
@@ -88,115 +93,15 @@ class WardOrder {
         state: state ?? this.state,
         why: why ?? this.why,
         byPhone: byPhone,
+        replaces: replaces,
       );
 }
 
 final wardOrdersProvider = AsyncNotifierProvider<OrdersKeeper, List<WardOrder>>(OrdersKeeper.new);
 
 class OrdersKeeper extends SampleDesk<List<WardOrder>> {
-  static const _nair = 'Dr. Meera Nair';
-
   @override
-  List<WardOrder> filled() {
-    final before = DateTime.utc(2026, 6, 10, 4, 30), today = DateTime.utc(2026, 6, 12, 3, 40);
-    return [
-      WardOrder(
-        'o1',
-        '307',
-        OrderKind.medicine,
-        'Ceftriaxone',
-        dose: '1 g',
-        way: OrderWay.drip,
-        perDay: 1,
-        days: 5,
-        by: _nair,
-        at: before,
-      ),
-      WardOrder(
-        'o2',
-        '307',
-        OrderKind.medicine,
-        'Azithromycin',
-        dose: '500 mg',
-        way: OrderWay.mouth,
-        perDay: 1,
-        days: 3,
-        by: _nair,
-        at: before,
-      ),
-      WardOrder(
-        'o3',
-        '307',
-        OrderKind.medicine,
-        'Salbutamol',
-        dose: '2.5 mg',
-        way: OrderWay.nebuliser,
-        perDay: 4,
-        by: _nair,
-        at: before,
-      ),
-      WardOrder(
-        'o4',
-        '307',
-        OrderKind.medicine,
-        'Paracetamol',
-        dose: '650 mg',
-        way: OrderWay.mouth,
-        whenNeeded: 'Fever',
-        by: _nair,
-        at: before,
-      ),
-      WardOrder(
-        'o5',
-        '307',
-        OrderKind.drip,
-        'Normal saline',
-        dose: '75 ml/h',
-        way: OrderWay.drip,
-        by: _nair,
-        at: today,
-      ),
-      WardOrder('o6', '307', OrderKind.care, 'Oxygen', how: '2 litres, nose tube', by: _nair, at: today),
-      WardOrder('o7', '307', OrderKind.test, 'Sputum sample', how: 'Today', by: _nair, at: today),
-      WardOrder(
-        'o8',
-        '307',
-        OrderKind.medicine,
-        'Amlodipine',
-        dose: '5 mg',
-        way: OrderWay.mouth,
-        perDay: 1,
-        by: _nair,
-        at: today,
-        state: OrderState.held,
-        why: 'BP was low',
-      ),
-      WardOrder('o9', '310', OrderKind.care, 'Nothing by mouth', how: 'Since 6 AM', by: _nair, at: today),
-      WardOrder(
-        'o10',
-        '318',
-        OrderKind.medicine,
-        'Paracetamol',
-        dose: '650 mg',
-        way: OrderWay.mouth,
-        perDay: 3,
-        by: _nair,
-        at: before,
-      ),
-      WardOrder('o11', '324', OrderKind.care, 'Dressing', how: 'Every morning', by: _nair, at: before),
-      WardOrder(
-        'o12',
-        '306',
-        OrderKind.medicine,
-        'Ondansetron',
-        dose: '4 mg',
-        way: OrderWay.drip,
-        whenNeeded: 'Vomiting',
-        by: 'Dr. Arjun Kulkarni',
-        at: before,
-      ),
-    ];
-  }
+  List<WardOrder> filled() => orderSamples;
 
   @override
   List<WardOrder> empty() => const [];
@@ -207,11 +112,39 @@ class OrdersKeeper extends SampleDesk<List<WardOrder>> {
   Future<void> set(String id, WardOrder Function(WardOrder now) next) =>
       change((all) => all.withOne((o) => o.id == id, next));
 
-  /// The doctor signs all that waits at a bed, also what was said on the phone.
-  Future<void> sign(String bed, String by) => change(
+  /// What was not signed yet goes without a trace. The order that it was to replace was never touched.
+  Future<void> takeBack(String id) => change(
     (all) => [
       for (final o in all)
-        o.bed == bed && o.state == OrderState.unsigned ? o.copyWith(state: OrderState.on, by: by) : o,
+        if (o.id != id || o.state != OrderState.unsigned || o.byPhone) o,
+    ],
+  );
+
+  /// The doctor signs all that waits at a bed, also what was said on the phone. What it takes the place of ends in the same step, and says why.
+  Future<void> sign(String bed, String by, DateTime at, {required String Function(WardOrder now) insteadWhy}) =>
+      change((all) {
+        bool waits(WardOrder o) => o.bed == bed && o.state == OrderState.unsigned;
+        final next = {for (final o in all.where(waits)) ?o.replaces: o};
+        return [
+          for (final o in all)
+            if (waits(o))
+              // what was said on the phone runs since then
+              o.copyWith(state: OrderState.on, by: by, at: o.byPhone ? null : at)
+            else if (next[o.id] case final now? when o.state != OrderState.stopped)
+              o.copyWith(state: OrderState.stopped, why: insteadWhy(now), by: by, at: at)
+            else
+              o,
+        ];
+      });
+
+  /// The stay is over: nothing is given any more.
+  Future<void> endAll(String bed, String why, String by, DateTime at) => change(
+    (all) => [
+      for (final o in all)
+        if (o.bed != bed || o.state == OrderState.stopped)
+          o
+        else
+          o.copyWith(state: OrderState.stopped, why: why, by: by, at: at),
     ],
   );
 }

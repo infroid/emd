@@ -205,10 +205,9 @@
   "orderNotByPhone": "This cannot be ordered by phone.",
   "orderWhyAnyway": "Why give it anyway?",
   "orderWhyAnywayHint": "The ward reads this",
-  "orderInSpite": "In spite of the allergy: {why}",
+  "orderInSpite": "Given all the same: {why}",
   "orderDose": "Dose",
-  "orderRate": "How fast",
-  "orderRateHint": "Such as 75 ml/h",
+  "orderRate": "How fast, ml/h",
   "orderWayAsk": "Which way",
   "orderOften": "How often",
   "orderOnce": "Once",
@@ -412,5 +411,11 @@
   "checkIt": "Check it",
   "checkGoOn": "Go on, not checked",
   "checkTwice": "{name} is on it twice",
-  "checkKeepBoth": "Keep both"
+  "checkKeepBoth": "Keep both",
+  "checkNot": "Not checked",
+  "checkClashes": "clashes between medicines",
+  "checkDoseOf": "dose of {names}",
+  "orderUnit": "Unit",
+  "orderUnitName": "{unit, select, units{units} puffs{puffs} other{{unit}}}",
+  "orderTakeBack": "Take it back"
 }

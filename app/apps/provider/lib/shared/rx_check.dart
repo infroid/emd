@@ -4,6 +4,7 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../app/words.dart';
+import 'patient_words.dart';
 
 /// One line of a prescription or of a ward, as the check needs it. [mg]: what it comes to in a day, null when that is not certain.
 typedef RxLine = ({String name, double? mg});
@@ -48,6 +49,16 @@ extension CheckWords on BuildContext {
   String perKgOf(RxCheck c) => c.dose?.perKg == null
       ? words.checkPerKg(_mg(c.perKg!))
       : words.checkPerKgMost(_mg(c.perKg!), say.number(c.dose!.perKg!));
+
+  /// What was not checked, in one line: names that are on no list, doses without a limit, clashes between medicines. Null: nothing was left.
+  String? notChecked({required Iterable<String> names, required Iterable<String> doses, required bool clashes}) {
+    final all = [
+      ...names,
+      if (doses.isNotEmpty) words.checkDoseOf(doses.join(', ')),
+      if (clashes) words.checkClashes,
+    ].join(', ');
+    return all.isEmpty ? null : firstLetterUp(all);
+  }
 
   /// What has to be seen on the line itself: a name that nobody knows, a dose that is too high, and for a child the dose for each kg.
   List<Widget> checkMarks(RxCheck c, {String? reason}) => [

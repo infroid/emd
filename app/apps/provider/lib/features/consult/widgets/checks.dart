@@ -7,19 +7,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/patient_words.dart';
+import '../../../shared/rx_check.dart';
 import '../consult_controller.dart';
 
-/// What was not checked, in one line: allergies and names that are on no list, doses without a limit, clashes between medicines.
-String notChecked(AppWords w, ClinicVisit visit, double? kg) {
-  final names = [...visit.draft.uncheckedAllergies.map(firstLetterUp), ...visit.notKnown];
-  final doses = visit.doseNotChecked(kg);
-  return [
-    ...names,
-    if (doses.isNotEmpty) w.consultDoseOf(doses.join(', ')),
-    if (visit.draft.medicines.length > 1) w.consultClashes,
-    if (names.isEmpty && doses.isEmpty && visit.draft.medicines.length < 2) w.consultNone,
-  ].join(', ');
-}
+/// What was not checked in this visit, in one line.
+String? notChecked(BuildContext context, ClinicVisit visit, double? kg) => context.notChecked(
+  names: [...visit.draft.uncheckedAllergies, ...visit.notKnown],
+  doses: visit.doseNotChecked(kg),
+  clashes: visit.draft.medicines.length > 1,
+);
 
 /// What was checked and what was not, in short. "Nothing found" is only said for an allergy whose family is on the list of the server, and only
 /// when every name is known. The list itself, its families and its brands: for a clinician to confirm.
@@ -50,7 +46,7 @@ class Checks extends ConsumerWidget {
     final fine = given.isNotEmpty || visit.notKnown.isNotEmpty
         ? const <String>[]
         : a.names.where((n) => !d.uncheckedAllergies.contains(n));
-    final not = notChecked(w, visit, ref.weightOf(visit));
+    final not = notChecked(context, visit, ref.weightOf(visit));
     return EmdSlab(
       onPressed: () => context.sheet<void>((_) => ChecksSheet(visit.id)),
       label: w.consultWhatChecked,
@@ -58,7 +54,7 @@ class Checks extends ConsumerWidget {
         for (final line in given)
           EmdRow(line, icon: EmdIcons.exclamationTriangle, sub: w.consultInSpite, subTone: Tone.warn),
         if (fine.isNotEmpty) EmdRow(w.consultNoClash(fine.join(', ')), icon: EmdIcons.shieldCheck),
-        if (not != w.consultNone) EmdRow(w.consultNotChecked, icon: EmdIcons.exclamationTriangle, sub: not),
+        if (not != null) EmdRow(w.checkNot, icon: EmdIcons.exclamationTriangle, sub: not),
       ],
     );
   }
@@ -89,7 +85,7 @@ class _ChecksSheetState extends ConsumerState<ChecksSheet> with Busy {
     final d = visit.draft, many = d.medicines.length, kg = ref.weightOf(visit);
     final open = d.problems.any((p) => _unseen.contains(p.code)), unknown = visit.notKnown;
     final doses = visit.doseNotChecked(kg);
-    EmdStatus state(bool ok, String good) => ok ? EmdStatus(good) : EmdStatus(w.consultNotChecked, tone: Tone.warn);
+    EmdStatus state(bool ok, String good) => ok ? EmdStatus(good) : EmdStatus(w.checkNot, tone: Tone.warn);
     return EmdSheet(
       title: w.consultWhatChecked,
       sub: '${context.patientName(visit.name)}, ${w.consultMedicinesMany(many)}',

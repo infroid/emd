@@ -119,7 +119,11 @@ class RoundKeeper extends SampleDesk<List<Stay>> {
   Future<void> move(String from, String to) =>
       change((all) => all.withOne((s) => s.bed == from, (s) => s.copyWith(bed: to)));
 
-  /// The doctor has signed the paper: this patient goes.
-  Future<void> leaves(String bed, String news) =>
-      change((all) => all.withOne((s) => s.bed == bed, (s) => s.copyWith(leaving: true, news: news)));
+  /// The doctor has signed the paper that ends the stay.
+  Future<void> off(String bed) => change(
+    (all) => [
+      for (final s in all)
+        if (s.bed != bed) s,
+    ],
+  );
 }

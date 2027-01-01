@@ -34,8 +34,9 @@ void main() {
   Future<void> order(Phone phone, WidgetTester tester, String name) async {
     await tester.enterText(field(w.orderWhat), name);
     await phone.wait();
-    await tester.enterText(field(w.orderDose), '960 mg');
+    await tester.enterText(field(w.orderDose), '960');
     await phone.wait();
+    await phone.press('mg');
     await phone.press(w.orderWay('mouth'));
     await phone.press(w.orderPerDay(3));
   }
@@ -63,6 +64,7 @@ void main() {
     final added = phone.memory.read(wardOrdersProvider).requireValue.last;
     expect((added.what, added.state, added.why), ('Cotrimoxazole', OrderState.unsigned, 'Nothing else works'));
     await phone.press(w.patientsSignOrders(1));
+    await phone.press(w.patientsSignAll);
     expect(phone.memory.read(wardOrdersProvider).requireValue.last.state, OrderState.on);
   });
 

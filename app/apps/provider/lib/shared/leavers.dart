@@ -33,16 +33,16 @@ class LeaversKeeper extends SampleDesk<List<Leaver>> {
   @override
   List<Leaver> empty() => const [];
 
-  /// The doctor says that somebody goes. The summary, the bill and the medicines are still to do.
-  Future<void> add(String bed, String name) => change(
+  /// The doctor says that somebody goes. The summary, the bill and the medicines are still to do. Nobody makes up [medicines] after a death.
+  Future<void> add(String bed, String name, {bool medicines = true}) => change(
     (all) => all.any((l) => l.bed == bed)
         ? all
         : [
             ...all,
-            Leaver(bed, name, 0, const {
+            Leaver(bed, name, 0, {
               HoldKind.summary: 'Dr. Meera Nair',
               HoldKind.bill: 'Imran Pathan',
-              HoldKind.medicines: 'Tara Gupta',
+              if (medicines) HoldKind.medicines: 'Tara Gupta',
             }),
           ],
   );

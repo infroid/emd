@@ -143,7 +143,6 @@
   "consultInSpite": "एलर्जी के बावजूद दी",
   "consultNoClash": "{names}: कुछ नहीं मिला",
   "consultNoClashShort": "कुछ नहीं मिला",
-  "consultNotChecked": "जाँचा नहीं गया",
   "consultClashes": "दवाओं के आपसी टकराव",
   "consultSameTwice": "एक ही दवा दो बार",
   "consultNo": "नहीं",
@@ -202,6 +201,5 @@
   "consultNotKnownMany": "{n, plural, =1{एक नाम पता नहीं} other{{n} नाम पता नहीं}}",
   "consultTooMuchMany": "{n, plural, =1{एक खुराक बहुत ज़्यादा है} other{{n} खुराकें बहुत ज़्यादा हैं}}",
   "consultWithin": "सीमा के अंदर",
-  "consultNotKnown": "नाम पता नहीं",
-  "consultDoseOf": "{names} की खुराक"
+  "consultNotKnown": "नाम पता नहीं"
 }

@@ -2345,12 +2345,6 @@ abstract class AppWords {
   /// **'Nothing found'**
   String get consultNoClashShort;
 
-  /// No description provided for @consultNotChecked.
-  ///
-  /// In en, this message translates to:
-  /// **'Not checked'**
-  String get consultNotChecked;
-
   /// No description provided for @consultClashes.
   ///
   /// In en, this message translates to:
@@ -2704,12 +2698,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Name not known'**
   String get consultNotKnown;
-
-  /// No description provided for @consultDoseOf.
-  ///
-  /// In en, this message translates to:
-  /// **'dose of {names}'**
-  String consultDoseOf(Object names);
 
   /// No description provided for @dayOver.
   ///
@@ -11471,6 +11459,54 @@ abstract class AppWords {
   /// **'{name}, not seen yet'**
   String patientsNewReport(Object name);
 
+  /// No description provided for @patientsInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Instead of {dose}'**
+  String patientsInstead(Object dose);
+
+  /// No description provided for @patientsSignAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign'**
+  String get patientsSignAll;
+
+  /// No description provided for @patientsOffRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Off the round'**
+  String get patientsOffRound;
+
+  /// No description provided for @patientsNotOnRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on your round'**
+  String get patientsNotOnRound;
+
+  /// No description provided for @patientsSignedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed by {name}, {when}'**
+  String patientsSignedBy(Object name, Object when);
+
+  /// No description provided for @patientsSignFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign for {name}?'**
+  String patientsSignFor(Object name);
+
+  /// No description provided for @patientsEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, died{All orders end now} other{Orders end when they leave the bed}}'**
+  String patientsEnds(String kind);
+
+  /// No description provided for @patientsComesOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Comes off your round'**
+  String get patientsComesOff;
+
   /// No description provided for @pharmacyCounter.
   ///
   /// In en, this message translates to:
@@ -14816,7 +14852,7 @@ abstract class AppWords {
   /// No description provided for @orderInSpite.
   ///
   /// In en, this message translates to:
-  /// **'In spite of the allergy: {why}'**
+  /// **'Given all the same: {why}'**
   String orderInSpite(Object why);
 
   /// No description provided for @orderDose.
@@ -14828,14 +14864,8 @@ abstract class AppWords {
   /// No description provided for @orderRate.
   ///
   /// In en, this message translates to:
-  /// **'How fast'**
+  /// **'How fast, ml/h'**
   String get orderRate;
-
-  /// No description provided for @orderRateHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Such as 75 ml/h'**
-  String get orderRateHint;
 
   /// No description provided for @orderWayAsk.
   ///
@@ -15832,6 +15862,42 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Keep both'**
   String get checkKeepBoth;
+
+  /// No description provided for @checkNot.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked'**
+  String get checkNot;
+
+  /// No description provided for @checkClashes.
+  ///
+  /// In en, this message translates to:
+  /// **'clashes between medicines'**
+  String get checkClashes;
+
+  /// No description provided for @checkDoseOf.
+  ///
+  /// In en, this message translates to:
+  /// **'dose of {names}'**
+  String checkDoseOf(Object names);
+
+  /// No description provided for @orderUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get orderUnit;
+
+  /// No description provided for @orderUnitName.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit, select, units{units} puffs{puffs} other{{unit}}}'**
+  String orderUnitName(String unit);
+
+  /// No description provided for @orderTakeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it back'**
+  String get orderTakeBack;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {
