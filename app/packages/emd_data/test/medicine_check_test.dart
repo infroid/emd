@@ -25,6 +25,16 @@ void main() {
         'Salbutamol nebules',
         'Normal saline',
         'Budesonide inhaler',
+        'Piperacillin tazobactam',
+        'Dextrose 5%',
+        '5% dextrose',
+        'NS',
+        'DNS',
+        'RL',
+        'KCl',
+        'Rosuvastatin 10 mg',
+        'Sitagliptin + Metformin',
+        'Packed red cells',
       ]) {
         expect(medicineIsKnown(name), isTrue, reason: name);
       }
@@ -41,6 +51,7 @@ void main() {
       expect(medicineIsKnown('Mox 500 (moxin)'), isFalse);
       expect(allergyHits('penicillin', 'Mox 500 (amoxicillin)'), isTrue);
       expect(sameMedicine('Glycon (metformin)', 'Glycomet'), isTrue);
+      expect(sameMedicine('NS', 'Normal saline'), isTrue);
     });
   });
 

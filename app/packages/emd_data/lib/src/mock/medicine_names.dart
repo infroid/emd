@@ -1,7 +1,8 @@
 /// The names of medicines that the check knows, so that it can say "not known" of all others.
 ///
-/// From the National List of Essential Medicines 2022 of the Ministry of Health (`docs/findings/dose-limits.md`), without vaccines, blood
-/// and what is no medicine, and with the names of the samples. Names only: a name on this list says nothing about clashes.
+/// From the National List of Essential Medicines 2022 of the Ministry of Health (`docs/findings/dose-limits.md`), without vaccines
+/// and what is no medicine, and with the names of the samples and some that are common in India. Names only: a name on this list says nothing
+/// about clashes.
 library;
 
 const _national =
@@ -44,7 +45,8 @@ const _national =
 /// Other words for what is above, and medicines with a limit that the national list leaves out.
 const _others =
     'aspirin|acetaminophen|frusemide|cotrimoxazole|trimethoprim|sulfamethoxazole|normal saline|saline|thyroxine|clavulanate|'
-    'glibenclamide|atenolol|levocetirizine';
+    'glibenclamide|atenolol|levocetirizine|rosuvastatin|sitagliptin|vildagliptin|dapagliflozin|empagliflozin|rabeprazole|levosalbutamol|'
+    'albumin|packed red cells|whole blood|platelets|fresh frozen plasma';
 
 final Set<String> knownNames = {..._national.split('|'), ..._others.split('|')};
 

@@ -34,9 +34,16 @@ Where two Indian sources differ, the app takes the higher one: it is there to ca
 - Not checked, and said so: words instead of times ("when needed"), a brand with two medicines inside, no age, a child without a weight.
 - More than the limit stops the signature. The doctor changes the dose, or writes why it is right. The reason stays with the prescription.
 
+## On a ward
+
+- The same check, with everything that runs at the bed. An order that is being changed is not counted twice.
+- A medicine "when needed" counts once. The other times are counted when a nurse gives it ([`warning-limits-staff.md`](warning-limits-staff.md)).
+- A dose over the limit cannot be taken by phone.
+- "units" is written out, because "U" and "IU" are misread. This is our choice, for a clinician to confirm.
+
 ## Which names are known
 
-From the [National List of Essential Medicines 2022](https://qps.nhsrcindia.org/sites/default/files/2022-09/nlem2022.pdf) of the Health Ministry, without vaccines and blood. Seventeen brands are on a short sample list of our own.
+From the [National List of Essential Medicines 2022](https://qps.nhsrcindia.org/sites/default/files/2022-09/nlem2022.pdf) of the Health Ministry, without vaccines. Added by us: a few medicines that are common in India and not on that list (such as rosuvastatin, sitagliptin, rabeprazole), blood products, and short names of drips (NS, RL, DNS). Seventeen brands are on a short sample list of our own.
 
 - Every word of a name has to be known, apart from a strength, a form ("tablet", "SR") and a salt ("sodium").
 - A name that is not known is never called free of a clash. The app says "name not known, not checked" and asks what is inside. The answer goes into the name: "Mox 500 (amoxicillin)". Then it is checked like any other, and the patient and the pharmacy can read it too.
@@ -49,3 +56,4 @@ From the [National List of Essential Medicines 2022](https://qps.nhsrcindia.org/
 3. Lower limits that the app does not know: weak kidneys (metformin), a weak liver or much alcohol (paracetamol), old age.
 4. Diclofenac, tramadol and the medicines for blood pressure for a child: should they stop, and not only say "not checked"?
 5. Limits for one single dose, for injections and for a whole course.
+6. Which orders end when a stay ends. Today: all at once after a death, otherwise when the patient leaves the bed.

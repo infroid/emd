@@ -1,6 +1,6 @@
 # Audit of EMD Doctor
 
-_1 January 2027. Build 8 ([PR #23](https://github.com/infroid/emd/pull/23), `cea67dd`), with made-up data and a pretend server. Nothing in the app was changed. This goes on from [`AUDIT.md`](AUDIT.md), section 1, and its numbers: D1 to D23 are there, D24 to D66 are new here._
+_1 January 2027. Build 8 ([PR #23](https://github.com/infroid/emd/pull/23), `cea67dd`), with made-up data and a pretend server. The findings describe build 8. What was built since then is marked ✅ and listed [below](#built-since). This goes on from [`AUDIT.md`](AUDIT.md), section 1, and its numbers: D1 to D23 are there, D24 to D66 are new here._
 
 ## Short answer
 
@@ -26,6 +26,30 @@ _The marks are my judgement, not a measurement._
 3. **The clock.** A time of death and a corrected lab report are 5 h 30 min too early (D37). Small fix.
 4. **Name and bed number** of the open patient on the computer's round (D35). Small fix.
 5. **The wrong pictures** (D58): an ECG shown as a chest X-ray, an ultrasound shown as a QR code.
+
+## Built since
+
+1 January 2027, after Aman's yes to the serious faults. For build 9, not on a phone yet. All 14 that stop a day or could harm somebody are built, and each has a test.
+
+| No. | What the doctor has now |
+|---|---|
+| D24, D25 | A visit knows its patient by an id, not by name or phone. Two people on one phone have two files, and the app asks which of them it is |
+| D26 | One answer for allergies and medicines on every page, also at the counter and on the ward |
+| D27 | A signed prescription is in the file at once, with what stops and what goes on. Patients seen today stand in a list |
+| D28 | An answered report moves to the file, with who saw it and when |
+| D29 | A dangerous value stands on the visit, the file and the refill until somebody has dealt with it. A refill that is not in the file asks first |
+| D30 | Three answers for a name: a clash, nothing found, or **"Name not known, not checked"**. Then the app asks what is inside ⚕ |
+| D31 | A correction goes through the same check. Diagnosis, tests, advice and next visit can be corrected too |
+| D32 | 14 medicines have a highest dose for a day, from Indian sources. More needs a reason that stays in the record. A child shows mg for each kg. All others say "Dose not checked" ⚕ |
+| D33 | Name and age before the signature. In an emergency: "Unknown man" or "Unknown woman", with a guess of the age ⚖ |
+| D34 | A ward dose is a number with a unit, with the same check as in the clinic. The doctor reads the list before signing. A changed order runs until the new one is signed ⚕ |
+| D35 | Name, age and bed on top of the right side, and a tick at the open row |
+| D36 | After a signed paper the bed leaves the round, and only the paper opens. After a death all orders end at once. In all other cases they run until the patient leaves the bed, so that nobody misses a dose while they wait ⚕ |
+| D37 | Indian time everywhere, built with the nurse's app ([PR #28](https://github.com/infroid/emd/pull/28)) |
+
+The limits and names with their sources: [`dose-limits.md`](docs/findings/dose-limits.md). They wait for a clinician. Aman's word of 1 January 2027: use the well established limits in India until one is found. What else a person has to decide: [`app/OPEN.md`](app/OPEN.md).
+
+The other 29 findings (D38 to D66) are open.
 
 ## Where the doctor's day breaks
 
@@ -60,30 +84,30 @@ Red: can go wrong for the patient. Yellow: works, with gaps.
 
 | No. | Phase | What the doctor meets | Complete when |
 |---|---|---|---|
-| D24 ⚕ | 1 | **Same name, wrong patient.** I added "Sunita Deshmukh, 30" and pressed _Start the visit_. The visit of the other Sunita, 52, opened, with her recording and her penicillin allergy. The button looks for the name (`start_visit.dart:42`) | The visit is found by the patient's id. Two people with one name can be told apart by age and phone |
-| D25 ⚕ | 1 | **Two people on one phone share one file.** Lata Shinde, 40, with a penicillin allergy, then Omkar Shinde, 42, on the same number. Pressing Lata opens Omkar's file: "Allergies not recorded". Families often share a phone. The phone number is the file's id (`records_controller.dart:235`) | Each person gets an own id. The app asks "Same person, or family?" when a number is known |
-| D26 ⚕ | 1 | **The file and the visit do not agree.** Meena's file says "No known allergies" and lists levothyroxine. Her visit says "Allergies not recorded" and "Nothing recorded yet". Same for Rohit, Kavya and Arjun. Sunita's allergy, taken away in the visit, stays in the file | One record. A change in one place shows in the other at once |
-| D27 | 1 | **Today's signed prescription is nowhere.** After _Next patient_ the file still ends on 22 May, and "Takes now" shows the old Metformin dose. It cannot be opened, corrected or printed again, and there is no list of patients seen today. Help says "Open the patient, then the visit, then Correct". Reopens [D2](AUDIT.md#findings) | The visit is on top of "So far", "Takes now" is today's list, and _Today_ has "Seen, 6" |
-| D28 ⚕ | 1 | **An answered report is gone.** After _Seen_ or _Tell the patient_, today's HbA1c of 8.1 is not in Reports and not in the file | It moves to the file, with who saw it and when |
-| D29 ⚕ | 1 | **A potassium of 6.2 is known on one page only.** Rohit's visit does not mention it. In Follow-ups, _Routine_, a refill of Telmisartan for Rohit is approved in three presses without a word. He also takes Ramipril, and Telmisartan is not in his list. Both can [raise potassium](https://www.drugs.com/monograph/micardis.html). After "Stopped a medicine: Ramipril" the file still says "Takes now: Ramipril" | An open dangerous result shows in the visit, the file and each refill. A refill of something not on the list asks first |
+| ✅ D24 ⚕ | 1 | **Same name, wrong patient.** I added "Sunita Deshmukh, 30" and pressed _Start the visit_. The visit of the other Sunita, 52, opened, with her recording and her penicillin allergy. The button looks for the name (`start_visit.dart:42`) | The visit is found by the patient's id. Two people with one name can be told apart by age and phone |
+| ✅ D25 ⚕ | 1 | **Two people on one phone share one file.** Lata Shinde, 40, with a penicillin allergy, then Omkar Shinde, 42, on the same number. Pressing Lata opens Omkar's file: "Allergies not recorded". Families often share a phone. The phone number is the file's id (`records_controller.dart:235`) | Each person gets an own id. The app asks "Same person, or family?" when a number is known |
+| ✅ D26 ⚕ | 1 | **The file and the visit do not agree.** Meena's file says "No known allergies" and lists levothyroxine. Her visit says "Allergies not recorded" and "Nothing recorded yet". Same for Rohit, Kavya and Arjun. Sunita's allergy, taken away in the visit, stays in the file | One record. A change in one place shows in the other at once |
+| ✅ D27 | 1 | **Today's signed prescription is nowhere.** After _Next patient_ the file still ends on 22 May, and "Takes now" shows the old Metformin dose. It cannot be opened, corrected or printed again, and there is no list of patients seen today. Help says "Open the patient, then the visit, then Correct". Reopens [D2](AUDIT.md#findings) | The visit is on top of "So far", "Takes now" is today's list, and _Today_ has "Seen, 6" |
+| ✅ D28 ⚕ | 1 | **An answered report is gone.** After _Seen_ or _Tell the patient_, today's HbA1c of 8.1 is not in Reports and not in the file | It moves to the file, with who saw it and when |
+| ✅ D29 ⚕ | 1 | **A potassium of 6.2 is known on one page only.** Rohit's visit does not mention it. In Follow-ups, _Routine_, a refill of Telmisartan for Rohit is approved in three presses without a word. He also takes Ramipril, and Telmisartan is not in his list. Both can [raise potassium](https://www.drugs.com/monograph/micardis.html). After "Stopped a medicine: Ramipril" the file still says "Takes now: Ramipril" | An open dangerous result shows in the visit, the file and each refill. A refill of something not on the list asks first |
 
 ### The medicine check is missing, or says too much
 
 | No. | Phase | What the doctor meets | Complete when |
 |---|---|---|---|
-| D30 ⚕ | 1 | **"No clash" for a brand the app does not know.** Mox 500 is amoxicillin. For Sunita, allergic to penicillin, the page says "Penicillin, family and brands: No clash", and it can be signed. On the ward, Cotrim DS for Kavita, allergic to sulfa, is taken in silence. The code's own rule: the apps "never say that there is no clash" (`medicine_check.dart`). Goes on from D1 and D23 | Three answers: clash, nothing found in the list, **name not known, not checked**. The third one is amber and asks for the ingredient |
-| D31 ⚕ | 1 | **Correcting a signed prescription checks nothing.** Mox 500 and a second metformin (Glycomet) were signed as version 2. Only medicines can be corrected, not the diagnosis, tests, advice or next visit (_code_) | The same check as for a new one, and every line can be corrected |
-| D32 ⚕ | 1 | **No dose is checked, and the app does not say so.** Signed without a question: Paracetamol 6500 mg, 4 tablets, 4 times a day, which is 104 g a day. The usual limit for an adult is [4 g](https://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html). For Kavya, 24.5 kg, 2 tablets of 1000 mg twice a day went up to _Sign_, where the same source gives 60 mg for each kg a day, about 1.5 g | Until there is a list: "Doses are not checked" beside "Clashes between medicines are not checked". For a child the page shows mg for each kg. Then a highest dose for each ingredient |
-| D33 ⚕ ⚖ | 1 | **A prescription is signed for "The patient".** The walk-in without a name and age got one | Name and age before signing. An emergency gets its own way |
-| D34 ⚕ | 3 | **A ward dose is free text.** "Ceftriaxone banana" was ordered and signed in one press. _Sign 3 orders_ shows no list to check first. When an order is changed, the old one stops at once while the new one waits for the signature: a gap in the treatment | Number and unit, as in the clinic. Signing shows what is signed. The old order runs until the new one is signed |
+| ✅ D30 ⚕ | 1 | **"No clash" for a brand the app does not know.** Mox 500 is amoxicillin. For Sunita, allergic to penicillin, the page says "Penicillin, family and brands: No clash", and it can be signed. On the ward, Cotrim DS for Kavita, allergic to sulfa, is taken in silence. The code's own rule: the apps "never say that there is no clash" (`medicine_check.dart`). Goes on from D1 and D23 | Three answers: clash, nothing found in the list, **name not known, not checked**. The third one is amber and asks for the ingredient |
+| ✅ D31 ⚕ | 1 | **Correcting a signed prescription checks nothing.** Mox 500 and a second metformin (Glycomet) were signed as version 2. Only medicines can be corrected, not the diagnosis, tests, advice or next visit (_code_) | The same check as for a new one, and every line can be corrected |
+| ✅ D32 ⚕ | 1 | **No dose is checked, and the app does not say so.** Signed without a question: Paracetamol 6500 mg, 4 tablets, 4 times a day, which is 104 g a day. The usual limit for an adult is [4 g](https://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html). For Kavya, 24.5 kg, 2 tablets of 1000 mg twice a day went up to _Sign_, where the same source gives 60 mg for each kg a day, about 1.5 g | Until there is a list: "Doses are not checked" beside "Clashes between medicines are not checked". For a child the page shows mg for each kg. Then a highest dose for each ingredient |
+| ✅ D33 ⚕ ⚖ | 1 | **A prescription is signed for "The patient".** The walk-in without a name and age got one | Name and age before signing. An emergency gets its own way |
+| ✅ D34 ⚕ | 3 | **A ward dose is free text.** "Ceftriaxone banana" was ordered and signed in one press. _Sign 3 orders_ shows no list to check first. When an order is changed, the old one stops at once while the new one waits for the signature: a gap in the treatment | Number and unit, as in the clinic. Signing shows what is signed. The old order runs until the new one is signed |
 
 ### The ward and the clock
 
 | No. | Phase | What the doctor meets | Complete when |
 |---|---|---|---|
-| D35 ⚕ | 3 | **On a computer the round does not say whose bed is open.** The right side shows oxygen, allergy and _Seen today_ without name or bed number, and the list does not mark the row. _Patients_ does mark it. The phone is fine, and a new order names the patient | Name, age and bed on top of the right side, and the row marked |
-| D36 ⚕ | 3 | **After "Has died" is signed, the same page offers "Send home", "To another ward" and "Has died".** The patient stays on the round and the orders go on. After Arun's discharge is signed, his bed still offers "Send home" | The bed leaves the round, all orders end, and only the papers can be opened |
-| D37 ⚕ ⚖ | 3 | **Times are 5 h 30 min too early.** At 1:05 PM the time of death is filled in as 7:35 AM (`leave_lines.dart:57`), and a corrected lab report is stamped 7:35 AM (`value_list.dart:29`). An operation can be moved to 10:30 AM, two hours ago, without "This time is over" (`operation_sheet.dart:75`). The hour is read from world time, not Indian time. A real build does the same, because its clock also gives world time (`clock.dart:11`). Other apps have the same slip, **doses given by a nurse** among them: see the audit of the Nurse app, [PR #28](https://github.com/infroid/emd/pull/28) | Use `minuteOfDay`, which is there already (`india_time.dart`), everywhere, and a test that forbids `.hour` on a raw time |
+| ✅ D35 ⚕ | 3 | **On a computer the round does not say whose bed is open.** The right side shows oxygen, allergy and _Seen today_ without name or bed number, and the list does not mark the row. _Patients_ does mark it. The phone is fine, and a new order names the patient | Name, age and bed on top of the right side, and the row marked |
+| ✅ D36 ⚕ | 3 | **After "Has died" is signed, the same page offers "Send home", "To another ward" and "Has died".** The patient stays on the round and the orders go on. After Arun's discharge is signed, his bed still offers "Send home" | The bed leaves the round, all orders end, and only the papers can be opened |
+| ✅ D37 ⚕ ⚖ | 3 | **Times are 5 h 30 min too early.** At 1:05 PM the time of death is filled in as 7:35 AM (`leave_lines.dart:57`), and a corrected lab report is stamped 7:35 AM (`value_list.dart:29`). An operation can be moved to 10:30 AM, two hours ago, without "This time is over" (`operation_sheet.dart:75`). The hour is read from world time, not Indian time. A real build does the same, because its clock also gives world time (`clock.dart:11`). Other apps have the same slip, **doses given by a nurse** among them: see the audit of the Nurse app, [PR #28](https://github.com/infroid/emd/pull/28) | Use `minuteOfDay`, which is there already (`india_time.dart`), everywhere, and a test that forbids `.hour` on a raw time |
 
 ## Findings that slow
 

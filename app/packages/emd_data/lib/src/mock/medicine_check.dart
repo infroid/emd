@@ -35,6 +35,8 @@ final List<_Family> _families = [
 
 /// What is inside a brand.
 const _brands = {
+  'dns': ['glucose', 'sodium chloride'],
+  'dextrose saline': ['glucose', 'sodium chloride'],
   'crocin': ['paracetamol'],
   'calpol': ['paracetamol'],
   'dolo': ['paracetamol'],
@@ -70,11 +72,19 @@ const _sameAs = {
   'co-trimoxazole': 'cotrimoxazole',
   'saline': 'sodium chloride',
   'normal saline': 'sodium chloride',
+  'ns': 'sodium chloride',
+  'rl': 'ringer lactate',
+  "ringer's lactate": 'ringer lactate',
+  'dextrose': 'glucose',
+  'kcl': 'potassium chloride',
+  'ors': 'oral rehydration salts',
+  'human insulin': 'insulin',
+  'regular insulin': 'insulin',
 };
 
 /// A name without its strength, its form and its salt: "Diclofenac sodium SR 100 mg" is diclofenac.
 String _bare(String name) {
-  final clean = name.toLowerCase().trim().replaceAll(RegExp(r'\b\d[\d.,]*\s*(mcg|mg|ml|g|iu|%)?\b'), ' ');
+  final clean = name.toLowerCase().trim().replaceAll(RegExp(r'\b\d[\d.,]*\s*(?:%|(?:mcg|mg|ml|g|iu)?\b)'), ' ');
   final all = clean.split(RegExp(r'[\s,]+')).where((w) => w.isNotEmpty).toList();
   final whole = all.join(' ');
   if (knownNames.contains(whole)) return whole;
@@ -86,18 +96,24 @@ List<String> _partsOf(String medicine) {
   final said = RegExp(r'\(([^)]+)\)').firstMatch(medicine)?[1];
   return [
     for (final part in (said ?? medicine).split(RegExp(r'\s*\+\s*|\s+and\s+|\s*/\s*')))
-      if (_bare(part) case final one when one.isNotEmpty) one,
+      if (_bare(part) case final one when one.isNotEmpty) ..._apart(one),
   ];
 }
+
+/// "Piperacillin tazobactam" without a sign between them: two parts, as long as the list has both.
+List<String> _apart(String name) {
+  final words = name.split(' ');
+  return !_isListed(name) && words.every(_isListed) ? words : [name];
+}
+
+bool _isListed(String name) => knownNames.contains(name) || _sameAs.containsKey(name);
 
 /// Whether the list can say what this is. Every word has to be known: a part that is not may hold anything. Of a name that is not known
 /// nothing was compared, and nobody may read that as "no clash".
 bool medicineIsKnown(String medicine) {
   final parts = _partsOf(medicine);
   return parts.isNotEmpty &&
-      parts.every(
-        (p) => knownNames.contains(p) || _brands.containsKey(p) || _families.any((f) => _isAll(f.medicine, p)),
-      );
+      parts.every((p) => _isListed(p) || _brands.containsKey(p) || _families.any((f) => _isAll(f.medicine, p)));
 }
 
 /// The whole word is a name of this family, such as "ceftum".
