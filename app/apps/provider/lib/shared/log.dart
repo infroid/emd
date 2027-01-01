@@ -5,7 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'money_book.dart';
 import 'sample_desk.dart';
 
-enum LogKind { records, money, access }
+enum LogKind {
+  records,
+  money,
+  access,
+
+  /// Machines and orders of a hospital.
+  house,
+}
 
 @immutable
 class LogLine {

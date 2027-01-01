@@ -1663,9 +1663,8 @@
   "hospitalAllHere": "Everybody is here",
   "hospitalShort": "{ward} tonight, 1 short",
   "hospitalAsked": "Asked",
-  "hospitalRested": "Trained and rested",
   "hospitalFirstYes": "The first yes gets it",
-  "hospitalAskAll": "Ask all {n}",
+  "hospitalAskAll": "{n, plural, =1{Ask them} other{Ask all {n}}}",
   "hospitalHere": "{here} of {need} here",
   "@hospitalHere": {
     "placeholders": {
@@ -1758,6 +1757,18 @@
     }
   },
   "hospitalAddScan": "Add the paper",
+  "hospitalStaysOut": "Out of use until an engineer has passed it",
+  "hospitalBackInUse": "Use it again?",
+  "hospitalBackInUseYes": "It can be used",
+  "hospitalCheckResult": "{passed, select, yes{Passed} no{Failed} other{}}",
+  "hospitalCheckAsk": "How did it go?",
+  "hospitalCheckDay": "Day of the check",
+  "hospitalCheckPaper": "Number on the certificate",
+  "hospitalOther": "Someone else",
+  "hospitalCompany": "Name of the company",
+  "hospitalRestHours": "{n} hours of rest",
+  "hospitalRestDays": "No shift tomorrow",
+  "hospitalNobodyRested": "Nobody of this ward is free and rested.",
   "labSamples": "Samples",
   "labOpen": "in the lab",
   "labToSign": "to sign",
@@ -2699,7 +2710,7 @@
   "ownerLanguages": "Languages",
   "ownerShow": "Show",
   "ownerAll": "All",
-  "ownerLogKind": "{kind, select, records{Records} money{Money} access{Access} other{}}",
+  "ownerLogKind": "{kind, select, records{Records} money{Money} access{Access} house{Hospital} other{}}",
   "ownerWhen": "When",
   "ownerWho": "Who",
   "ownerWhat": "What",
@@ -4114,5 +4125,15 @@
   "logHours": "New hours for {name}",
   "logRights": "{n, plural, =1{1 right} other{{n} rights}} changed",
   "logExport": "Asked for all data as files",
-  "logLookEnded": "Ended the look of EMD"
+  "logLookEnded": "Ended the look of EMD",
+  "logMachineOff": "{name} is out of use",
+  "logMachineOn": "{name} is in use again",
+  "logMachineCheck": "{name}, {result}, {by}",
+  "@logMachineCheck": {
+    "placeholders": {
+      "name": {},
+      "result": {},
+      "by": {}
+    }
+  }
 }

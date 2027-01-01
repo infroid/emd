@@ -3521,14 +3521,12 @@ class AppWordsHi extends AppWords {
   String get hospitalAsked => 'पूछा गया';
 
   @override
-  String get hospitalRested => 'प्रशिक्षित, आराम किया';
-
-  @override
   String get hospitalFirstYes => 'पहली हाँ को मिलेगा';
 
   @override
-  String hospitalAskAll(Object n) {
-    return 'सभी $n से पूछें';
+  String hospitalAskAll(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'सभी $n से पूछें', one: 'उनसे पूछें');
+    return '$_temp0';
   }
 
   @override
@@ -3785,6 +3783,47 @@ class AppWordsHi extends AppWords {
 
   @override
   String get hospitalAddScan => 'कागज़ जोड़ें';
+
+  @override
+  String get hospitalStaysOut => 'इंजीनियर की जाँच पास होने तक बंद';
+
+  @override
+  String get hospitalBackInUse => 'फिर इस्तेमाल करें?';
+
+  @override
+  String get hospitalBackInUseYes => 'इस्तेमाल कर सकते हैं';
+
+  @override
+  String hospitalCheckResult(String passed) {
+    String _temp0 = intl.Intl.selectLogic(passed, {'yes': 'पास', 'no': 'फ़ेल', 'other': ''});
+    return '$_temp0';
+  }
+
+  @override
+  String get hospitalCheckAsk => 'नतीजा क्या रहा?';
+
+  @override
+  String get hospitalCheckDay => 'जाँच का दिन';
+
+  @override
+  String get hospitalCheckPaper => 'प्रमाणपत्र का नंबर';
+
+  @override
+  String get hospitalOther => 'कोई और';
+
+  @override
+  String get hospitalCompany => 'कंपनी का नाम';
+
+  @override
+  String hospitalRestHours(Object n) {
+    return '$n घंटे आराम';
+  }
+
+  @override
+  String get hospitalRestDays => 'कल कोई शिफ़्ट नहीं';
+
+  @override
+  String get hospitalNobodyRested => 'इस वार्ड का कोई खाली और आराम किया हुआ नहीं है।';
 
   @override
   String get labSamples => 'सैंपल';
@@ -6117,6 +6156,7 @@ class AppWordsHi extends AppWords {
       'records': 'रिकॉर्ड',
       'money': 'पैसा',
       'access': 'पहुँच',
+      'house': 'अस्पताल',
       'other': '',
     });
     return '$_temp0';
@@ -10350,4 +10390,19 @@ class AppWordsHi extends AppWords {
 
   @override
   String get logLookEnded => 'EMD का देखना बंद किया';
+
+  @override
+  String logMachineOff(Object name) {
+    return '$name बंद';
+  }
+
+  @override
+  String logMachineOn(Object name) {
+    return '$name फिर चालू';
+  }
+
+  @override
+  String logMachineCheck(Object name, Object result, Object by) {
+    return '$name, $result, $by';
+  }
 }

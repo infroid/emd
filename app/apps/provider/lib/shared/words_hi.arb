@@ -275,5 +275,8 @@
   "logHours": "{name} के नए घंटे",
   "logRights": "{n, plural, =1{1 अधिकार} other{{n} अधिकार}} बदले",
   "logExport": "सारा डेटा फ़ाइलों में माँगा",
-  "logLookEnded": "EMD का देखना बंद किया"
+  "logLookEnded": "EMD का देखना बंद किया",
+  "logMachineOff": "{name} बंद",
+  "logMachineOn": "{name} फिर चालू",
+  "logMachineCheck": "{name}, {result}, {by}"
 }

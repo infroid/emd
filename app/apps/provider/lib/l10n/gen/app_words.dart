@@ -5381,12 +5381,6 @@ abstract class AppWords {
   /// **'Asked'**
   String get hospitalAsked;
 
-  /// No description provided for @hospitalRested.
-  ///
-  /// In en, this message translates to:
-  /// **'Trained and rested'**
-  String get hospitalRested;
-
   /// No description provided for @hospitalFirstYes.
   ///
   /// In en, this message translates to:
@@ -5396,8 +5390,8 @@ abstract class AppWords {
   /// No description provided for @hospitalAskAll.
   ///
   /// In en, this message translates to:
-  /// **'Ask all {n}'**
-  String hospitalAskAll(Object n);
+  /// **'{n, plural, =1{Ask them} other{Ask all {n}}}'**
+  String hospitalAskAll(num n);
 
   /// No description provided for @hospitalHere.
   ///
@@ -5800,6 +5794,78 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Add the paper'**
   String get hospitalAddScan;
+
+  /// No description provided for @hospitalStaysOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of use until an engineer has passed it'**
+  String get hospitalStaysOut;
+
+  /// No description provided for @hospitalBackInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it again?'**
+  String get hospitalBackInUse;
+
+  /// No description provided for @hospitalBackInUseYes.
+  ///
+  /// In en, this message translates to:
+  /// **'It can be used'**
+  String get hospitalBackInUseYes;
+
+  /// No description provided for @hospitalCheckResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{passed, select, yes{Passed} no{Failed} other{}}'**
+  String hospitalCheckResult(String passed);
+
+  /// No description provided for @hospitalCheckAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'How did it go?'**
+  String get hospitalCheckAsk;
+
+  /// No description provided for @hospitalCheckDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the check'**
+  String get hospitalCheckDay;
+
+  /// No description provided for @hospitalCheckPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Number on the certificate'**
+  String get hospitalCheckPaper;
+
+  /// No description provided for @hospitalOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else'**
+  String get hospitalOther;
+
+  /// No description provided for @hospitalCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the company'**
+  String get hospitalCompany;
+
+  /// No description provided for @hospitalRestHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} hours of rest'**
+  String hospitalRestHours(Object n);
+
+  /// No description provided for @hospitalRestDays.
+  ///
+  /// In en, this message translates to:
+  /// **'No shift tomorrow'**
+  String get hospitalRestDays;
+
+  /// No description provided for @hospitalNobodyRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody of this ward is free and rested.'**
+  String get hospitalNobodyRested;
 
   /// No description provided for @labSamples.
   ///
@@ -9362,7 +9428,7 @@ abstract class AppWords {
   /// No description provided for @ownerLogKind.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, records{Records} money{Money} access{Access} other{}}'**
+  /// **'{kind, select, records{Records} money{Money} access{Access} house{Hospital} other{}}'**
   String ownerLogKind(String kind);
 
   /// No description provided for @ownerWhen.
@@ -15580,6 +15646,24 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Ended the look of EMD'**
   String get logLookEnded;
+
+  /// No description provided for @logMachineOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is out of use'**
+  String logMachineOff(Object name);
+
+  /// No description provided for @logMachineOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in use again'**
+  String logMachineOn(Object name);
+
+  /// No description provided for @logMachineCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {result}, {by}'**
+  String logMachineCheck(Object name, Object result, Object by);
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

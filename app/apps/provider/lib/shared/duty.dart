@@ -28,8 +28,10 @@ class RosterLine {
   /// Which of the days are leave.
   final Set<int> leave;
 
-  /// Hours of rest before the shift of [day], and after it. Null: free on the other side. Under eleven it is too short; for a lawyer to
-  /// confirm.
+  /// Hours between two shifts. For a lawyer to confirm.
+  static const enough = 11;
+
+  /// Hours of rest before the shift of [day], and after it. Null: free on the other side. Under [enough] it is too short.
   int? rest(int day, Shift shift) {
     int hours(Shift a, Shift b) => (24 * 60 + b.from - a.from - 6 * 60 - (a == Shift.night ? 6 * 60 : 0)) ~/ 60;
     final before = day > 0 ? days[day - 1] : null, after = day < days.length - 1 ? days[day + 1] : null;
@@ -85,6 +87,15 @@ class Duty {
         if (value.$1 < value.$2) (r.ward, key),
   ];
 
+  /// Who can fill a gap of today: of the same ward, free today and not on leave, with enough rest before the next shift. [hours]: of that
+  /// rest, null without a shift tomorrow. For a clinician to confirm: who else is trained for a ward.
+  List<({String person, int? hours})> rested(String ward, Shift shift) => [
+    for (final r in roster)
+      if (r.ward == ward && r.days.first == null && !r.leave.contains(0))
+        if (r.rest(0, shift) case final hours when hours == null || hours >= RosterLine.enough)
+          (person: r.person, hours: hours),
+  ];
+
   /// Leave that waits for an answer.
   List<LeaveAsk> get waiting => [
     for (final l in leaves)
@@ -126,9 +137,6 @@ final dutyProvider = AsyncNotifierProvider<DutyKeeper, Duty>(DutyKeeper.new);
 class DutyKeeper extends SampleDesk<Duty> {
   static const _m = Shift.morning, _e = Shift.evening, _n = Shift.night;
 
-  /// Trained for the ICU, off today and rested for eleven hours.
-  static const free = ['Joel Mathew', 'Rita Dsouza', 'Nikhil Jadhav'];
-
   @override
   Duty filled() => Duty(
     const [
@@ -142,6 +150,7 @@ class DutyKeeper extends SampleDesk<Duty> {
       RosterLine('Reshma Pawar', 'Ward 3', [_m, _m, null, _e, _e, _n, null]),
       RosterLine('Rita Dsouza', 'Ward 3', [null, _e, _m, _m, null, _e, _n]),
       RosterLine('Joel Mathew', 'ICU', [null, _n, _n, null, _m, _m, _e]),
+      RosterLine('Deepa Pillai', 'ICU', [null, null, _m, _m, _e, _e, null]),
       RosterLine('Nikhil Jadhav', 'Emergency', [null, _m, _e, _n, null, _m, _m]),
       RosterLine('Sunil Bhat', 'General', [_e, null, _m, _m, _e, null, _n]),
       RosterLine('Leena Thomas', 'General', [_n, null, null, _m, _m, _e, null], leave: {1, 2}),
@@ -155,7 +164,9 @@ class DutyKeeper extends SampleDesk<Duty> {
   /// Asks whoever is free and rested to fill the gap of tonight.
   Future<void> ask() => change((d) {
     final gap = d.gaps.first;
-    return d.copyWith(asks: [...d.asks, for (final f in free) DutyAsk(f, 0, gap.$2, gap.$1)]);
+    return d.copyWith(
+      asks: [...d.asks, for (final f in d.rested(gap.$1, gap.$2)) DutyAsk(f.person, 0, gap.$2, gap.$1)],
+    );
   });
 
   /// A yes puts the shift into the plan, and the gap of tonight closes.

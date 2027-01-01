@@ -66,7 +66,11 @@ class _OwLogScreenState extends ConsumerState<OwLogScreen> {
           Pane([
             EmdSeg<LogKind?>(
               label: w.ownerShow,
-              options: [(null, w.ownerAll), for (final k in LogKind.values) (k, w.ownerLogKind(k.name))],
+              options: [
+                (null, w.ownerAll),
+                for (final k in LogKind.values)
+                  if (k != LogKind.house || firm == Firm.hospital) (k, w.ownerLogKind(k.name)),
+              ],
               chosen: _kind,
               onChanged: (k) => setState(() => _kind = k),
             ),

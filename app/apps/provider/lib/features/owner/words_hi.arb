@@ -91,7 +91,7 @@
   "ownerLanguages": "भाषाएँ",
   "ownerShow": "दिखाएँ",
   "ownerAll": "सभी",
-  "ownerLogKind": "{kind, select, records{रिकॉर्ड} money{पैसा} access{पहुँच} other{}}",
+  "ownerLogKind": "{kind, select, records{रिकॉर्ड} money{पैसा} access{पहुँच} house{अस्पताल} other{}}",
   "ownerWhen": "कब",
   "ownerWho": "कौन",
   "ownerWhat": "क्या",

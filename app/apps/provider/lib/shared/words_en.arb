@@ -400,5 +400,8 @@
   "logHours": "New hours for {name}",
   "logRights": "{n, plural, =1{1 right} other{{n} rights}} changed",
   "logExport": "Asked for all data as files",
-  "logLookEnded": "Ended the look of EMD"
+  "logLookEnded": "Ended the look of EMD",
+  "logMachineOff": "{name} is out of use",
+  "logMachineOn": "{name} is in use again",
+  "logMachineCheck": "{name}, {result}, {by}"
 }

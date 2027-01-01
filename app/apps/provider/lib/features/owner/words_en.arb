@@ -91,7 +91,7 @@
   "ownerLanguages": "Languages",
   "ownerShow": "Show",
   "ownerAll": "All",
-  "ownerLogKind": "{kind, select, records{Records} money{Money} access{Access} other{}}",
+  "ownerLogKind": "{kind, select, records{Records} money{Money} access{Access} house{Hospital} other{}}",
   "ownerWhen": "When",
   "ownerWho": "Who",
   "ownerWhat": "What",

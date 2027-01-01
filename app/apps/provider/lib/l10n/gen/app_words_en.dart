@@ -3567,14 +3567,12 @@ class AppWordsEn extends AppWords {
   String get hospitalAsked => 'Asked';
 
   @override
-  String get hospitalRested => 'Trained and rested';
-
-  @override
   String get hospitalFirstYes => 'The first yes gets it';
 
   @override
-  String hospitalAskAll(Object n) {
-    return 'Ask all $n';
+  String hospitalAskAll(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Ask all $n', one: 'Ask them');
+    return '$_temp0';
   }
 
   @override
@@ -3836,6 +3834,47 @@ class AppWordsEn extends AppWords {
 
   @override
   String get hospitalAddScan => 'Add the paper';
+
+  @override
+  String get hospitalStaysOut => 'Out of use until an engineer has passed it';
+
+  @override
+  String get hospitalBackInUse => 'Use it again?';
+
+  @override
+  String get hospitalBackInUseYes => 'It can be used';
+
+  @override
+  String hospitalCheckResult(String passed) {
+    String _temp0 = intl.Intl.selectLogic(passed, {'yes': 'Passed', 'no': 'Failed', 'other': ''});
+    return '$_temp0';
+  }
+
+  @override
+  String get hospitalCheckAsk => 'How did it go?';
+
+  @override
+  String get hospitalCheckDay => 'Day of the check';
+
+  @override
+  String get hospitalCheckPaper => 'Number on the certificate';
+
+  @override
+  String get hospitalOther => 'Someone else';
+
+  @override
+  String get hospitalCompany => 'Name of the company';
+
+  @override
+  String hospitalRestHours(Object n) {
+    return '$n hours of rest';
+  }
+
+  @override
+  String get hospitalRestDays => 'No shift tomorrow';
+
+  @override
+  String get hospitalNobodyRested => 'Nobody of this ward is free and rested.';
 
   @override
   String get labSamples => 'Samples';
@@ -6185,6 +6224,7 @@ class AppWordsEn extends AppWords {
       'records': 'Records',
       'money': 'Money',
       'access': 'Access',
+      'house': 'Hospital',
       'other': '',
     });
     return '$_temp0';
@@ -10461,4 +10501,19 @@ class AppWordsEn extends AppWords {
 
   @override
   String get logLookEnded => 'Ended the look of EMD';
+
+  @override
+  String logMachineOff(Object name) {
+    return '$name is out of use';
+  }
+
+  @override
+  String logMachineOn(Object name) {
+    return '$name is in use again';
+  }
+
+  @override
+  String logMachineCheck(Object name, Object result, Object by) {
+    return '$name, $result, $by';
+  }
 }
