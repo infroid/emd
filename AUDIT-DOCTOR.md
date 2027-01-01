@@ -49,6 +49,8 @@ _The marks are my judgement, not a measurement._
 
 The limits and names with their sources: [`dose-limits.md`](docs/findings/dose-limits.md). They wait for a clinician. Aman's word of 1 January 2027: use the well established limits in India until one is found. What else a person has to decide: [`app/OPEN.md`](app/OPEN.md).
 
+Found on the last look and built too: a weight or sugar from an earlier visit no longer counts as today's, neither for a child's dose nor on the signed prescription, and a child's value past the limit for the age is marked while the doctor types ⚕.
+
 The other 29 findings (D38 to D66) are open.
 
 ## Where the doctor's day breaks

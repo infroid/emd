@@ -47,7 +47,7 @@ extension VisitWeight on WidgetRef {
   /// `build`.
   double? weightOf(ClinicVisit visit, {bool once = false}) {
     final now = (once ? read(vitalsProvider) : watch(vitalsProvider)).value?[visit.id];
-    return now?.at == null ? null : now!.values[Vital.weight];
+    return now?.ofToday.values[Vital.weight];
   }
 }
 

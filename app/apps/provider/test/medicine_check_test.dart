@@ -2,6 +2,7 @@ import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_provider/app/app.dart';
 import 'package:emd_provider/shared/signed_rx.dart';
+import 'package:emd_provider/shared/vitals.dart';
 import 'package:emd_test/emd_test.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -128,6 +129,21 @@ void main() {
       final phone = await openPhone(tester, const ProviderApp(first: '/visits/v-kavya/prescription'));
       await add(tester, phone, 'Paracetamol', strength: '250 mg', times: ['Morning', 'Midday', 'Night']);
       expect(has('31 mg for each kg a day, the most is 60'), findsWidgets);
+    });
+
+    testWidgets('a weight from before today does not count for a dose', (tester) async {
+      final phone = await openPhone(tester, const ProviderApp(first: '/visits/v-kavya/prescription'));
+      final keeper = phone.memory.read(vitalsProvider.notifier);
+      await phone.answer(
+        keeper.change(
+          (_) => const {
+            'v-kavya': Measured({Vital.weight: 9.1}),
+          },
+        ),
+      );
+      await phone.answer(keeper.save('v-kavya', const {Vital.heat: 38.2}, by: 'Rita'));
+      await add(tester, phone, 'Paracetamol', strength: '250 mg', times: ['Morning', 'Midday', 'Night']);
+      expect(has('for each kg a day'), findsNothing);
     });
   });
 

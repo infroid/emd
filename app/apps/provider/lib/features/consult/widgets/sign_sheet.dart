@@ -77,7 +77,7 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
     final measured = ref.read(vitalsProvider).value?[signed.id], note = ref.read(visitNotesProvider).value?[signed.id];
     final rx = SignedRx.of(
       signed,
-      vitals: measured?.at == null ? const {} : measured!.values,
+      vitals: measured?.ofToday.values ?? const {},
       complaint: note?.complaint ?? '',
       found: note?.found ?? '',
     );

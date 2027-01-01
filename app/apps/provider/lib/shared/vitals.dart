@@ -31,6 +31,17 @@ class Measured {
       if (!before.containsKey(key)) key: value,
   };
 
+  /// Without what is from some time before today. For a paper or a dose, where an old weight must not pass for a new one.
+  Measured get ofToday => Measured(
+    {
+      for (final MapEntry(:key, :value) in values.entries)
+        if (timeOf(key) != null) key: value,
+    },
+    at: at,
+    by: by,
+    before: {for (final MapEntry(:key, :value) in before.entries) key: ?value},
+  );
+
   /// New values beside the old ones. An old one keeps its own time.
   Measured and(Map<Vital, double> now, {required DateTime at, String? by}) => Measured(
     {...values, ...now},
