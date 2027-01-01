@@ -7,12 +7,13 @@ import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/calls.dart';
 import '../../shared/patient_words.dart';
+import '../../shared/queue.dart';
 import '../../shared/role.dart';
 import '../../shared/vitals.dart';
 import 'care_controller.dart';
 
-/// A dangerous value in the clinic: the doctor is told now, and the patient goes in next. Which values, what to ask and after how long to
-/// measure again: for a clinician to confirm.
+/// A dangerous value in the clinic: the doctor is told now, and the patient goes in next. Closed before that, the patient stays on top of
+/// the queue. Which values, what to ask and after how long to measure again: for a clinician to confirm.
 class NuHighScreen extends ConsumerStatefulWidget {
   const NuHighScreen({super.key, required this.id});
 
@@ -27,37 +28,43 @@ class _NuHighScreenState extends ConsumerState<NuHighScreen> with Busy {
   bool _pain = false;
 
   Future<void> _tell(Waiting p, String value) async {
-    final w = context.words;
-    await attempt(
-      () => ref
+    final w = context.words, from = seatOf(RoleScope.of(context)).person;
+    await attempt(() async {
+      await ref
           .read(callsProvider.notifier)
           .call(
             p.token,
             patient: p.name,
             what: _pain ? '$value, ${w.nurseWithPain.toLowerCase()}' : value,
             where: w.nurseToken(p.token),
-            from: seatOf(RoleScope.of(context)).person,
-          ),
-    );
+            from: from,
+          );
+      await ref.read(waitingProvider.notifier).finish(p.token);
+      final desk = await ref.read(deskProvider.future);
+      if (desk.tokens.any((t) => t.id == p.token && t.here)) await ref.read(deskProvider.notifier).moveUp(p.token);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final w = context.words, last = ref.watch(vitalsProvider).value?[widget.id];
     final p = ref.watch(waitingProvider).value?.where((p) => p.token == widget.id).firstOrNull;
-    final call = ref.watch(callsProvider).value?.where((c) => c.id == widget.id).firstOrNull;
-    final bad = last?.values.entries.where((e) => e.key.alarm(e.value)).firstOrNull;
+    final said = ref.watch(callsProvider).value?.where((c) => c.id == widget.id).firstOrNull;
+    final bad = last?.fresh.entries.where((e) => e.key.alarm(e.value, p?.age)).firstOrNull;
     if (p == null || last == null || bad == null) {
       return EmdPage(
         head: EmdHead(w.nurseVitals, leading: const BackKey()),
         children: [EmdEmpty(w.nurseNothingHigh, obj: Obj.tick)],
       );
     }
-    final isPressure = bad.key == Vital.upper || bad.key == Vital.lower, who = context.firstNameOf(p.name);
+    // a value that was measured after the call is news for the doctor
+    final call = ref.watch(untoldProvider).contains(p.token) ? null : said;
+    final upper = last.fresh[Vital.upper], who = context.firstNameOf(p.name);
+    final isPressure = upper != null && (bad.key == Vital.upper || bad.key == Vital.lower);
     final name = isPressure ? w.vitalPressure : context.vitalName(bad.key);
     final value = isPressure ? last.pressure! : context.say.number(bad.value, decimals: bad.key.decimals);
-    final shown = isPressure ? '$name $value' : '$name ${context.vitalShown(bad.key, bad.value)}';
-    final doctor = shortName(p.doctor);
+    final shown = context.vitalsSaid(last, (v, _) => v == bad.key).first.$1, doctor = shortName(p.doctor);
+    final dial = isPressure ? Vital.upper : bad.key, limits = dangerOf(dial, p.age), grown = grownUp(p.age);
     return EmdPage(
       head: EmdHead('${p.name}, ${p.age}', sub: p.token, leading: const BackKey(close: true)),
       foot: EmdFoot(
@@ -75,11 +82,11 @@ class _NuHighScreenState extends ConsumerState<NuHighScreen> with Busy {
       children: [
         Center(
           child: EmdDial.gauge(
-            isPressure ? last.values[Vital.upper]! : bad.value,
-            min: bad.key.least,
-            max: isPressure ? 220 : bad.key.most,
-            lo: isPressure ? Vital.upper.lo : bad.key.lo,
-            hi: isPressure ? Vital.upper.hi : bad.key.hi,
+            isPressure ? upper : bad.value,
+            min: dial.least,
+            max: isPressure ? 220 : dial.most,
+            lo: grown ? dial.lo : limits.under,
+            hi: grown ? dial.hi : limits.from,
             tone: RingPart.late,
             size: 230,
             label: shown,

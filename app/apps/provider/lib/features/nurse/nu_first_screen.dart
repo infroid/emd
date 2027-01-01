@@ -10,6 +10,7 @@ import '../../shared/allergy_sheet.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
 import '../../shared/chart.dart';
+import '../../shared/check_row.dart';
 import '../../shared/patient_words.dart';
 import '../../shared/role.dart';
 import '../../shared/ward.dart';
@@ -64,9 +65,9 @@ class _NuFirstScreenState extends ConsumerState<NuFirstScreen> with Busy {
     final w = context.words, b = ref.watch(wardProvider).value?.where((b) => b.no == widget.id).firstOrNull;
     final first = b?.isExpected ?? false, asked = b?.allergy != null;
     final ready = asked && _pain != null && (!_sore || _where.trim().isNotEmpty);
-    ref.watch(assessmentsProvider);
+    final before = ref.watch(assessmentsProvider).value?[widget.id];
     return CarePage(
-      first ? w.nurseFirstCheck : w.nurseShiftCheck,
+      first ? w.nurseFirstCheck : w.checkShift,
       sub: b?.name == null ? w.nurseBed(widget.id) : '${w.nurseBed(widget.id)}, ${b!.name}',
       value: ref.watch(wardProvider),
       retry: () => ref.invalidate(wardProvider),
@@ -86,6 +87,7 @@ class _NuFirstScreenState extends ConsumerState<NuFirstScreen> with Busy {
                     subTone: Tone.warn,
                     onPressed: () => _askAllergies(b),
                   ),
+                  if (before != null) CheckRow(before),
                 ],
               ),
               EmdSection(w.nursePain),
@@ -97,7 +99,7 @@ class _NuFirstScreenState extends ConsumerState<NuFirstScreen> with Busy {
                     say: (n) => w.nursePainOf(n.round()),
                     onChanged: (n) => setState(() => _pain = n),
                   ),
-                  if (_pain == null) EmdButton.quiet(w.nurseNoPain, onPressed: () => setState(() => _pain = 0)),
+                  if (_pain == null) EmdButton.quiet(w.checkNoPain, onPressed: () => setState(() => _pain = 0)),
                 ],
               ),
               EmdSection(w.nurseFalls),
@@ -105,7 +107,7 @@ class _NuFirstScreenState extends ConsumerState<NuFirstScreen> with Busy {
                 children: [
                   for (final q in fallQuestions)
                     EmdRow(
-                      w.nurseFallAsk(q),
+                      w.checkFall(q),
                       picked: _falls.contains(q),
                       many: true,
                       onPressed: () => setState(() => _falls.contains(q) ? _falls.remove(q) : _falls.add(q)),

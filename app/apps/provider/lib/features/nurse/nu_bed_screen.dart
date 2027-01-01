@@ -1,3 +1,4 @@
+import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,7 +22,14 @@ class NuBedScreen extends ConsumerWidget {
       w.nurseBed(id),
       value: ref.watch(wardProvider),
       retry: () => ref.invalidate(wardProvider),
-      acts: [if (b?.isUsed ?? false) Act(w.nurseBedMore, EmdIcons.threeDots, () => openBedMore(context, id))],
+      acts: [
+        if (b?.isUsed ?? false)
+          Act(
+            w.nurseBedMore,
+            EmdIcons.threeDots,
+            () => openBedMore(context, id, onMoved: (to) => context.swap('nuBed', {'id': to})),
+          ),
+      ],
       panes: (context, _) => [
         if (b?.name == null)
           Pane([EmdEmpty(w.nurseNobody, obj: Obj.bed)])

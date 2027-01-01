@@ -104,7 +104,7 @@ void main() {
       const ProviderApp(role: StaffRole.nurse, first: '/ward/check/313'),
       size: _tall,
     );
-    await phone.press(w.nurseNoPain);
+    await phone.press(w.checkNoPain);
     expect(isOpen(tester, w.nurseTakeInVitals), isFalse);
     await phone.press(RegExp('^${w.allergyNotAsked}'));
     await phone.press(w.allergyNoneKnown);
@@ -122,9 +122,9 @@ void main() {
     await phone.press(w.nurseGiveTo('Rita'));
     expect(phone.memory.read(handoverProvider).requireValue.step, HandoverStep.waiting);
     await phone.press(w.nurseReadsIt('Rita'));
-    for (final (i, (_, _, what)) in handoverNews.indexed) {
-      expect(isOpen(tester, RegExp('bed')), isFalse, reason: 'bed $i');
-      await phone.press(RegExp('^$what'));
+    for (final b in phone.memory.read(wardProvider).requireValue.where((b) => b.mine)) {
+      expect(isOpen(tester, RegExp('bed')), isFalse, reason: 'before bed ${b.no}');
+      await phone.press(RegExp('^${b.name}'));
     }
     await phone.press(w.nurseITake);
     expect(phone.memory.read(handoverProvider).requireValue.step, HandoverStep.taken);

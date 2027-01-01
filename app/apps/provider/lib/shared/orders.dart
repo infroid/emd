@@ -71,23 +71,24 @@ class WardOrder {
   bool get isMedicine => kind == OrderKind.medicine || kind == OrderKind.drip;
   bool get runs => state == OrderState.on || (state == OrderState.unsigned && byPhone);
 
-  WardOrder copyWith({OrderState? state, String? why, String? dose, String? by, DateTime? at}) => WardOrder(
-    id,
-    bed,
-    kind,
-    what,
-    dose: dose ?? this.dose,
-    way: way,
-    perDay: perDay,
-    whenNeeded: whenNeeded,
-    how: how,
-    days: days,
-    by: by ?? this.by,
-    at: at ?? this.at,
-    state: state ?? this.state,
-    why: why ?? this.why,
-    byPhone: byPhone,
-  );
+  WardOrder copyWith({String? bed, OrderState? state, String? why, String? dose, String? by, DateTime? at}) =>
+      WardOrder(
+        id,
+        bed ?? this.bed,
+        kind,
+        what,
+        dose: dose ?? this.dose,
+        way: way,
+        perDay: perDay,
+        whenNeeded: whenNeeded,
+        how: how,
+        days: days,
+        by: by ?? this.by,
+        at: at ?? this.at,
+        state: state ?? this.state,
+        why: why ?? this.why,
+        byPhone: byPhone,
+      );
 }
 
 final wardOrdersProvider = AsyncNotifierProvider<OrdersKeeper, List<WardOrder>>(OrdersKeeper.new);

@@ -7,6 +7,7 @@ import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
 import '../../shared/theatre.dart';
+import '../../shared/ward.dart';
 
 /// The operations of the day. For the next one: is the patient ready to leave the ward?
 class NuTheatreScreen extends ConsumerStatefulWidget {
@@ -18,6 +19,17 @@ class NuTheatreScreen extends ConsumerStatefulWidget {
 
 class _NuTheatreScreenState extends ConsumerState<NuTheatreScreen> with Busy {
   String? _picked;
+
+  /// Awake enough for the ward. The board of the ward shows it at once.
+  Future<void> _back(Operation o) async {
+    final w = context.words, time = context.say.time(context.say.now);
+    final done = await attempt(() async {
+      await ref.read(theatreProvider.notifier).move(o.bed, TheatreStage.back);
+      await ref.read(wardProvider.future);
+      await ref.read(wardProvider.notifier).set(o.bed, PlaceState.taken, w.nurseBackAt(time));
+    });
+    if (done && mounted) context.toast(w.nurseStage('back'));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +88,9 @@ class _NuTheatreScreenState extends ConsumerState<NuTheatreScreen> with Busy {
                   onPressed: ready && !busy ? () => attempt(() => keep.move(now.bed, TheatreStage.theatre)) : null,
                 )
               else if (now.stage == TheatreStage.theatre)
-                EmdButton(w.nurseOpenStops, wide: true, onPressed: () => context.open('nuStops', {'id': now.bed})),
+                EmdButton(w.nurseOpenStops, wide: true, onPressed: () => context.open('nuStops', {'id': now.bed}))
+              else if (now.stage == TheatreStage.recovery)
+                EmdButton(w.nurseBackOnWard, wide: true, onPressed: busy ? null : () => _back(now)),
             ],
           ),
           Pane([

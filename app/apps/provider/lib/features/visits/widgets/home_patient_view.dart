@@ -75,7 +75,11 @@ class _PlanVisitState extends ConsumerState<PlanVisit> with Busy {
     final w = context.words, p = widget.person, now = context.say.now, today = now.indiaDay;
     final day = await context.askDay(w.visitsPlan, start: today, first: today, last: today.add(60));
     if (day == null || !mounted) return;
-    final at = await context.askTime(w.visitsPlan, start: day == today ? now.hour * 60 + 60 : 10 * 60, step: 15);
+    final at = await context.askTime(
+      w.visitsPlan,
+      start: day == today ? (now.minuteOfDay ~/ 15 + 4) * 15 : 10 * 60,
+      step: 15,
+    );
     if (at == null || !mounted) return;
     final fee = ref.read(homeAreaProvider).fee, homes = homeDayProvider(HomeCarer.nurse);
     final planned = await attempt(() async {

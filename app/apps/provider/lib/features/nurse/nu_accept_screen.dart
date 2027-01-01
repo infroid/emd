@@ -6,7 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import '../../shared/ward_tasks.dart';
 import 'care_controller.dart';
+import 'handover_news.dart';
 import 'nu_handover_screen.dart';
 
 /// The nurse who comes reads the handover, bed by bed, and then takes the beds. Until then they belong to the one who leaves.
@@ -26,7 +28,8 @@ class _NuAcceptScreenState extends ConsumerState<NuAcceptScreen> with Busy {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, left = handoverNews.length - _read.length;
+    final w = context.words, news = handoverNews(context, ref);
+    final left = news.where((n) => !_read.contains(n.bed.no)).length;
     return CarePage(
       w.nurseTakeOver,
       value: ref.watch(handoverProvider),
@@ -38,7 +41,8 @@ class _NuAcceptScreenState extends ConsumerState<NuAcceptScreen> with Busy {
             const Gap(),
             const EmdRow(HandoverKeeper.next),
             const Gap(),
-            HandoverNews(
+            HandoverRows(
+              news,
               read: _read,
               onRead: (bed) => setState(() => _read.contains(bed) ? _read.remove(bed) : _read.add(bed)),
             ),

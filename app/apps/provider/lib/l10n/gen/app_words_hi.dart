@@ -5403,6 +5403,20 @@ class AppWordsHi extends AppWords {
   String get nurseNo => 'नहीं';
 
   @override
+  String get nurseNotNeeded => 'ज़रूरी नहीं';
+
+  @override
+  String get nurseBackOnWard => 'वार्ड में वापस';
+
+  @override
+  String nurseBackAt(Object time) {
+    return 'ऑपरेशन से वापस, $time';
+  }
+
+  @override
+  String get nurseStopsClosed => 'तीनों पड़ाव पूरे';
+
+  @override
   String get nurseSolveFirst => 'पहले इसे ठीक करें';
 
   @override
@@ -5433,6 +5447,34 @@ class AppWordsHi extends AppWords {
   String get nurseWatch => 'पास से देखें';
 
   @override
+  String get nurseNothingNew => 'कुछ नया नहीं';
+
+  @override
+  String nurseCalledAt(Object time) {
+    return 'डॉक्टर को $time बजे बुलाया';
+  }
+
+  @override
+  String nurseTheatreAt(Object time) {
+    return 'ऑपरेशन $time पर';
+  }
+
+  @override
+  String nurseMissed(Object names) {
+    return 'नहीं दी: $names';
+  }
+
+  @override
+  String nurseNewOrders(Object names) {
+    return 'नया: $names';
+  }
+
+  @override
+  String nurseStopped(Object names) {
+    return 'बंद: $names';
+  }
+
+  @override
   String get nurseNote => 'नोट';
 
   @override
@@ -5451,9 +5493,6 @@ class AppWordsHi extends AppWords {
   String nurseBmi(Object value) {
     return 'BMI $value';
   }
-
-  @override
-  String get nurseChildRanges => 'स्लेटी में: पिछली बार। बच्चे की सीमाएँ यहाँ नहीं हैं।';
 
   @override
   String nurseSteadyAt(Object time) {
@@ -5628,9 +5667,6 @@ class AppWordsHi extends AppWords {
   String get nurseFirstCheck => 'पहली जाँच';
 
   @override
-  String get nurseShiftCheck => 'शिफ़्ट की जाँच';
-
-  @override
   String get nurseAskFirst => 'पहले यह पूछें';
 
   @override
@@ -5642,21 +5678,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get nurseNoPain => 'दर्द नहीं';
-
-  @override
   String get nurseFalls => 'गिरने का ख़तरा?';
-
-  @override
-  String nurseFallAsk(String q) {
-    String _temp0 = intl.Intl.selectLogic(q, {
-      'fell': 'इस साल गिरे थे',
-      'walks': 'चलने में मदद चाहिए',
-      'confused': 'भ्रम में हैं',
-      'other': '',
-    });
-    return '$_temp0';
-  }
 
   @override
   String get nurseMayFall => 'उठते समय पास रहें।';
@@ -5713,6 +5735,14 @@ class AppWordsHi extends AppWords {
   String nurseLastGiven(Object time) {
     return 'आख़िरी बार $time पर दी';
   }
+
+  @override
+  String nurseAgainFrom(Object time) {
+    return 'फिर $time से';
+  }
+
+  @override
+  String get nurseDayFull => 'एक दिन की पूरी मात्रा दी जा चुकी';
 
   @override
   String get nurseNotYetToday => 'आज अभी नहीं दी';
@@ -9448,6 +9478,9 @@ class AppWordsHi extends AppWords {
   String get vitalOff => 'सामान्य सीमा से बाहर';
 
   @override
+  String get vitalOverAge => 'इस उम्र की सीमा से बाहर';
+
+  @override
   String vitalName(String name) {
     String _temp0 = intl.Intl.selectLogic(name, {
       'oxygen': 'ऑक्सीजन',
@@ -9844,6 +9877,33 @@ class AppWordsHi extends AppWords {
 
   @override
   String get chartNote => 'नोट';
+
+  @override
+  String get checkShift => 'शिफ़्ट की जाँच';
+
+  @override
+  String get checkNoPain => 'दर्द नहीं';
+
+  @override
+  String checkFall(String q) {
+    String _temp0 = intl.Intl.selectLogic(q, {
+      'fell': 'इस साल गिरे थे',
+      'walks': 'चलने में मदद चाहिए',
+      'confused': 'भ्रम में हैं',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String checkPain(Object n) {
+    return 'दर्द: 10 में से $n';
+  }
+
+  @override
+  String checkSore(Object where) {
+    return 'त्वचा पर घाव: $where';
+  }
 
   @override
   String get chartNoteHint => 'नया क्या है?';

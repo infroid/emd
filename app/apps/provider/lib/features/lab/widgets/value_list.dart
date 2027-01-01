@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -26,7 +27,7 @@ class ValueList extends StatelessWidget {
         for (final o in t.old) ...[
           const Gap(),
           EmdNote(
-            '${o.why} ${o.by}, ${context.say.clock(o.at.hour * 60 + o.at.minute)}',
+            '${o.why} ${o.by}, ${context.say.clock(o.at.minuteOfDay)}',
             title: w.labCorrectedWas(o.name, context.say.number(o.was, decimals: 1)),
             tone: Tone.warn,
           ),

@@ -17,6 +17,9 @@ class DoctorCall {
   /// When the doctor said that they are coming. Null: nobody has answered.
   final DateTime? comingAt;
 
+  DoctorCall inBed(String bed) =>
+      DoctorCall(bed, patient, what, where.replaceFirst(id, bed), from, at, comingAt: comingAt);
+
   /// From a bed. The rest come from the queue of a clinic, and their id is a token.
   bool get onWard => int.tryParse(id) != null;
 
@@ -52,6 +55,7 @@ class CallsKeeper extends SampleDesk<List<DoctorCall>> {
   @override
   List<DoctorCall> empty() => const [];
 
+  /// Calls, or calls again with what is new. Whoever has said "I come" is still on the way.
   Future<void> call(
     String id, {
     required String patient,
@@ -60,7 +64,15 @@ class CallsKeeper extends SampleDesk<List<DoctorCall>> {
     required String from,
   }) => change(
     (all) => [
-      DoctorCall(id, patient, what, where, from, _now),
+      DoctorCall(id, patient, what, where, from, _now, comingAt: all.where((c) => c.id == id).firstOrNull?.comingAt),
+      for (final c in all)
+        if (c.id != id) c,
+    ],
+  );
+
+  /// A doctor is there. The call is over.
+  Future<void> came(String id) => change(
+    (all) => [
       for (final c in all)
         if (c.id != id) c,
     ],

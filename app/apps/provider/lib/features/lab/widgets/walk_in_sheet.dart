@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/services.dart';
@@ -25,7 +26,7 @@ class _WalkInSheetState extends ConsumerState<WalkInSheet> with Busy {
 
   Future<void> _save() async {
     if (_person.gaps.isNotEmpty || _tests.isEmpty) return setState(() => _tried = true);
-    final w = context.words, p = _person, now = context.say.now, asked = _doctor.trim();
+    final w = context.words, p = _person, now = context.say.now.minuteOfDay, asked = _doctor.trim();
     final saved = await attempt(
       () => ref
           .read(tubesProvider.notifier)
@@ -35,7 +36,7 @@ class _WalkInSheetState extends ConsumerState<WalkInSheet> with Busy {
             p.sex!,
             [...labTests.where(_tests.contains)].join(', '),
             // when it is promised is a sample: each lab has its own times
-            due: (now.hour + 4) * 60,
+            due: (now ~/ 60 + 4) * 60,
             where: asked.isEmpty ? w.labCounter : asked,
           ),
     );

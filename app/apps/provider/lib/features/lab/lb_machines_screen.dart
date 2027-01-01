@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -81,9 +82,9 @@ class _ControlSheetState extends ConsumerState<_ControlSheet> with Busy {
   double? _value;
 
   Future<void> _save() async {
-    final w = context.words, m = widget.machine, now = context.say.now, value = _value!;
+    final w = context.words, m = widget.machine, now = context.say.now.minuteOfDay, value = _value!;
     final keep = ref.read(machinesProvider.notifier);
-    if (!await attempt(() => keep.ran(m.name, value, now.hour * 60 + now.minute)) || !mounted) return;
+    if (!await attempt(() => keep.ran(m.name, value, now)) || !mounted) return;
     final fits = value >= m.lo && value <= m.hi;
     context
       ..toast(fits ? w.labControlOk : w.labControlStops(m.name), kind: fits ? ToastKind.done : ToastKind.news)
