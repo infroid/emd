@@ -41,6 +41,13 @@ void main() {
       return phone;
     }
 
+    testWidgets('has no menu, so its button stands at the end of the page', (tester) async {
+      final phone = await openPhone(tester, ProviderApp(app: StaffApp.reception), signedIn: false);
+      final button = tester.getRect(find.widgetWithText(EmdButton, w.entryHaveInvite));
+      expect(tester.getSize(find.byType(EmdPage)).height - button.bottom, lessThan(40));
+      expect(phone.page, 'stSignIn');
+    });
+
     testWidgets('a clinic, as before', (tester) async {
       expect((await start(tester, StaffApp.owner, StaffRole.owner)).page, 'suHome');
     });

@@ -88,6 +88,10 @@ class _TabRoot extends StatelessWidget {
   Widget build(BuildContext context) => PopScope(
     canPop: first,
     onPopInvokedWithResult: (popped, _) => popped ? null : context.start(EmdRoutes.of(context).home),
-    child: TabBarRoom(room: context.wide ? 0 : EmdSpace.tabBar + context.safeBottom, child: child),
+    child: TabBarRoom(room: _hasBar(context) ? EmdSpace.tabBar + context.safeBottom : 0, child: child),
   );
+
+  /// A computer has its places at the side, and one place alone needs no bar, such as the door before anybody has signed in.
+  static bool _hasBar(BuildContext context) =>
+      !context.wide && EmdRoutes.of(context).screens.where((s) => s.tab != null).length > 1;
 }

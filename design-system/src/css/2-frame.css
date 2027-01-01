@@ -9,6 +9,8 @@
 .e-screen:has(.e-foot) .e-page { padding-bottom: 24px; }
 .e-screen:has(.e-tab-bar) .e-page { padding-bottom: 110px; }
 .e-screen:has(.e-tab-bar.sunk) .e-page { padding-bottom: 48px; }
+/* buttons that stay in reach stand above the bar, and the page ends above them */
+.e-screen:has(.e-tab-bar:not(.sunk)):has(.e-foot) .e-page { padding-bottom: 24px; }
 .e-column { width: 100%; max-width: 640px; margin: 0 auto; flex: 1; display: flex; flex-direction: column; }
 
 .e-head { flex: none; display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 4px var(--side) 8px; }
@@ -25,6 +27,7 @@
 .e-link { display: inline-flex; align-items: center; justify-content: flex-end; width: auto; min-width: 48px; min-height: 48px; font-size: 14px; font-weight: 600; color: var(--action-text); text-align: right; }
 .e-under { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin: 12px 0; color: var(--muted); text-align: center; } .e-under .e-ic { font-size: 12px; color: var(--faint); }
 .e-foot { position: relative; z-index: 5; flex: none; display: flex; flex-direction: column; gap: 8px; padding: 12px var(--side) calc(16px + var(--safe)); background: var(--bg); }
+.e-screen:has(.e-tab-bar:not(.sunk)) .e-foot { padding-bottom: 112px; }
 .e-foot small { font-size: 14px; color: var(--muted); text-align: center; text-wrap: balance; }
 
 /* the bar at the bottom, and the same bar stood up at the side of a computer */
