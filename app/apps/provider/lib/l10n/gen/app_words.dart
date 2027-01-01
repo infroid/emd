@@ -5909,6 +5909,42 @@ abstract class AppWords {
   /// **'Look over the results'**
   String get labEnter;
 
+  /// No description provided for @labType.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down the results'**
+  String get labType;
+
+  /// No description provided for @labTypeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Type what {machine} shows.'**
+  String labTypeFrom(Object machine);
+
+  /// No description provided for @labInWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Result in words'**
+  String get labInWords;
+
+  /// No description provided for @labGrownUps.
+  ///
+  /// In en, this message translates to:
+  /// **'These ranges are for grown-ups.'**
+  String get labGrownUps;
+
+  /// No description provided for @labNoneDoes.
+  ///
+  /// In en, this message translates to:
+  /// **'No machine here does {test}'**
+  String labNoneDoes(Object test);
+
+  /// No description provided for @labControlFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{machine}: run the control first'**
+  String labControlFirst(Object machine);
+
   /// No description provided for @labWaitsSign.
   ///
   /// In en, this message translates to:
@@ -6454,12 +6490,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'It should be {lo} to {hi}'**
   String labControlRange(Object lo, Object hi);
-
-  /// No description provided for @labNoneReady.
-  ///
-  /// In en, this message translates to:
-  /// **'No machine has passed its control yet'**
-  String get labNoneReady;
 
   /// No description provided for @labWhichMachine.
   ///

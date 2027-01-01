@@ -3882,6 +3882,30 @@ class AppWordsEn extends AppWords {
   String get labEnter => 'Look over the results';
 
   @override
+  String get labType => 'Write down the results';
+
+  @override
+  String labTypeFrom(Object machine) {
+    return 'Type what $machine shows.';
+  }
+
+  @override
+  String get labInWords => 'Result in words';
+
+  @override
+  String get labGrownUps => 'These ranges are for grown-ups.';
+
+  @override
+  String labNoneDoes(Object test) {
+    return 'No machine here does $test';
+  }
+
+  @override
+  String labControlFirst(Object machine) {
+    return '$machine: run the control first';
+  }
+
+  @override
   String get labWaitsSign => 'Waits for the pathologist';
 
   @override
@@ -4234,9 +4258,6 @@ class AppWordsEn extends AppWords {
   String labControlRange(Object lo, Object hi) {
     return 'It should be $lo to $hi';
   }
-
-  @override
-  String get labNoneReady => 'No machine has passed its control yet';
 
   @override
   String get labWhichMachine => 'On which machine?';

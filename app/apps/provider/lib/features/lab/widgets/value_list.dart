@@ -18,12 +18,16 @@ class ValueList extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        EmdSlab.pad(
-          children: [
-            for (final (i, v) in t.values.indexed) ...[if (i > 0) const Gap.slab(), _Value(v)],
-          ],
-        ),
-        if (t.comment != null) ...[const Gap(), EmdNote(t.comment!, title: w.labComment, icon: EmdIcons.chatText)],
+        if (t.values.isNotEmpty)
+          EmdSlab.pad(
+            children: [
+              for (final (i, v) in t.values.indexed) ...[if (i > 0) const Gap.slab(), _Value(v)],
+            ],
+          ),
+        if (t.comment != null) ...[
+          const Gap(),
+          EmdNote(t.comment!, title: t.values.isEmpty ? t.tests : w.labComment, icon: EmdIcons.chatText),
+        ],
         for (final o in t.old) ...[
           const Gap(),
           EmdNote(

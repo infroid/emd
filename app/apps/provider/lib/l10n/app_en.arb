@@ -1776,6 +1776,12 @@
   "labReceive": "It has arrived",
   "labStart": "Put it on the machine",
   "labEnter": "Look over the results",
+  "labType": "Write down the results",
+  "labTypeFrom": "Type what {machine} shows.",
+  "labInWords": "Result in words",
+  "labGrownUps": "These ranges are for grown-ups.",
+  "labNoneDoes": "No machine here does {test}",
+  "labControlFirst": "{machine}: run the control first",
   "labWaitsSign": "Waits for the pathologist",
   "labPrintReport": "Print the report",
   "labFirstDone": "First check done, one to go",
@@ -1891,7 +1897,6 @@
       "hi": {}
     }
   },
-  "labNoneReady": "No machine has passed its control yet",
   "labWhichMachine": "On which machine?",
   "labAddPerson": "Add a person",
   "labAdded": "{name} is on the list",

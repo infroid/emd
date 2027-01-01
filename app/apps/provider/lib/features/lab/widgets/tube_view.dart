@@ -32,7 +32,7 @@ class TubeView extends ConsumerWidget {
           const Gap(),
           EmdNote(w.labTroubleWhat, title: w.labTrouble(t.trouble!), tone: Tone.bad),
         ],
-        if (t.stage == TubeStage.released && t.values.isNotEmpty) ...[const Gap(), ValueList(t)],
+        if (t.stage == TubeStage.released && t.hasResult) ...[const Gap(), ValueList(t)],
         const Gap(),
         EmdSlab.pad(
           children: [
@@ -81,15 +81,19 @@ class _TubeActsState extends ConsumerState<TubeActs> with Busy {
     }
   }
 
-  /// Only a machine whose control passed today takes a patient's tube.
-  Future<void> _start() async {
-    final w = context.words,
-        ready = [
-          for (final m in ref.read(machinesProvider).value ?? const <LabMachine>[])
-            if (m.mayRun) m.name,
-        ];
-    if (ready.isEmpty) return context.toast(w.labNoneReady, kind: ToastKind.news);
-    final on = await context.askOne(w.labWhichMachine, ready, say: (m) => m);
+  /// Only a machine that does this test and whose control passed today takes a patient's tube.
+  Future<void> _start(Tube t) async {
+    final w = context.words;
+    final can = [...?ref.read(machinesProvider).value?.where((m) => m.does.contains(t.tests))];
+    final ready = [
+      for (final m in can)
+        if (m.mayRun) m.name,
+    ];
+    if (ready.isEmpty) {
+      final why = can.isEmpty ? w.labNoneDoes(t.tests) : w.labControlFirst(can.first.name);
+      return context.toast(why, kind: ToastKind.news);
+    }
+    final on = ready.length == 1 ? ready.single : await context.askOne(w.labWhichMachine, ready, say: (m) => m);
     if (on == null || !mounted) return;
     final keep = ref.read(tubesProvider.notifier);
     if (await attempt(() => keep.move(widget.id, TubeStage.running, where: on)) && mounted) context.toast(on);
@@ -110,11 +114,11 @@ class _TubeActsState extends ConsumerState<TubeActs> with Busy {
         wide: true,
         onPressed: busy ? null : () => _move(TubeStage.received, w.labStage('received')),
       ),
-      TubeStage.received => EmdButton.secondary(w.labStart, wide: true, onPressed: busy ? null : _start),
+      TubeStage.received => EmdButton.secondary(w.labStart, wide: true, onPressed: busy ? null : () => _start(t)),
       TubeStage.running => EmdButton.secondary(
-        w.labEnter,
+        t.values.isEmpty ? w.labType : w.labEnter,
         wide: true,
-        onPressed: t.values.isEmpty ? null : () => context.open('lbEnter', {'id': t.id}),
+        onPressed: () => context.open('lbEnter', {'id': t.id}),
       ),
       TubeStage.checked => EmdButton.secondary(w.labWaitsSign, wide: true, onPressed: null),
       TubeStage.released => EmdButtons([
