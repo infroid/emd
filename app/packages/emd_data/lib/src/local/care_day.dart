@@ -59,8 +59,8 @@ String _nameOf(Medicine m) => [m.name, ?m.strength].join(' ');
 List<CareLowStock> _low(List<Medicine> all, Map<String, Stock> stocks) => [
   for (final m in all)
     if (m.status == MedicineStatus.active)
-      if (stocks[m.id] ?? unknownStock case final stock when stock.low)
-        CareLowStock(medicine: _nameOf(m), left: stock.left, unit: countUnitOf(m)),
+      if (stocks[m.id] ?? unknownStock case final stock when runsLow(m, stock))
+        CareLowStock(medicine: _nameOf(m), left: stock.left!, unit: countUnitOf(m)),
 ];
 
 /// The newest of the measures that people measure at home for a doctor, no older than a week.

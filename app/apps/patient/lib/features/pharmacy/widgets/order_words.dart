@@ -17,6 +17,7 @@ extension PharmacyWords on BuildContext {
   /// "9 ml left". Only the number when the pack was never recorded.
   String leftOf(OnShelf m) {
     final left = m.stock.left, unit = m.medicine.pack?.unit;
+    if (left == null) return words.pharmacyNotCounted;
     if (left == 0) return words.pharmacyNoneLeft;
     return words.pharmacyLeft(unit == null ? say.number(left) : amount(MedicineQuantity(amount: left, unit: unit)));
   }
@@ -91,7 +92,11 @@ extension ProductPicture on Product {
 }
 
 extension ShelfPicture on OnShelf {
-  RingPart get tone => stock.left == 0 ? RingPart.late : (stock.low ? RingPart.watch : RingPart.done);
+  RingPart get tone => switch (stock.left) {
+    null => RingPart.todo,
+    0 => RingPart.late,
+    _ => low ? RingPart.watch : RingPart.done,
+  };
 }
 
 extension PlacePicture on DeliveryAddress {

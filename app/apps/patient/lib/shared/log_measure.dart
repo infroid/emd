@@ -6,12 +6,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/words.dart';
-import 'far_off_sheet.dart';
+import 'danger_sheet.dart';
 import 'log_sheet.dart';
 import 'measure_words.dart';
 
 /// Logs something the person measured, on this phone. Without a [measure] it first asks which one, of [topic] if that is given. Says
-/// "saved" by itself, with a way to undo it. True when it was.
+/// "saved" by itself, with a way to undo it, and after a dangerous value what to do now. True when it was.
 Future<bool> logMeasure(BuildContext context, {Measure? measure, Topic? topic}) async {
   final m = measure ?? await _askWhich(context, topic);
   if (m == null || !context.mounted) return false;
@@ -27,13 +27,13 @@ Future<void> changeReading(BuildContext context, Measure m, Reading reading) asy
 }
 
 Future<void> _say(BuildContext context, Measure m, Logged done) async {
-  final w = context.words, name = context.nameOf(m);
+  final w = context.words, name = context.nameOf(m), danger = done.danger;
   final alerts = ProviderScope.containerOf(context, listen: false).read(alertsProvider);
-  if (!done.far || !alerts) {
+  if (danger == null || !alerts) {
     final said = done.did == Did.saved ? w.logSaved(name) : w.logRemoved(name);
     return context.toast(said, action: w.logUndo, onAction: done.undo);
   }
-  final again = await context.sheet<bool>((_) => FarOffSheet(m)) ?? false;
+  final again = await context.sheet<bool>((_) => DangerSheet(m, danger)) ?? false;
   if (again && context.mounted) await logMeasure(context, measure: m);
 }
 
@@ -58,7 +58,7 @@ Future<Logged?> _askDayOf(BuildContext context, Measure m) async {
   );
   if (day == null) return null;
   final undo = readings.add(m, 1, at: day == today ? now : day.at(720));
-  return (did: Did.saved, far: false, undo: undo);
+  return (did: Did.saved, danger: null, undo: undo);
 }
 
 /// Which one? The six most used by sight, the rest one tap away.

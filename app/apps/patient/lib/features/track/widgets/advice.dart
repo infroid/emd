@@ -6,36 +6,35 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
+import '../../../shared/danger_note.dart';
 import '../../../shared/emergency_line.dart';
 import '../../../shared/visit_words.dart';
 import 'booking.dart';
 
 /// What to do about a value outside its target, or a test that is too old. Nothing while all is well, and nothing where a new reading
-/// at home is enough: the button below does that. It never says what a value means.
-///
-/// For a clinician to confirm: the words, and what to say after a very high or a very low value. Until then it says the same for all.
+/// at home is enough: the button below does that. Beyond a published limit it says what to do now, never what the value means.
 class Advice extends ConsumerWidget {
   const Advice(this.now, {super.key});
   final MeasureNow now;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final m = now.measure, last = now.last;
-    final far = now.alerts && last != null && last.at.indiaDay == now.now.indiaDay && isOffDial(m, last.value);
-    if (!now.off && !far && !(now.old && context.canBook(m))) return const SizedBox();
+    final m = now.measure, danger = now.danger;
+    if (!now.off && !(now.old && context.canBook(m))) return const SizedBox();
     return Padding(
       padding: const EdgeInsets.only(top: EmdSpace.slab),
       child: Column(
         children: [
+          if (danger != null) ...[DangerNote(m, danger), const Gap.slab()],
           EmdSlab(
             children: [
-              if (now.off || far || m.fromLab)
+              if (now.off || m.fromLab)
                 _ask(context, ref.watch(personProvider).value?.mainDoctor)
               else
                 EmdRow(context.bookWords(m), obj: measureObj(m), onPressed: () => context.book(m)),
             ],
           ),
-          if (far) const EmergencyLine(),
+          if (danger != null) const EmergencyLine(),
         ],
       ),
     );

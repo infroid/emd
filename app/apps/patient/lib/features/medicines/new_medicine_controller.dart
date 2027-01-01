@@ -2,6 +2,7 @@ import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/allergy.dart';
 import 'medicine_draft.dart';
 import 'medicines_controller.dart';
 
@@ -36,10 +37,10 @@ class NewMedicine extends Notifier<MedicineDraft> {
     final stock = ref.read(stockProvider.notifier), id = this.id;
     final was = id == null ? null : ref.read(medicineProvider(id));
     final saved = id == null ? await server.add(draft.input, key: _key) : await server.change(id, draft.input);
-    if (id == null) {
+    if (id == null && draft.left != null) {
       stock
-        ..setLeft(saved.id, draft.left)
-        ..setAlert(saved.id, draft.alertAt);
+        ..setLeft(saved.id, draft.left!)
+        ..setAlert(saved.id, draft.alert);
     }
     return (medicine: saved, rings: await actions.remindOf(saved, was: was));
   }
@@ -48,5 +49,6 @@ class NewMedicine extends Notifier<MedicineDraft> {
 /// The allergies on the medical ID the draft may touch. Null: they could not be read, so nothing was checked.
 final clashesProvider = Provider.autoDispose.family<List<String>?, String?>((ref, id) {
   final allergies = ref.watch(medicalIdProvider).value?.allergies;
-  return allergies == null ? null : clashesOf(ref.watch(newMedicineProvider(id)), allergies);
+  final draft = ref.watch(newMedicineProvider(id));
+  return allergies == null ? null : clashesOf(draft.name, draft.ingredient, allergies);
 });

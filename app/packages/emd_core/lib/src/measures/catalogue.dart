@@ -65,15 +65,6 @@ const catalogue = <Measure>[
     every: _day,
   ),
   Measure(
-    'oxygen',
-    Topic.heart,
-    Named('Oxygen in blood', 'खून में ऑक्सीजन'),
-    unit: '%',
-    canBe: (50, 100),
-    scale: (85, 100),
-    every: _week,
-  ),
-  Measure(
     'ldl',
     Topic.heart,
     Named('LDL cholesterol', 'LDL कोलेस्ट्रॉल'),
@@ -187,6 +178,15 @@ const catalogue = <Measure>[
   Measure('energy', Topic.mind, Named('Energy', 'ताकत'), shape: Shape.choice, choices: _goodToLow),
   Measure('stress', Topic.mind, Named('Stress', 'तनाव'), shape: Shape.choice, choices: _noToStrong),
   // breathing
+  Measure(
+    'oxygen',
+    Topic.breath,
+    Named('Oxygen in blood', 'खून में ऑक्सीजन'),
+    unit: '%',
+    canBe: (50, 100),
+    scale: (80, 100),
+    every: _week,
+  ),
   Measure(
     'breaths',
     Topic.breath,

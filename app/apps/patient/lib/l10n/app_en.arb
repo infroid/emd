@@ -3282,6 +3282,80 @@
     }
   },
   "medicinesNoneLeft": "None left",
+  "medicinesNotCounted": "Not counted",
+  "medicinesDaysBefore": "{n, plural, =1{1 day before} other{{n} days before}}",
+  "@medicinesDaysBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesSayDaysBefore": "Refill alert {n, plural, =1{1 day} other{{n} days}} before it runs out",
+  "@medicinesSayDaysBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesTellMeDays": "Tell me this many days before",
+  "medicinesDayWord": "{n, plural, =1{day} other{days}}",
+  "@medicinesDayWord": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesAlertDays": "Alert set {n, plural, =1{1 day} other{{n} days}} before",
+  "@medicinesAlertDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesHaveIf": "How many you have, if counted",
+  "medicinesHaveWrong": "Enter a number, or leave it empty",
+  "medicinesAnyway": "You are allergic to {allergy}. Add it anyway?",
+  "@medicinesAnyway": {
+    "placeholders": {
+      "allergy": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesAnywayAdd": "Add it anyway",
+  "medicinesAnywayNot": "Do not add it",
+  "medicinesAllergy": "Allergy",
+  "medicinesTakenMore": "{taken} taken, {planned} planned",
+  "@medicinesTakenMore": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesTakenMany": "{n} taken",
+  "@medicinesTakenMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesPlanned": "{n} planned",
+  "@medicinesPlanned": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "medicinesLow": "Running low",
   "medicinesSayOf": "{left} of {amount} left",
   "@medicinesSayOf": {
@@ -3693,15 +3767,6 @@
       }
     }
   },
-  "medicinesClash": "You are allergic to {allergy}",
-  "@medicinesClash": {
-    "placeholders": {
-      "allergy": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesClashDo": "Ask your doctor or pharmacist first.",
   "medicinesPackName": "Name on the pack",
   "medicinesPackNameEg": "Such as Paracetamol",
   "medicinesNameMissing": "Enter the medicine name",
@@ -3804,8 +3869,6 @@
   "medicinesFirstDay": "First day",
   "medicinesNotesIf": "Notes, if any",
   "medicinesNotesEg": "Such as with a full glass of water",
-  "medicinesHave": "You have",
-  "medicinesAlertAt": "Alert at",
   "medicinesYou": "You",
   "medicinesSayWay": "Your health details would go to {who}. {partner}. Nothing is shared yet",
   "@medicinesSayWay": {
@@ -4006,7 +4069,24 @@
   "pharmacySignPack": "One pack each",
   "pharmacySignCheck": "Pharmacist checks",
   "pharmacyMore": "Order more medicines",
-  "pharmacyNotDue": "Not due yet",
+  "pharmacyNotCounted": "Not counted",
+  "pharmacyMoreLow": "{n, plural, =1{1 more runs low} other{{n} more run low}}",
+  "@pharmacyMoreLow": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacyCannot": "{names} can''t be ordered here",
+  "@pharmacyCannot": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyCannotWhy": "You added it yourself. Show the pack at a pharmacy.",
   "pharmacyDone": "Done",
   "pharmacyChooseShop": "Choose a pharmacy, {amount}",
   "@pharmacyChooseShop": {
@@ -7517,6 +7597,28 @@
   },
   "doseStop": "This dose can''t be logged yet",
   "doseStopWhy": "Ask your prescriber to add what is missing. We never assume a dose.",
+  "allergyTo": "You are allergic to {allergy}",
+  "@allergyTo": {
+    "placeholders": {
+      "allergy": {
+        "type": "String"
+      }
+    }
+  },
+  "allergyDo": "Ask your doctor or pharmacist first.",
+  "doseMore": "That is more than your plan",
+  "doseMoreTaken": "Today: {taken} taken, {planned} planned",
+  "@doseMoreTaken": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "doseMoreWhy": "Not taken yet? Leave it. Already taken? Ask your doctor now.",
   "doseTaken": "Taken",
   "aboveTarget": "Above target",
   "belowTarget": "Below target",
@@ -8462,6 +8564,42 @@
   "logYesSave": "Yes, save it",
   "logChangeIt": "Change it",
   "logAgain": "Measure again",
+  "dangerTitle": "{name} is {side, select, low{low} other{high}}",
+  "@dangerTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "dangerSide": "{side, select, low{Low} other{High}}",
+  "@dangerSide": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "dangerDo": "{what, select, sugarLow{Take one tablespoon of sugar now. Measure again in 15 minutes.} sugarHigh{Ask a doctor today what to do.} bpLow{Lie down, then measure again.} tempLow{Get warm and dry. Have a warm drink.} tempHigh{Rest, drink water and ask a doctor today.} oxygenLow{Sit up, warm your finger and measure again. Still under 94? See a doctor today.} oxygenUrgent{Call 112 now. Sit up while you wait.} breaths{Sit still, then count again for a full minute.} other{Sit still for 5 minutes, then measure again.}}",
+  "@dangerDo": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "dangerSigns": "{what, select, sugarLow{Cannot swallow, confused or fainting? Call 112.} sugarHigh{Vomiting, belly pain, fast breathing or very sleepy? Call 112.} bpHigh{Chest pain, short of breath, confused, weak, or trouble seeing or speaking? Call 112.} bpLow{Fainting, confused or bleeding? Call 112.} tempLow{Very sleepy, stiff or hard to speak? Call 112.} tempHigh{Confused, fainting, a fit or a stiff neck? Call 112.} other{Chest pain, confused or hard to breathe? Call 112.}}",
+  "@dangerSigns": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "callNow": "Call 112",
   "careItem": "{item, select, doses{Today’s medicines} missedDose{Missed dose} visits{Next visit} lowStock{Running low} readings{Readings} sos{SOS} other{{item}}}",
   "@careItem": {
     "placeholders": {

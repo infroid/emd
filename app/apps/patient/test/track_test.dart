@@ -63,13 +63,34 @@ void main() {
     await phone.press('Yes, save it');
     expect(of(phone, 'glucose').last.value, 342);
     expect(find.text('In an emergency, call '), findsWidgets);
-    await phone.press('Measure again');
-    await phone.type(0, '338');
+    expect(find.text('Fasting sugar is high'), findsOneWidget);
+    await phone.press('Message Dr. Rao');
+  });
+
+  testWidgets('a low sugar says that it is low and what to do, also the second time', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/health/measures/glucose'));
+    for (final value in ['62', '58']) {
+      await phone.press(value == '62' ? 'Log a reading' : 'Measure again');
+      await phone.type(0, value);
+      await phone.press('Save');
+      if (find.text('Is this right?').evaluate().isNotEmpty) await phone.press('Yes, save it');
+      expect(of(phone, 'glucose').last.value, num.parse(value));
+      expect(find.text('Fasting sugar is low'), findsOneWidget, reason: value);
+      expect(find.textContaining('one tablespoon of sugar'), findsWidgets, reason: value);
+    }
+    await phone.press('Close');
+    expect(find.text('Low'), findsOneWidget, reason: 'the page of the value says it too');
+    expect(find.textContaining('one tablespoon of sugar'), findsOneWidget);
+  });
+
+  testWidgets('a very low oxygen calls 112 first, and stands under breathing', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/health/measures/oxygen'));
+    await phone.press('Log a reading');
+    await phone.type(0, '82');
     await phone.press('Save');
-    expect(of(phone, 'glucose').last.value, 338, reason: 'near the last one, so nobody asks again');
-    expect(find.text('Fasting sugar saved'), findsOneWidget);
-    await phone.press('Undo');
-    expect(of(phone, 'glucose').last.value, 342);
+    expect(find.text('Oxygen in blood is low'), findsOneWidget);
+    expect(find.text('Call 112'), findsOneWidget);
+    expect(measureOf('oxygen').topic, Topic.breath);
   });
 
   testWidgets('a wrong reading is corrected in its place, or removed', (tester) async {

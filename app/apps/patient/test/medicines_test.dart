@@ -4,11 +4,13 @@ import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_patient/app/app.dart';
 import 'package:emd_patient/features/medicines/medicines_controller.dart' show medicineActions;
+import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_test/emd_test.dart';
+import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 extension on Phone {
-  num leftOf(String id) => memory.read(stockProvider)[id]!.left;
+  num? leftOf(String id) => memory.read(stockProvider)[id]!.left;
   Iterable<Reminder> remindersOf(String id) => memory.read(remindersProvider).where((r) => r.about == id);
 
   /// What the server has by this name.
@@ -182,7 +184,10 @@ void main() {
     await phone.press('Night');
     await phone.press('Next');
     expect(find.text('0.5 tablets each time, by mouth'), findsOneWidget);
-    await phone.reach('Alert at, More');
+    expect(find.text('Not counted'), findsOneWidget);
+    await phone.type(0, '30');
+    expect(find.text('7 days before'), findsOneWidget);
+    await phone.reach('Refill alert, More');
 
     phone.server.switches.failingCalls.add('addMedicine');
     await phone.press('Add a medicine');
@@ -195,7 +200,7 @@ void main() {
     expect((m.amountPerDose!.amount, m.amountPerDose!.unit, m.route), (0.5, MedicineUnit.tablet, MedicineRoute.oral));
     expect([for (final t in m.schedule!.times!) t.at], ['08:00', '21:00']);
     final stock = phone.memory.read(stockProvider)[m.id]!;
-    expect((stock.left, stock.alertAt), (30, 8));
+    expect((stock.left, stock.alert), (30, 8));
     expect(phone.remindersOf(m.id).map((r) => r.at), [8 * 60, 21 * 60]);
   });
 
@@ -210,6 +215,50 @@ void main() {
     await phone.press('Add a medicine');
     final m = (await phone.named('Paracetamol'))!;
     expect((m.amountPerDose, m.schedule!.kind), (null, MedicineScheduleKind.asNeeded));
+    expect(phone.memory.read(stockProvider)[m.id], isNull, reason: 'nobody counted it');
+    tester.element(find.byType(EmdPage).last).open('rxDetail', {'id': m.id});
+    await phone.wait();
+    expect(find.text('Not counted'), findsNWidgets(2), reason: 'under the picture, and where the alert stands');
+  });
+
+  testWidgets('a medicine that touches an allergy is only added after a question, and the mark stays', (tester) async {
+    final phone = await _open(tester, '/medicines/new');
+    await phone.begin('Amoxicillin', 'Capsule', '500 mg');
+    await phone.type(0, '1');
+    await phone.press('By mouth');
+    await phone.press('Next');
+    await phone.press('Morning');
+    await phone.press('Next');
+    await phone.press('Add a medicine');
+    expect(find.text('You are allergic to Penicillin. Add it anyway?'), findsOneWidget);
+    expect(await phone.named('Amoxicillin'), isNull);
+    await phone.press('Add it anyway');
+    final m = (await phone.named('Amoxicillin'))!;
+    tester.element(find.byType(EmdPage).last).open('rxDetail', {'id': m.id});
+    await phone.wait();
+    expect(find.text('You are allergic to Penicillin'), findsOneWidget);
+    await phone.press('Log a dose');
+    expect(find.text('You are allergic to Penicillin'), findsNWidgets(2), reason: 'above "I took it" as well');
+    await phone.press('Cancel');
+    tester.element(find.byType(EmdPage).last).open('rx');
+    await phone.wait();
+    expect(find.text('Allergy'), findsOneWidget);
+  });
+
+  testWidgets('a dose beyond the plan is asked about, and then counted', (tester) async {
+    final phone = await _open(tester, '/medicines/med1');
+    await phone.press('Log a dose');
+    await phone.press('I took it');
+    expect(find.text('2 taken'), findsOneWidget);
+    final doses = phone.memory.read(takenDosesProvider).length;
+    await phone.press('Log a dose');
+    await phone.press('I took it');
+    expect(find.text('That is more than your plan'), findsOneWidget);
+    expect(find.text('Today: 2 taken, 2 planned'), findsOneWidget);
+    expect(phone.memory.read(takenDosesProvider), hasLength(doses), reason: 'nothing is logged before the answer');
+    await phone.press('I took it');
+    expect(find.text('3 taken'), findsOneWidget);
+    expect(find.text('2 planned'), findsOneWidget);
   });
 
   testWidgets('a name that touches an allergy is stopped at, and an allergy list that did not load is not a yes', (

@@ -74,7 +74,27 @@ class _StepsState extends ConsumerState<_Steps> {
   void _next(MedicineDraft draft) {
     final missing = draft.missingIn(_step);
     if (missing.isNotEmpty) return _show(missing.first);
-    _step == NewStep.check ? _save() : _go(NewStep.values[_step.index + 1]);
+    if (_step != NewStep.check) return _go(NewStep.values[_step.index + 1]);
+    final clashes = ref.read(clashesProvider(widget.id)) ?? const [], id = widget.id;
+    final known = id != null && ref.read(medicineProvider(id))?.name == draft.name.trim();
+    clashes.isEmpty || known ? _save() : _ask(clashes.join(', '));
+  }
+
+  /// A medicine that touches an allergy is only added after a question of its own.
+  Future<void> _ask(String allergy) async {
+    final w = context.words;
+    final sure = await context.sheet<bool>(
+      (context) => EmdSheet(
+        title: w.medicinesAnyway(allergy),
+        sub: w.allergyDo,
+        foot: [
+          EmdButton(w.medicinesAnywayNot, onPressed: () => context.closeSheet(false)),
+          EmdButton.quiet(w.medicinesAnywayAdd, red: true, onPressed: () => context.closeSheet(true)),
+        ],
+      ),
+    );
+    if (!mounted || sure == null) return;
+    sure ? await _save() : context.back<void>();
   }
 
   /// Marks what is missing and brings the first of it into view. It never clears an answer.
@@ -177,7 +197,7 @@ class _Clash extends ConsumerWidget {
     if (clashes.isEmpty) return const SizedBox();
     return Column(
       children: [
-        EmdNote(w.medicinesClashDo, title: w.medicinesClash(clashes.join(', ')), tone: Tone.warn, alert: true),
+        EmdNote(w.allergyDo, title: w.allergyTo(clashes.join(', ')), tone: Tone.bad, alert: true),
         const Gap.slab(),
       ],
     );

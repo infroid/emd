@@ -42,11 +42,8 @@ What a person has to decide or check before real patients use the apps. Clinical
 - Which part of the 3D body stands for which part of the records, and the other way round, such as the thyroid for "Hormones" and any bone for
   "Skeleton" (`apps/patient/lib/features/records/body_places.dart`).
 - Limits: above and below which a typed reading is refused, all sample targets, a goal that is too low, height and weight.
-- Very high and very low readings. The code only knows the dial of a measure (`isOffDial`, `isFarOff`): a value outside of it is asked for
-  once more, and then the app offers "Measure again", the doctor and 112. It names no illness and no amount. Oxygen has no lower end yet.
-  Published limits to start from, not in the code: blood pressure above 180/120 is an emergency with symptoms and a call to the doctor without
-  ([AHA](https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/high-bp-top-10)), sugar below 70 mg/dL
-  is low and below 54 serious ([ADA](https://professional.diabetes.org/sites/dpro/files/2025-05/hypoglycemia-hcp-5-27-25.pdf)).
+- Dangerous readings: the published limits, mostly Indian, what the page says to do, and six questions are in `docs/findings/warning-limits.md`.
+  The numbers are in `limits.dart` of emd_core. No clinician has looked at how the app uses them.
 - A dose counts as "not marked" an hour after its time (`missedAfter`), and a carer reads "Ask first. It may be taken." Both the hour and the
   words, and whether some medicines need a shorter time.
 - The scores out of 100 for parts of the body. The server leaves `score` and `state` out until a clinician has approved how they are worked

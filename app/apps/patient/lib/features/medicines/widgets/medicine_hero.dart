@@ -24,28 +24,34 @@ class MedicineHero extends ConsumerWidget {
     final stock = ref.watch(stockProvider)[m.id] ?? unknownStock, left = stock.left, pack = m.pack?.amount;
     final today = ref.watch(todayRingProvider(m.id))?.parts, note = _note(context, stock);
     // after a new pack there can be more than one pack holds
-    final count = left > 0 && pack != null && left <= pack
+    final count = left != null && left > 0 && pack != null && left <= pack
         ? w.medicinesSayOf(context.countShort(m, left), context.counted(m, pack))
         : context.leftLong(m, left);
     return Column(
       children: [
-        if (today == null) EmdDish(size: 168, child: EmdObject(m.obj, size: 104)) else _today(context, today),
+        if (today == null) EmdDish(size: 168, child: EmdObject(m.obj, size: 104)) else _today(context, ref, today),
         EmdUnder(count, onPressed: () => correctCount(context, ref, m)),
         if (note case (final words, final tone)) Words(words, tone: tone, strong: true, center: true),
       ],
     );
   }
 
-  Widget _today(BuildContext context, List<RingPart> parts) {
-    final w = context.words, taken = parts.where((p) => p == RingPart.done).length;
+  Widget _today(BuildContext context, WidgetRef ref, List<RingPart> parts) {
+    final w = context.words, all = ref.watch(doseDayProvider).requireValue.takenOn(medicine.id);
+    final taken = parts.where((p) => p == RingPart.done).length, more = all > taken;
     return EmdDial.parts(
       parts,
       size: 204,
-      label: w.dosesTakenOf(taken, parts.length),
+      label: more ? w.medicinesTakenMore(all, parts.length) : w.dosesTakenOf(taken, parts.length),
       children: [
         EmdObject(medicine.obj, size: 56),
-        DiscTitle(w.medicinesTakenOf(taken, parts.length)),
-        DiscSmall(w.medicinesTakenToday),
+        if (more) ...[
+          DiscTitle(w.medicinesTakenMany(all)),
+          DiscSmall(w.medicinesPlanned(parts.length), tone: all > parts.length ? Tone.warn : Tone.muted),
+        ] else ...[
+          DiscTitle(w.medicinesTakenOf(taken, parts.length)),
+          DiscSmall(w.medicinesTakenToday),
+        ],
       ],
     );
   }
@@ -53,10 +59,10 @@ class MedicineHero extends ConsumerWidget {
   /// One line, and only when there is something to do or to know.
   (String, Tone)? _note(BuildContext context, Stock stock) {
     final w = context.words, first = medicine.startsOn, days = medicine.courseDays, today = context.say.now.indiaDay;
-    if (stock.left <= 0) return (w.medicinesLow, Tone.bad);
+    if (stock.left == 0) return (w.medicinesLow, Tone.bad);
     if (first != null && today < first) return (w.medicinesCourseLater(context.say.onDay(first)), Tone.plain);
     if (!onCourse(medicine, today)) return (w.medicinesCourseOver(context.say.onDay(first!.add(days! - 1))), Tone.warn);
-    return stock.low ? (w.medicinesLow, Tone.warn) : null;
+    return runsLow(medicine, stock) ? (w.medicinesLow, Tone.warn) : null;
   }
 }
 

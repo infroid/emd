@@ -10,7 +10,7 @@ final shelfProvider = Provider.autoDispose<AsyncValue<Shelf>>((ref) {
   Stock of(Medicine m) => stocks[m.id] ?? unknownStock;
   return ref.watch(medicinesProvider).whenData((all) {
     final active = [...all.where((m) => m.status == MedicineStatus.active)];
-    final low = [...active.where((m) => of(m).low)]..sort((a, b) => of(a).left.compareTo(of(b).left));
+    final low = [...active.where((m) => runsLow(m, of(m)))]..sort((a, b) => of(a).left!.compareTo(of(b).left!));
     return (
       now: [...low, ...active.where((m) => !low.contains(m))],
       low: low,

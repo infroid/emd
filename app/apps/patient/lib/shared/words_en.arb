@@ -71,6 +71,28 @@
   },
   "doseStop": "This dose can''t be logged yet",
   "doseStopWhy": "Ask your prescriber to add what is missing. We never assume a dose.",
+  "allergyTo": "You are allergic to {allergy}",
+  "@allergyTo": {
+    "placeholders": {
+      "allergy": {
+        "type": "String"
+      }
+    }
+  },
+  "allergyDo": "Ask your doctor or pharmacist first.",
+  "doseMore": "That is more than your plan",
+  "doseMoreTaken": "Today: {taken} taken, {planned} planned",
+  "@doseMoreTaken": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "doseMoreWhy": "Not taken yet? Leave it. Already taken? Ask your doctor now.",
   "doseTaken": "Taken",
   "aboveTarget": "Above target",
   "belowTarget": "Below target",
@@ -1016,6 +1038,42 @@
   "logYesSave": "Yes, save it",
   "logChangeIt": "Change it",
   "logAgain": "Measure again",
+  "dangerTitle": "{name} is {side, select, low{low} other{high}}",
+  "@dangerTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "dangerSide": "{side, select, low{Low} other{High}}",
+  "@dangerSide": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "dangerDo": "{what, select, sugarLow{Take one tablespoon of sugar now. Measure again in 15 minutes.} sugarHigh{Ask a doctor today what to do.} bpLow{Lie down, then measure again.} tempLow{Get warm and dry. Have a warm drink.} tempHigh{Rest, drink water and ask a doctor today.} oxygenLow{Sit up, warm your finger and measure again. Still under 94? See a doctor today.} oxygenUrgent{Call 112 now. Sit up while you wait.} breaths{Sit still, then count again for a full minute.} other{Sit still for 5 minutes, then measure again.}}",
+  "@dangerDo": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "dangerSigns": "{what, select, sugarLow{Cannot swallow, confused or fainting? Call 112.} sugarHigh{Vomiting, belly pain, fast breathing or very sleepy? Call 112.} bpHigh{Chest pain, short of breath, confused, weak, or trouble seeing or speaking? Call 112.} bpLow{Fainting, confused or bleeding? Call 112.} tempLow{Very sleepy, stiff or hard to speak? Call 112.} tempHigh{Confused, fainting, a fit or a stiff neck? Call 112.} other{Chest pain, confused or hard to breathe? Call 112.}}",
+  "@dangerSigns": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "callNow": "Call 112",
   "careItem": "{item, select, doses{Today’s medicines} missedDose{Missed dose} visits{Next visit} lowStock{Running low} readings{Readings} sos{SOS} other{{item}}}",
   "@careItem": {
     "placeholders": {
