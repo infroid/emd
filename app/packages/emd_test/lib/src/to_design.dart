@@ -390,6 +390,7 @@ class DesignReader {
         'size': w.size == 88 ? null : _n(w.size),
         'raised': w.raised,
         'flat': w.flat,
+        'alert': w.alert?.name,
         'label': w.label,
       }),
       EmdRings() => node(
@@ -410,6 +411,7 @@ class DesignReader {
                 'under': ?r.under,
                 'sub': ?r.sub,
                 'subTone': ?r.subTone?.name,
+                'alert': ?r.alert?.name,
                 'say': ?r.say,
                 'tap': ?_press(r.onPressed),
               },

@@ -56,7 +56,7 @@ const groups = {
     DiscAction: [308, ['Dial', { parts: 'done now todo', press: true, label: 'Mark taken' }, ['DiscTitle', { words: 'Metformin' }], ['DiscSmall', { words: '500 mg, 8:00' }], ['DiscAction', { words: 'Mark taken' }]]],
     MiniDial: [198, line(['MiniDial', { share: .7, number: '7', unit: 'days' }], ['MiniDial', { obj: 'tablet', parts: 'done late todo' }], ['MiniDial', { obj: 'heart' }], ['MiniDial', { share: .4, size: 54, number: '4' }])],
     Rings: [178, col(['Rings', { columns: 3 }, ['Ring', { obj: 'tablet', parts: 'done', label: 'Metformin', under: '8:00', press: true }], ['Ring', { obj: 'capsule', parts: 'late', tone: 'late', label: 'Omega 3', sub: 'Late', press: true }], ['Ring', { obj: 'injection', parts: 'todo', label: 'Insulin', under: '20:00', press: true }]])],
-    Ring: [158, col(['Rings', { columns: 3 }, ['Ring', { number: '118', unit: 'mg/dL', value: 118, min: 60, max: 220, lo: 80, hi: 130, label: 'Sugar' }]])],
+    Ring: [158, col(['Rings', { columns: 3 }, ['Ring', { number: '118', unit: 'mg/dL', value: 118, min: 60, max: 220, lo: 80, hi: 130, label: 'Sugar' }], ['Ring', { obj: 'heartmonitor', alert: 'warn', label: 'Your health', sub: '3 to look at', press: true }], ['Ring', { obj: 'heartmonitor', alert: 'bad', label: 'Your health', sub: 'Sugar low', press: true }]])],
     Big: [115, col(['Big', { value: '124/79', unit: 'mmHg', over: 'Today, 8:10' }])],
     Numbers: [87, col(['Numbers', {}, ['Num', { value: '12', word: 'waiting' }], ['Num', { value: '4', word: 'beds free' }], ['Num', { value: '₹1.2 L', word: 'today' }]])],
     Num: [87, col(['Numbers', {}, ['Num', { value: '6', word: 'visits' }]])],

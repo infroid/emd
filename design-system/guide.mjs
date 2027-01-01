@@ -43,7 +43,7 @@ export const guides = {
   // ---- numbers
   Dial: g('Make one number the hero', '`parts`: how much is done. `value` with `lo` and `hi`: a reading against its target. `plain`: any other number.', { 'More than one number': 'Rings or Numbers', 'A score': 'nothing: a ring is never a score' }, '`label` says it in words: "3 of 5 taken".'),
   MiniDial: g('Show the same small, at the end of a row', 'When the row is about something that gets done or runs out.', { 'Just a number': '`value` of the Row' }),
-  Rings: g('Show up to nine things and how each stands', 'Medicines of a day, readings.', { 'Nothing to measure': 'Keys' }),
+  Rings: g('Show up to nine things and how each stands', 'Medicines of a day, readings. `alert` lights up one key because something behind it needs a look, and `sub` says what: one at most on a page.', { 'Nothing to measure': 'Keys' }),
   Big: g('Make a reading the hero', 'With its unit and its time. Two values as "124/79".', { 'It has a part done': 'Dial' }),
   Numbers: g('Show two to four numbers side by side', 'Each with one word under it. The first one people would ask for stands first.', { 'More than four': 'Table or Facts' }),
   Track: g('Show how far, on a line', 'Stock, a file, a goal of the day.', { 'Steps with names': 'Path' }, '`label` says the share.'),
