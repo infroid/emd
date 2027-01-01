@@ -2,6 +2,7 @@ import 'package:emd_core/emd_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/invites.dart';
 import '../../shared/money_book.dart';
 import '../../shared/role.dart';
 import '../../shared/sample_desk.dart';
@@ -23,6 +24,7 @@ class StaffMember {
     this.hours = (from: 9 * 60, to: 17 * 60),
     this.days = const {1, 2, 3, 4, 5, 6},
     this.week = const [1, 1, 1, 1, 1, null, null],
+    this.code,
   });
   final String id, name, phone;
   final StaffRole role;
@@ -46,25 +48,35 @@ class StaffMember {
 
   /// Monday to Sunday: 1 here, .5 half a day, 0 not here on a day of theirs, null still to come or free.
   final List<double?> week;
+
+  /// What opens the door to somebody who was invited.
+  final String? code;
   bool get on => since != null && !held;
 
-  StaffMember copyWith({StaffRole? role, bool? held, ({int from, int to})? hours, Set<int>? days, Day? ends}) =>
-      StaffMember(
-        id,
-        name,
-        role ?? this.role,
-        since: since,
-        until: until,
-        passkey: passkey,
-        invited: invited,
-        checked: checked,
-        held: held ?? this.held,
-        ends: ends ?? this.ends,
-        phone: phone,
-        hours: hours ?? this.hours,
-        days: days ?? this.days,
-        week: week,
-      );
+  StaffMember copyWith({
+    StaffRole? role,
+    bool? invited,
+    bool? held,
+    ({int from, int to})? hours,
+    Set<int>? days,
+    Day? ends,
+  }) => StaffMember(
+    id,
+    name,
+    role ?? this.role,
+    since: since,
+    until: until,
+    passkey: passkey,
+    invited: invited ?? this.invited,
+    checked: checked,
+    held: held ?? this.held,
+    ends: ends ?? this.ends,
+    phone: phone,
+    hours: hours ?? this.hours,
+    days: days ?? this.days,
+    week: week,
+    code: code,
+  );
 }
 
 final staffProvider = AsyncNotifierProvider.family<StaffKeeper, List<StaffMember>, Firm>(StaffKeeper.new);
@@ -123,7 +135,7 @@ class StaffKeeper extends SampleDesk<List<StaffMember>> {
       const StaffMember('reshma', 'Reshma Pawar', StaffRole.clinicNurse, since: 9 * _h, until: 20 * _h, passkey: false),
       _vaishali,
       _tara,
-      const StaffMember('kiran', 'Kiran Bhat', StaffRole.lab, invited: true, checked: false, week: []),
+      const StaffMember('kiran', 'Kiran Bhat', StaffRole.lab, invited: true, checked: false, week: [], code: 'T7Q3'),
     ],
     Firm.hospital => const [
       _owner,
@@ -144,20 +156,40 @@ class StaffKeeper extends SampleDesk<List<StaffMember>> {
   @override
   List<StaffMember> empty() => const [_owner];
 
-  Future<void> invite(String name, StaffRole role, String phone) => change(
-    (all) => [
-      ...all,
-      StaffMember(
-        '${name.toLowerCase()}${all.length}',
-        name,
-        role,
-        phone: phone,
-        invited: true,
-        checked: false,
-        week: const [],
-      ),
-    ],
-  );
+  /// Somebody who came in with their code is not waited for any more.
+  @override
+  Future<List<StaffMember>> build() async {
+    ref.listen(invitesProvider, (_, now) {
+      if (state.value case final all?) state = AsyncData(_come(all, now));
+    });
+    return _come(await super.build(), ref.read(invitesProvider));
+  }
+
+  static List<StaffMember> _come(List<StaffMember> all, List<Invite> invites) => [
+    for (final m in all) m.invited && invites.any((i) => i.code == m.code && i.used) ? m.copyWith(invited: false) : m,
+  ];
+
+  /// The code goes to the person, [place] stands on the page that it opens.
+  Future<Invite> invite(String name, StaffRole role, String phone, String place) async {
+    late Invite invite;
+    await change((all) {
+      invite = ref.read(invitesProvider.notifier).add(name, role, place);
+      return [
+        ...all,
+        StaffMember(
+          '${name.toLowerCase()}${all.length}',
+          name,
+          role,
+          phone: phone,
+          invited: true,
+          checked: false,
+          week: const [],
+          code: invite.code,
+        ),
+      ];
+    });
+    return invite;
+  }
 
   Future<void> set(String id, StaffMember Function(StaffMember m) to) =>
       change((all) => all.withOne((m) => m.id == id, to));
@@ -168,12 +200,13 @@ class StaffKeeper extends SampleDesk<List<StaffMember>> {
     await change((all) => all.withOne((m) => m.name == name, (m) => m.copyWith(held: on)));
   }
 
-  Future<void> remove(String id) => change(
-    (all) => [
+  Future<void> remove(String id) => change((all) {
+    ref.read(invitesProvider.notifier).drop(all.firstWhere((m) => m.id == id).code);
+    return [
       for (final m in all)
         if (m.id != id) m,
-    ],
-  );
+    ];
+  });
 }
 
 /// The jobs that a place can give a seat for.

@@ -195,5 +195,7 @@
   "deskWhichInsurer": "कौन सी बीमा कंपनी",
   "deskPolicy": "पॉलिसी नंबर",
   "deskPolicyNeeded": "बीमा चुनें और नंबर लिखें",
-  "deskSchemeWhat": "योजना कार्ड देखें।"
+  "deskSchemeWhat": "योजना कार्ड देखें।",
+  "deskCopySent": "{when} भेजी गई",
+  "deskCopyNo": "मालिक ने मना किया"
 }

@@ -1484,6 +1484,8 @@
   "deskPolicy": "Policy number",
   "deskPolicyNeeded": "Choose the insurer and write the number",
   "deskSchemeWhat": "Check the scheme card.",
+  "deskCopySent": "Sent {when}",
+  "deskCopyNo": "The owner said no",
   "entryApp": "EMD Clinic",
   "entryWelcome": "Welcome to work",
   "entryPasskey": "Passkey",
@@ -1513,9 +1515,9 @@
   "entrySamplePin": "Sample PIN: {pin}",
   "entryInvite": "You are invited",
   "entryInvitedAs": "wants you to join as: {role}",
-  "entryAccept": "Join the clinic",
+  "entryAccept": "Join",
   "entryNotMe": "This is not for me",
-  "entryTold": "We told the clinic",
+  "entryTold": "We told them",
   "entryLogged": "What you do is saved under your name.",
   "entryMe": "Me",
   "entrySwitch": "Where I work",
@@ -1538,9 +1540,9 @@
   "entryOtherJobs": "Other jobs",
   "entryBeside": "Beside the apps",
   "entrySettings": "{role, select, doctor{Clinic settings} other{My visits and hours}}",
-  "entryMay": "{role, select, hospital{Beds and duty} desk{Sees the queue} clinicDoctor{Sees the queue} nurse{Sees the ward} other{}}",
-  "entryMayToo": "{role, select, hospital{Gives beds} desk{Takes the fee} clinicDoctor{Signs prescriptions} nurse{Gives medicines} other{}}",
-  "entryNever": "{role, select, hospital{No prescriptions} desk{No prescriptions} clinicDoctor{No money pages} nurse{No bills} other{}}",
+  "entryMay": "{role, select, hospital{Beds and duty} desk{Sees the queue} clinicDoctor{Sees the queue} consultant{Sees the ward} nurse{Sees the ward} clinicNurse{Sees the queue} billing{Makes bills} pharmacy{Gives medicines} lab{Tests samples} scan{Sees scans} store{Orders supplies} other{Sees their work}}",
+  "entryMayToo": "{role, select, hospital{Gives beds} desk{Takes the fee} clinicDoctor{Signs prescriptions} consultant{Signs prescriptions} nurse{Gives medicines} clinicNurse{Writes vitals} billing{Takes payments} pharmacy{Counts the stock} lab{Writes results} scan{Writes reports} store{Counts the stock} other{Writes their part}}",
+  "entryNever": "{role, select, hospital{No prescriptions} desk{No prescriptions} clinicDoctor{No money pages} consultant{No money pages} nurse{No bills} clinicNurse{No bills} billing{No prescriptions} pharmacy{Never signs} store{No patients} other{No bills}}",
   "entryOwn": "My details",
   "entryHelp": "Help",
   "entryName": "Name",
@@ -1591,6 +1593,10 @@
   "entryWrongWhereHint": "Such as Ward 3",
   "entryWrongHow": "What happened",
   "entryAskManager": "Ask the manager",
+  "entryInviteCode": "Your invite code",
+  "entryInviteUnknown": "This code does not open anything. Ask for a new one.",
+  "entryInviteOther": "This seat is in the {app} app.",
+  "entrySampleInvite": "Sample code: {code}",
   "hospitalLeaving": "Leaving today",
   "hospitalTheatre": "Theatre",
   "hospitalWaste": "Waste round",
@@ -2639,7 +2645,6 @@
   "ownerAway": "Not here",
   "ownerUntil": "Until {time}",
   "ownerSendInvite": "Send the invite",
-  "ownerIsInvited": "{name} has an invite",
   "ownerDoctorCheck": "EMD checks the registration before they can sign.",
   "ownerRemoveSure": "Take {name} off?",
   "ownerSignedOutNow": "Signed out at once",
@@ -2647,7 +2652,6 @@
   "ownerRemove": "Remove",
   "ownerRemoved": "{name} has no access any more",
   "ownerInvitedWhat": "They have not joined yet.",
-  "ownerInviteAgain": "Send again",
   "ownerNoPasskeyWhat": "Signs in with a code by email",
   "ownerRegistered": "Registration checked",
   "ownerRegisteredWhat": "By EMD, may sign",
@@ -2784,7 +2788,7 @@
   "ownerAskedIt": "{name} asked",
   "ownerYouYes": "You said yes",
   "ownerYouNo": "You said no",
-  "ownerMoneyBack": "The money went back",
+  "ownerDid": "{kind, select, refund{The money went back} discount{The bill is smaller} access{EMD could look for 30 minutes} stock{The stock is corrected} copy{The copy went to the patient} price{The new price counts} order{The order went out} other{}}",
   "ownerDaysOff": "Days off",
   "ownerLeaveYes": "{name} has the days off",
   "ownerFirstDay": "First day",
@@ -2846,6 +2850,17 @@
   "ownerToBeSet": "To be set",
   "ownerQuality": "Quality",
   "ownerLicences": "Licences",
+  "ownerLookUntil": "EMD can look until {time}",
+  "ownerLookEnd": "End it now",
+  "ownerShareInvite": "Share the invite",
+  "ownerInviteCode": "Code to join",
+  "ownerInviteText": "Join {place} on EMD. Code {code}. https://clinic.example.com/join/{code}",
+  "@ownerInviteText": {
+    "placeholders": {
+      "place": {},
+      "code": {}
+    }
+  },
   "papersPrescription": "Prescription",
   "papersSignedAt": "Signed {when}",
   "papersNotFound": "This prescription was not found",
@@ -3393,6 +3408,7 @@
   "setupTyped": "{n, plural, =1{1 added} other{{n} added}}",
   "setupSaveNext": "Save, then the next",
   "setupDropList": "Drop the list here",
+  "setupNameFirst": "The poster needs the name of the clinic.",
   "storeStock": "Store",
   "storeBasket": "{n, plural, =0{Nothing to buy} other{{n} to buy}}",
   "storeNoItems": "No things in the store yet",
@@ -4065,5 +4081,38 @@
       }
     }
   },
-  "fileOneOnly": "One file at a time"
+  "fileOneOnly": "One file at a time",
+  "passkeyTitle": "Is it you?",
+  "passkeyUse": "Use the passkey",
+  "logWhere": "{where, select, computer{Computer} other{Phone}}",
+  "logSaid": "{yes, select, yes{Said yes} other{Said no}}, {what}",
+  "@logSaid": {
+    "placeholders": {
+      "yes": {},
+      "what": {}
+    }
+  },
+  "logPrice": "New price, {name}, {price}",
+  "@logPrice": {
+    "placeholders": {
+      "name": {},
+      "price": {}
+    }
+  },
+  "logPriceOff": "{name} is off the price list",
+  "logRemoved": "Removed {name}",
+  "logInvited": "Invited {name}",
+  "logHeld": "Stopped the sign-in of {name}",
+  "logLetIn": "Let {name} sign in again",
+  "logJob": "{name}, new job, {job}",
+  "@logJob": {
+    "placeholders": {
+      "name": {},
+      "job": {}
+    }
+  },
+  "logHours": "New hours for {name}",
+  "logRights": "{n, plural, =1{1 right} other{{n} rights}} changed",
+  "logExport": "Asked for all data as files",
+  "logLookEnded": "Ended the look of EMD"
 }

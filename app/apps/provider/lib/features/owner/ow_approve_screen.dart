@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/duty.dart';
+import '../../shared/emd_look.dart';
 import '../../shared/money_book.dart';
 import '../../shared/owner_asks.dart';
 import '../../shared/role.dart';
@@ -13,6 +14,7 @@ import '../../shared/rupees.dart';
 import 'owner_controller.dart';
 import 'widgets/ask_card.dart';
 import 'widgets/leave_rows.dart';
+import 'widgets/look_note.dart';
 
 /// What waits for a yes or a no. The first one whole, the others as a list.
 class OwApproveScreen extends ConsumerStatefulWidget {
@@ -29,6 +31,7 @@ class _OwApproveScreenState extends ConsumerState<OwApproveScreen> {
   Widget build(BuildContext context) {
     final w = context.words, firm = RoleScope.of(context).firm;
     final leaves = firm == Firm.own ? const <LeaveAsk>[] : ref.watch(openLeavesProvider);
+    final until = ref.watch(emdLookProvider(firm)), looks = until != null && until.isAfter(context.say.now);
     return CarePage(
       w.ownerYesOrNo,
       root: true,
@@ -39,13 +42,17 @@ class _OwApproveScreenState extends ConsumerState<OwApproveScreen> {
         final all = asks.open;
         if (all.isEmpty && leaves.isEmpty) {
           return [
-            Pane([EmdEmpty(w.ownerNothing, obj: Obj.tick, words: w.ownerNothingWhat)]),
+            Pane([
+              if (looks) LookNote(firm, until),
+              EmdEmpty(w.ownerNothing, obj: Obj.tick, words: w.ownerNothingWhat),
+            ]),
           ];
         }
         final now = all.where((a) => a.id == _picked).firstOrNull ?? all.firstOrNull;
         return [
-          if (now != null) Pane([AskCard(now, firm)], flex: 3),
+          if (now != null) Pane([if (looks) LookNote(firm, until), AskCard(now, firm)], flex: 3),
           Pane([
+            if (looks && now == null) LookNote(firm, until),
             if (leaves.isNotEmpty) ...[
               EmdSection(w.ownerDaysOff, first: context.wide || now == null),
               LeaveRows(leaves),

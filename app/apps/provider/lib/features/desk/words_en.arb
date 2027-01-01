@@ -195,5 +195,7 @@
   "deskWhichInsurer": "Which insurer",
   "deskPolicy": "Policy number",
   "deskPolicyNeeded": "Choose the insurer and write the number",
-  "deskSchemeWhat": "Check the scheme card."
+  "deskSchemeWhat": "Check the scheme card.",
+  "deskCopySent": "Sent {when}",
+  "deskCopyNo": "The owner said no"
 }

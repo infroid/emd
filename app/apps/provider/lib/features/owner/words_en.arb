@@ -37,7 +37,6 @@
   "ownerAway": "Not here",
   "ownerUntil": "Until {time}",
   "ownerSendInvite": "Send the invite",
-  "ownerIsInvited": "{name} has an invite",
   "ownerDoctorCheck": "EMD checks the registration before they can sign.",
   "ownerRemoveSure": "Take {name} off?",
   "ownerSignedOutNow": "Signed out at once",
@@ -45,7 +44,6 @@
   "ownerRemove": "Remove",
   "ownerRemoved": "{name} has no access any more",
   "ownerInvitedWhat": "They have not joined yet.",
-  "ownerInviteAgain": "Send again",
   "ownerNoPasskeyWhat": "Signs in with a code by email",
   "ownerRegistered": "Registration checked",
   "ownerRegisteredWhat": "By EMD, may sign",
@@ -163,7 +161,7 @@
   "ownerAskedIt": "{name} asked",
   "ownerYouYes": "You said yes",
   "ownerYouNo": "You said no",
-  "ownerMoneyBack": "The money went back",
+  "ownerDid": "{kind, select, refund{The money went back} discount{The bill is smaller} access{EMD could look for 30 minutes} stock{The stock is corrected} copy{The copy went to the patient} price{The new price counts} order{The order went out} other{}}",
   "ownerDaysOff": "Days off",
   "ownerLeaveYes": "{name} has the days off",
   "ownerFirstDay": "First day",
@@ -212,5 +210,10 @@
   "ownerByItself": "Goes by itself",
   "ownerToBeSet": "To be set",
   "ownerQuality": "Quality",
-  "ownerLicences": "Licences"
+  "ownerLicences": "Licences",
+  "ownerLookUntil": "EMD can look until {time}",
+  "ownerLookEnd": "End it now",
+  "ownerShareInvite": "Share the invite",
+  "ownerInviteCode": "Code to join",
+  "ownerInviteText": "Join {place} on EMD. Code {code}. https://clinic.example.com/join/{code}"
 }

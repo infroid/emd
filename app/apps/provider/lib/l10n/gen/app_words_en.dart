@@ -2924,6 +2924,14 @@ class AppWordsEn extends AppWords {
   String get deskSchemeWhat => 'Check the scheme card.';
 
   @override
+  String deskCopySent(Object when) {
+    return 'Sent $when';
+  }
+
+  @override
+  String get deskCopyNo => 'The owner said no';
+
+  @override
   String get entryApp => 'EMD Clinic';
 
   @override
@@ -3022,13 +3030,13 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get entryAccept => 'Join the clinic';
+  String get entryAccept => 'Join';
 
   @override
   String get entryNotMe => 'This is not for me';
 
   @override
-  String get entryTold => 'We told the clinic';
+  String get entryTold => 'We told them';
 
   @override
   String get entryLogged => 'What you do is saved under your name.';
@@ -3109,8 +3117,15 @@ class AppWordsEn extends AppWords {
       'hospital': 'Beds and duty',
       'desk': 'Sees the queue',
       'clinicDoctor': 'Sees the queue',
+      'consultant': 'Sees the ward',
       'nurse': 'Sees the ward',
-      'other': '',
+      'clinicNurse': 'Sees the queue',
+      'billing': 'Makes bills',
+      'pharmacy': 'Gives medicines',
+      'lab': 'Tests samples',
+      'scan': 'Sees scans',
+      'store': 'Orders supplies',
+      'other': 'Sees their work',
     });
     return '$_temp0';
   }
@@ -3121,8 +3136,15 @@ class AppWordsEn extends AppWords {
       'hospital': 'Gives beds',
       'desk': 'Takes the fee',
       'clinicDoctor': 'Signs prescriptions',
+      'consultant': 'Signs prescriptions',
       'nurse': 'Gives medicines',
-      'other': '',
+      'clinicNurse': 'Writes vitals',
+      'billing': 'Takes payments',
+      'pharmacy': 'Counts the stock',
+      'lab': 'Writes results',
+      'scan': 'Writes reports',
+      'store': 'Counts the stock',
+      'other': 'Writes their part',
     });
     return '$_temp0';
   }
@@ -3133,8 +3155,13 @@ class AppWordsEn extends AppWords {
       'hospital': 'No prescriptions',
       'desk': 'No prescriptions',
       'clinicDoctor': 'No money pages',
+      'consultant': 'No money pages',
       'nurse': 'No bills',
-      'other': '',
+      'clinicNurse': 'No bills',
+      'billing': 'No prescriptions',
+      'pharmacy': 'Never signs',
+      'store': 'No patients',
+      'other': 'No bills',
     });
     return '$_temp0';
   }
@@ -3317,6 +3344,22 @@ class AppWordsEn extends AppWords {
 
   @override
   String get entryAskManager => 'Ask the manager';
+
+  @override
+  String get entryInviteCode => 'Your invite code';
+
+  @override
+  String get entryInviteUnknown => 'This code does not open anything. Ask for a new one.';
+
+  @override
+  String entryInviteOther(Object app) {
+    return 'This seat is in the $app app.';
+  }
+
+  @override
+  String entrySampleInvite(Object code) {
+    return 'Sample code: $code';
+  }
 
   @override
   String get hospitalLeaving => 'Leaving today';
@@ -5937,11 +5980,6 @@ class AppWordsEn extends AppWords {
   String get ownerSendInvite => 'Send the invite';
 
   @override
-  String ownerIsInvited(Object name) {
-    return '$name has an invite';
-  }
-
-  @override
   String get ownerDoctorCheck => 'EMD checks the registration before they can sign.';
 
   @override
@@ -5965,9 +6003,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get ownerInvitedWhat => 'They have not joined yet.';
-
-  @override
-  String get ownerInviteAgain => 'Send again';
 
   @override
   String get ownerNoPasskeyWhat => 'Signs in with a code by email';
@@ -6415,7 +6450,19 @@ class AppWordsEn extends AppWords {
   String get ownerYouNo => 'You said no';
 
   @override
-  String get ownerMoneyBack => 'The money went back';
+  String ownerDid(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'refund': 'The money went back',
+      'discount': 'The bill is smaller',
+      'access': 'EMD could look for 30 minutes',
+      'stock': 'The stock is corrected',
+      'copy': 'The copy went to the patient',
+      'price': 'The new price counts',
+      'order': 'The order went out',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get ownerDaysOff => 'Days off';
@@ -6617,6 +6664,25 @@ class AppWordsEn extends AppWords {
 
   @override
   String get ownerLicences => 'Licences';
+
+  @override
+  String ownerLookUntil(Object time) {
+    return 'EMD can look until $time';
+  }
+
+  @override
+  String get ownerLookEnd => 'End it now';
+
+  @override
+  String get ownerShareInvite => 'Share the invite';
+
+  @override
+  String get ownerInviteCode => 'Code to join';
+
+  @override
+  String ownerInviteText(Object place, Object code) {
+    return 'Join $place on EMD. Code $code. https://clinic.example.com/join/$code';
+  }
 
   @override
   String get papersPrescription => 'Prescription';
@@ -8340,6 +8406,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get setupDropList => 'Drop the list here';
+
+  @override
+  String get setupNameFirst => 'The poster needs the name of the clinic.';
 
   @override
   String get storeStock => 'Store';
@@ -10322,4 +10391,74 @@ class AppWordsEn extends AppWords {
 
   @override
   String get fileOneOnly => 'One file at a time';
+
+  @override
+  String get passkeyTitle => 'Is it you?';
+
+  @override
+  String get passkeyUse => 'Use the passkey';
+
+  @override
+  String logWhere(String where) {
+    String _temp0 = intl.Intl.selectLogic(where, {'computer': 'Computer', 'other': 'Phone'});
+    return '$_temp0';
+  }
+
+  @override
+  String logSaid(String yes, Object what) {
+    String _temp0 = intl.Intl.selectLogic(yes, {'yes': 'Said yes', 'other': 'Said no'});
+    return '$_temp0, $what';
+  }
+
+  @override
+  String logPrice(Object name, Object price) {
+    return 'New price, $name, $price';
+  }
+
+  @override
+  String logPriceOff(Object name) {
+    return '$name is off the price list';
+  }
+
+  @override
+  String logRemoved(Object name) {
+    return 'Removed $name';
+  }
+
+  @override
+  String logInvited(Object name) {
+    return 'Invited $name';
+  }
+
+  @override
+  String logHeld(Object name) {
+    return 'Stopped the sign-in of $name';
+  }
+
+  @override
+  String logLetIn(Object name) {
+    return 'Let $name sign in again';
+  }
+
+  @override
+  String logJob(Object name, Object job) {
+    return '$name, new job, $job';
+  }
+
+  @override
+  String logHours(Object name) {
+    return 'New hours for $name';
+  }
+
+  @override
+  String logRights(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n rights', one: '1 right');
+    return '$_temp0 changed';
+  }
+
+  @override
+  String get logExport => 'Asked for all data as files';
+
+  @override
+  String get logLookEnded => 'Ended the look of EMD';
 }

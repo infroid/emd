@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import '../../shared/log.dart';
 import '../../shared/role.dart';
 import 'rights_controller.dart';
 
@@ -22,7 +23,11 @@ class _OwRoleScreenState extends ConsumerState<OwRoleScreen> with Busy {
   StaffRole _role = StaffRole.desk;
 
   Future<void> _save() async {
-    if (!await attempt(() => ref.read(rightsProvider.notifier).save({..._changed})) || !mounted) return;
+    final ok = await attempt(
+      () => ref.read(rightsProvider.notifier).save({..._changed}),
+      log: (LogKind.access, context.words.logRights(_changed.length)),
+    );
+    if (!ok || !mounted) return;
     setState(_changed.clear);
     context.toast(context.words.saved);
   }

@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -41,6 +42,7 @@ class _FdWalkInScreenState extends ConsumerState<FdWalkInScreen> with Busy {
   Future<void> _give(DoctorLine d) async {
     if (_who.gaps.isNotEmpty) return setState(() => _tried = true);
     var token = '';
+    final today = context.say.now.indiaDay;
     final why = context.words.deskWhy(_why!), prices = ref.read(pricesProvider(RoleScope.of(context).firm)).value;
     final done = await attempt(() async {
       final p = await _who.save(ref.read(peopleProvider.notifier));
@@ -50,7 +52,7 @@ class _FdWalkInScreenState extends ConsumerState<FdWalkInScreen> with Busy {
             d,
             p.name,
             why,
-            fee: (prices ?? const []).firstVisit(ofChild: d.childrenOnly),
+            fee: (prices ?? const []).firstVisit(today, ofChild: d.childrenOnly),
             phone: p.phone,
             age: p.age,
             sex: p.sex,

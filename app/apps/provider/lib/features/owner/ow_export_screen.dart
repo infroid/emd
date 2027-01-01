@@ -5,7 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import '../../shared/log.dart';
 import '../../shared/money_book.dart';
+import '../../shared/passkey_sheet.dart';
 import '../../shared/role.dart';
 import 'plan_controller.dart';
 
@@ -25,6 +27,15 @@ class _OwExportScreenState extends ConsumerState<OwExportScreen> with Busy {
     DataPart.log: EmdIcons.clockHistory,
   };
   Set<DataPart> _parts = {DataPart.patients, DataPart.papers, DataPart.money};
+
+  /// Everything about everybody leaves the place, so a phone that lies open is not enough.
+  Future<void> _make(Firm firm) async {
+    if (!await context.askPasskey() || !mounted) return;
+    await attempt(
+      () => ref.read(planProvider(firm).notifier).ask(_parts),
+      log: (LogKind.records, context.words.logExport),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,9 +74,7 @@ class _OwExportScreenState extends ConsumerState<OwExportScreen> with Busy {
               EmdButton(
                 w.ownerMakeFiles,
                 icon: EmdIcons.download,
-                onPressed: busy || _parts.isEmpty
-                    ? null
-                    : () => attempt(() => ref.read(planProvider(firm).notifier).ask(_parts)),
+                onPressed: busy || _parts.isEmpty ? null : () => _make(firm),
               ),
             ],
           ),

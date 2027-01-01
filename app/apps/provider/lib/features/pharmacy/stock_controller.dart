@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/sample_desk.dart';
+import '../../shared/stock_fixes.dart';
 
 @immutable
 class Batch {
@@ -139,6 +140,29 @@ class StockKeeper extends SampleDesk<List<StockItem>> {
   ];
   @override
   List<StockItem> empty() => const [];
+
+  /// With every correction that the owner has allowed, those of today and the next ones.
+  @override
+  Future<List<StockItem>> build() async {
+    ref.listen(stockFixesProvider, (before, now) {
+      if (state.value case final all?) state = AsyncData(now.skip(before?.length ?? 0).fold(all, _fixed));
+    });
+    final all = await super.build();
+    return ref.read(stockFixesProvider).fold<List<StockItem>>(all, _fixed);
+  }
+
+  /// It comes off the batch that is given next, as at the counter.
+  static List<StockItem> _fixed(List<StockItem> all, StockFix fix) => all.withOne((s) => s.name == fix.name, (s) {
+    final from = s.next();
+    return from == null
+        ? s
+        : s.copyWith(
+            batches: s.batches.withOne(
+              (b) => b == from,
+              (b) => Batch(b.no, b.ends, b.months, b.have + fix.count < 0 ? 0 : b.have + fix.count),
+            ),
+          );
+  });
 
   Future<void> order(Iterable<String> ids) =>
       change((all) => all.withOne((s) => ids.contains(s.id), (s) => s.copyWith(ordered: (s.aDay * 30).ceil())));

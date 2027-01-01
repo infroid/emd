@@ -39,7 +39,7 @@ class Price {
   final String name;
   final Obj? obj;
 
-  /// In rupees. [was]: what a bill pays that was begun before [from].
+  /// In rupees, from the day [from] on. [was]: what it costs before that day. What it costs today says [on].
   final int price;
   final int? was;
   final Day? from;
@@ -51,7 +51,11 @@ class Price {
   final Map<String, int> agreed;
 
   Obj get picture => obj ?? group.obj;
-  int on(Day day) => was != null && from != null && day < from! ? was! : price;
+  bool isSoon(Day day) => was != null && from != null && day < from!;
+  int on(Day day) => isSoon(day) ? was! : price;
+
+  /// The line as a bill of [day] takes it.
+  Price asOf(Day day) => Price(group, name, on(day), obj: obj, onPage: onPage, agreed: agreed);
 }
 
 /// The one price list of a place. The desk, the bills, the set-up and the web page all read it.
@@ -60,8 +64,8 @@ final pricesProvider = AsyncNotifierProvider.family<PricesKeeper, List<Price>, F
 /// The price of a first visit. Every other page asks here, so that it can never say two things.
 extension FirstVisit on List<Price> {
   static const name = 'First visit', child = 'Child, first visit';
-  int firstVisit({bool ofChild = false}) =>
-      (where((p) => ofChild && p.name == child).firstOrNull ?? where((p) => p.name == name).firstOrNull)?.price ?? 0;
+  int firstVisit(Day day, {bool ofChild = false}) =>
+      (where((p) => ofChild && p.name == child).firstOrNull ?? where((p) => p.name == name).firstOrNull)?.on(day) ?? 0;
 }
 
 class PricesKeeper extends SampleDesk<List<Price>> {
@@ -105,22 +109,25 @@ class PricesKeeper extends SampleDesk<List<Price>> {
   @override
   List<Price> empty() => const [];
 
-  /// [from]: bills that were begun before that day keep the old price.
-  Future<void> set(String name, int price, {Day? from, bool? onPage, Map<String, int>? agreed}) => change(
-    (all) => all.withOne(
-      (p) => p.name == name,
-      (p) => Price(
-        p.group,
-        p.name,
-        price,
-        obj: p.obj,
-        was: price == p.price ? p.was : p.price,
-        from: price == p.price ? p.from : from ?? ref.read(clockProvider).now().indiaDay,
-        onPage: onPage ?? p.onPage,
-        agreed: agreed ?? p.agreed,
-      ),
-    ),
-  );
+  /// [from]: bills that were begun before that day keep the price of today. The price of today again calls a later change off.
+  Future<void> set(String name, int price, {Day? from, bool? onPage, Map<String, int>? agreed}) {
+    final today = ref.read(clockProvider).now().indiaDay;
+    return change(
+      (all) => all.withOne((p) => p.name == name, (p) {
+        final now = p.on(today), same = price == now, past = same && !p.isSoon(today);
+        return Price(
+          p.group,
+          p.name,
+          price,
+          obj: p.obj,
+          was: same ? (past ? p.was : null) : now,
+          from: same ? (past ? p.from : null) : from ?? today,
+          onPage: onPage ?? p.onPage,
+          agreed: agreed ?? p.agreed,
+        );
+      }),
+    );
+  }
 
   Future<void> add(Price price) => change((all) => [...all, price]);
 

@@ -5,11 +5,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'bills.dart';
+import 'emd_look.dart';
+import 'log.dart';
 import 'money_book.dart';
 import 'prices.dart';
 import 'queue.dart';
 import 'role.dart';
 import 'sample_desk.dart';
+import 'stock_fixes.dart';
 
 enum AskKind {
   refund(Obj.cash),
@@ -21,6 +24,13 @@ enum AskKind {
 
   const AskKind(this.obj);
   final Obj obj;
+
+  /// Where the answer stands in the log.
+  LogKind get log => switch (this) {
+    access => LogKind.access,
+    copy => LogKind.records,
+    _ => LogKind.money,
+  };
 }
 
 /// Something that only the owner may say yes to. Whoever prepared it can never release it. A decision stays in the list for good.
@@ -35,6 +45,7 @@ class OwnerAsk {
     this.why, {
     required this.at,
     this.sum,
+    this.count = 0,
     this.about = '',
     this.no = '',
     this.way = PayWay.upi,
@@ -42,7 +53,7 @@ class OwnerAsk {
     this.saidAt,
   });
 
-  /// [about]: whose money or record it is, or which price. [no]: the token or the bill.
+  /// [about]: whose money or record it is, which price, or which medicine. [no]: the token or the bill.
   final String id, who, what, why, about, no;
   final AskKind kind;
   final StaffRole role;
@@ -50,6 +61,9 @@ class OwnerAsk {
 
   /// In rupees.
   final int? sum;
+
+  /// How many more a stock has after a yes. Below zero: less.
+  final int count;
 
   /// How it was paid, for money that goes back.
   final PayWay way;
@@ -68,6 +82,7 @@ class OwnerAsk {
     why,
     at: this.at,
     sum: sum,
+    count: count,
     about: about,
     no: no,
     way: way,
@@ -87,6 +102,12 @@ extension OpenAsks on List<OwnerAsk> {
     for (final a in this)
       if (!a.open) a,
   ]..sort((a, b) => b.saidAt!.compareTo(a.saidAt!));
+
+  /// The newest request for a copy of [name]'s record.
+  OwnerAsk? copyOf(String name) => ([
+    for (final a in this)
+      if (a.kind == AskKind.copy && a.about == name) a,
+  ]..sort((a, b) => b.at.compareTo(a.at))).firstOrNull;
 }
 
 class AsksKeeper extends SampleDesk<List<OwnerAsk>> {
@@ -125,6 +146,8 @@ class AsksKeeper extends SampleDesk<List<OwnerAsk>> {
         StaffRole.pharmacy,
         '2 strips of Amlodipine 5 mg less than counted',
         'Broken in the box',
+        about: 'Amlodipine 5 mg',
+        count: -20,
         at: _at(12, 11, 40),
       ),
       OwnerAsk(
@@ -212,11 +235,15 @@ class AsksKeeper extends SampleDesk<List<OwnerAsk>> {
     );
   }
 
-  /// A yes does it at once: the money goes back, the bill is smaller, the price is new.
+  /// A yes does it at once: the money goes back, the bill is smaller, the price is new, the stock is right, EMD can look. The copy of a
+  /// record goes out from the server, so here only the answer is kept.
   Future<void> answer(String id, {required bool yes}) async {
     final ask = state.requireValue.firstWhere((a) => a.id == id);
     await change((all) => all.withOne((a) => a.id == id, (a) => a.said(yes: yes, at: ref.read(clockProvider).now())));
-    if (!yes) return;
+    if (yes) await _do(ask);
+  }
+
+  Future<void> _do(OwnerAsk ask) async {
     final sum = ask.sum;
     if (ask.kind == AskKind.refund && sum != null) {
       await ref
@@ -229,5 +256,9 @@ class AsksKeeper extends SampleDesk<List<OwnerAsk>> {
           : await ref.read(deskProvider.notifier).discount(ask.no, sum);
     }
     if (ask.kind == AskKind.price && sum != null) await ref.read(pricesProvider(firm).notifier).set(ask.about, sum);
+    if (ask.kind == AskKind.access) ref.read(emdLookProvider(firm).notifier).open();
+    if (ask.kind == AskKind.stock) {
+      ref.read(stockFixesProvider.notifier).add((name: ask.about, count: ask.count, why: ask.why));
+    }
   }
 }

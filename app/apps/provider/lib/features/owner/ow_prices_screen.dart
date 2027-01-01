@@ -52,7 +52,7 @@ class OwPricesScreen extends ConsumerWidget {
   }
 
   Widget _row(BuildContext context, Firm firm, Price p) {
-    final w = context.words, today = context.say.now.indiaDay, soon = p.from != null && p.from! > today;
+    final w = context.words, today = context.say.now.indiaDay, soon = p.isSoon(today);
     return EmdRow(
       p.name,
       obj: p.picture,

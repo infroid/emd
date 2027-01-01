@@ -385,5 +385,20 @@
       }
     }
   },
-  "fileOneOnly": "One file at a time"
+  "fileOneOnly": "One file at a time",
+  "passkeyTitle": "Is it you?",
+  "passkeyUse": "Use the passkey",
+  "logWhere": "{where, select, computer{Computer} other{Phone}}",
+  "logSaid": "{yes, select, yes{Said yes} other{Said no}}, {what}",
+  "logPrice": "New price, {name}, {price}",
+  "logPriceOff": "{name} is off the price list",
+  "logRemoved": "Removed {name}",
+  "logInvited": "Invited {name}",
+  "logHeld": "Stopped the sign-in of {name}",
+  "logLetIn": "Let {name} sign in again",
+  "logJob": "{name}, new job, {job}",
+  "logHours": "New hours for {name}",
+  "logRights": "{n, plural, =1{1 right} other{{n} rights}} changed",
+  "logExport": "Asked for all data as files",
+  "logLookEnded": "Ended the look of EMD"
 }

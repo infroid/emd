@@ -92,5 +92,6 @@
   "setupOnNumber": "इस नंबर पर पहले से",
   "setupTyped": "{n} जोड़े गए",
   "setupSaveNext": "सेव करें, फिर अगला",
-  "setupDropList": "सूची यहाँ छोड़ें"
+  "setupDropList": "सूची यहाँ छोड़ें",
+  "setupNameFirst": "पोस्टर पर क्लिनिक का नाम चाहिए।"
 }

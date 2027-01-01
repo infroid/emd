@@ -37,7 +37,6 @@
   "ownerAway": "यहाँ नहीं",
   "ownerUntil": "{time} तक",
   "ownerSendInvite": "निमंत्रण भेजें",
-  "ownerIsInvited": "{name} को निमंत्रण भेजा गया",
   "ownerDoctorCheck": "हस्ताक्षर से पहले EMD पंजीकरण जाँचता है।",
   "ownerRemoveSure": "{name} को हटाएँ?",
   "ownerSignedOutNow": "तुरंत साइन आउट",
@@ -45,7 +44,6 @@
   "ownerRemove": "हटाएँ",
   "ownerRemoved": "{name} की पहुँच बंद हुई",
   "ownerInvitedWhat": "वे अभी नहीं जुड़े।",
-  "ownerInviteAgain": "फिर भेजें",
   "ownerNoPasskeyWhat": "ईमेल के कोड से साइन इन",
   "ownerRegistered": "पंजीकरण जाँचा गया",
   "ownerRegisteredWhat": "EMD ने जाँचा, हस्ताक्षर कर सकते हैं",
@@ -163,7 +161,7 @@
   "ownerAskedIt": "{name} ने पूछा",
   "ownerYouYes": "आपने हाँ कहा",
   "ownerYouNo": "आपने मना किया",
-  "ownerMoneyBack": "पैसे वापस गए",
+  "ownerDid": "{kind, select, refund{पैसे वापस गए} discount{बिल कम हुआ} access{EMD 30 मिनट देख सका} stock{स्टॉक ठीक किया गया} copy{कॉपी मरीज़ को भेजी गई} price{नई क़ीमत लागू है} order{ऑर्डर भेजा गया} other{}}",
   "ownerDaysOff": "छुट्टी",
   "ownerLeaveYes": "{name} को छुट्टी मिली",
   "ownerFirstDay": "पहला दिन",
@@ -212,5 +210,10 @@
   "ownerByItself": "अपने आप जाता है",
   "ownerToBeSet": "तय होना है",
   "ownerQuality": "गुणवत्ता",
-  "ownerLicences": "लाइसेंस"
+  "ownerLicences": "लाइसेंस",
+  "ownerLookUntil": "EMD {time} तक देख सकता है",
+  "ownerLookEnd": "अभी बंद करें",
+  "ownerShareInvite": "निमंत्रण साझा करें",
+  "ownerInviteCode": "जुड़ने का कोड",
+  "ownerInviteText": "EMD पर {place} से जुड़ें। कोड {code}। https://clinic.example.com/join/{code}"
 }

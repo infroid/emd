@@ -7,9 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import '../../shared/log.dart';
 import '../../shared/money_book.dart';
 import '../../shared/role.dart';
-import 'log_controller.dart';
 import 'staff_controller.dart';
 
 /// Who did what, and when. Nobody can change a line, not even the owner.
@@ -48,10 +48,10 @@ class _OwLogScreenState extends ConsumerState<OwLogScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, firm = RoleScope.of(context).firm;
+    final w = context.words, firm = RoleScope.of(context).firm, news = ref.watch(loggedProvider(firm));
     return CarePage(
       w.ownerLog,
-      value: ref.watch(logProvider(firm)),
+      value: ref.watch(logProvider(firm)).whenData((before) => [...news, ...before]),
       retry: () => ref.invalidate(logProvider(firm)),
       acts: [Act(w.ownerFile, EmdIcons.download, () => context.toast(w.ownerFileMade))],
       panes: (context, all) {
@@ -130,7 +130,11 @@ class _LineSheet extends ConsumerStatefulWidget {
 class _LineSheetState extends ConsumerState<_LineSheet> with Busy {
   Future<void> _hold() async {
     final w = context.words, name = widget.line.who;
-    if (!await attempt(() => ref.read(staffProvider(widget.firm).notifier).hold(name, on: true)) || !mounted) return;
+    final ok = await attempt(
+      () => ref.read(staffProvider(widget.firm).notifier).hold(name, on: true),
+      log: (LogKind.access, w.logHeld(name)),
+    );
+    if (!ok || !mounted) return;
     context
       ..toast(w.ownerHeldNow(name))
       ..closeSheet<void>();
@@ -144,7 +148,7 @@ class _LineSheetState extends ConsumerState<_LineSheet> with Busy {
       title: l.what,
       sub: context.say.dayTime(l.at),
       foot: [
-        if (l.watch && them != null && !them.held)
+        if (l.watch && them != null && !them.held && them.name != seatOf(RoleScope.of(context)).person)
           EmdButton.secondary(w.ownerStopSignIn, icon: EmdIcons.lock, onPressed: busy ? null : _hold),
       ],
       children: [

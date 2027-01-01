@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/emd_look.dart';
+import '../../shared/money_book.dart';
 import '../../shared/sample_desk.dart';
 
 /// What the register of a medical council says about somebody who wants to sign prescriptions.
@@ -113,10 +115,23 @@ enum GlassStep { reason, waiting, open, shut }
 final glassProvider = AsyncNotifierProvider<GlassKeeper, GlassStep>(GlassKeeper.new);
 
 class GlassKeeper extends SampleDesk<GlassStep> {
-  @override
-  GlassStep filled() => GlassStep.reason;
-  @override
-  GlassStep empty() => GlassStep.reason;
+  /// The clinic of the sample ticket.
+  static final _look = emdLookProvider(Firm.clinic);
 
-  Future<void> go(GlassStep step) => change((_) => step);
+  @override
+  GlassStep filled() => ref.read(_look) == null ? GlassStep.reason : GlassStep.open;
+  @override
+  GlassStep empty() => filled();
+
+  /// The owner opens it and can end it at any moment.
+  @override
+  Future<GlassStep> build() {
+    ref.listen(_look, (_, until) => state = AsyncData(until == null ? GlassStep.shut : GlassStep.open));
+    return super.build();
+  }
+
+  Future<void> go(GlassStep step) => change((_) {
+    if (step == GlassStep.shut) ref.read(_look.notifier).end();
+    return step;
+  });
 }

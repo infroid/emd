@@ -4457,6 +4457,18 @@ abstract class AppWords {
   /// **'Check the scheme card.'**
   String get deskSchemeWhat;
 
+  /// No description provided for @deskCopySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent {when}'**
+  String deskCopySent(Object when);
+
+  /// No description provided for @deskCopyNo.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner said no'**
+  String get deskCopyNo;
+
   /// No description provided for @entryApp.
   ///
   /// In en, this message translates to:
@@ -4634,7 +4646,7 @@ abstract class AppWords {
   /// No description provided for @entryAccept.
   ///
   /// In en, this message translates to:
-  /// **'Join the clinic'**
+  /// **'Join'**
   String get entryAccept;
 
   /// No description provided for @entryNotMe.
@@ -4646,7 +4658,7 @@ abstract class AppWords {
   /// No description provided for @entryTold.
   ///
   /// In en, this message translates to:
-  /// **'We told the clinic'**
+  /// **'We told them'**
   String get entryTold;
 
   /// No description provided for @entryLogged.
@@ -4784,19 +4796,19 @@ abstract class AppWords {
   /// No description provided for @entryMay.
   ///
   /// In en, this message translates to:
-  /// **'{role, select, hospital{Beds and duty} desk{Sees the queue} clinicDoctor{Sees the queue} nurse{Sees the ward} other{}}'**
+  /// **'{role, select, hospital{Beds and duty} desk{Sees the queue} clinicDoctor{Sees the queue} consultant{Sees the ward} nurse{Sees the ward} clinicNurse{Sees the queue} billing{Makes bills} pharmacy{Gives medicines} lab{Tests samples} scan{Sees scans} store{Orders supplies} other{Sees their work}}'**
   String entryMay(String role);
 
   /// No description provided for @entryMayToo.
   ///
   /// In en, this message translates to:
-  /// **'{role, select, hospital{Gives beds} desk{Takes the fee} clinicDoctor{Signs prescriptions} nurse{Gives medicines} other{}}'**
+  /// **'{role, select, hospital{Gives beds} desk{Takes the fee} clinicDoctor{Signs prescriptions} consultant{Signs prescriptions} nurse{Gives medicines} clinicNurse{Writes vitals} billing{Takes payments} pharmacy{Counts the stock} lab{Writes results} scan{Writes reports} store{Counts the stock} other{Writes their part}}'**
   String entryMayToo(String role);
 
   /// No description provided for @entryNever.
   ///
   /// In en, this message translates to:
-  /// **'{role, select, hospital{No prescriptions} desk{No prescriptions} clinicDoctor{No money pages} nurse{No bills} other{}}'**
+  /// **'{role, select, hospital{No prescriptions} desk{No prescriptions} clinicDoctor{No money pages} consultant{No money pages} nurse{No bills} clinicNurse{No bills} billing{No prescriptions} pharmacy{Never signs} store{No patients} other{No bills}}'**
   String entryNever(String role);
 
   /// No description provided for @entryOwn.
@@ -5062,6 +5074,30 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Ask the manager'**
   String get entryAskManager;
+
+  /// No description provided for @entryInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your invite code'**
+  String get entryInviteCode;
+
+  /// No description provided for @entryInviteUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This code does not open anything. Ask for a new one.'**
+  String get entryInviteUnknown;
+
+  /// No description provided for @entryInviteOther.
+  ///
+  /// In en, this message translates to:
+  /// **'This seat is in the {app} app.'**
+  String entryInviteOther(Object app);
+
+  /// No description provided for @entrySampleInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample code: {code}'**
+  String entrySampleInvite(Object code);
 
   /// No description provided for @hospitalLeaving.
   ///
@@ -8999,12 +9035,6 @@ abstract class AppWords {
   /// **'Send the invite'**
   String get ownerSendInvite;
 
-  /// No description provided for @ownerIsInvited.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} has an invite'**
-  String ownerIsInvited(Object name);
-
   /// No description provided for @ownerDoctorCheck.
   ///
   /// In en, this message translates to:
@@ -9046,12 +9076,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'They have not joined yet.'**
   String get ownerInvitedWhat;
-
-  /// No description provided for @ownerInviteAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Send again'**
-  String get ownerInviteAgain;
 
   /// No description provided for @ownerNoPasskeyWhat.
   ///
@@ -9755,11 +9779,11 @@ abstract class AppWords {
   /// **'You said no'**
   String get ownerYouNo;
 
-  /// No description provided for @ownerMoneyBack.
+  /// No description provided for @ownerDid.
   ///
   /// In en, this message translates to:
-  /// **'The money went back'**
-  String get ownerMoneyBack;
+  /// **'{kind, select, refund{The money went back} discount{The bill is smaller} access{EMD could look for 30 minutes} stock{The stock is corrected} copy{The copy went to the patient} price{The new price counts} order{The order went out} other{}}'**
+  String ownerDid(String kind);
 
   /// No description provided for @ownerDaysOff.
   ///
@@ -10054,6 +10078,36 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Licences'**
   String get ownerLicences;
+
+  /// No description provided for @ownerLookUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'EMD can look until {time}'**
+  String ownerLookUntil(Object time);
+
+  /// No description provided for @ownerLookEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End it now'**
+  String get ownerLookEnd;
+
+  /// No description provided for @ownerShareInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the invite'**
+  String get ownerShareInvite;
+
+  /// No description provided for @ownerInviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code to join'**
+  String get ownerInviteCode;
+
+  /// No description provided for @ownerInviteText.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {place} on EMD. Code {code}. https://clinic.example.com/join/{code}'**
+  String ownerInviteText(Object place, Object code);
 
   /// No description provided for @papersPrescription.
   ///
@@ -12592,6 +12646,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Drop the list here'**
   String get setupDropList;
+
+  /// No description provided for @setupNameFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'The poster needs the name of the clinic.'**
+  String get setupNameFirst;
 
   /// No description provided for @storeStock.
   ///
@@ -15430,6 +15490,96 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'One file at a time'**
   String get fileOneOnly;
+
+  /// No description provided for @passkeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it you?'**
+  String get passkeyTitle;
+
+  /// No description provided for @passkeyUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the passkey'**
+  String get passkeyUse;
+
+  /// No description provided for @logWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'{where, select, computer{Computer} other{Phone}}'**
+  String logWhere(String where);
+
+  /// No description provided for @logSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{yes, select, yes{Said yes} other{Said no}}, {what}'**
+  String logSaid(String yes, Object what);
+
+  /// No description provided for @logPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'New price, {name}, {price}'**
+  String logPrice(Object name, Object price);
+
+  /// No description provided for @logPriceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is off the price list'**
+  String logPriceOff(Object name);
+
+  /// No description provided for @logRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {name}'**
+  String logRemoved(Object name);
+
+  /// No description provided for @logInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited {name}'**
+  String logInvited(Object name);
+
+  /// No description provided for @logHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped the sign-in of {name}'**
+  String logHeld(Object name);
+
+  /// No description provided for @logLetIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Let {name} sign in again'**
+  String logLetIn(Object name);
+
+  /// No description provided for @logJob.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, new job, {job}'**
+  String logJob(Object name, Object job);
+
+  /// No description provided for @logHours.
+  ///
+  /// In en, this message translates to:
+  /// **'New hours for {name}'**
+  String logHours(Object name);
+
+  /// No description provided for @logRights.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 right} other{{n} rights}} changed'**
+  String logRights(num n);
+
+  /// No description provided for @logExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked for all data as files'**
+  String get logExport;
+
+  /// No description provided for @logLookEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended the look of EMD'**
+  String get logLookEnded;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

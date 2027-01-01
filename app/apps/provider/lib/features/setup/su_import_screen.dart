@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/file_box.dart';
+import '../../shared/money_book.dart';
+import '../../shared/role.dart';
 import 'setup_controller.dart';
 
 /// Brings the patients of an old list. It shows what it found before it takes anything, and never puts two people together by itself.
@@ -23,15 +25,16 @@ class _SuImportScreenState extends ConsumerState<SuImportScreen> with Busy {
   bool _mayAsk = false;
 
   Future<void> _bring() async {
-    final keeper = ref.read(setupProvider.notifier);
-    if (!await attempt(() => keeper.finish(SetupStep.patients, (now) => now)) || !mounted) return;
+    final role = RoleScope.of(context), keeper = ref.read(setupProvider(role.firm).notifier);
+    final isNew = role == StaffRole.door;
+    if (!await attempt(() => keeper.finish(SetupStep.patients, (now) => now, isNew: isNew)) || !mounted) return;
     context.toast(context.words.setupBrought(397));
     context.back<void>();
   }
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, loaded = ref.watch(setupProvider);
+    final w = context.words, setup = setupProvider(RoleScope.of(context).firm), loaded = ref.watch(setup);
     return EmdPage(
       head: EmdHead(w.setupStep('patients'), leading: const BackKey()),
       foot: EmdFoot(
@@ -52,7 +55,7 @@ class _SuImportScreenState extends ConsumerState<SuImportScreen> with Busy {
       children: [
         AsyncView(
           loaded,
-          onRetry: () => ref.invalidate(setupProvider),
+          onRetry: () => ref.invalidate(setup),
           builder: (context, _) => _list == null ? _ask(context) : _found(context, _list!),
         ),
       ],

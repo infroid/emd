@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/services.dart';
@@ -106,7 +107,7 @@ class AdmitBed extends ConsumerWidget {
                   w.deskBedNo(b.no),
                   sub: (b.news ?? '').isEmpty ? ward : b.news,
                   subTone: oxygen && hasOxygen(b) ? Tone.act : Tone.muted,
-                  value: price == null ? null : context.say.rupees(price.price),
+                  value: price == null ? null : context.say.rupees(price.on(context.say.now.indiaDay)),
                   valueSub: price == null ? null : w.deskADay,
                   picked: b.no == a.bed,
                   onPressed: () => _set(

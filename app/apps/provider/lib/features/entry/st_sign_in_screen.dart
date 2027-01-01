@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/role.dart';
 import 'widgets/email_sheet.dart';
+import 'widgets/invite_code_sheet.dart';
 
 /// The door of all staff apps. No password anywhere, and no code by text message.
 class StSignInScreen extends ConsumerWidget {
@@ -65,5 +66,8 @@ class StSignInScreen extends ConsumerWidget {
     );
   }
 
-  static void _invite(BuildContext context) => context.open('stInvite', {'code': 'K4M7'});
+  static Future<void> _invite(BuildContext context) async {
+    final code = await context.sheet<String>((_) => const InviteCodeSheet());
+    if (code != null && context.mounted) context.open('stInvite', {'code': code});
+  }
 }
