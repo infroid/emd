@@ -71,8 +71,11 @@ function AbhaProvider({ children }) {
   // A record you send to a doctor yourself is an active consent too, so it can be seen and stopped
   const share = useAbhaCb((d, { from, to, hiTypes, expiry }) => setConsents(cs => [{ id: 's' + Date.now(), grantedTo: d.name, org: d.hospital, kind: 'Doctor', tone: d.tone, initials: d.initials, purpose: 'Self Requested', hiTypes, from, to, grantedOn: 'just now', expires: 'in ' + expiry, accesses: 0 }, ...cs]), []);
 
+  // An AI assistant reads with its own yes. It ends on its own page, or with "Stop all sharing"
+  const ai = tweaks.ai !== false, stopAi = useAbhaCb(() => setTweak('ai', false), [setTweak]);
+
   const value = {
-    share, tweaks, setTweak, lang, tr,
+    ai, stopAi, share, tweaks, setTweak, lang, tr,
     linked, setLinked,
     identity: { ...seed.identity, ...tweaks.abhaId }, facilities: seed.facilities.filter(f => !(tweaks.unlinked || []).includes(f.id)), records: seed.records,
     requests, consents, history, approve, deny, revoke,
@@ -116,7 +119,7 @@ function QrMock({ size = 120, seed = 'abha', fg = 'var(--ink)', logo = true }) {
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (cells[r][c]) rects.push(<rect key={r + '-' + c} x={(c * u).toFixed(2)} y={(r * u).toFixed(2)} width={(u * 1.02).toFixed(2)} height={(u * 1.02).toFixed(2)} rx={(u * 0.22).toFixed(2)} />);
   const lc = size / 2, ls = u * 4.6;
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label="QR code" shapeRendering="crispEdges">
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={React.useContext(Tongue) === 'hi' ? 'QR कोड' : 'QR code'} shapeRendering="crispEdges">
       <g fill={fg}>{rects}</g>
       {logo && (
         <g>
@@ -133,7 +136,7 @@ function QrMock({ size = 120, seed = 'abha', fg = 'var(--ink)', logo = true }) {
 function AbhaCard({ identity, onClick, tr }) {
   const T = tr || ((x) => x), id = identity || window.DB.ABHA.identity;
   return (
-    <Slab className="violet id-card" onClick={onClick} label={onClick ? T('Open your ABHA card', 'अपना ABHA कार्ड खोलें') : undefined}>
+    <Slab className="violet id-card" onClick={onClick} label={onClick ? `${id.name}, ABHA ${T('ending', 'के आखिरी अंक')} ${id.number.slice(-4)}, ${T('open your ABHA card', 'अपना ABHA कार्ड खोलें')}` : undefined}>
       <span className="m"><b>{id.name}</b><span className="code">{id.number}</span><span className="code muted">{id.address}</span></span>
       <span className="plate"><QrMock size={76} seed={id.address} logo={false} /></span>
     </Slab>

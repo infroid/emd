@@ -6,25 +6,25 @@ const { useState: useSeState, useMemo: useSeMemo, useRef: useSeRef } = React;
 
 const SEARCH_KINDS = [['record', 'Records'], ['doctor', 'Doctors'], ['med', 'Medicines'], ['spec', 'Specialities'], ['organ', 'Body map'], ['page', 'In the app']];
 const SEARCH_HINT = { record: 'Search your records', doctor: 'Doctor or speciality', med: 'Name of a medicine' };
-const SEARCH_RECENT = ['Lipid panel', 'Cardiologist', 'Metformin', 'Blood pressure'];
+const SEARCH_RECENT = [['lab', 'Lipid panel'], ['heart', 'Cardiologist'], ['tablet', 'Metformin'], ['cuff', 'Blood pressure']];
 const searchComma = (s) => s.replace(/ · /g, ', ');
 
 // `sub` is shown, `find` is only searched: a doctor is also found by hospital, focus and the everyday name of what they treat
 const VITAL_FIND = { hr: 'pulse', bp: 'bp', glucose: 'blood glucose blood sugar', weight: 'bmi body mass index', steps: 'activity walking', temp: 'fever' };
 function buildSearchIndex() {
-  const { CAT_RECORDS, REC_CATS, RX, SPECIALTIES, ORGANS, medTypeImg } = window.DB;
+  const { CAT_RECORDS, REC_CATS, RX, SPECIALTIES, ORGANS, medObj } = window.DB, vital = (go) => window.DB.VITAL_OBJ[(go || '').slice(6)];
   const records = Object.entries(CAT_RECORDS).flatMap(([cat, rows]) => {
     const meta = REC_CATS.find(c => c.id === cat) || {};
-    return rows.map(r => ({ kind: 'record', label: r[0], sub: searchComma(r[1]), find: `${meta.title} ${VITAL_FIND[(r[4] || '').slice(6)] || ''}`, icon: meta.icon || 'file-earmark-medical', go: r[4], to: recordTo(cat, r) }));
+    return rows.map(r => ({ kind: 'record', label: r[0], sub: searchComma(r[1]), find: `${meta.title} ${VITAL_FIND[(r[4] || '').slice(6)] || ''}`, pic: vital(r[4]) || recObj(cat, r[0]), say: /family|allergies|contacts|vitals/.test(cat), go: r[4], to: recordTo(cat, r) }));
   });
   return [
     ...records,
-    ...allDoctors().map(d => ({ kind: 'doctor', label: d.name, sub: d.spec, find: `${d.hospital} ${(d.subspec || []).join(' ')} ${d.specKey} ${SPEC_WORDS[d.specKey] || ''} ${SPEC_ALSO[d.specKey] || ''}`, lead: d.initials, id: d.id, gen: String(d.id).startsWith('gen-') ? d : null })),
-    ...RX.map(r => ({ kind: 'med', label: `${r.name} ${r.dose}`, sub: r.freq, find: r.by, pic: medTypeImg(r.type).replace(/^.*\/|\.webp$/g, ''), id: r.id })),
-    ...SPECIALTIES.map(s => ({ kind: 'spec', label: s.label, sub: SPEC_WORDS[s.label] !== s.label ? SPEC_WORDS[s.label] : undefined, find: `speciality ${SPEC_ALSO[s.label] || ''}` })),
-    ...Object.entries(ORGANS).map(([id, o]) => ({ kind: 'organ', label: o.label, find: 'body map', id })),
-    { kind: 'page', label: 'Meal plan', sub: 'For your conditions, from MyFoodCraving', find: 'food diet nutrition', icon: 'egg-fried', to: ['dietSheet'] },
-    { kind: 'page', label: 'Vitals', sub: 'Your readings and targets', find: 'log a reading sugar pressure pulse', icon: 'activity', to: ['vitals'] },
+    ...allDoctors().map(d => ({ kind: 'doctor', label: d.name, sub: d.spec, find: `${d.hospital} ${(d.subspec || []).join(' ')} ${d.specKey} ${SPEC_WORDS[d.specKey] || ''} ${SHORT_SPEC[d.specKey] || ''} ${SPEC_ALSO[d.specKey] || ''}`, pic: null, id: d.id, gen: String(d.id).startsWith('gen-') ? d : null })),
+    ...RX.map(r => ({ kind: 'med', label: `${r.name} ${r.dose}`, sub: r.active ? r.freq : 'Not taking now', say: !r.active, find: `${r.by} ${r.freq}`, pic: medObj(r.type), id: r.id })),
+    ...SPECIALTIES.map(s => ({ kind: 'spec', label: s.label, sub: SPEC_WORDS[s.label] !== s.label ? SPEC_WORDS[s.label] : undefined, find: `speciality ${SHORT_SPEC[s.label] || ''} ${SPEC_ALSO[s.label] || ''}`, pic: s.obj })),
+    ...Object.entries(ORGANS).map(([id, o]) => ({ kind: 'organ', label: o.label, find: 'body map', pic: o.obj, id })),
+    { kind: 'page', label: 'Meal plan', sub: 'For your conditions, from MyFoodCraving', find: 'food diet nutrition', pic: 'calorie', to: ['dietSheet'] },
+    { kind: 'page', label: 'Vitals', sub: 'Your readings and targets', find: 'log a reading sugar pressure pulse', pic: 'heartmonitor', to: ['vitals'] },
   ];
 }
 
@@ -52,7 +52,19 @@ function ScreenSearch({ nav, params }) {
   const text = (it) => ` ${it.label} ${it.sub || ''} ${it.find} `.toLowerCase();   // a whole word counts more than a part: bp is not bpm
   const rank = (it) => { const i = it.label.toLowerCase().indexOf(query); return i >= 0 ? Math.min(i, 1) : text(it).includes(` ${query} `) ? 2 : 3; };
   const hits = query ? index.filter(it => searchCovers(it, scope) && text(it).includes(query)).sort((a, b) => rank(a) - rank(b)) : [];
+  // a second line only when it tells two hits apart, says why this one is here, or must not be missed (say): whose illness, how bad an allergy, the last reading, no longer taken
+  const line = (it) => (it.kind === 'doctor' || it.say || !it.label.toLowerCase().includes(query) || hits.some(h => h !== it && h.kind === it.kind && h.label === it.label) ? it.sub : undefined);
   const groups = SEARCH_KINDS.map(([kind, label]) => ({ kind, label, all: hits.filter(h => h.kind === kind) })).filter(g => g.all.length);
+  const browse = (
+    <Keys big items={[
+      { obj: 'stethoscope', label: 'Doctors', aria: 'Doctors, find one', onClick: () => nav.push('specialties') },
+      { obj: 'pillbottle', label: 'Medicines', aria: 'Medicines you take', onClick: () => nav.push('rx') },
+      { obj: 'heartmonitor', label: 'Vitals', onClick: () => nav.push('vitals') },
+      { obj: 'mannequin', label: 'Body map', onClick: () => nav.push('anatomy') },
+      { obj: 'camera', label: 'Add', aria: 'Add a record', onClick: () => nav.push('upload') },
+      { obj: 'scan', label: 'Check in', aria: 'Check in at a counter', onClick: () => nav.push('abhaScan') },
+    ]} />
+  );
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Search" />
@@ -64,27 +76,22 @@ function ScreenSearch({ nav, params }) {
         </label>
 
         {!query && <>
-          <div className="gap-l" />
-          <Keys items={[
-            { icon: 'stethoscope', label: 'Doctors', aria: 'Find a doctor', onClick: () => nav.push('specialties') },
-            { icon: 'pill', label: 'Medicines', aria: 'Your medicines', onClick: () => nav.push('rx') },
-            { icon: 'plus-lg', label: 'Add', aria: 'Add a record', onClick: () => nav.push('upload') },
-            { icon: 'qr-code-scan', label: 'Check in', aria: 'Check in at a counter', onClick: () => nav.push('abhaScan') },
-          ]} />
           <SectionLabel>Recent</SectionLabel>
-          <Slab>{SEARCH_RECENT.map(r => <MRow key={r} icon="clock-history" title={r} chev={false} onClick={() => search(r)} />)}</Slab>
+          <Slab>{SEARCH_RECENT.map(([obj, r]) => <MRow key={r} pic={obj} title={r} onClick={() => search(r)} />)}</Slab>
+          <div className="gap-l" />
+          {browse}
         </>}
 
-        {query && !groups.length && (
-          <StateEmpty icon="search" title={`Nothing for “${q.trim()}”`} actionLabel={narrow && 'Search everywhere'} onAction={() => setScope('all')}>
-            Check the spelling, or try a doctor, medicine or record name.
-          </StateEmpty>
-        )}
+        {query && !groups.length && <>
+          <StateEmpty icon="search" title={`Nothing for “${q.trim()}”`} actionLabel={narrow && 'Search everywhere'} onAction={() => setScope('all')}>Check the spelling, or try another name.</StateEmpty>
+          <div className="gap-l" />
+          {browse}
+        </>}
         {groups.map((g, n) => (
           <React.Fragment key={g.kind}>
             {!narrow ? <SectionLabel action={g.all.length > 3 && `All ${g.all.length}`} onAction={() => setScope(g.kind)}>{g.label}</SectionLabel>
               : <SectionLabel action={n === 0 && 'Search everywhere'} onAction={() => setScope('all')}>{g.label}</SectionLabel>}
-            <Slab>{g.all.slice(0, narrow ? undefined : 3).map(it => <MRow key={it.label + it.sub} icon={it.icon} pic={it.pic} lead={it.lead && <Avatar>{it.lead}</Avatar>} title={it.label} sub={it.sub} onClick={() => openSearchHit(nav, it)} />)}</Slab>
+            <Slab>{g.all.slice(0, narrow ? undefined : 3).map(it => <MRow key={it.label + it.sub} pic={it.pic} lead={it.kind === 'doctor' && <Avatar name={it.label} />} title={it.label} sub={line(it)} onClick={() => openSearchHit(nav, it)} />)}</Slab>
           </React.Fragment>
         ))}
       </div>

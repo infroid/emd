@@ -39,6 +39,13 @@
     e.preventDefault(); e.stopPropagation();
   }, true);
 
+  /* a browser brings only the caret of a long text field into view: bring the whole field out from under the bars */
+  addEventListener('focusin', (e) => { if (e.target.matches('.scroll textarea')) e.target.scrollIntoView({ block: 'nearest' }); });
+
+  /* a short buzz where the phone has one: something was done, or it went wrong */
+  const buzz = (bad) => { if (!asked && navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(bad ? [30, 60, 30] : 12); };
+  addEventListener('click', (e) => { if (e.target.closest('[role="switch"], [role="checkbox"], [role="radio"]')) buzz(); });
+
   /* the touch point in a stage's own coordinates (the phone can be scaled) */
   function origin(stage) {
     const w = stage.offsetWidth, h = stage.offsetHeight, r = stage.getBoundingClientRect();
@@ -130,9 +137,23 @@
     return all;
   }
 
+  /* pull a sheet down by its handle, or tap the handle, to close it: the same as a tap on the page behind */
+  function pull(el) {
+    const h = el.querySelector(':scope > .handle'), scrim = el.previousElementSibling; if (!h || !scrim || !scrim.matches('.sheet-scrim')) return;
+    let from = null, by = 0, far = 0;   // far: how much the finger moved, there and back. A tap does not move
+    const back = () => { if (!el.style.transform) return; if (!still()) play(el, [{ transform: el.style.transform }, { transform: 'none' }], { duration: 420, easing: SPRING }); el.style.transform = ''; };
+    const close = () => { scrim.click(); setTimeout(() => { if (el.isConnected) back(); }, 60); };   // still there: the sheet had a reason to stay, or went one step back
+    h.setAttribute('role', 'button'); h.setAttribute('aria-label', el.closest('[lang="hi"]') ? 'बंद करें' : 'Close'); h.tabIndex = -1;   // with a keyboard it is Escape
+    h.addEventListener('pointerdown', (e) => { if (e.button) return; el.getAnimations().forEach(a => a.finish()); from = e.clientY; by = far = 0; try { h.setPointerCapture(e.pointerId); } catch (_) { /* the finger has already left */ } });
+    h.addEventListener('pointermove', (e) => { if (from === null) return; far = Math.max(far, Math.abs(e.clientY - from)); by = Math.max(0, e.clientY - from) * el.offsetHeight / el.getBoundingClientRect().height; el.style.transform = by ? `translateY(${by}px)` : ''; });
+    h.addEventListener('pointerup', () => { if (from === null) return; from = null; if (by > 80) close(); else back(); });
+    h.addEventListener('pointercancel', () => { from = null; back(); });
+    h.addEventListener('click', () => { if (far < 4) close(); far = 0; });
+  }
+
   /* a slab lifts out of the bottom edge */
   function sheetIn(el) {
-    guard();
+    guard(); pull(el);
     if (still()) return;
     play(el, [{ transform: 'translateY(102%)', '--lift': 0 }, { transform: 'none', '--lift': 1 }], { duration: 620, easing: SPRING });
     pieces(el, 14).forEach((c, i) => play(c, [{ '--lift': 0, opacity: 0, transform: 'translateY(14px)' }, { '--lift': 1, opacity: 1, transform: 'none' }], { duration: 460, delay: 120 + i * 34, easing: SPRING }));
@@ -144,7 +165,7 @@
     const c = el.cloneNode(true), host = el.parentNode;
     c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', ''); c.removeAttribute('role'); c.style.pointerEvents = 'none'; c.classList.add('leaving-copy');
     const frames = {
-      sheet: [{ transform: 'none', '--lift': 1 }, { transform: 'translateY(104%)', '--lift': 0 }],
+      sheet: [{ transform: el.style.transform || 'none', '--lift': 1 }, { transform: 'translateY(104%)', '--lift': 0 }],
       scrim: [{ opacity: 1 }, { opacity: 0 }],
       bump: [{ transform: 'none', opacity: 1, '--lift': 1 }, { transform: 'scale(.9)', opacity: 0, '--lift': 0 }],
     }[how];
@@ -173,5 +194,5 @@
     for (let i = 0; i < count; i++) setTimeout(() => stage.isConnected && ridge(stage, o, size, { time: 900, soft }), i * 260);
   }
 
-  window.Relief = { wave, rise, ridge, ripple, sheetIn, sinkCopy, bump, roll, origin, centre, settle, still };
+  window.Relief = { wave, rise, ridge, ripple, sheetIn, sinkCopy, bump, roll, origin, centre, settle, still, buzz };
 })();

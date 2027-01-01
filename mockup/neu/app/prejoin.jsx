@@ -90,17 +90,18 @@ function PreJoinSheet({ doctor, appt, test: only, onCancel, onJoin }) {
   };
 
   // Every message is derived from the current state only, so nothing can go stale.
-  const camNote = env.camBlocked ? 'Blocked. Allow the camera in your browser settings' : busy.camera ? 'Asking for permission…' : cam ? 'On' : 'Off';
-  const micNote = env.micMissing ? 'No microphone found. Connect one' : busy.mic ? 'Asking for permission…' : mic ? 'On' : 'Off';
+  const camNote = env.camBlocked ? 'Blocked. Allow the camera in your browser settings' : busy.camera ? 'Asking permission…' : '';
+  const micNote = env.micMissing ? 'No microphone found. Connect one' : busy.mic ? 'Asking permission…' : '';
   const cta = test ? 'Done' : offline ? 'Waiting for connection' : cam && mic ? 'Join with camera and mic' : cam ? 'Join muted' : mic ? 'Join without camera' : 'Join without camera or mic';
   const join = () => {
     if (shut) return onCancel();
+    if (!test && appt && !onTime && apptGate(appt)) return tick(n => n + 1);   // the time passed while this sheet was open: say so here
     if (!test && offline) return;
     if (!test) { joined.current = true; PjMedia.checked = { cam, mic, recording: rec }; }
     onJoin({ cam, mic, recording: rec });
   };
-  const row = (icon, title, note, tone, on, set, kind) => (
-    <MRow icon={icon} title={title} sub={note} tone={tone} end={<MSwitch on={on} onChange={set} label={title} busy={busy[kind]} />} />
+  const row = (icon, title, note, tone, on, set, kind, say = title) => (
+    <MRow icon={icon} title={title} sub={note} tone={tone} end={<MSwitch on={on} onChange={set} label={say} busy={busy[kind]} />} />
   );
   const sims = [...(shut || onTime ? [['onTime', 'It is time']] : []), ['camBlocked', 'Camera blocked'], ['micMissing', 'No microphone'], ['offline', 'Offline']];
 
@@ -110,14 +111,17 @@ function PreJoinSheet({ doctor, appt, test: only, onCancel, onJoin }) {
       <div className="sheet" ref={box} role="dialog" aria-modal="true" aria-labelledby="pj-title" aria-describedby="pj-sub" tabIndex={-1}>
         <div className="handle" />
         <h3 id="pj-title">{only ? 'Test camera and microphone' : shut === 'late' ? 'This visit is over' : shut ? 'Not time yet' : 'Ready to join?'}</h3>
-        <p id="pj-sub">{only ? 'Turn each one on to try it. Nothing is sent.' : shut === 'late' ? `It was held until ${apptClock(appt, 10)}. Write to ${doctor.name} to find a new time.` : shut ? `You can join on ${apptDay(appt)} from ${apptClock(appt, -15)}. Try your camera and microphone now, nothing is sent.` : `${doctor.name}, ${appt ? `${appt.when}, ${appt.time}` : 'now'}. Everything is off until you turn it on.`}</p>
+        <p id="pj-sub">{only ? 'Turn each one on. Nothing is sent.' : shut === 'late' ? `It was held until ${apptClock(appt, 10)}. Write to ${doctor.name} to find a new time.` : shut ? 'Try your camera and microphone now. Nothing is sent.' : cam ? `Only you see this until you join ${doctor.name}.` : 'All is off until you turn it on.'}</p>
         <div className="body long">
           {offline && <StateLine icon="cloud-slash" tone="warn" act={checking ? 'Checking…' : 'Try again'} onAct={retry} busy={checking}>You are offline</StateLine>}
-          {/* above the switch, so the switch stays under the finger when the sheet grows */}
-          {cam && <div className="finder" style={{ width: '100%', height: 150 }} role="img" aria-label="Your camera picture. Only you see it"><Avatar large>{window.DB.USER.initials}</Avatar></div>}
+          {shut === 'early' && <Facts items={[[apptAt(appt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), apptDay(appt).split(' ')[0]], [apptClock(appt, -15), 'Call opens']]} />}
+          {test && <div className="gap" />}
+          {/* your own picture takes the place of the two of you, so the switch stays under the finger */}
+          {!test && !cam && <Way from={{ name: 'You', t: 'You' }} to={{ name: doctor.name, t: doctor.name, s: appt && appt.time }} ride="video" label={`You and ${doctor.name}, ${appt ? `${appt.when}, ${appt.time}` : 'now'}`} />}
+          {cam && <div className="finder" style={{ width: '100%', height: 150 }} role="img" aria-label="Your camera picture. Only you see it"><Avatar large name={window.DB.USER.name} /></div>}
           {row('camera-video', 'Camera', camNote, env.camBlocked && 'warn', cam, (v) => ask('camera', v), 'camera')}
           {row('mic', 'Microphone', micNote, env.micMissing && 'warn', mic, (v) => ask('mic', v), 'mic')}
-          {!test && row('record-circle', 'I agree to a recording', rec ? 'You start and stop it during the visit' : 'Optional. The visit goes ahead either way', '', rec, setRec)}
+          {!test && row('record-circle', 'I agree to a recording', rec ? 'You start and stop it' : 'Optional', '', rec, setRec, '', 'I agree to a recording. Optional, the visit goes ahead either way')}
           <ProtoBox>
             <Pills label="Simulate" options={sims.map(([value, label]) => ({ value, label }))} value={sims.map(([k]) => k).filter(k => (k === 'onTime' ? onTime : env[k]))} onChange={(k) => setSim({ [k]: k === 'onTime' ? !onTime && appt.id : !env[k] })} />
           </ProtoBox>

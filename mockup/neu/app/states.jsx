@@ -71,17 +71,4 @@ function StaleBadge({ source = 'ABDM', syncedAt, stale, onRefresh, refreshing })
   return <StateLine icon={refreshing ? 'arrow-repeat' : 'clock'} tone={stale && !refreshing ? 'warn' : ''} act="Refresh" onAct={refreshing ? null : onRefresh}>{refreshing ? `Updating from ${source}…` : `${stale ? 'May be out of date. ' : ''}${source}, ${syncedAt}`}</StateLine>;
 }
 
-// ── Permission denied: why it is needed, how to allow it, and a way without it ──
-function PermissionState({ icon = 'shield-lock', title, why, settingsLabel = 'Open settings', onSettings, retryLabel = 'Try again', onRetry, manualLabel, onManual }) {
-  return (
-    <Moment small icon={icon} title={title}>
-      <p>{why}</p>
-      {onSettings && <MButton variant="secondary" onClick={onSettings}>{settingsLabel}</MButton>}
-      {onRetry && <MButton variant={onSettings ? 'quiet' : 'secondary'} onClick={onRetry}>{retryLabel}</MButton>}
-      {onManual && <MButton variant="quiet" onClick={onManual}>{manualLabel}</MButton>}
-    </Moment>
-  );
-}
-
-
-Object.assign(window, { useOnline, StateLoading, StateEmpty, StateError, StateLine, OfflineBar, PermissionState, StaleBadge });
+Object.assign(window, { useOnline, StateLoading, StateEmpty, StateError, StateLine, OfflineBar, StaleBadge });

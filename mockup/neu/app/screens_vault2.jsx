@@ -3,21 +3,30 @@
 const { useState } = React;
 
 const vaPlain = (s) => (s || '').replace(/ (—|·) /g, ', ');
+// the object of its kind, or the face of a person
+const recObj = (cat, title) => (cat === 'contacts' && window.DB.faceOf(title)) || (window.DB.REC_CATS.find(c => c.id === cat) || {}).obj || 'report';
+const vaIsDate = (t) => /^\d{4}$/.test(t) || new RegExp(`\\b${window.DB.MONTH_WORDS}`).test(t);
+const recShort = (title) => title.replace('Surgical', 'Surgery').replace(/ (reports|results|records|notes|logs|forms|summaries|history)$/, '');   // under its picture the kind of paper needs no words
 
 // ── One group ─────────────────────────────────────────────────────────
 function ScreenRecGroup({ nav, params }) {
-  const { REC_GROUPS, REC_CATS } = window.DB, g = REC_GROUPS.find(x => x.id === params.id) || REC_GROUPS[0];
+  const { REC_GROUPS, REC_CATS, CAT_RECORDS } = window.DB, g = REC_GROUPS.find(x => x.id === params.id) || REC_GROUPS[0];
   const cats = g.ids.map(id => REC_CATS.find(c => c.id === id)).filter(Boolean), total = cats.reduce((n, c) => n + c.n, 0);
   const to = (c) => [c.id === 'rx' ? 'rx' : 'catDetail', { id: c.id, title: c.title }];
   if (cats.length === 1) {   // one choice is no choice: show its records right away
     const [key, p] = to(cats[0]), Only = window.SCREENS[key].comp;
     return <Only nav={nav} params={p} />;
   }
+  const day = (x) => new Date(shareSpan(x.cat, [x.row[1]]).to), newest = cats.flatMap(c => CAT_RECORDS[c.id].map(row => ({ cat: c.id, row }))).filter(x => recDate(x.row[1])).sort((a, b) => day(b) - day(a)).slice(0, 4);
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={g.short} sub={`${total} records`} />
       <div className="scroll">
-        <Slab>{cats.map(c => <MRow key={c.id} title={c.title} sub={c.sub} value={c.n} chev onClick={() => nav.push(...to(c))} />)}</Slab>
+        <Keys big items={cats.map(c => ({ obj: recObj(c.id), label: recShort(c.title), s: c.n, aria: `${recShort(c.title)}, ${c.n}. ${c.title}: ${c.sub}`, onClick: () => nav.push(...to(c)) }))} />
+        {newest.length > 0 && <>
+          <SectionLabel>Newest</SectionLabel>
+          <Slab>{newest.map(({ cat, row }) => <MRow key={cat + row[0]} lead={<RecLeaf words={row[1]} />} title={vaPlain(row[0])} chev ariaLabel={`${vaPlain(row[0])}, ${vaPlain(row[1])}`} onClick={() => nav.push(...(/^lab:/.test(row[4]) ? ['labDetail', { id: row[4].slice(4) }] : recordTo(cat, row)))} />)}</Slab>
+        </>}
         <div className="gap-m" />
         <StateLine icon={g.abha ? 'link-45deg' : 'phone'}>{g.abha ? 'Synced from ABHA' : 'Stored only in this app'}</StateLine>
       </div>
@@ -30,23 +39,34 @@ function ScreenRecGroup({ nav, params }) {
 // A record opens by its own row, never by its place in the list, which moves when one is added
 const recordTo = (cat, [title, sub, status]) => ['recordDetail', { cat, title, sub, status }];
 const VA_LOUD = { alert: 'red', caution: 'amber' };   // allergies speak up even though they are not a result
+// What a line of a record is about, as a picture: a person, a place or a date. Null when only words can say it
+const VA_AT = /^(notes|imaging|biopsy|intake|surgical|discharge|dental|therapy|labs)$/;   // these begin with where it was done
+function vaSign(t, i, cat) {
+  const { DOCTORS, faceOf } = window.DB, doc = DOCTORS.find(d => d.name.endsWith(` ${t.replace('Dr. ', '')}`));
+  if (/^Dr\./.test(t)) return { obj: (doc && faceOf(doc.name)) || 'doctor', t };
+  if (vaIsDate(t)) return { obj: 'calendar', t };
+  const place = i === 0 && VA_AT.test(cat) ? (/hospital|lab/.test(faceOf(t)) ? faceOf(t) : 'hospital') : faceOf(t);
+  return place ? { obj: place, t } : null;
+}
+const VA_STATE = [[/pending/i, 'hourglass-split'], [/^due/i, 'clock'], [/^signed/i, 'pen'], [/report|summary|notes|on file/i, 'file-earmark-text']];   // the sign of a status, a tick for the rest
 function ScreenRecordDetail({ nav, params }) {
   const { CAT_RECORDS, REC_CATS, clinicalState } = window.DB;
   const row = params.title ? [params.title, params.sub, params.status] : (CAT_RECORDS[params.cat] || [])[params.i] || ['Record', '', 'Saved'];
-  const title = row[0], sub = row[1] || 'On file', status = row[2] || 'On file', cat = REC_CATS.find(c => c.id === params.cat) || { title: 'Record', img: 'assets/obj/report.webp' };
-  const tone = VA_LOUD[status.toLowerCase()] || { abnormal: 'red', borderline: 'amber', pending: 'amber' }[clinicalState(status)];
+  const title = row[0], sub = row[1] || 'On file', status = row[2] || 'On file', cat = REC_CATS.find(c => c.id === params.cat) || { title: 'Record' };
+  const tone = VA_LOUD[status.toLowerCase()] || { abnormal: 'amber', borderline: 'amber', pending: 'amber' }[clinicalState(status)];
+  const parts = sub.split(/ · |, /).filter(t => t.toLowerCase() !== status.toLowerCase()).map((t, i) => vaSign(t, i, params.cat)), signs = parts.every(Boolean) && [...parts, status !== sub && { icon: (VA_STATE.find(([re]) => re.test(status)) || [0, tone ? 'exclamation-lg' : 'check-lg'])[1], t: status, tone: { red: 'bad', amber: 'warn' }[tone] }];
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={cat.title} />
       <div className="scroll">
         <div className="moment">
-          <div className="dish"><Obj src={cat.img} size={140} /></div>
+          <div className="dish"><Obj name={recObj(params.cat, title)} size={140} /></div>
           <h2>{vaPlain(title)}</h2>
-          <p>{vaPlain(sub)}</p>
-          {status !== sub && <MStatus tone={tone || ''}>{status}</MStatus>}
+          {!signs && <><p>{vaPlain(sub)}</p>{status !== sub && <MStatus tone={tone || ''}>{status}</MStatus>}</>}
         </div>
+        {signs && <><div className="gap-m" /><Signs items={signs} /></>}
         <div className="gap-l" />
-        <Slab><MRow icon="file-earmark" title="Full document" chev={false} onClick={() => nav.toast('This demo holds no document', 'file-earmark')} /></Slab>
+        <Slab><MRow pic="pdf" title="Full document" chev={false} onClick={() => nav.toast('This demo holds no document', 'file-earmark')} /></Slab>
       </div>
       <Foot>
         <div className="btns">
@@ -59,7 +79,9 @@ function ScreenRecordDetail({ nav, params }) {
 }
 
 // ── What happened lately ──────────────────────────────────────────────
-const vaEvent = (s) => vaPlain(s).replace(" & OCR'd", ' and read').replace('encrypted & ', '');
+// the whole sentence is the spoken name. The picture says what kind of thing it was, so the name on the page is its first words
+const vaEvent = (s) => vaPlain(s).replace(" & OCR'd", ' and read').replace('encrypted & ', '').replace(/^BP logged, (.*)$/, 'BP $1 logged');
+const vaShort = (s) => vaEvent(s).replace(/ added and read$| requested$| logged$| fetched$| alert, resolved$|^Records (?=shared)/g, '').replace(/ on \w{3} (?=\d)/, ' on ').replace(/^[a-z]/, (x) => x.toUpperCase());
 function ScreenActivity({ nav }) {
   const { ACTIVITY } = window.DB, groups = { Today: [], Yesterday: [], Earlier: [] };
   ACTIVITY.forEach(a => { const [day, time] = a.when.split(' · '); (groups[day] || groups.Earlier).push({ ...a, at: groups[day] ? time : day }); });
@@ -70,43 +92,49 @@ function ScreenActivity({ nav }) {
         {Object.keys(groups).filter(d => groups[d].length).map(d => (
           <React.Fragment key={d}>
             <SectionLabel>{d}</SectionLabel>
-            <Slab>{groups[d].map(a => <MRow key={a.title} title={vaEvent(a.title)} sub={`${vaEvent(a.sub.split(' · ')[0])}, ${a.at}`} onClick={a.go ? () => nav.push(...a.go) : undefined} />)}</Slab>
+            <Slab>{groups[d].map(a => <MRow key={a.title} pic={a.obj} title={vaShort(a.title)} value={a.at} valueTone="small muted" ariaLabel={`${vaEvent(a.title)}. ${vaEvent(a.sub)}. ${vaPlain(a.when)}`} onClick={a.go ? () => nav.push(...a.go) : undefined} />)}</Slab>
           </React.Fragment>
         ))}
       </div>
-      <Foot><MButton variant="secondary" block icon="eye" onClick={() => nav.push('accessLog')}>Who saw my records</MButton></Foot>
+      <Foot><MButton variant="secondary" block icon="eye" onClick={() => nav.push('accessLog')}>Who saw your records</MButton></Foot>
     </>
   );
 }
 
 // ── Who saw what ──────────────────────────────────────────────────────
+const VA_SEEN = [[/panel|test/, 'lab'], [/consult|visit/, 'stethoscope'], [/prescription|medicine/, 'pillbottle'], [/discharge/, 'bed'], [/./, 'records']];
 const vaUrgent = (e) => e.via === 'Break the Glass';
+const vaSaw = (e) => { const what = e.what.replace('Viewed ', '').replace(' + ', ' and '); return what[0].toUpperCase() + what.slice(1); };
 function ScreenAccessLog({ nav }) {
-  const { ACCESS_LOG } = window.DB, [open, setOpen] = useState(null), day = (e) => e.when.split(' · ')[0];
-  const saw = (e) => { const what = e.what.replace('Viewed ', '').replace(' + ', ' and '); return vaUrgent(e) ? `Emergency, ${what}` : what[0].toUpperCase() + what.slice(1); };
+  const { ACCESS_LOG } = window.DB, [open, setOpen] = useState(null), day = (e) => e.when.split(' · ')[0], time = (e) => e.when.split(' · ')[1];
+  const days = [...new Set(ACCESS_LOG.map(day))].map(d => [d, [...new Set(ACCESS_LOG.filter(e => day(e) === d).map(e => e.who))].map(who => ACCESS_LOG.filter(e => day(e) === d && e.who === who))]);   // one row for a person and a day, all they opened inside
+  const things = (v) => [...new Set(v.map(e => VA_SEEN.find(([re]) => re.test(e.what))[1]))];
+  const saw = (v) => `${vaUrgent(v[0]) ? 'Emergency, ' : ''}${v.map((e, i) => (i || vaUrgent(e) ? vaSaw(e).replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase()) : vaSaw(e))).join(', ').replace(/ test(?=,|$)/g, '')}`;
   const report = () => { setOpen(null); nav.push('supportChat', { topic: 'Report record access' }); };
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Who saw my records" />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Who saw your records" />
       <div className="scroll">
-        {[...new Set(ACCESS_LOG.map(day))].map(d => (
+        {days.map(([d, views]) => (
           <React.Fragment key={d}>
             <SectionLabel>{d}</SectionLabel>
-            <Slab>{ACCESS_LOG.filter(e => day(e) === d).map(e => <MRow key={e.who + e.when} lead={<Avatar>{e.initials}</Avatar>} title={e.who} sub={saw(e)} tone={vaUrgent(e) ? 'warn' : ''} onClick={() => setOpen(e)} />)}</Slab>
+            <Slab>{views.map(v => <MRow key={v[0].who} lead={<Avatar name={v[0].who}>{v[0].initials}</Avatar>} title={v[0].who} sub={saw(v)} tone={vaUrgent(v[0]) ? 'warn' : ''} end={things(v).length < 2 && <span className="pair"><Obj name={things(v)[0]} size={32} /></span>} chev onClick={() => setOpen(v)} />)}</Slab>
           </React.Fragment>
         ))}
-        <p className="small muted gap-t">Tap an entry you do not recognise to report it.</p>
+        <p className="small muted gap-t">Someone you don’t know? Tap to report.</p>
       </div>
-      <Foot><MButton variant="secondary" block onClick={() => nav.push('abhaConsent')}>Manage consents</MButton></Foot>
+      <Foot><MButton variant="secondary" block onClick={() => nav.push('abhaConsent', { tab: 'active' })}>Manage consents</MButton></Foot>
       {open && (
-        <BottomSheet title={open.who} sub={vaPlain(open.org)} onClose={() => setOpen(null)}
+        <BottomSheet title={open[0].who} sub={`${day(open[0])}, ${vaPlain(open[0].org)}`} onClose={() => setOpen(null)}
           foot={<MButton variant="secondary" red block icon="flag" onClick={report}>Report this</MButton>}>
-          <KV rows={[['What', open.what.replace(' + ', ' and ')], ['When', vaPlain(open.when)], ['Allowed by', vaUrgent(open) ? 'Emergency access' : open.via, vaUrgent(open) && 'warn']]} />
-          <p className="small muted gap-t">{vaUrgent(open) && 'Also called Break the Glass. '}If you do not recognise this, report it. We will look into it with the facility.</p>
+          <div className="who"><Avatar large name={open[0].who}>{open[0].initials}</Avatar></div>
+          <div className="gap-m" />
+          <KV rows={[...open.map(e => [time(e), vaSaw(e)]), ['Allowed by', vaUrgent(open[0]) ? 'Emergency access' : open[0].via, vaUrgent(open[0]) && 'warn']]} />
+          <p className="small muted gap-t">{vaUrgent(open[0]) && 'Also called Break the Glass. '}{open[0].who === 'You' ? 'Was this not you?' : 'Don’t know them?'} Report it, we look into it.</p>
         </BottomSheet>
       )}
     </>
   );
 }
 
-Object.assign(window, { recordTo, ScreenRecGroup, ScreenRecordDetail, ScreenActivity, ScreenAccessLog });
+Object.assign(window, { recordTo, recObj, ScreenRecGroup, ScreenRecordDetail, ScreenActivity, ScreenAccessLog });

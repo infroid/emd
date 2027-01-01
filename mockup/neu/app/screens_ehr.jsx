@@ -13,28 +13,28 @@ function ScreenEhr({ nav }) {
   };
   const count = (g) => g.ids.reduce((n, id) => n + ((REC_CATS.find(c => c.id === id) || {}).n || 0), 0);
   const total = REC_GROUPS.reduce((n, g) => n + count(g), 0), app = REC_GROUPS.find(g => g.app), lipid = LABS.find(l => l.id === 'lipid'), sum = labSummary(lipid);
+  const seen = A.consents.find(c => c.kind === 'Doctor');   // the doctor who can look now
   return (
     <>
       <MLargeHead title="Records" trailing={<MIconBtn icon="plus-lg" ariaLabel="Add a record" onClick={() => nav.push('upload')} />} />
       <div className="scroll">
-        {!online && <OfflineBar updated={syncedAt} onRetry={refresh} checking={busy} />}
+        {!online && <><OfflineBar updated={syncedAt} onRetry={refresh} checking={busy} /><div className="gap-s" /></>}
         {booting ? <StateLoading label="Opening your records…" rows={4} /> : <>
           <MSearch placeholder={`Search ${total} records`} onOpen={() => nav.push('search', { scope: 'record' })} />
           <div className="gap-l" />
-          <Keys items={[...REC_GROUPS.filter(g => !g.app).map(g => ({ icon: g.icon, label: g.short, aria: `${g.short}, ${count(g)} records`, onClick: () => nav.push('recGroup', { id: g.id }) })),
-            { icon: 'body', label: 'Body', aria: 'Records by body part', onClick: () => nav.push('anatomy') }]} />
+          <Keys big items={[...REC_GROUPS.filter(g => !g.app).map(g => ({ obj: g.obj, label: g.short, aria: `${g.short}, ${count(g)} records`, onClick: () => nav.push('recGroup', { id: g.id }) })),
+            { obj: 'mannequin', label: 'Body', aria: 'Body, records by body part', onClick: () => nav.push('anatomy') },
+            A.linked ? { obj: 'abha', label: 'From ABHA', aria: `From ABHA, ${A.records.length} records`, onClick: () => nav.push('abhaRecords') }
+              : { obj: 'abha', label: 'Link ABHA', aria: 'Link ABHA. It brings in records from other hospitals', onClick: () => nav.push('abhaHub') }]} />
           <SectionLabel action="All" onAction={() => nav.push('activity')}>New</SectionLabel>
           <Slab>
-            <MRow icon="file-earmark-text" title={lipid.title} sub={sum.state === 'normal' ? lipid.lab : `${lipid.date}, ${sum.long}`} tone={sum.state === 'normal' ? '' : 'warn'} onClick={() => nav.push('labDetail', { id: 'lipid' })} />
-            <MRow icon="share" title="Shared with Dr. Rao" sub="Ends in 7 days" onClick={() => nav.push('abhaConsent', { tab: 'active' })} />
+            <MRow lead={<Avatar pic="lab" />} title={lipid.title} sub={sum.state === 'normal' ? lipid.lab : sum.long} tone={sum.state === 'normal' ? '' : 'warn'} ariaLabel={`${lipid.title}, ${sum.long}, ${lipid.lab}, ${lipid.date}`} onClick={() => nav.push('labDetail', { id: 'lipid' })} />
+            {seen && <MRow lead={<Avatar name={seen.grantedTo}>{seen.initials}</Avatar>} title={`Shared with ${seen.grantedTo.replace(/^Dr\. \S+ /, 'Dr. ')}`} sub={`Ends ${seen.expires}`} onClick={() => nav.push('abhaConsent', { tab: 'active' })} />}
           </Slab>
           <SectionLabel>More</SectionLabel>
           <Slab>
-            {A.linked ? <>
-              <MRow icon="link-45deg" title="From ABHA" value={A.records.length} onClick={() => nav.push('abhaRecords')} />
-              <MRow icon="qr-code-scan" title="Check in at a counter" onClick={() => nav.push('abhaScan')} />
-            </> : <MRow icon="link-45deg" title="Link your ABHA" sub="Brings in records from other hospitals" onClick={() => nav.push('abhaHub')} />}
-            <MRow icon={app.icon} title={app.short} value={count(app)} onClick={() => nav.push('recGroup', { id: app.id })} />
+            {A.linked && <MRow pic="scan" title="Check in at a counter" onClick={() => nav.push('abhaScan')} />}
+            <MRow pic="mobile" title={app.short} value={count(app)} onClick={() => nav.push('recGroup', { id: app.id })} />
           </Slab>
           {online && <StaleBadge source="ABDM" syncedAt={syncedAt} onRefresh={refresh} refreshing={busy} />}
         </>}
@@ -59,10 +59,20 @@ function shareSpan(cat, when) {
   return { hiTypes: [ehType(cat)], from: past(days[0]), to: past(days[days.length - 1]), none };
 }
 
+// The date of a record: day and month, month and year, or the year. Null when its words hold none
+function recDate(words) {
+  const day = window.DB.leafOf(words), month = new RegExp(`${window.DB.MONTH_WORDS} (20\\d\\d)`).exec(words), year = /\b20\d\d\b/.exec(words);
+  return day || (month ? { d: month[1].slice(0, 3), m: month[2] } : year && { m: year[0] });
+}
+// The same as a leaf in front of its row. Without a date the leaf holds a sign: still to come, going on, or on file
+const RecLeaf = ({ words }) => <Leaf {...(recDate(words) || { d: <I name={/pending/i.test(words) ? 'hourglass-split' : /ongoing/i.test(words) ? 'arrow-repeat' : 'file-earmark-text'} /> })} />;
+// What stands in front of a record without a date: the thing its name speaks of, else the object of its category
+const EH_PICS = [[/watch/i, 'watch'], [/glucose|diabetes/i, 'glucose'], [/hypertension/i, 'cuff'], [/heart/i, 'heart'], [/address/i, 'home'], [/^phone/i, 'phone'], [/details|number/i, 'idcard'], [/co-pay/i, 'cash'], [/cillin/i, 'capsule'], [/journal/i, 'report']];
+
 // ── One category ──────────────────────────────────────────────────────
 function ScreenCat({ nav, params }) {
-  const { REC_CATS, CAT_RECORDS, LABS, labSummary, clinicalState } = window.DB;
-  const cat = REC_CATS.find(c => c.id === params.id) || { title: params.title || 'Records' };
+  const { REC_CATS, CAT_RECORDS, LABS, labSummary, clinicalState, vitalNow } = window.DB;
+  const cat = REC_CATS.find(c => c.id === params.id) || { title: params.title || 'Records', obj: 'report' };
   const rows = CAT_RECORDS[params.id] || [['Record', 'Today', 'Saved', 'gray']];   // empty until the first paper is saved there
   const [az, setAz] = useState(false), [menu, setMenu] = useState(false), [log, setLog] = useState(false), own = params.id === 'vitals';   // a reading is typed in, not photographed
   const sorted = az ? [...rows].sort((a, b) => a[0].localeCompare(b[0])) : rows;
@@ -78,9 +88,19 @@ function ScreenCat({ nav, params }) {
     const s = lab ? labSummary(lab) : { state: clinicalState(r[2]), long: r[2] };
     if (/^vital:/.test(r[4]) && s.state === null) return [s.long, 'warn'];   // above or below the person's own target
     if (/^(due |original only)/i.test(r[2])) return [r[2], ''];
-    return s.state && !['normal', 'resolved'].includes(s.state) ? [s.long, s.state === 'abnormal' ? 'bad' : s.state === 'borderline' ? 'warn' : ''] : null;
+    return s.state && !['normal', 'resolved'].includes(s.state) ? [s.long, /abnormal|borderline/.test(s.state) ? 'warn' : ''] : null;
   };
-  const sub = (r, f) => { const text = r[1].replace(' · ', ', '), word = f && f[0].toLowerCase(); return word && !text.toLowerCase().endsWith(word) ? <>{text}, <span className={f[1]}>{word}</span></> : text; };   // the date stays, also when something needs a look
+  const dated = rows.filter(r => recDate(r[1])).length > rows.length / 2, plain = (r) => r[1].replace(' · ', ', ');
+  const pic = cat.obj, flags = dated ? sorted.map(flag) : [], look = flags.filter(f => f && f[1]).length;
+  // The date, the name, and what needs a look. Where it was made is said, and written on the record itself
+  const line = (r) => {
+    const f = flag(r), go = { key: rows.indexOf(r), title: r[0], onClick: () => open(r) }, v = /^vital:/.test(r[4]) && vitalNow(r[4].slice(6));
+    const aria = `${r[0]}, ${plain(r)}${f && !plain(r).toLowerCase().endsWith(f[0].toLowerCase()) ? `, ${f[0]}` : ''}`;
+    if (v) return <MRow {...go} pic={v.obj} sub={<>{plain(r)}{f && <span className={f[1]}><br />{f[0]}</span>}</>} chev end={<Spark series={v.series} band={v.band} />} ariaLabel={aria} />;
+    if (dated) return <MRow {...go} lead={<RecLeaf words={r[1]} />} sub={f ? f[0] : !recDate(r[1]) && plain(r)} tone={f && f[1]} ariaLabel={aria} />;
+    const face = params.id === 'contacts' && window.DB.faceOf(r[0]), thing = face || (EH_PICS.find(([re]) => re.test(r[0])) || [])[1] || pic;
+    return <MRow {...go} lead={<Avatar pic={thing} />} sub={plain(r)} ariaLabel={aria} />;
+  };
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={cat.title} trailing={rows.length > 0 && <MIconBtn icon="three-dots" onClick={() => setMenu(true)} ariaLabel="More" />} />
@@ -89,9 +109,12 @@ function ScreenCat({ nav, params }) {
         { icon: 'share', label: 'Share all', onClick: () => nav.push('share', { what: cat.title, span: shareSpan(params.id, rows.map(r => r[1])) }) },
       ]} />}
       <div className="scroll">
+        {look > 0 && <><Dial size={208} parts={flags.map(f => (f ? (f[1] ? 'watch' : 'todo') : 'done'))} label={`${look} of ${rows.length} ${look > 1 ? 'need' : 'needs'} a look`}>
+          <Obj name={pic} size={52} /><span className="n">{look}</span><span className="s">{look > 1 ? 'need' : 'needs'} a look</span>
+        </Dial><div className="gap-l" /></>}
         {rows.length ? <Slab>
-          {sorted.map((r) => { const f = flag(r); return <MRow key={rows.indexOf(r)} title={r[0]} sub={sub(r, f)} onClick={() => open(r)} />; })}
-        </Slab> : <StateEmpty icon="folder2" title="Nothing here yet" actionLabel="Add a record" onAction={() => nav.push('upload')}>Take a photo of a paper and save it here.</StateEmpty>}
+          {sorted.map(line)}
+        </Slab> : <StateEmpty obj="records" title="Nothing here yet" actionLabel="Add a record" onAction={() => nav.push('upload')}>Take a photo of a paper and save it here.</StateEmpty>}
       </div>
       {rows.length > 0 && <Foot><MButton variant="secondary" block icon="plus-lg" onClick={() => (own ? setLog(true) : nav.push('upload'))}>{own ? 'Log a reading' : 'Add a record'}</MButton></Foot>}
       {log && <LogSheet nav={nav} onClose={() => setLog(false)} />}
@@ -99,9 +122,15 @@ function ScreenCat({ nav, params }) {
   );
 }
 
+// A measured value on a ring, and the lab's target in plain words. scale: [min, max, from, to]
+const labGauge = (text, scale) => { const n = parseFloat(text), [min, max, lo, hi] = scale || []; return scale ? { value: isNaN(n) ? undefined : n, min, max, lo: lo > min ? lo : undefined, hi: hi < max ? hi : undefined } : {}; };
+const labTarget = (v) => v.ref.replace(v.unit, '').replace('Optimal: ', '').replace('< ', 'below ').replace('> ', 'above ');
+
 function ScreenLabDetail({ nav, params }) {
-  const { LABS, labSummary, clinicalState } = window.DB, lab = LABS.find(l => l.id === (params.id || 'lipid')) || LABS[0], sum = labSummary(lab);
-  const flagged = (v) => sum.flagged.includes(v), sorted = [...lab.values].sort((a, b) => flagged(b) - flagged(a));
+  const { LABS, labSummary } = window.DB, lab = LABS.find(l => l.id === (params.id || 'lipid')) || LABS[0], sum = labSummary(lab);
+  const { top, flagged } = sum, n = flagged.length, all = lab.values.length, rest = [...flagged.filter(v => v !== top), ...lab.values.filter(v => !flagged.includes(v))];
+  const word = (v) => flagged.includes(v) && [v.flag, (v.note || '').toLowerCase()].filter(Boolean).join(', ');
+  const asks = flagged.filter(v => !/not checked/i.test(v.flag)).length;   // one that nobody compared with the paper yet is not a question for a doctor
   const [menu, setMenu] = useState(false);
   return (
     <>
@@ -111,22 +140,16 @@ function ScreenLabDetail({ nav, params }) {
         { icon: 'stethoscope', label: lab.ask ? 'Talk to a doctor' : 'Talk to a heart doctor', onClick: () => nav.push('specialtyDocs', { spec: lab.ask || 'Cardiology' }) },
       ]} />}
       <div className="scroll">
-        <h2 className="say">{sum.flagged.length ? (lab.values.length === 1 ? 'This one needs a look' : `${sum.flagged.length} of ${lab.values.length} ${sum.flagged.length > 1 ? 'need' : 'needs'} a look`) : sum.long}</h2>
-        {(sum.top || lab.own) && <p className="muted">{sum.top ? `${sum.top.name}, ${(sum.top.flag || 'not reviewed').toLowerCase()}. Ask your doctor what it means for you.` : 'You added this one yourself.'}</p>}
-        <div className="gap-l" />
-        <Slab>
-          {sorted.map(v => {
-            const [mn, mx, lo, hi] = v.scale || [0, parseFloat(v.val) * 2, 0, parseFloat(v.val) * 2], st = clinicalState(v.flag), n = parseFloat(v.val);
-            return (
-              <div className="lab" key={v.name}>
-                <div className="spread"><span className="t">{v.name}</span><span className={`v ${st === 'abnormal' ? 'bad' : flagged(v) ? 'warn' : ''}`}>{v.val}{v.unit && <small>{v.unit}</small>}</span></div>
-                {!isNaN(n) && <Range small value={n} min={mn} max={mx} lo={lo} hi={hi} label={`${v.val} ${v.unit}, ${v.flag}. ${v.ref}`} />}
-                <span className="small muted">{flagged(v) && !v.note && <span className={st === 'abnormal' ? 'bad' : 'warn'}>{v.flag}. </span>}{v.ref.replace('Optimal: < ', 'Target below ').replace('Optimal: > ', 'Target above ').replace('Optimal: ', 'Target ')}{v.note && `. ${v.note}`}</span>
-              </div>
-            );
-          })}
-        </Slab>
-        {lab.by && <p className="small muted gap-t">Reviewed by {lab.by}. Lab reference {lab.ref.replace('-', '\u2011')}</p>}
+        {top ? <>
+          <h2 className="say center">{!asks ? 'Compare it with the paper' : all > 1 ? `${asks} of ${all} ${asks > 1 ? 'results need' : 'results needs'} a look` : 'Ask your doctor what it means'}</h2>
+          {asks > 0 && asks < n && <p className="muted center">{n - asks} more to compare with the paper</p>}
+          <div className="gap-s" />
+          <Dial size={220} tone="watch" {...labGauge(top.val, top.scale)} label={`${top.name}, ${top.val} ${top.unit}`}><span className="s">{top.name}</span><span className="n">{top.val}</span><span className="s">{top.unit}</span></Dial>
+          <p className="center gap-t"><span className="warn strong">{word(top)}</span><br /><span className="muted">Target {labTarget(top)}</span></p>
+        </> : <Dial size={208} parts={lab.values.map(() => 'done')}><Obj name="lab" size={64} /><span className="t">{sum.long}</span></Dial>}
+        {rest.length > 0 && <><div className="gap-l" /><Rings cols={rest.length > 3 ? 2 : 3} items={rest.map(v => ({ ...labGauge(v.val, v.scale), n: v.val, u: v.unit, label: v.name.replace(' / ', '/'), tone: word(v) ? 'watch' : 'done', s: <>{word(v) && <>{word(v)}<br /></>}<span className="muted">{labTarget(v)}</span></>, aria: `${v.name} ${v.val} ${v.unit}. ${word(v) || 'In range'}, target ${labTarget(v)}` }))} /></>}
+        {lab.own && <p className="small muted center gap-t">You added this one yourself.</p>}
+        {lab.by && <MDisclosure><KV rows={[['Reviewed by', lab.by], ['Lab reference', lab.ref.replace('-', '\u2011')]]} /></MDisclosure>}
         {lab.paper && <><SectionLabel>Also on the paper</SectionLabel><Slab><KV rows={lab.paper} /></Slab></>}
       </div>
       <Foot><MButton block onClick={() => nav.push('share', { what: lab.title, span: shareSpan('labs', [lab.date]) })}>Share with a doctor</MButton></Foot>
@@ -135,8 +158,10 @@ function ScreenLabDetail({ nav, params }) {
 }
 
 function ScreenShare({ nav, params }) {
-  const A = useAbha(), { DOCTORS } = window.DB, [pick, setPick] = useState('rao'), [expiry, setExpiry] = useState('7 days');
+  const A = useAbha(), { DOCTORS } = window.DB, [pick, setPick] = useState(params.pick || 'rao'), [expiry, setExpiry] = useState(params.expiry || '7 days');
   const doc = DOCTORS.find(d => d.id === pick) || DOCTORS[0], what = params.what || 'Lipid Panel', span = params.span || shareSpan('labs', ['10 Jun 2026']);
+  const kind = hiWords(span.hiTypes).replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase()), days = span.from === span.to ? span.from : `${span.from} to ${span.to}`;
+  const offer = [...DOCTORS.filter(d => d.id === params.pick), ...DOCTORS.filter(d => d.id !== params.pick)].slice(0, 3);   // the doctor it was made for comes first
   const share = () => {
     if (window.NetSim.offline) { nav.toast('You are offline. Nothing was shared', 'cloud-slash'); return; }
     A.share(doc, { ...span, expiry }); nav.pop(); nav.toast(`${doc.name} can see it for ${expiry}`, 'share', { label: 'View', go: ['abhaConsent', { tab: 'active' }] });
@@ -145,15 +170,19 @@ function ScreenShare({ nav, params }) {
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={`Share ${what}`} />
       <div className="scroll">
-        <SectionLabel>With</SectionLabel>
-        <Slab choice="Share with">{DOCTORS.slice(0, 3).map(d => <MRow key={d.id} lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={`${d.spec}, ${d.hospital}`} picked={pick === d.id} onClick={() => setPick(d.id)} />)}</Slab>
-        <SectionLabel>For</SectionLabel>
+        <Way at={0} ride="report" from={{ name: 'You', t: 'You' }} to={{ name: doc.name, icon: 'person', t: doc.name, s: doc.hospital }} label={`From you to ${doc.name}, ${doc.spec}, ${doc.hospital}. They can view, not download or change. Nothing is shared yet`} />
+        <p className="center gap-t">{params.says || `Every ${kind} dated ${days}`}</p>
+        {span.none && <p className="small muted center">A record without a date counts as of today.</p>}
+        <div className="gap-m" />
+        <div role="group" aria-label="Share with"><Keys big items={offer.map(d => ({ obj: window.DB.faceOf(d.name), label: d.name.replace(/^Dr\. \S+ /, 'Dr. '), aria: `${d.name}, ${d.spec}, ${d.hospital}`, on: pick === d.id, onClick: () => setPick(d.id) }))} /></div>
+        <div className="gap-m" />
         <MSeg label="Access ends after" options={['24 hours', '7 days', '30 days']} value={expiry} onChange={setExpiry} />
-        <p className="small muted gap-t">This covers every {hiWords(span.hiTypes).replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase())} dated {span.from === span.to ? span.from : `${span.from} to ${span.to}`}.{span.none && ' A record without a date counts as of today.'} {doc.name} can view, not download or change. You can stop sharing any time, but not undo what was already seen.</p>
+        <div className="gap-m" />
+        <Signs items={[{ icon: 'eye', t: 'View only' }, { icon: 'x-circle', t: 'Stop any time' }]} />
       </div>
-      <Foot><MButton block onClick={share}>Share for {expiry}</MButton></Foot>
+      <Foot note="What was seen cannot be taken back"><MButton block onClick={share}>Share for {expiry}</MButton></Foot>
     </>
   );
 }
 
-Object.assign(window, { shareSpan, ScreenEhr, ScreenCat, ScreenLabDetail, ScreenShare });
+Object.assign(window, { shareSpan, recDate, RecLeaf, labGauge, ScreenEhr, ScreenCat, ScreenLabDetail, ScreenShare });

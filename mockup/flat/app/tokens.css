@@ -1,0 +1,128 @@
+/* tokens.css: every colour, size and timing of the flat look, light and dark. Nothing else in this folder
+   may hold a raw colour. Three layers and no more:
+     page   soft off-white, never raised
+     card   solid white, a small shadow
+     glass  only for what floats over the page: top bar, tab bar, button bar, sheet, menu, message */
+
+:root {
+  /* surfaces */
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --fill: #E9EEF5;                  /* tracks, quiet buttons, a pressed row */
+  --fill-2: #DCE4EE;                /* the same, pressed */
+  --edge: #7888A0;                  /* 3:1 edge of a field, a switch that is off, an empty tick */
+  --scrim: rgb(15 23 42 / .36);
+  --shade: 15 23 42;                /* the colour of every shadow */
+
+  /* glass: 88% solid, so text on it never depends on what is behind */
+  --glass-page: rgb(248 250 252 / .86);
+  --glass-card: rgb(255 255 255 / .9);
+  --glass-menu: var(--glass-card);
+  --glass-bar: rgb(255 255 255 / .88);   /* the bars at the bottom. In dark they take the page, so cards pass under them */
+  --blur: blur(20px) saturate(1.5);
+  --blur-sheet: blur(20px) brightness(1.5);   /* undoes the scrim behind a sheet, or white glass would look grey */
+
+  /* ink */
+  --fg: #0F172A;
+  --muted: #475569;
+  --faint: #5D6C83;                 /* chevrons, empty marks, the word on a button that is not ready */
+
+  /* act, chosen */
+  --action: #1F5FD6; --action-press: #1A50B6;
+  --action-text: #1A50B6;
+  --tint: #E6EEFC;                  /* behind something chosen */
+  --mark: #1F5FD6;                  /* your own value on a ring, a bar or a line. The strongest blue on the page */
+  --band: #A5BFEE;                  /* the target it is read against */
+  --off: #7888A0;                   /* a switch that is off */
+  --thumb: #FFFFFF;                 /* the chosen part of a row of segments */
+  --pic: #1F5FD6; --pic-soft: #BCCFF3;   /* pictograms, two tones */
+  /* done, for a moment, right after you did it */
+  --ok: #15803D; --ok-tint: #DDF5E5;
+  /* keep an eye on this */
+  --amber: #D97706; --amber-text: #8A4B08; --amber-tint: #FEF3D8;
+  /* emergency, overdue, destroy */
+  --red: #DC2626; --red-press: #B91C1C;
+  --red-text: #B01B1B; --red-tint: #FDE8E8;
+
+  /* height */
+  --e1: 0 1px 2px rgb(var(--shade) / .07), 0 2px 10px rgb(var(--shade) / .05);
+  --e2: 0 1px 3px rgb(var(--shade) / .08), 0 10px 30px rgb(var(--shade) / .14);
+  --e3: 0 -8px 40px rgb(var(--shade) / .18);
+  --e-bar: 0 -1px 0 rgb(var(--shade) / .05), 0 -4px 20px rgb(var(--shade) / .06);
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237888A0' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");   /* the arrow in a drop-down field, in the colour of its edge */
+
+  color-scheme: light;
+}
+
+:root[data-bs-theme="dark"], .night {
+  --bg: #0C1322;
+  --card: #18223A;
+  --fill: #26324D;
+  --fill-2: #32405F;
+  --edge: #7C8CA6;
+  --scrim: rgb(3 7 18 / .6);
+  --shade: 0 0 0;
+
+  --glass-page: rgb(12 19 34 / .86);
+  --glass-card: rgb(27 38 63 / .9);
+  --glass-bar: rgb(12 19 34 / .88);
+  --glass-menu: rgb(38 50 77 / .95);     /* a menu lies on cards, so it is one step lighter */
+  --blur-sheet: var(--blur);
+
+  --fg: #F1F5F9;
+  --muted: #B3C0D2;
+  --faint: #8E9DB5;
+
+  --action: #2F6BE0; --action-press: #4A80EA;
+  --action-text: #9CC0FF;
+  --tint: #21365F;
+  --mark: #9CC0FF;
+  --band: #4668A8;
+  --off: #32405F;
+  --thumb: #3A4A70;
+  --pic: #6FA2FA; --pic-soft: #3A5690;
+  --ok: #4ADE80; --ok-tint: #173B2B;
+  --amber: #F0A52B; --amber-text: #F9CB77; --amber-tint: #3B2E17;
+  --red: #DC2F2F; --red-press: #B91C1C;
+  --red-text: #FFA3A3; --red-tint: #43202B;
+
+  --e1: 0 1px 2px rgb(0 0 0 / .35);
+  --e2: 0 10px 30px rgb(0 0 0 / .5);
+  --e3: 0 -8px 40px rgb(0 0 0 / .5);
+  --e-bar: 0 -1px 0 rgb(255 255 255 / .1);
+
+  color-scheme: dark;
+}
+
+:root, .night {
+  --on: #FFFFFF;                    /* words and marks on a filled part, the knob of a switch */
+  --ink: #0F172A; --plaque: #FFFFFF; --plaque-mark: #1A50B6;   /* QR codes stay dark on white in both themes */
+  --cam: #070C17;                   /* camera views */
+  /* names the shared screens still use from the other look */
+  --well: var(--fill); --action-hi: var(--action); --action-lo: var(--action); --sd: transparent; --sl: transparent;
+}
+
+:root {
+  /* one family, seven sizes. Digits are all one width, so numbers line up and do not jump */
+  --font: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;   /* ID numbers only */
+  --t-hero: 52px;                   /* the one number a screen is about */
+  --t-page: 28px;                   /* page title, the name of a moment */
+  --t-title: 20px;                  /* sheet titles, a person, the one sentence, a reading in a list */
+  --t-head: 17px;                   /* header and group titles, other values */
+  --t-text: 16px;                   /* everything you read */
+  --t-small: 14px;                  /* support */
+  --t-tab: 12px;                    /* under the tab icons only */
+
+  /* steps of 4 */
+  --side: 20px; --gap: 16px; --group: 28px;
+  --r-card: 20px; --r-part: 14px;   /* a card; anything inside a card, and every button and field */
+
+  --top: 44px;                      /* the status bar */
+  --bar: 60px;                      /* the top bar under it */
+  --safe: 30px;                     /* free space under the bottom bars, for the home line of the phone */
+
+  /* one set of timings, see motion.js. Things arrive quickly and never bounce */
+  --t-press: .09s; --t-move: .2s;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}

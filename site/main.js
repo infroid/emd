@@ -75,7 +75,16 @@
     playing = yes; $('use', playKey).setAttribute('href', '#i-' + (yes ? 'pause' : 'play'));
     playKey.setAttribute('aria-label', yes ? 'Pause the phone' : 'Play this on the phone');
   }
-  function stop() { timers.forEach(clearTimeout); timers = []; dimple.classList.remove('on'); mark(false); }
+  function stop() { timers.forEach(clearTimeout); timers = []; dimple.classList.remove('on'); if (filling) filling.pause(); mark(false); }
+  /* on a small page only the top of the phone is in view: move it up until the spot at `y` percent is, and say how long that takes */
+  var phone = $('.phone'), stage = $('.stage');
+  function reach(y) {
+    var up = innerWidth > 860 ? 0 : Math.max(0, Math.round(phone.offsetTop + glass.offsetTop + glass.offsetHeight * y / 100 - stage.clientHeight + 136));
+    phone.style.transform = up ? 'translateY(-' + up + 'px)' : ''; return up ? 800 : 0;
+  }
+  /* the ring round the held button fills in the three seconds of the hold */
+  var ring = $('#ring'), filling = null;
+  function fillRing() { filling = ring.animate({ strokeDashoffset: [1, 0] }, { duration: 3000, easing: calm.matches ? 'steps(3)' : 'linear', fill: 'forwards' }); }
   function press(t, ms, then) {
     dimple.style.left = t.x + '%'; dimple.style.top = t.y + '%'; dimple.classList.add('on');
     later(ms, function () { dimple.classList.remove('on'); then(); });
@@ -85,16 +94,21 @@
     stop(); if (!c.taps.length) return;
     mark(true);
     if (c.taps[0].hold) {
-      later(ms, function () { show(c.shots[1]); press(c.taps[0], 2400, function () { show(c.shots[2], c.taps[0].x, c.taps[0].y); ringOut(); }); });
-      ms += 6000;
-    } else c.taps.forEach(function (t, i) { later(ms, function () { press(t, 320, function () { show(c.shots[i + 1], t.x, t.y); }); }); ms += 3000; });
-    later(ms, function () { show(c.shots[0], 50, 97); mark(false); });
+      later(ms, function () { show(c.shots[1]); fillRing(); press(c.taps[0], 3000, function () { show(c.shots[2], c.taps[0].x, c.taps[0].y); ringOut(); later(1500, show112); }); });
+      ms += 7600;
+    } else c.taps.forEach(function (t, i) {
+      later(ms, function () { later(reach(t.y), function () { press(t, 320, function () { show(c.shots[i + 1], t.x, t.y); later(WAVE + 200, function () { reach(0); }); }); }); });
+      ms += 3600;
+    });
+    later(ms, function () { show(c.shots[0], 50, 97); reach(0); mark(false); });
   }
-  playKey.addEventListener('click', function () { if (playing) stop(); else { show(chapters[now].shots[0], 50, 97); play(1000); } });
+  function show112() { reach(84); }   /* the button to call 112 on the request screen */
+  playKey.addEventListener('click', function () { if (playing) stop(); else { show(chapters[now].shots[0], 50, 97); reach(0); play(1000); } });
 
   function enter(i) {
     var down = i > now;
-    stop(); now = i; story.dataset.now = chapters[i].id; playKey.hidden = !chapters[i].taps.length;
+    if (held) { clearTimeout(held); held = null; }   /* the page moved on under the finger */
+    stop(); reach(0); now = i; story.dataset.now = chapters[i].id; playKey.hidden = !chapters[i].taps.length;
     load(i); load(i + 1); load(i - 1);
     show(chapters[i].shots[0], 50, down ? 100 : 0);
     if (!calm.matches) play(1500);
@@ -114,11 +128,11 @@
   function holdDown(e) {
     if (e.type === 'keydown') { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); if (e.repeat) return; }
     if (held) return;
-    heldBy = holder(e); stop(); show('soshold');
+    heldBy = holder(e); stop(); reach(0); show('soshold'); fillRing();
     held = setTimeout(function () {
-      held = null; show('sospending', 50, 33); ringOut();
+      held = null; show('sospending', 50, 30); ringOut();
       hold.setAttribute('aria-label', 'Demo: the request screen is showing. Nothing was sent.');
-      later(6000, function () { show('sos', 50, 97); });
+      later(1500, show112); later(6000, function () { show('sos', 50, 97); reach(0); });
     }, 3000);
   }
   /* only what started the hold can end it early, or the page losing focus */
@@ -129,7 +143,7 @@
   hold.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
   /* ---- scrolling: which chapter is in view, the ball on its path, the well in the header ---- */
-  var ball = $('#path b'), well = $('.track .well'), links = $$('.track a'), marks = links.map(function (a) { return $(a.getAttribute('href')); });
+  var ball = $('#path b'), well = $('.bar .well'), links = $$('.bar .track a'), marks = links.map(function (a) { return $(a.getAttribute('href')); });
   var asked = false, area = -2;
   function paint() {
     asked = false;
@@ -152,12 +166,31 @@
   addEventListener('resize', function () { area = -2; ask(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { area = -2; ask(); });
   load(1); paint(); setTimeout(ringOut, 900);
-  document.addEventListener('visibilitychange', function () { if (document.hidden && playing) { stop(); show(chapters[now].shots[0]); } });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && playing) { stop(); show(chapters[now].shots[0]); reach(0); } });
 
   /* ---- the menu on a phone closes when you pick a link, tap elsewhere or press Escape ---- */
   var menu = $('#menu');
   document.addEventListener('click', function (e) { if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+
+  /* ---- the apps of the clinic: one is chosen, the arrow keys move on ---- */
+  var tabs = $$('[role="tab"]'), tabWell = $('.tabs .well'), chosen = 0;
+  function choose(i, focus) {
+    chosen = i;
+    tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = n !== i; });
+    tabWell.classList.add('on'); tabWell.style.width = tabs[i].offsetWidth + 'px'; tabWell.style.transform = 'translateX(' + tabs[i].offsetLeft + 'px)';
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { choose(i); });
+    t.addEventListener('keydown', function (e) {
+      var to = { ArrowRight: i + 1, ArrowLeft: i - 1 + tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to != null) { e.preventDefault(); choose(to % tabs.length, true); }
+    });
+  });
+  choose(0);
+  addEventListener('resize', function () { choose(chosen); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { choose(chosen); });
 
   /* ---- steps: the groove fills, each bead lights as the colour reaches it ---- */
   var steps = $('#steps'), beads = $$('li', steps);

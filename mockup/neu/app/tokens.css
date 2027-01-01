@@ -54,7 +54,7 @@
   --muted: #B4AECA;
   --faint: #8B8A98;
 
-  --action: #7A52F0; --action-hi: #8A65F3; --action-lo: #6238D8;
+  --action: #7A52F0; --action-hi: #8159F0; --action-lo: #6238D8;
   --action-text: #C0AEFF;
   --amber: #EDA935; --amber-text: #F7C873;
   --red: #D22A43; --red-hi: #EA6477; --red-lo: #B01C33;
@@ -72,18 +72,19 @@
   --knob: radial-gradient(circle at 34% 28%, #FFFFFF, #EFEFF2 52%, #CFCFD7);
   --cam: #17171B;                   /* camera views */
 
-  /* one family, six sizes, two weights */
+  /* one family, six sizes, two weights. In rem, so text grows with the size a person has set (1rem is 16 px) */
   --font: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;   /* ID numbers only */
-  --t-hero: 48px;                   /* the one number a screen is about */
-  --t-page: 28px;                   /* page title, the name of a moment */
-  --t-title: 20px;                  /* sheet titles, a person, the one sentence */
-  --t-head: 17px;                   /* header and group titles */
-  --t-text: 16px;                   /* everything you read */
-  --t-small: 14px;                  /* support */
+  --t-hero: 3rem;                    /* the one number a screen is about */
+  --t-page: 1.75rem;                 /* page title, the name of a moment */
+  --t-title: 1.25rem;                /* sheet titles, a person, the one sentence */
+  --t-head: 1.0625rem;               /* header and group titles */
+  --t-text: 1rem;                    /* everything you read */
+  --t-small: .875rem;                /* support */
 
   /* one rhythm */
   --side: 24px; --gap: 16px; --group: 32px;
+  --safe: 22px;                     /* free space under the bottom bars, for the home line of the phone */
 
   /* one set of timings, see motion.js */
   --t-press: .12s;
@@ -91,3 +92,4 @@
   --spring: linear(0, 0.034 3%, 0.118 6%, 0.275 10%, 0.491 15%, 0.688 20%, 0.844 25%, 0.953 30%, 1.02 35%, 1.053 40%, 1.063 46%, 1.055 52%, 1.033 60%, 1.011 70%, 0.999 80%, 1);
   --settle: cubic-bezier(.22, .9, .24, 1);
 }
+@media (max-width: 359px) { :root, .night { --side: 16px; } }   /* a small phone needs the room for words */

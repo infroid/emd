@@ -24,6 +24,7 @@ function useLocationStatus() {
 // A prototype must never open a call. `who` is a number or a name
 function callNote(nav, who) { nav.toast(`Demo only. This would call ${who}`, 'telephone'); }
 const shareLocation = (nav, loc) => (loc.off ? nav.push('privacy') : nav.toast(loc.perm === 'denied' ? 'Demo only. This would open Settings, Location' : 'Demo only. This would share your location', 'geo-alt'));
+const UNTIL = 'No help is confirmed until a service answers.';
 const fmtClock = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 function ScreenSos({ nav }) {
   const [progress, setProgress] = useState(0);
@@ -43,7 +44,7 @@ function ScreenSos({ nav }) {
   };
 
   // Screen readers and voice control send a click without a press, or a very short one. A longer press let go is a cancel
-  const onClick = (e) => { const held = Date.now() - start.current; if (e.detail === 0 || held < 400) { stop(false); setConfirmSend(true); } };
+  const onClick = (e) => { const held = Date.now() - start.current; if (e.detail !== 0 && finger.current !== null) return; if (e.detail === 0 || held < 400) { stop(false); setConfirmSend(true); } };
 
   const tick = () => {
     const p = Math.min(1, (Date.now() - start.current) / HOLD);
@@ -56,31 +57,32 @@ function ScreenSos({ nav }) {
   useEffect(() => () => clearInterval(timer.current), []);
 
   const { CONTACTS, USER } = window.DB, loc = useLocationStatus(), online = useOnline(), send = () => { setConfirmSend(false); nav.replace('sosPending'); };
-  const back = () => { setConfirmSend(false); focusSos(); };
+  const back = () => { setConfirmSend(false); focusSos(); }, place = loc.granted ? 'On, share now' : loc.off ? 'Off in Privacy' : { denied: 'Blocked, not sent', unsupported: 'Not available' }[loc.perm] || 'Off, not sent';
   return (
     <>
       <MLargeHead title="Emergency" trailing={<MIconBtn icon="clock-history" onClick={() => nav.push('incidents')} ariaLabel="Past requests" />} />
       <div className="scroll">
         <div ref={stage}>
           <SosBig progress={progress} holding={holding} sub={holding ? 'Let go to cancel' : 'Hold 3 seconds'}
-            aria-label="SOS. Ask for emergency help" aria-describedby="sos-how" aria-haspopup="dialog" onKeyDown={onKeyDown} onClick={onClick}
+            aria-label="SOS, hold 3 seconds. Ask for emergency help" aria-describedby="sos-how" aria-haspopup="dialog" onKeyDown={onKeyDown} onClick={onClick}
             onPointerDown={begin} onPointerUp={letGo} onPointerLeave={letGo} onPointerCancel={letGo} />
         </div>
         <span id="sos-how" className="sr">Press and hold for three seconds. With a keyboard, press Enter to open a confirmation first.</span>
-        <p className={`center small gap-t ${online ? 'muted' : 'warn'}`}>{online ? <>It is only help once a service answers.{!loc.granted && <><br />It goes without your location, so call&nbsp;112 and say where&nbsp;you&nbsp;are.</>}</> : 'You are offline, an SOS cannot be sent. Call\u00a0112 and say where you are.'}</p>
+        <p className={`center gap-t ${online ? 'muted' : 'warn'}`}>{online ? <>{UNTIL}{!loc.granted && <><br />Call&nbsp;112 and say where you&nbsp;are.</>}</> : 'You are offline, an SOS cannot be sent. Call\u00a0112 and say where you\u00a0are.'}</p>
         <div className="gap" />
-        <MButton variant="secondary" red block onClick={() => callNote(nav, '112')}>Call 112</MButton>
+        <MButton variant="secondary" red block icon="telephone" onClick={() => callNote(nav, '112')}>Call 112</MButton>
         <div className="gap-l" />
-        <Slab>
-          <MRow icon="person-vcard" title="Medical ID" sub={`${USER.blood}, ${USER.allergies.length} allergies`} onClick={() => nav.push('medical')} />
-          <MRow icon="people" title="Contacts" sub={`${CONTACTS.length} saved`} onClick={() => nav.push('contacts')} />
-          <MRow icon="geo-alt" title="Location" sub={loc.off ? 'Off in Privacy, tap to change' : loc.perm === 'denied' ? 'Blocked, allow in Settings' : loc.perm === 'unsupported' ? loc.words : `${loc.granted ? 'On' : 'Off'}, tap to share now`} tone={loc.granted ? '' : 'warn'} chev={false}
-            onClick={() => shareLocation(nav, loc)} />
-        </Slab>
+        <Keys big items={[
+          { obj: 'idcard', label: 'Medical ID', s: USER.blood, aria: `Medical ID, ${USER.blood}, ${USER.allergies.length} ${USER.allergies.length === 1 ? 'allergy' : 'allergies'}`, onClick: () => nav.push('medical') },
+          { obj: 'people', label: 'Contacts', s: `${CONTACTS.length} saved`, onClick: () => nav.push('contacts') },
+          { obj: 'pin', label: 'Location', s: place, tone: loc.granted ? '' : 'warn', aria: `Location, ${place}${loc.off ? '. Change it in Privacy' : loc.perm === 'denied' ? '. Allow it in Settings' : loc.granted ? '' : '. Share it now'}`, onClick: () => shareLocation(nav, loc) },
+        ]} />
         <p className="center small muted gap-t">Ambulance 108, patient transport 102.<br />This demo sends nothing.</p>
       </div>
       {confirmSend && (
-        <BottomSheet title="Ask for emergency help?" sub="Help is only confirmed once a service answers. Call 112 if you need it now." onClose={back}>
+        <BottomSheet title="Ask for emergency help?" sub={`${UNTIL} Call\u00a0112 if you need it now.`} onClose={back}>
+          <Way at={0} ride="sos" from={{ name: 'You', t: 'You' }} to={SERVICE} label="From you to the emergency service. Nothing is sent yet" />
+          <div className="gap" />
           <div className="stack s"><MButton variant="danger" block onClick={send}>Send request</MButton><MButton variant="quiet" block onClick={back}>Cancel</MButton></div>
         </BottomSheet>
       )}
@@ -90,13 +92,15 @@ function ScreenSos({ nav }) {
 
 // ── After the hold ────────────────────────────────────────────────────
 // sending, then no answer yet, answered, not sent or offline, then cancelled.
-// The ring says it without words: right half sent, left half answered.
+// The ring says it without words: right half sent, left half answered. Under it who was told: the service, with a
+// ring that goes as far as the request got, and the contacts.
+const SERVICE = { pic: 'headset', t: 'Emergency service' };   // a control room, never an ambulance: an answer does not send one
 const SOS_PHASE = {
-  sending: { ring: ['todo', 'todo'], icon: 'broadcast', title: 'Sending your request', text: 'Nothing is confirmed yet. Do\u00a0not\u00a0wait for this app, call\u00a0112.', service: 'Sending, not confirmed' },
-  unack: { ring: ['done', 'todo'], title: 'No answer yet', text: 'No help is confirmed. Do\u00a0not\u00a0wait for this app, call\u00a0112.', service: 'Sent, not confirmed' },
-  ack: { ring: ['done', 'done'], icon: 'check-lg', title: 'A service answered', text: 'It has your request. That does not confirm that anyone has left for you.' },
-  failed: { ring: ['late', 'todo'], icon: 'x-lg', title: 'Request not sent', text: 'No service has it and nobody is on the way. Call\u00a0112.' },
-  offline: { ring: ['late', 'todo'], icon: 'wifi-off', title: 'Request not sent', text: 'You are offline. No service has it and nobody is on the way. Call\u00a0112.' },
+  sending: { ring: ['todo', 'todo'], icon: 'broadcast', title: 'Sending your request', text: 'Nothing is confirmed. Do\u00a0not\u00a0wait, call\u00a0112.', at: 20, told: 'Not confirmed' },
+  unack: { ring: ['done', 'todo'], title: 'No answer yet', text: 'No help is confirmed. Do\u00a0not\u00a0wait, call\u00a0112.', at: 50, told: 'Not confirmed' },
+  ack: { ring: ['done', 'done'], icon: 'check-lg', title: 'A service answered', text: 'Nobody is confirmed to have left for you.', at: 100, told: 'No crew yet' },
+  failed: { ring: ['late', 'todo'], icon: 'x-lg', title: 'Request not sent', text: 'Nobody is on the way. Call\u00a0112.' },
+  offline: { ring: ['late', 'todo'], icon: 'wifi-off', title: 'Request not sent', text: 'You are offline. Nobody is on the way. Call\u00a0112.' },
 };
 const SOS_SIM = [
   ['none', 'No answer', 'The usual case here'],
@@ -124,7 +128,7 @@ function saveSosRequest({ phase, began, ack, sentAt, attempt }) {
   const now = window.DB.now(), sent = phase !== 'offline' && phase !== 'failed';
   const [status, outcome, last] = ack ? ['Cancelled after an answer', 'You cancelled here after a simulated answer. That does not call off a service that accepted.', 'Cancelled here, the service is not confirmed as stood down']
     : sent ? ['Cancelled, never answered', 'You cancelled before any service answered. Nobody was sent.', 'Cancelled by you before any answer']
-      : ['Not sent', 'The request could not be delivered, then you cancelled it. No service was contacted.', 'Cancelled by you, never confirmed as delivered'];
+      : ['Not sent', 'Not delivered, then you cancelled. No service was contacted.', 'Cancelled by you, never confirmed as delivered'];
   window.DB.INCIDENTS.unshift({
     id: `inc-${now.getTime()}`, kind: 'SOS request', icon: 'exclamation-triangle', tone: 'amber', status, outcome,
     when: incNow(), responder: ack ? ack.provider : 'No service answered',
@@ -174,37 +178,36 @@ function ScreenSosRequest({ nav }) {
     nav.toast(ack ? 'Cancelled here. Tell the service yourself' : 'Cancelled. No help was confirmed', 'x-circle');
   };
 
-  const now = SOS_PHASE[phase], failed = phase === 'failed' || phase === 'offline', crew = ack && ack.responder;
+  const now = SOS_PHASE[phase], failed = phase === 'failed' || phase === 'offline', crew = ack && ack.responder, people = `${CONTACTS.length} ${CONTACTS.length === 1 ? 'contact' : 'contacts'}`;
   const located = ack ? ack.accepted.includes(SOS_DATA[0]) : loc.granted;
   const where = (s) => (located ? s : ack ? `${s} They do not have your location, so call\u00a0112 and say where you are.` : s.replace(/(call.112)\.$/i, '$1 and say where you are.'));   // nothing else tells them
-  const text = where(crew ? 'Their estimate, not live tracking. Nobody is confirmed to have left.' : phase === 'offline' && online && sim !== 'offline' ? 'No service has it. You are back online, try again now or call\u00a0112.' : now.text);
+  const text = where(phase === 'offline' && online && sim !== 'offline' ? 'You are back online. Try again now or call\u00a0112.' : now.text);
   return (
     <>
       <MHeader leading={<MBack icon="x-lg" onClick={() => setLeaving(true)} ariaLabel="Cancel request" />} title="Your SOS" />
       <div className="scroll">
         <div className="moment">
-          <Dial size={176} parts={now.ring} label={phase === 'unack' ? 'Sent, waiting for an answer' : crew ? `They say ${crew.etaMin} minutes` : now.title}>
+          <Dial size={ack ? 128 : 176} parts={now.ring} label={phase === 'unack' ? 'Sent, waiting for an answer' : crew ? `They say ${crew.etaMin} minutes` : now.title}>
             {phase === 'unack' ? <><span className="t num">{Math.floor(waited / 60)}:{String(waited % 60).padStart(2, '0')}</span><span className="s">waiting</span></>
               : crew ? <><span className="n num">{crew.etaMin}</span><span className="s">min, they say</span></> : <span className="n"><I name={now.icon} /></span>}
           </Dial>
           <h2 aria-live="polite">{now.title}</h2>
           <p aria-live="polite">{text}</p>
         </div>
-        <div className="gap" />
-        {failed ? <Keys items={[
+        {failed ? <><div className="gap-l" /><Keys items={[
           { icon: 'arrow-clockwise', label: 'Try again', onClick: () => send() },
           { icon: 'chat-dots', label: 'Send SMS', onClick: () => nav.toast('This demo sends no SMS', 'chat-dots') },
           { icon: 'geo-alt', label: 'Location', aria: 'Share location', onClick: () => shareLocation(nav, loc) },
           { icon: 'people', label: 'Contacts', aria: 'Call your contacts', onClick: () => nav.push('contacts') },
-        ]} /> : <Slab label="Who was told">
-          {ack ? <MRow icon="headset" title={ack.provider} sub={crew ? `${crew.unit}, ${crew.vehicle}` : 'No crew or arrival time yet'} tone={crew ? '' : 'warn'} />
-            : <MRow icon="headset" title="Emergency service" sub={now.service} tone="warn" />}
-          <MRow icon="people" title={`Your ${CONTACTS.length} contacts`} sub="No message confirmed" tone="warn" onClick={() => nav.push('contacts')} />
-        </Slab>}
+        ]} /><div className="gap-l" /></> : <><div className={crew ? undefined : ack ? "gap-s" : "gap"} /><Rings cols={crew ? 3 : 2} size={ack ? 56 : 80} items={[
+          { obj: 'headset', value: now.at, tone: crew ? 'done' : 'watch', label: ack ? 'Control room' : SERVICE.t, s: crew ? 'Simulated' : now.told },
+          crew && { obj: 'ambulance', value: 100, label: crew.unit, s: crew.vehicle },
+          { obj: 'people', value: 0, tone: 'watch', label: people, s: 'Not confirmed', aria: `Your ${people}, not confirmed`, onClick: () => nav.push('contacts') },
+        ]} /><div className="gap" /></>}
         <MDisclosure label="Details">
           <KV rows={[
             ['Attempt', `${attempt}, ${fmtClock(sentAt)}`],
-            ack && ['Answered', fmtClock(ack.at)], ack && ['Case', ack.caseId],
+            ack && ['Service', ack.provider], ack && ['Answered', fmtClock(ack.at)], ack && ['Case', ack.caseId],
             crew && ['Crew', `${crew.unit}, ${crew.level}, confirmed ${fmtClock(crew.verifiedAt)}`],
             ['Connection', cut ? (began ? 'Dropped while sending' : 'Offline') : online ? 'Online' : 'Offline now, sent while online'],
             ['Location', loc.words],
@@ -222,9 +225,10 @@ function ScreenSosRequest({ nav }) {
         <MButton variant="quiet" block onClick={() => setLeaving(true)}>Cancel request</MButton>
       </Foot>
       {leaving && (
-        <BottomSheet title="Cancel this request?" sub={ack ? 'A service has answered it.' : 'No service has answered it.'} onClose={() => setLeaving(false)}>
+        <BottomSheet title="Cancel this request?" onClose={() => setLeaving(false)}>
           <div className="stack">
-            <MBanner tone="warn" title="This does not call anyone off">A 112 call goes on, and a service that accepted may still come. If you no longer need help, tell them yourself.</MBanner>
+            <Signs items={[{ obj: 'phone', t: 'Any 112 call stays open' }, { obj: 'headset', t: ack ? 'A service has answered' : failed ? 'No service has it' : 'No service has answered' }]} />
+            <MBanner tone="warn" title={failed ? 'This does not stop a 112 call' : 'This does not stop 112 or a service'}>{failed ? 'If you called 112, tell them yourself.' : 'A service may still come, so tell them.'}</MBanner>
             <MButton variant="danger" block icon="telephone" onClick={() => callNote(nav, '112')}>Call 112</MButton>
             <MButton variant="secondary" block onClick={cancel}>Cancel and keep a record</MButton>
             <MButton variant="quiet" block onClick={() => setLeaving(false)}>Keep the request open</MButton>
@@ -237,20 +241,27 @@ function ScreenSosRequest({ nav }) {
 
 // ── Emergency contacts: who is called first ───────────────────────────
 function ScreenContacts({ nav }) {
-  const { CONTACTS } = window.DB, first = CONTACTS.filter(c => c.primary), rest = CONTACTS.filter(c => !c.primary);
-  const list = (all) => <Slab>{all.map(c => (
-    <div className="pair" key={c.name + c.phone}>
-      <MRow lead={<Avatar>{c.initials}</Avatar>} title={c.name} sub={<>{c.rel}<br />{c.phone}</>} chev={false} onClick={() => nav.push('addContact', { edit: c })} />
-      <MIconBtn icon="telephone" ariaLabel={`Call ${c.name}`} onClick={() => callNote(nav, c.name.split(' ')[0])} />
-    </div>
-  ))}</Slab>;
+  const { CONTACTS } = window.DB, first = CONTACTS.find(c => c.primary), rest = CONTACTS.filter(c => c !== first);
+  const edit = (c) => () => nav.push('addContact', { edit: c }), call = (c) => ({ ariaLabel: `Call ${c.name}, ${c.phone}`, onClick: () => callNote(nav, c.name.split(' ')[0]) });
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Emergency contacts" />
       <div className="scroll">
-        {first.length > 0 && <><SectionLabel>Called first</SectionLabel>{list(first)}<SectionLabel>Then</SectionLabel></>}
-        {list(rest)}
-        <p className="small muted gap-t">This list goes with every SOS. This demo sends no messages.</p>
+        {first && <>
+          <Dial size={180} value={100} onClick={edit(first)} label={`${first.name}, ${first.rel}, called first. Change or remove`}><Avatar large name={first.name}>{first.initials}</Avatar></Dial>
+          <h2 className="say center gap-t">{first.name}</h2>
+          <p className="muted center">{first.rel}, called first<br />{first.phone}</p>
+          <div className="gap" />
+          <MButton variant="secondary" block icon="telephone" {...call(first)}>Call {first.name.split(' ')[0]}</MButton>
+          {rest.length > 0 && <SectionLabel>Then</SectionLabel>}
+        </>}
+        {rest.length > 0 && <Slab>{rest.map(c => (
+          <div className="pair" key={c.name + c.phone}>
+            <MRow lead={<Avatar name={c.name}>{c.initials}</Avatar>} title={c.name} sub={<>{c.rel}<br />{c.phone}</>} onClick={edit(c)} />
+            <MIconBtn icon="telephone" {...call(c)} />
+          </div>
+        ))}</Slab>}
+        <p className="center small muted gap-t">This list goes with every SOS.<br />This demo sends nothing.</p>
       </div>
       <Foot><MButton variant="secondary" block icon="plus-lg" onClick={() => nav.push('addContact')}>Add a contact</MButton></Foot>
     </>
@@ -258,36 +269,44 @@ function ScreenContacts({ nav }) {
 }
 
 // ── Medical ID: what a stranger has to read in an emergency ───────────
-const MEDID_SHOWN = [['allergies', 'Allergies'], ['conditions', 'Conditions'], ['meds', 'Medicines'], ['contacts', 'Contacts']];
+const MEDID_SHOWN = [['allergies', 'allergy', 'allergies', 'allergy'], ['conditions', 'condition', 'conditions', 'mannequin'], ['meds', 'medicine', 'medicines', 'pillbottle'], ['contacts', 'contact', 'contacts', 'people']];
+// a condition is shown as the part of the body or the reading it is about
+const CONDITION_PIC = [[/diabet|sugar/i, 'glucose'], [/asthma|copd|lung|breath/i, 'lungs'], [/pressure|hypertens/i, 'cuff'], [/heart|cardi|arrhythm/i, 'heart'], [/kidney|renal/i, 'kidney'], [/liver|hepat/i, 'liver'], [/epilep|stroke|migraine/i, 'brain'], [/arthrit|joint/i, 'joint']];
+const conditionPic = (c) => (CONDITION_PIC.find(([re]) => re.test(c)) || [, 'mannequin'])[1];
+// signs, three to a row
+const Shelf = ({ items }) => <div className="stack">{items.map((_, i) => i % 3 === 0 && <Signs key={i} items={items.slice(i, i + 3)} />)}</div>;
 
 function ScreenMedical({ nav }) {
-  const { USER, CONTACTS } = window.DB, A = useAbha(), [sheet, setSheet] = useState(false);
+  const { USER, CONTACTS, RX, medObj } = window.DB, A = useAbha(), [sheet, setSheet] = useState(false);
   const [share, setShare] = useState(USER.shown || { allergies: true, conditions: true, meds: true, contacts: true });
   USER.shown = share;
-  const hidden = MEDID_SHOWN.filter(([k]) => !share[k]).map(([, label]) => label), call = CONTACTS.find(c => c.primary) || CONTACTS[0];
-  const words = (all) => (all.length ? all.join(', ') : 'None recorded');
-  const has = { allergies: words(USER.allergies), conditions: words(USER.conditions), meds: words(window.DB.RX.filter(r => r.active).map(r => `${r.name} ${r.dose}`)), contacts: `${CONTACTS.length} saved` };
+  const meds = RX.filter(r => r.active), n = { allergies: USER.allergies.length, conditions: USER.conditions.length, meds: meds.length, contacts: CONTACTS.length };
+  const many = ([k, one, more]) => `${n[k] || 'No'} ${n[k] === 1 ? one : more}`, hidden = MEDID_SHOWN.filter(([k]) => !share[k]), call = CONTACTS.find(c => c.primary) || CONTACTS[0];
+  const shown = !hidden.length ? 'All of it' : hidden.length === 1 ? `Not your ${hidden[0][2]}` : `${hidden.length} parts hidden`;
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={USER.name} sub="Medical ID" trailing={<MIconBtn icon="pencil" ariaLabel="Edit Medical ID" onClick={() => nav.push('editMedical')} />} />
       <div className="scroll">
-        <Dial size={200} label={`Blood group ${USER.blood}`}><span className="n">{USER.blood}</span><span className="s">Blood group</span></Dial>
+        <Dial size={184} label={`Blood group ${USER.blood}`}><Obj name="blood" size={36} /><span className="n">{USER.blood}</span></Dial>
+        <h2 className={`say center gap-t ${n.allergies ? 'bad' : ''}`}>{n.allergies ? `Allergic to ${USER.allergies.join(', ')}` : 'No allergies recorded'}</h2>
         <div className="gap" />
-        <h2 className={`say center ${USER.allergies.length ? 'bad' : ''}`}>{USER.allergies.length ? `Allergic to ${words(USER.allergies)}` : 'No allergies recorded'}</h2>
+        {n.conditions ? <Shelf items={USER.conditions.map(c => ({ obj: conditionPic(c), t: c }))} /> : <p className="muted center">No conditions recorded</p>}
+        <SectionLabel>{many(MEDID_SHOWN[2])}</SectionLabel>
+        {n.meds > 0 && <Shelf items={meds.map(r => ({ obj: medObj(r.type), t: `${r.name} ${r.dose}` }))} />}
         <div className="gap-l" />
-        <Slab><KV rows={[['Conditions', has.conditions], ['Medicines', has.meds], ['Age', words([USER.age, USER.sex.toLowerCase()].filter(x => x || x === 0))], ['Body', words([USER.height, USER.weight].filter(Boolean))]]} /></Slab>
+        <Facts items={[USER.age != null ? [`${USER.age} years`, USER.sex] : [USER.sex, 'Sex'], [USER.height, 'Height'], [USER.weight, 'Weight']].filter(([v]) => v)} />
         <SectionLabel action={`All ${CONTACTS.length}`} onAction={() => nav.push('contacts')}>Call</SectionLabel>
-        <Slab><MRow lead={<Avatar>{call.initials}</Avatar>} title={call.name} sub={call.rel} end={<MIconBtn icon="telephone" ariaLabel={`Call ${call.name}`} onClick={() => callNote(nav, call.name.split(' ')[0])} />} /></Slab>
-        <SectionLabel>More</SectionLabel>
-        <Slab>
-          <MRow icon="eye" title="Shown in an SOS" sub={hidden.length ? `${hidden.join(', ')} hidden` : 'Nothing is hidden'} tone={hidden.length ? 'warn' : ''} onClick={() => setSheet(true)} />
-          <MRow icon="link-45deg" title={A.linked ? 'ABHA card' : 'Link ABHA'} sub={A.linked ? A.identity.number : 'Use it as your medical ID'} onClick={() => nav.push(A.linked ? 'abhaCard' : 'abhaHub')} />
-          <MRow icon="unlock" title="Emergency access" sub="For doctors when you cannot answer" onClick={() => nav.push('abhaEmergency')} />
-        </Slab>
+        <Slab><MRow lead={<Avatar name={call.name}>{call.initials}</Avatar>} title={call.name} sub={call.rel} end={<MIconBtn icon="telephone" ariaLabel={`Call ${call.name}, ${call.phone}`} onClick={() => callNote(nav, call.name.split(' ')[0])} />} /></Slab>
+        <div className="gap-l" />
+        <Keys big items={[
+          { obj: 'sos', label: 'Shown in an SOS', s: shown, tone: hidden.length ? 'warn' : '', onClick: () => setSheet(true) },
+          { obj: 'abha', label: A.linked ? 'ABHA card' : 'Link ABHA', s: A.linked ? abhaLast4(A.identity.number) : 'As your medical ID', onClick: () => nav.push(A.linked ? 'abhaCard' : 'abhaHub') },
+          { obj: 'lock', label: 'Emergency access', s: 'For doctors', aria: 'Emergency access, for doctors when you cannot answer', onClick: () => nav.push('abhaEmergency') },
+        ]} />
       </div>
       {sheet && (
-        <BottomSheet title="Shown in an SOS" sub="What responders can read about you" onClose={() => setSheet(false)} foot={<MButton block onClick={() => setSheet(false)}>Done</MButton>}>
-          {MEDID_SHOWN.map(([k, label]) => <MRow key={k} title={label} sub={has[k]} end={<MSwitch label={`Show ${label.toLowerCase()} in an SOS`} on={share[k]} onChange={(v) => setShare({ ...share, [k]: v })} />} />)}
+        <BottomSheet title="Shown in an SOS" sub="What responders can read" onClose={() => setSheet(false)} foot={<MButton block onClick={() => setSheet(false)}>Done</MButton>}>
+          {MEDID_SHOWN.map(it => <MRow key={it[0]} pic={it[3]} title={many(it)} sub={share[it[0]] ? '' : 'Hidden'} tone="warn" end={<MSwitch label={`Show ${it[2]} in an SOS`} on={share[it[0]]} onChange={(v) => setShare({ ...share, [it[0]]: v })} />} />)}
         </BottomSheet>
       )}
     </>

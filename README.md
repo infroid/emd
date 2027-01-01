@@ -7,8 +7,8 @@ place. Built for the whole family.
 
 The page and the app share one **neumorphic material**: a single soft sheet lit from the
 top left, one palette (violet to act, red for emergencies) in light and dark, and one
-"ridge" transition. The phones on the page show real screens of the app mockup in
-`mockup/neu/`. Rules of the material: [`mockup/neu/DESIGN.md`](mockup/neu/DESIGN.md).
+"ridge" transition. The phones on the page show real screens of the five apps
+(`app/`), taken by `site-pictures/take.sh`. Rules of the material: [`mockup/neu/DESIGN.md`](mockup/neu/DESIGN.md).
 
 ## What the page covers
 
@@ -16,14 +16,19 @@ One phone stays in view while the words go by, and it plays the taps of each cha
 
 | Section | What the phone shows |
 |---|---|
-| **Hero** | Home: the dose to take now, one reading to watch, the next visit |
-| **Hold for help** | An SOS button you can really hold for 3 seconds (demo, nothing is sent), then the request screen |
-| **Body map** | A tap on the heart, then the tests behind it |
-| **Records** | A photographed report, checked by you, then filed as a lab result |
-| **Doctors** | Find a doctor, pick a time, booked |
-| **Medicines** | What runs low, the refill basket, the order on its way |
+| **Hero** | Home of the patient app: the body, your health, the dose to take now |
+| **Body** | A tap on the heart, then the large heart with its tests |
+| **Health** | What is off target first, then fasting sugar against its target |
+| **Medicines** | How much is left of each, then one medicine and its day |
+| **Records** | Add a report with the camera, then the lab result |
+| **Doctors** | Find a doctor, look at one, pick a time |
 | **Privacy** | Sharing a report for some days, and the log of who looked |
-| **Family, three steps, pricing, questions, coming soon** | No phone, few words |
+| **Emergency** | An SOS button you can really hold for 3 seconds (demo, nothing is sent), then the request screen |
+| **For clinics** | Two screens each from the reception, doctor, nurse and owner apps |
+| **After the visit** | The day 3 question, and what the doctor sees |
+| **Family, questions, coming soon** | No phone, few words |
+
+No prices until the owner has set them.
 
 Light and dark theme, works by keyboard, readable without scripts, and motion becomes a
 short fade when the system asks for less.
@@ -36,9 +41,12 @@ site/            The landing page (the deliverable)
   styles.css       Palette, the relief recipe and the layout
   main.js          Theme, the phone that follows the story, groove and bead
   assets/          Logos, app screens (light and dark), 3D objects and the font
+site-pictures/   Takes the pictures of the apps for the page, light and dark
 design/          The exported EaseMyDisease design system (tokens, components, UI kits)
 mockup/          The high-fidelity app prototype (per-feature screens + screenshots)
-mockup/neu/      The neumorphic app: 90 screens, 3D objects and their Blender sources
+mockup/neu/      The neumorphic app: 106 screens, 3D objects and their Blender sources
+mockup/flat/     The same screens in a second look, flat cards and glass bars. Parked
+.claude/skills/emd-ui/   Rules for everything people see, and the checks to run
 .github/workflows/deploy-pages.yml   Publishes site/ to GitHub Pages on push to main
 ```
 
@@ -67,7 +75,7 @@ Source: "GitHub Actions"**.
 
 ## Note
 
-This landing page is a product demonstration. The phone shows pictures of the
-app mockup in `mockup/neu/` with sample data; it is not a shipping application.
+This landing page is a product demonstration. The phones show pictures of the
+apps with sample data; they are not on sale yet.
 EaseMyDisease does not provide medical advice — in an emergency, call your local
 emergency number.
