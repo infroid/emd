@@ -53,12 +53,15 @@ class BedView extends ConsumerWidget {
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: VitalLine(v, value, time: _older(context, vitals!, v)),
                 ),
-            Words.small(
-              vitals == null
-                  ? w.nurseNeverMeasured
-                  : vitals.at == null
-                  ? w.nurseMeasuredBefore
-                  : w.nurseMeasuredAt(context.ago(vitals.at!)),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Words.small(
+                vitals == null
+                    ? w.nurseNeverMeasured
+                    : vitals.at == null
+                    ? w.nurseMeasuredBefore
+                    : w.nurseMeasuredAt(context.ago(vitals.at!)),
+              ),
             ),
           ],
         ),
