@@ -1,6 +1,6 @@
 """Packs everything for the app.
 
-    python -I ship.py <work> <assets> [f|m] [true]
+    python -I ship.py <work> <assets> [f|m] [true] [figure]      figure: only the people, not what is in them; true: before f and m
 
 Writes into <assets>: <f|m>_person.body and .webp, _glass, _organs, _bones, _muscles, _vessels, _nerves, _lymph.body, and true/<part>.body, one for each part.
 True forms are the same for both people. Of what comes in pairs only the left one is kept, the app turns it round.
@@ -17,6 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import clay3d as clay  # noqa: E402  brings bpy, which has to come first
 import numpy as np  # noqa: E402
+from embreex.mesh_construction import TriangleMesh  # noqa: E402
+from embreex.rtcore_scene import EmbreeScene  # noqa: E402
 from names import OWN_RIGHT  # noqa: E402
 from pack import in_order, packed, stand  # noqa: E402
 from PIL import Image  # noqa: E402
@@ -38,13 +40,50 @@ def slug(*words: str) -> str:
 
 
 def true(p: Path) -> tuple[int, int, int]:
-    z = np.load(p)
-    order, f = in_order(z["v"], z["f"])
+    """One true form. Its details follow each other in the file, each with points of its own: at a border these stand twice, in the same place."""
+    z, about = np.load(p), json.loads(str(np.load(p)["about"]))
+    v, f, names, who = z["v"], z["f"], [], np.zeros(len(z["f"]), int)
+    if (d := WORK / "details" / p.name).exists():
+        names = json.loads(str(np.load(d)["names"]))
+        who = np.array([-1] + [[x[0] for x in names].index(x[0]) for x in names])[np.load(d)["who"] + 1]
+    orders, faces, parts, points, seen = [], [], [], 0, seen_from(v @ stand(*about.get("turn", (0, 0))).T, f, who) if names else {}
+    for k in np.unique(who):
+        order, own = in_order(v, f[who == k])
+        order = order[: own.max() + 1]
+        if names and k >= 0:
+            turn, hidden = seen[k]
+            parts.append({"name": names[k][0], "medical": names[k][1], "faces": [sum(map(len, faces)), len(own)], "points": [points, len(order)]} | ({"see": turn} if turn else {}) | ({"hidden": True} if hidden else {}))
+        orders.append(order), faces.append(own + points)
+        points += len(order)
+    order, f = np.concatenate(orders), np.concatenate(faces)
     fibres = z["fibres"][order] if "fibres" in z.files and z["look"][:, 4].max() > 0.02 else None
-    parts = [{"name": json.loads(str(z["about"]))["name"], "faces": [0, len(f)], "points": [0, len(order)]}]
-    data = packed(z["v"][order], f, z["n"][order], parts, z["c"][order], z["a"][order], tissue=z["look"][order], fibres=fibres)
+    parts = [{"name": about["name"], "faces": [0, len(f)], "points": [0, len(order)]}, *parts]
+    data = packed(v[order], f, z["n"][order], parts, z["c"][order], z["a"][order], tissue=z["look"][order], fibres=fibres)
     (OUT / "true" / f"{p.stem}.body").write_bytes(data)
     return len(f), len(data), len(zlib.compress(data, 9))
+
+
+def seen_from(v: np.ndarray, f: np.ndarray, who: np.ndarray, many: int = 150) -> dict[int, tuple[int, bool]]:
+    """For each detail how far the page has to turn until one sees it best, in degrees: 45 brings his left half to the front. And whether it lies so
+    deep that one hardly sees it from any side."""
+    mid, r = (v.min(0) + v.max(0)) / 2, np.linalg.norm(np.ptp(v, axis=0)) / 2
+    x, y = np.meshgrid(*[np.linspace(-r, r, many)] * 2)
+
+    def rays(net: np.ndarray, turn: int) -> np.ndarray:
+        scene, a = EmbreeScene(), np.radians(turn)
+        TriangleMesh(scene, v[net].astype("f4"))
+        way = np.array([np.sin(a), 0, np.cos(a)])
+        start = mid + x.ravel()[:, None] * [np.cos(a), 0, -np.sin(a)] + y.ravel()[:, None] * [0, 1, 0] + 3 * r * way
+        return scene.run(start.astype("f4"), np.repeat(-way[None], len(start), 0).astype("f4"), query="INTERSECT")
+
+    turns = [0, 45, -45, 90, -90, 135, -135, 180]
+    views, out = [rays(f, t) for t in turns], {}
+    for k in np.unique(who[who >= 0]):
+        shown = np.array([(who[h[h >= 0]] == k).sum() for h in views], float)
+        whole = np.array([(rays(f[who == k], t) >= 0).sum() for t in turns], float)
+        best = int(np.argmax(shown > 0.7 * shown.max())) if shown.max() else 0
+        out[int(k)] = turns[best], bool((shown / np.maximum(whole, 1)).max() < 0.12)
+    return out
 
 
 def spread(v, f, many=2500):
@@ -135,6 +174,16 @@ def whole(v, f, n, c):
     return v[stay], (np.cumsum(stay) - 1)[f[stay[f[:, 0]]]], n[stay], c[stay]
 
 
+def details() -> dict[str, list]:
+    """What each true form holds, for the lists of the layers: one looks for a detail before its true form has been read."""
+    out = {}
+    for p in sorted((OUT / "true").glob("*.body")):
+        head = p.read_bytes()
+        parts = json.loads(head[28 : 28 + int.from_bytes(head[12:16], "little")])
+        out[p.stem] = [[q["name"], q["medical"]] for q in parts[1:]]
+    return out
+
+
 def net(sex: str, layer: str) -> None:
     toys = np.load(WORK / f"toy_{sex}.npz")
     friendly = {(p["name"], p.get("side", "")): [toys[f"{k}{i}"] for k in "vfnc"] for i, p in enumerate(json.loads(str(toys["parts"])))}
@@ -148,8 +197,8 @@ def net(sex: str, layer: str) -> None:
             x = [mid + (x[0] - mid) / HEART - [0, 0, 0.008], *x[1:]]
         if layer == "muscles":
             x[3] = coral(x[3])
-        q = {k: p[k] for k in ("name", "medical", "side", "with", "fit", "file") if k in p}
-        every.append((q | ({"hidden": True} if p.get("hidden") or (p["name"] in HIDDEN and layer != "lymph") else {}), whole(*x)))
+        q = {k: p[k] for k in ("name", "medical", "side", "with", "fit", "file", "quiet") if k in p} | ({"quiet": True} if p["name"] == "Testicles" else {})  # quiet: never on the figure, only a search by name finds it
+        every.append((q | ({"hidden": True} if p.get("hidden") or "quiet" in q or (p["name"] in HIDDEN and layer != "lymph") else {}), whole(*x)))
     every.sort(key=lambda e: e[0].get("hidden", False))
     vs, fs, ns, cs, parts, seen, faces = [], [], [], [], [], 0, 0
     for q, (v, f, n, c) in every:
@@ -165,6 +214,8 @@ def net(sex: str, layer: str) -> None:
             q["side"] = where = "Left" if name and name != bare else ""
         if name:
             q |= {"true": name, **({"mirrored": True} if where == "Right" and not name.endswith("_right") else {})}
+            if found := DETAILS.get(name):
+                q["details"] = found
         parts.append(q | {"faces": [faces, len(f)], "points": [seen, len(v)]})
         vs.append(v[order]), ns.append(n[order]), cs.append(c[order]), fs.append(f + seen)
         seen, faces = seen + len(v), faces + len(f)
@@ -189,7 +240,8 @@ def net(sex: str, layer: str) -> None:
 def figure(sex: str) -> None:
     z, g = np.load(WORK / f"fig_{sex}.npz"), np.load(WORK / f"glass_{sex}.npz")
     neck, crown = round(float(g["neck"]), 4), round(float(z["v"][:, 1].max()), 4)
-    for name, x, more in (("person", z, {"window": [neck, crown]}), ("glass", g, {})):
+    collar = [round(float(c), 4) for c in z["collar"][::-1]]
+    for name, x, more in (("person", z, {"window": [neck, crown, *collar]}), ("glass", g, {})):
         order, f = in_order(x["v"].astype(float), x["f"])
         part = {"name": name.capitalize(), "faces": [0, len(f)], "points": [0, len(order)], **more}
         data = packed(x["v"][order].astype(float), f, x["n"][order], [part], uv=x["uv"][order].astype(float) if "uv" in x.files else None)
@@ -208,7 +260,8 @@ if __name__ == "__main__":
                 old.unlink()
             got = POOL.map(true, sorted((WORK / "true").glob("*.npz")))
             print(f"  true {len(got)} parts {sum(g[0] for g in got)} triangles {sum(g[1] for g in got) / 1e6:.1f} MB, packed {sum(g[2] for g in got) / 1e6:.1f} MB")
+        DETAILS = details()
         for who in (w for w in what if w in "fm"):
             figure(who)
-            for one in SHADE:
+            for one in () if "figure" in what else SHADE:
                 net(who, one)

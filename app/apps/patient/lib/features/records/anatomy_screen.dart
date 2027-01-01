@@ -17,6 +17,8 @@ import 'widgets/part_menu.dart';
 import 'widgets/part_values.dart';
 import 'widgets/parts_sheet.dart';
 import 'widgets/piece_words.dart';
+import 'widgets/pieces_here.dart';
+import 'widgets/which_body.dart';
 
 /// The body in 3D. One turns it, sees it with its organs, bones or muscles, and touches a part: it comes out, and its values stand below.
 class AnatomyScreen extends ConsumerStatefulWidget {
@@ -71,12 +73,32 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
     _up();
   }
 
-  void _touched(Piece? piece) {
-    if (piece == null) return _motion.shown == null ? null : _motion.back();
-    if (piece == _motion.shown) return;
+  void _touched(BodyTouch? touch) {
+    if (touch == null) return _motion.shown == null ? null : _motion.back();
+    if (touch.part != _motion.shown) return _bring(touch.part, touch.here);
+    if (touch.detail == _motion.detail) return;
+    if (touch.detail != null) Buzz.once();
+    _motion.pick(touch.detail);
+  }
+
+  /// Chosen by its name, so the part turns until one sees it. Once more: the whole part again.
+  void _detail(BodyDetail detail) {
+    Buzz.once();
+    _motion.pick(detail == _motion.detail ? null : detail, find: true);
+    _up();
+  }
+
+  /// Another piece of those that lie there. The one before stays in the row, so that one can go back to it.
+  void _instead(Piece piece) => _bring(piece, [
+    ?_motion.shown,
+    for (final p in _motion.here)
+      if (p != piece) p,
+  ]);
+
+  void _bring(Piece piece, List<Piece> here) {
     Buzz.once();
     _chosen = null;
-    _motion.show(piece);
+    _motion.show(piece, here: here);
     _up();
   }
 
@@ -101,7 +123,8 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
     final w = context.words, m = _motion, piece = m.shown, place = m.asked, out = piece != null || place != null;
     final all = ref.watch(bodyPartsProvider),
         parts = all.value ?? const <BodyPart>[],
-        figure = ref.watch(figureProvider);
+        figure = ref.watch(figureProvider),
+        asks = ref.watch(asksFigureProvider);
     final id = _chosen ?? _healthOf(piece, place), part = parts.where((p) => p.id == id).firstOrNull;
     // a part that this page was opened with goes with the page
     final step = m.isNear || (out && !(_start != null && _chosen?.value == widget.start));
@@ -118,7 +141,7 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
             leading: BackKey(onPressed: step ? m.back : null),
             trailing: [
               if (out && part != null) PartMenu(part),
-              if (!out) ...[
+              if (!out && !asks) ...[
                 EmdKey(EmdIcons.people, label: w.recordsOtherFigure, onPressed: () => _other(figure)),
                 EmdKey(EmdIcons.search, label: w.recordsAllParts, onPressed: () => _search(parts)),
               ],
@@ -126,6 +149,7 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
           ),
         ),
         foot: switch (part) {
+          _ when asks => null,
           _ when !out => EmdFoot(children: [BodyViews(m, parts, figure: figure ?? BodyFigure.one)]),
           final p? => EmdFoot(
             children: [
@@ -137,17 +161,23 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
         children: [
           SizedBox(
             height: (MediaQuery.sizeOf(context).height * .46).clamp(250.0, 440.0),
+            // out to the edges of the phone, so that from near it is not cut off beside them
             child: figure == null
-                ? null
+                ? (asks ? const WhichBody() : null)
                 : BodyStage(
                     motion: m,
                     figure: figure,
+                    margin: context.side,
                     label: w.recordsFigure(context.viewName(m.layer)),
                     marks: [for (final MapEntry(key: id, value: place) in bodyPlaces.entries) _mark(id, place, parts)],
                     instead: id == null ? null : EmdObject(bodyPartObj(id), size: 150),
-                    onPart: _touched,
+                    onTouch: _touched,
+                    closer: w.recordsCloser,
+                    further: w.recordsFurther,
                   ),
           ),
+          if (piece != null && piece.details.isNotEmpty) DetailsHere(piece.details, lit: m.detail, onDetail: _detail),
+          if (piece != null && m.here.isNotEmpty) PiecesHere(m.here, onPiece: _instead),
           const Gap(),
           if (!out)
             AsyncView(
@@ -180,13 +210,16 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
       ? null
       : healthOf(place.layer.nets.first, place.name);
 
-  String _title(BodyPartId? id, Piece? piece, BodyPlace? place) =>
-      _chosen != null ? context.words.bodyPart(id!.name) : context.pieceName(piece?.name ?? place!.name);
+  String _title(BodyPartId? id, Piece? piece, BodyPlace? place) => _motion.detail != null
+      ? context.pieceName(_motion.detail!.name)
+      : _chosen != null
+      ? context.words.bodyPart(id!.name)
+      : context.pieceName(piece?.name ?? place!.name);
 
   /// Under "Joints" stands "Kneecap, left", under "Kneecap" its medical name.
   String? _sub(Piece? piece) {
     if (piece == null) return null;
-    if (_chosen == null) return context.pieceSub(piece);
+    if (_chosen == null || _motion.detail != null) return context.pieceSub(piece, _motion.detail);
     final name = context.pieceAndSide(piece.name, piece.side);
     return name == context.words.bodyPart(_chosen!.name) ? null : name;
   }

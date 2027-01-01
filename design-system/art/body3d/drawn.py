@@ -342,14 +342,13 @@ def nerves(b: Man) -> dict[str, tuple[str, str, Made]]:
         out[key + "_r"] = (plain + ", right", latin, mirrored(one))
 
     # The arm
-    ax = "left axillary artery"
     trunk = np.array([0.055, 1.352, 0.083])
     under = np.array([0.098, 1.322, 0.086])
     plexus = [nerve([holes[4 + i] + [0.004, -0.003, 0.002], trunk + [-0.012, 0.012 - 0.006 * i, 0.002 * i], trunk + [0.012, -0.004 - 0.002 * i, 0], under + [0.003 * (i - 2), 0.002 * (2 - i), 0.003 * (i - 2)]], 0.0020, 0.0022, 7) for i in range(5)]
     pit = g.at("left axillary artery", 1.275)[0]
     plexus += [nerve([under + [0.002 * d, 0, 0.002 * e], (under + pit) / 2 + [0.004 * d, 0.004, 0.006 * e], pit + [0.006 * d, 0, 0.006 * e]], 0.0024, 0.0022, 7) for d, e in ((1, -0.6), (-1, -0.6), (0, 1))]
     both("plexus", "Arm nerve network", "Brachial plexus", *plexus)
-    br, hu, ra, ul = "left brachial artery", "left humerus", "left radius", "left ulna"
+    br, hu, ra = "left brachial artery", "left humerus", "left radius"
     hand = {k: [g.middle(f"left {w} metacarpal bone"), g.middle(f"proximal phalanx of left {n}"), g.middle(f"distal phalanx of left {n}")] for k, (w, n) in enumerate([("first", "thumb"), ("second", "index finger"), ("third", "middle finger"), ("fourth", "ring finger"), ("fifth", "little finger")])}
     wrist = g.middle("left capitate") + [0, 0.006, 0.014]
 
@@ -376,7 +375,7 @@ def nerves(b: Man) -> dict[str, tuple[str, str, Made]]:
     both("musculo", "Front upper arm nerve", "Musculocutaneous nerve", nerve(mus, 0.0018, 0.0008))
 
     # The leg
-    fa, fe, ti, fi_ = "left femoral artery", "left femur", "left tibia", "left fibula"
+    fa, fe, fi_ = "left femoral artery", "left femur", "left fibula"
     groin = g.at(fa, 0.812)[0] + [0.014, 0, 0.001]
     lum = [np.array([0.052, 0.965, 0.066]), np.array([0.068, 0.905, 0.082]), np.array([0.072, 0.860, 0.108])]
     start = [nerve([holes[k] + [0.006, -0.008, 0.002], lum[0] + [-0.006, 0.016 * (22.5 - k), 0], lum[1], lum[2]], 0.0016, 0.0019, 7) for k in (21, 22, 23)]

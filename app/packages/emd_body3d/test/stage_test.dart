@@ -24,6 +24,8 @@ void main() {
                   motion: motion,
                   figure: BodyFigure.one,
                   label: 'Body',
+                  closer: 'Closer',
+                  further: 'Further away',
                   marks: [
                     for (final place in [heart, knee])
                       BodyMark(place, say: place.name, watch: true, onPressed: () => pressed.add(place)),

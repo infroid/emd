@@ -170,6 +170,15 @@ void main() {
     expect(figure(), BodyFigure.one);
   });
 
+  testWidgets('who has not said whose body to show is asked once', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/records/body'), change: (s) => s.empty = true);
+    expect(find.byType(BodyStage), findsNothing);
+    expect(find.bySemanticsLabel('Show the other figure'), findsNothing);
+    await phone.press('Man');
+    expect(tester.widget<BodyStage>(find.byType(BodyStage)).figure, BodyFigure.two);
+    expect(find.text('Which body shall we show?'), findsNothing);
+  });
+
   testWidgets('the body can be seen when its values do not come', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/records/body'));
     phone.memory.read(phoneSettingsProvider.notifier).setKeepsCopies(false);

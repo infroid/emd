@@ -1,0 +1,1057 @@
+# The details of a part: what one can touch on its page, where only this part is seen. `details.py` reads this list.
+# [layer Name of the part], then one line for each detail:   where to find it ; the word people use ; the word doctors use
+# Where to find it: a pattern for the names of the measured man's pieces. `f:` pieces of the Human Reference Atlas, `p:` those of her pelvis,
+# `f-brain:` and the like those of one organ file. `in artery:` only where the paint is that of an artery. `colour`: the colour it is painted with. `rule`: a line drawn by us, see rules.py.
+
+[muscles Front thigh muscle]
+rectus femoris ; Straight thigh muscle ; Rectus femoris
+vastus lateralis ; Outer thigh muscle ; Vastus lateralis
+vastus medialis ; Teardrop muscle over the knee ; Vastus medialis
+vastus intermedius ; Deep front thigh muscle ; Vastus intermedius
+
+[muscles Back thigh muscles]
+long head of biceps femoris ; Outer hamstring, long head ; Biceps femoris, long head
+short head of biceps femoris ; Outer hamstring, short head ; Biceps femoris, short head
+semimembranosus ; Inner hamstring, flat one ; Semimembranosus
+semitendinosus ; Inner hamstring, long one ; Semitendinosus
+
+[muscles Inner thigh muscles]
+adductor longus ; Long groin muscle ; Adductor longus
+adductor brevis ; Short groin muscle ; Adductor brevis
+adductor (magnus|minimus) ; Large inner thigh muscle ; Adductor magnus
+gracilis ; Slim inner thigh muscle ; Gracilis
+pectineus ; Upper groin muscle ; Pectineus
+
+[muscles Calf muscle]
+medial head of gastrocnemius ; Inner calf head ; Gastrocnemius, medial head
+lateral head of gastrocnemius ; Outer calf head ; Gastrocnemius, lateral head
+calcaneal tendon ; Heel tendon ; Achilles tendon
+plantaris ; Thin calf muscle ; Plantaris
+
+[muscles Deep calf muscles]
+tibialis posterior ; Arch lifter ; Tibialis posterior
+flexor hallucis longus ; Long big toe bender ; Flexor hallucis longus
+flexor digitorum longus ; Long toe bender ; Flexor digitorum longus
+
+[muscles Shin muscles]
+tibialis anterior ; Main shin muscle ; Tibialis anterior
+extensor digitorum longus ; Long toe lifter ; Extensor digitorum longus
+extensor hallucis longus ; Long big toe lifter ; Extensor hallucis longus
+fibularis tertius ; Third outer calf muscle ; Fibularis tertius
+
+[muscles Outer calf muscles]
+fibularis longus ; Long outer calf muscle ; Fibularis longus
+fibularis brevis ; Short outer calf muscle ; Fibularis brevis
+
+[muscles Foot muscles]
+abductor hallucis ; Inner edge muscle of the foot ; Abductor hallucis
+flexor digitorum brevis ; Short toe bender ; Flexor digitorum brevis
+abductor digiti minimi of foot ; Outer edge muscle of the foot ; Abductor digiti minimi
+flexor accessorius ; Square sole muscle ; Quadratus plantae
+flexor hallucis brevis ; Short big toe bender ; Flexor hallucis brevis
+adductor hallucis ; Big toe puller ; Adductor hallucis
+extensor hallucis brevis ; Short big toe lifter ; Extensor hallucis brevis
+digiti minimi brevis|opponens digiti ; Little toe muscles ; Flexor digiti minimi brevis
+lumbrical ; Worm-like muscles of the foot ; Lumbricals
+interosse ; Muscles between the foot bones ; Plantar interossei
+long plantar ligament ; Long band of the sole ; Long plantar ligament
+
+[muscles Deep hip muscles]
+piriformis ; Pear-shaped hip muscle ; Piriformis
+gemellus superior ; Upper twin muscle of the hip ; Gemellus superior
+gemellus inferior ; Lower twin muscle of the hip ; Gemellus inferior
+obturator internus ; Inner hip turner ; Obturator internus
+obturator externus ; Outer hip turner ; Obturator externus
+quadratus femoris ; Square hip muscle ; Quadratus femoris
+
+[muscles Side hip muscles]
+gluteus medius ; Middle buttock muscle ; Gluteus medius
+gluteus minimus ; Small buttock muscle ; Gluteus minimus
+
+[muscles Hip flexor]
+psoas major ; Loin muscle ; Psoas major
+iliacus ; Muscle in the hip bowl ; Iliacus
+
+[muscles Outer thigh band]
+iliotibial tract ; Long band of the thigh ; Iliotibial tract
+tensor fasciae latae ; Band tightener ; Tensor fasciae latae
+
+[muscles Rotator cuff]
+supraspinatus ; Cuff muscle on top ; Supraspinatus
+infraspinatus ; Cuff muscle behind ; Infraspinatus
+teres minor ; Small round cuff muscle ; Teres minor
+subscapularis ; Cuff muscle in front ; Subscapularis
+
+[muscles Shoulder muscle]
+clavicular part of deltoid ; Front shoulder part ; Deltoid, clavicular part
+acromial part of deltoid ; Side shoulder part ; Deltoid, acromial part
+spinal part of deltoid ; Back shoulder part ; Deltoid, spinal part
+
+[muscles Neck and shoulder muscle]
+descending part of trapezius ; Upper part to the neck ; Trapezius, descending part
+transverse part of trapezius ; Middle part between the blades ; Trapezius, transverse part
+ascending part of trapezius ; Lower part down the back ; Trapezius, ascending part
+
+[muscles Shoulder blade muscles]
+levator scapulae ; Shoulder blade lifter ; Levator scapulae
+rhomboid major ; Large diamond muscle ; Rhomboid major
+rhomboid minor ; Small diamond muscle ; Rhomboid minor
+
+[muscles Chest muscle]
+clavicular part of pectoralis major ; Upper chest part ; Pectoralis major, clavicular head
+sternocostal part of pectoralis major ; Middle chest part ; Pectoralis major, sternocostal head
+abdominal part of pectoralis major ; Lower chest part ; Pectoralis major, abdominal part
+
+[muscles Small chest muscle]
+pectoralis minor ; Muscle under the chest muscle ; Pectoralis minor
+subclavius ; Muscle under the collarbone ; Subclavius
+
+[muscles Rib muscles]
+^external intercostal ; Outer rib muscles ; External intercostals
+^internal intercostal ; Inner rib muscles ; Internal intercostals
+^innermost intercostal ; Innermost rib muscles ; Innermost intercostals
+transversus thoracis ; Muscle behind the breastbone ; Transversus thoracis
+levatores costarum ; Rib lifters ; Levatores costarum
+serratus posterior superior ; Upper back rib muscle ; Serratus posterior superior
+serratus posterior inferior ; Lower back rib muscle ; Serratus posterior inferior
+
+[muscles Biceps]
+long head of biceps brachii ; Outer biceps head ; Biceps brachii, long head
+short head of biceps brachii ; Inner biceps head ; Biceps brachii, short head
+
+[muscles Triceps]
+long head of triceps ; Long triceps head ; Triceps brachii, long head
+lateral head of triceps ; Outer triceps head ; Triceps brachii, lateral head
+medial head of triceps ; Deep triceps head ; Triceps brachii, medial head
+anconeus ; Small elbow muscle ; Anconeus
+
+[muscles Under the biceps]
+^brachialis ; Main elbow bender ; Brachialis
+coracobrachialis ; Inner upper arm muscle ; Coracobrachialis
+
+[muscles Front of the forearm]
+flexor carpi radialis ; Wrist bender, thumb side ; Flexor carpi radialis
+flexor carpi ulnaris ; Wrist bender, little finger side ; Flexor carpi ulnaris
+palmaris longus ; Palm tightener ; Palmaris longus
+flexor digitorum superficialis ; Finger bender near the skin ; Flexor digitorum superficialis
+flexor digitorum profundus ; Deep finger bender ; Flexor digitorum profundus
+flexor pollicis longus ; Long thumb bender ; Flexor pollicis longus
+
+[muscles Back of the forearm]
+extensor carpi radialis longus ; Long wrist lifter ; Extensor carpi radialis longus
+extensor carpi radialis brevis ; Short wrist lifter ; Extensor carpi radialis brevis
+extensor carpi ulnaris ; Wrist lifter, little finger side ; Extensor carpi ulnaris
+extensor digitorum ; Finger straightener ; Extensor digitorum
+extensor indicis ; Index finger straightener ; Extensor indicis
+extensor digiti minimi ; Little finger straightener ; Extensor digiti minimi
+extensor pollicis longus ; Long thumb straightener ; Extensor pollicis longus
+extensor pollicis brevis ; Short thumb straightener ; Extensor pollicis brevis
+abductor pollicis longus ; Long thumb spreader ; Abductor pollicis longus
+
+[muscles Forearm turners]
+pronator teres ; Palm-down turner at the elbow ; Pronator teres
+pronator quadratus ; Palm-down turner at the wrist ; Pronator quadratus
+supinator ; Palm-up turner ; Supinator
+
+[muscles Hand muscles]
+abductor pollicis brevis ; Short thumb spreader ; Abductor pollicis brevis
+flexor pollicis brevis ; Short thumb bender ; Flexor pollicis brevis
+opponens pollicis ; Thumb-to-finger muscle ; Opponens pollicis
+adductor pollicis ; Pinch muscle of the thumb ; Adductor pollicis
+abductor digiti minimi of hand ; Little finger spreader ; Abductor digiti minimi
+(flexor|opponens) digiti minimi ; Little finger bender ; Flexor and opponens digiti minimi
+lumbricals of hand ; Worm-like muscles of the hand ; Lumbricals
+dorsal interossei of hand ; Finger spreaders ; Dorsal interossei
+palmar interossei of hand ; Finger closers ; Palmar interossei
+flexor retinaculum ; Roof of the wrist tunnel ; Flexor retinaculum
+
+[muscles Deep back muscles]
+iliocostalis ; Outer column of the back ; Iliocostalis
+longissimus ; Middle column of the back ; Longissimus
+^spinalis|^(left |right )?spinalis ; Inner column of the back ; Spinalis
+semispinalis ; Head holders of the neck ; Semispinalis
+splenius ; Head turners of the neck ; Splenius
+rotator ; Small spine turners ; Rotatores
+intertransvers|interspinal ; Muscles between the vertebrae ; Interspinales, intertransversarii
+obliquus capitis|rectus capitis ; Small muscles under the skull ; Suboccipital muscles
+
+[muscles Side neck muscles]
+scalenus anterior ; Front stair muscle ; Scalenus anterior
+scalenus medius ; Middle stair muscle ; Scalenus medius
+scalenus posterior ; Back stair muscle ; Scalenus posterior
+longus colli ; Long neck muscle ; Longus colli
+longus capitis ; Long head muscle ; Longus capitis
+
+[muscles Swallowing muscles]
+digastric|intermediate tendon ; Two-bellied chin muscle ; Digastric
+mylohyoid ; Floor of the mouth ; Mylohyoid
+geniohyoid ; Chin to tongue bone muscle ; Geniohyoid
+stylohyoid ; Skull to tongue bone muscle ; Stylohyoid
+sternohyoid ; Breastbone to tongue bone muscle ; Sternohyoid
+sternothyroid ; Breastbone to voice box muscle ; Sternothyroid
+thyrohyoid ; Voice box lifter ; Thyrohyoid
+omohyoid ; Shoulder to tongue bone muscle ; Omohyoid
+
+[muscles Throat muscles]
+superior pharyngeal ; Upper throat squeezer ; Superior pharyngeal constrictor
+middle pharyngeal ; Middle throat squeezer ; Middle pharyngeal constrictor
+inferior pharyngeal ; Lower throat squeezer ; Inferior pharyngeal constrictor
+stylopharyngeus|palatopharyngeus|salpingopharyngeus ; Throat lifters ; Stylo-, palato-, salpingopharyngeus
+veli palatini|uvular ; Soft palate muscles ; Levator and tensor veli palatini
+genioglossus ; Main tongue muscle ; Genioglossus
+hyoglossus ; Side tongue muscle ; Hyoglossus
+cricothyroid ; Pitch muscle of the voice ; Cricothyroid
+aryten|aryepiglott|vocalis ; Vocal cord muscles ; Intrinsic laryngeal muscles
+
+[muscles Pelvic floor]
+puborectalis ; Sling round the back passage ; Puborectalis
+pubococcygeus ; Front floor muscle ; Pubococcygeus
+iliococcygeus|tendinous arch ; Side floor muscle ; Iliococcygeus
+^(left |right )?coccygeus ; Back floor muscle ; Coccygeus
+anal sphincter ; Closing muscle of the back passage ; External anal sphincter
+
+[muscles Eye muscles]
+superior rectus ; Eye lifter ; Superior rectus
+inferior rectus ; Eye lowerer ; Inferior rectus
+lateral rectus ; Muscle that turns the eye out ; Lateral rectus
+medial rectus ; Muscle that turns the eye in ; Medial rectus
+superior oblique ; Upper slanting eye muscle ; Superior oblique
+inferior oblique ; Lower slanting eye muscle ; Inferior oblique
+levator palpebrae ; Eyelid lifter ; Levator palpebrae superioris
+
+[bones Skull]
+^frontal bone ; Forehead bone ; Frontal bone
+parietal bone ; Roof bones of the skull ; Parietal bones
+temporal bone ; Temple bones ; Temporal bones
+occipital bone ; Back of the skull ; Occipital bone
+sphenoid bone ; Butterfly bone ; Sphenoid bone
+ethmoid ; Sieve bone behind the nose ; Ethmoid bone
+zygomatic ; Cheekbones ; Zygomatic bones
+maxilla ; Upper jaw ; Maxilla
+nasal bone ; Nose bones ; Nasal bones
+lacrimal bone ; Tear bones ; Lacrimal bones
+palatine ; Back of the hard palate ; Palatine bones
+vomer ; Wall inside the nose ; Vomer
+nasal concha ; Lower nose shells ; Inferior nasal conchae
+^mandible ; Lower jaw ; Mandible
+upper .*tooth ; Upper teeth ; Upper teeth
+lower .*tooth ; Lower teeth ; Lower teeth
+
+[bones Wrist bones]
+scaphoid ; Boat bone of the wrist ; Scaphoid
+lunate ; Moon bone ; Lunate
+triquetral ; Three-cornered bone ; Triquetrum
+pisiform ; Pea bone ; Pisiform
+trapezium ; Bone under the thumb ; Trapezium
+trapezoid ; Bone under the index finger ; Trapezoid
+capitate ; Head bone of the wrist ; Capitate
+hamate ; Hook bone ; Hamate
+
+[bones Foot arch bones]
+navicular ; Boat bone of the foot ; Navicular
+cuboid ; Cube bone ; Cuboid
+medial cuneiform ; Inner wedge bone ; Medial cuneiform
+intermediate cuneiform ; Middle wedge bone ; Intermediate cuneiform
+lateral cuneiform ; Outer wedge bone ; Lateral cuneiform
+
+[bones Breastbone]
+manubrium ; Handle of the breastbone ; Manubrium
+body of sternum ; Body of the breastbone ; Body of sternum
+xiphoid ; Tip of the breastbone ; Xiphoid process
+
+[bones Tailbone and base of the spine]
+rule sacrum ; Base of the spine ; Sacrum
+rule coccyx ; Tailbone ; Coccyx
+
+[bones Hip bone]
+rule ilium ; Wing of the hip ; Ilium
+rule ischium ; Sitting bone ; Ischium
+rule pubis ; Pubic bone ; Pubis
+
+[bones Thigh bone]
+rule femur head ; Ball of the hip joint ; Head of femur
+rule femur neck ; Neck of the thigh bone ; Neck of femur
+rule femur bumps ; Bumps for the hip muscles ; Trochanters
+rule femur shaft ; Shaft of the thigh bone ; Shaft of femur
+rule femur knee ; Knee end of the thigh bone ; Femoral condyles
+
+[bones Voice box cartilage]
+thyroid cartilage ; Adam's apple ; Thyroid cartilage
+cricoid ; Ring under the Adam's apple ; Cricoid cartilage
+arytenoid|corniculate|cuneiform ; Vocal cord movers ; Arytenoid cartilages
+
+[bones Nose cartilage]
+major alar ; Cartilage of the nose tip ; Major alar cartilages
+lateral nasal ; Cartilage of the nose sides ; Lateral nasal cartilages
+septal ; Middle wall of the nose ; Septal cartilage
+
+[bones Rib cartilage]
+first costal cartilage ; Cartilage of rib 1 ; First costal cartilage
+second costal cartilage ; Cartilage of rib 2 ; Second costal cartilage
+third costal cartilage ; Cartilage of rib 3 ; Third costal cartilage
+fourth costal cartilage ; Cartilage of rib 4 ; Fourth costal cartilage
+fifth costal cartilage ; Cartilage of rib 5 ; Fifth costal cartilage
+sixth costal cartilage ; Cartilage of rib 6 ; Sixth costal cartilage
+seventh costal cartilage ; Rib arch cartilage ; Seventh to tenth costal cartilage
+
+[bones Front teeth]
+upper central ; Upper middle front tooth ; Upper central incisor
+upper lateral ; Upper side front tooth ; Upper lateral incisor
+lower central ; Lower middle front tooth ; Lower central incisor
+lower lateral ; Lower side front tooth ; Lower lateral incisor
+
+[bones Corner teeth]
+upper secondary canine ; Upper corner tooth ; Upper canine
+lower secondary canine ; Lower corner tooth ; Lower canine
+
+[bones Small chewing teeth]
+upper first secondary premolar ; Upper first small chewing tooth ; Upper first premolar
+upper second secondary premolar ; Upper second small chewing tooth ; Upper second premolar
+lower first secondary premolar ; Lower first small chewing tooth ; Lower first premolar
+lower second secondary premolar ; Lower second small chewing tooth ; Lower second premolar
+
+[bones Chewing teeth]
+upper first secondary molar ; Upper first chewing tooth ; Upper first molar
+upper second secondary molar ; Upper second chewing tooth ; Upper second molar
+lower first secondary molar ; Lower first chewing tooth ; Lower first molar
+lower second secondary molar ; Lower second chewing tooth ; Lower second molar
+
+[bones Knee ligaments]
+f:anterior_cruciate_ligament_of_knee_L ; Front cross band of the knee ; Anterior cruciate ligament, ACL
+f:posterior_cruciate_ligament_of_knee_L ; Back cross band of the knee ; Posterior cruciate ligament, PCL
+f:left_tibial_collateral ; Inner side band of the knee ; Medial collateral ligament, MCL
+f:fibular_collateral_ligament_L|anterolateral_ligament_of_knee_L ; Outer side band of the knee ; Lateral collateral ligament, LCL
+f:patellar_ligament_L ; Kneecap band ; Patellar ligament
+
+[bones Knee cushions]
+rule inner ; Inner knee cushion ; Medial meniscus
+rule outer ; Outer knee cushion ; Lateral meniscus
+
+[organs Heart]
+wall of ventricle ; Left main chamber ; Left ventricle
+rule right ventricle ; Right main chamber ; Right ventricle
+wall of left atrium ; Left upper chamber ; Left atrium
+wall of right atrium ; Right upper chamber ; Right atrium
+ascending aorta|arch of aorta ; Start of the main artery ; Ascending aorta and arch
+brachiocephalic artery|subclavian artery|common carotid artery ; Branches to head and arms ; Brachiocephalic trunk, carotid and subclavian arteries
+pulmonary (artery|trunk) ; Artery to the lungs ; Pulmonary trunk
+pulmonary vein ; Veins from the lungs ; Pulmonary veins
+superior vena cava|brachiocephalic vein ; Vein from the upper body ; Superior vena cava
+inferior vena cava ; Vein from the lower body ; Inferior vena cava
+in artery: coronary artery ; Arteries on the heart ; Coronary arteries
+in vein: cardiac vein|coronary sinus|interventricular vein|marginal vein|vein of left ventricle ; Veins on the heart ; Cardiac veins
+
+[organs Heart valves]
+aortic valve ; Valve to the main artery ; Aortic valve
+pulmonary valve ; Valve to the lung artery ; Pulmonary valve
+mitral valve ; Valve of the left side ; Mitral valve
+tricuspid valve ; Valve of the right side ; Tricuspid valve
+
+[organs Lungs]
+f-lung:left_(anterior|apical|posterior)_broncho|lingula_(superior|inferior)_broncho|hilum_upper_L ; Left upper lobe ; Left superior lobe
+f-lung:left_(superior|.*basal)_broncho|hilum_lower_L ; Left lower lobe ; Left inferior lobe
+f-lung:right_(anterior|apical|posterior)_broncho|hilum_upper_R ; Right upper lobe ; Right superior lobe
+f-lung:right_(medial|lateral)_broncho|hilum_middle_R ; Right middle lobe ; Middle lobe
+f-lung:right_(superior|.*basal)_broncho|hilum_lower_R ; Right lower lobe ; Right inferior lobe
+
+[organs Liver]
+f-liver:right_anteroinferior ; Front lower right part ; Liver segment V
+f-liver:right_posteroinferior ; Back lower right part ; Liver segment VI
+f-liver:right_posterosuperior ; Back upper right part ; Liver segment VII
+f-liver:right_anterosuperior ; Front upper right part ; Liver segment VIII
+f-liver:left_inferomedial|left_superomedial_segment1|quadrate ; Middle part of the liver ; Liver segment IV
+f-liver:left_anterolateral ; Lower left part of the liver ; Liver segment III
+f-liver:left_superomedial_segment$ ; Upper left part of the liver ; Liver segment II
+f-liver:caudate ; Tail part of the liver ; Liver segment I
+f-liver:ligament|ligamentum ; Bands of the liver ; Liver ligaments
+
+[organs Large bowel]
+rule caecum ; Start of the large bowel ; Caecum
+rule ascending ; Rising part on the right ; Ascending colon
+transverse colon ; Part across the belly ; Transverse colon
+rule descending ; Falling part on the left ; Descending colon
+rule sigmoid ; S-shaped part ; Sigmoid colon
+rectum ; End of the bowel ; Rectum
+appendix ; Worm-like appendix ; Appendix
+
+[organs Small bowel]
+duodenum ; First bend after the stomach ; Duodenum
+jejunum ; Upper loops of the small bowel ; Jejunum
+ileum ; Lower loops of the small bowel ; Ileum
+
+[organs First part of the small bowel]
+rule bulb ; Upper piece after the stomach ; Superior part, duodenal bulb
+rule down ; Piece going down ; Descending part
+rule level ; Level piece ; Horizontal part
+rule up ; Piece going up ; Ascending part
+
+[organs Stomach]
+rule dome ; Dome of the stomach ; Fundus
+rule body ; Main room of the stomach ; Body
+rule outlet ; Outlet of the stomach ; Antrum and pylorus
+
+[organs Pancreas]
+rule head ; Head of the pancreas ; Head
+rule neck ; Neck of the pancreas ; Neck
+rule body ; Body of the pancreas ; Body
+rule tail ; Tail of the pancreas ; Tail
+
+[organs Inside of the eye]
+colour canal ; Clear window of the eye ; Cornea
+colour iris ; Coloured ring ; Iris
+colour epiglottis ; Lens of the eye ; Lens
+colour eye_muscle ; Focus muscle ; Ciliary body
+colour lining ; Layer that sees light ; Retina
+colour artery|vein ; Fine vessels of the retina ; Retinal vessels
+colour atrium ; Layer that feeds the eye ; Choroid
+colour white ; White of the eye ; Sclera
+colour nerve ; Nerve of the eye ; Optic nerve
+
+[organs Hearing bones and eardrum]
+colour drum|tendon ; Eardrum ; Tympanic membrane
+colour bone ; Hammer ; Malleus
+rule hearing bone 2 ; Anvil ; Incus
+rule hearing bone 3 ; Stirrup ; Stapes
+
+[organs Tongue]
+colour gum ; Taste bumps ; Lingual papillae
+colour tongue ; Body of the tongue ; Body of tongue
+
+[organs Bone marrow]
+colour bone ; Hard shell of the bone ; Cortical bone
+colour marrow ; Red marrow ; Red bone marrow
+colour fat ; Yellow marrow ; Yellow bone marrow
+
+[organs Nail]
+colour nail ; Nail plate ; Nail plate
+rule nail moon ; Half moon ; Lunula
+colour tooth ; Edge that one cuts ; Free edge
+colour skin ; Skin round the nail ; Nail fold
+
+[lymph Inside of a lymph node]
+colour lymph ; Shell and pipes of the node ; Capsule, lymph vessels
+colour node ; Nests of defence cells ; Follicles
+colour omentum ; Middle zone of the node ; Paracortex
+colour lining ; Core of the node ; Medulla
+
+[vessels Smallest blood vessels]
+rule small artery ; Smallest artery ; Arteriole
+rule finest net ; Finest net ; Capillaries
+rule small vein ; Smallest vein ; Venule
+
+[organs Womb and ovaries]
+p:body_of_uterus|fundus_of_uterus|cornua|wall_of_uterus|lower_uterine ; Body of the womb ; Uterus
+p:VH_F_cervix|cervicovaginal ; Mouth of the womb ; Cervix
+p:uterine_tube|fallopian|fibria ; Egg tubes ; Uterine tubes
+p:(left|right)_ovary ; Both ovaries ; Ovaries
+p:VH_F_vagina$ ; Way to the womb ; Vagina
+p:round_ligament ; Round bands of the womb ; Round ligaments
+
+[organs Womb]
+p:fundus_of_uterus|cornua ; Top of the womb ; Fundus
+p:body_of_uterus|wall_of_uterus ; Main room of the womb ; Body of uterus
+p:lower_uterine ; Lower part of the womb ; Isthmus
+p:VH_F_cervix|cervicovaginal ; Mouth of the womb ; Cervix
+
+[organs Egg tube]
+p:fibria_of_uterine_tube_L ; Fringes of the egg tube ; Fimbriae
+p:infundibulum_L ; Funnel of the egg tube ; Infundibulum
+p:ampulla_of_uterine_tube_L ; Wide part of the egg tube ; Ampulla
+p:isthmus_of_fallopian_tube_L ; Narrow part of the egg tube ; Isthmus
+
+[organs Prostate and seed glands]
+^prostate ; Prostate gland ; Prostate
+seminal vesicle ; Both seed glands ; Seminal vesicles
+deferent duct ; Both seed ducts ; Deferent ducts
+
+[organs Eyes]
+rule eye white ; White of the eye ; Sclera
+colour iris ; Coloured ring ; Iris
+colour pupil ; Opening of the eye ; Pupil
+rule eye nerve ; Nerve of the eye ; Optic nerve
+
+[organs Ears]
+colour ear ; Outer ear ; Auricle
+rule ear canal ; Ear canal ; External acoustic meatus
+colour drum ; Eardrum ; Tympanic membrane
+colour bone ; Hearing bones ; Auditory ossicles
+colour cochlea ; Hearing snail ; Cochlea
+colour canal ; Balance rings ; Semicircular canals
+
+[organs Inner ear]
+colour cochlea ; Hearing snail ; Cochlea
+rule ring hall ; Hall of the inner ear ; Vestibule
+rule ring front ; Front balance ring ; Anterior semicircular canal
+rule ring back ; Back balance ring ; Posterior semicircular canal
+rule ring level ; Level balance ring ; Lateral semicircular canal
+
+[organs Voice box]
+epiglottis ; Lid of the windpipe ; Epiglottis
+thyroid cartilage|thyrohyoid ; Adam's apple ; Thyroid cartilage
+cricoid cartilage|cricothyroid ligament ; Ring under the Adam's apple ; Cricoid cartilage
+arytenoid cartilage|corniculate cartilage|cuneiform cartilage ; Vocal cord movers ; Arytenoid cartilages
+
+[organs Windpipe]
+^trachea ; Main pipe ; Trachea
+^right main bronchus ; Branch to the right lung ; Right main bronchus
+^left main bronchus ; Branch to the left lung ; Left main bronchus
+lob(ar|e) bronch|segmental bronchial|lingular bronchial|bronchial tree ; Small branches in the lungs ; Lobar and segmental bronchi
+
+[organs Mouth and tongue]
+colour tongue ; Tongue in the mouth ; Tongue
+colour gum ; Gums ; Gingiva
+colour tooth ; Teeth ; Teeth
+
+[organs Saliva glands]
+rule parotid ; Saliva gland before the ear ; Parotid gland
+^(left |right )?submandibular gland ; Saliva gland under the jaw ; Submandibular gland
+^(left |right )?sublingual gland ; Saliva gland under the tongue ; Sublingual gland
+
+[organs Thyroid]
+rule right lobe ; Right wing of the thyroid ; Right lobe
+rule left lobe ; Left wing of the thyroid ; Left lobe
+rule isthmus ; Bridge of the thyroid ; Isthmus
+
+[organs Bile ducts]
+cystic duct ; Duct of the gallbladder ; Cystic duct
+common hepatic duct ; Duct from the liver ; Common hepatic duct
+rule main bile duct ; Main bile duct ; Common bile duct
+^right hepatic|of right hepatic ; Right branches in the liver ; Right hepatic duct
+^left hepatic|of left hepatic|caudate ; Left branches in the liver ; Left hepatic duct
+
+[organs Brain]
+f-brain:primary_motor_cortex ; Movement area ; Precentral gyrus, motor cortex
+f-brain:Allen_postcentral_gyrus ; Touch area ; Postcentral gyrus, sensory cortex
+f-brain:Allen_(superior|middle)_frontal|frontal_pole|frontomarginal ; Planning area ; Superior and middle frontal gyrus
+f-brain:inferior_frontal ; Speaking area ; Inferior frontal gyrus
+f-brain:orbital|gyrus_rectus|straight_gyrus|olfactory ; Folds over the eyes ; Orbital gyri
+f-brain:supraparietal|precuneus ; Space sense area ; Superior parietal lobule
+f-brain:supramarginal|angular_gyrus|inferior_parietal ; Reading and counting area ; Inferior parietal lobule
+f-brain:superior_temporal|transverse_temporal|heschl|planum|temporal_pole ; Hearing area ; Superior temporal gyrus
+f-brain:middle_temporal|inferior_temporal|fusiform|occipitotemporal ; Recognising area ; Middle and inferior temporal gyrus
+f-brain:parahippocampal|perirhinal|entorhinal|piriform|uncus|ambiens ; Folds by the memory centre ; Parahippocampal gyrus
+f-brain:occipital|cuneus|lingual ; Seeing area ; Occipital lobe, visual cortex
+f-brain:paracentral ; Leg and foot area ; Paracentral lobule
+f-brain:cerebellum|cerebellar_vermis ; Balance and timing ; Cerebellum
+f-brain:pons|pontine|medulla|midbrain|peduncle|colliculus|olive|tegment|white_matter_of_hindbrain ; Stem of the brain ; Brain stem
+
+[organs Brain stem]
+f-brain:midbrain|cerebral_peduncle|colliculus|pretectal|substantia|red_nucleus ; Upper part of the stem ; Midbrain
+f-brain:_pons|pontine|(middle|superior)_cerebellar_peduncle|white_matter_of_hindbrain ; Bulge of the stem ; Pons
+f-brain:medulla|olive|inferior_cerebellar ; Lower part of the stem ; Medulla oblongata
+
+[organs Movement centres of the brain]
+f-brain:caudate ; Tailed centre ; Caudate nucleus
+f-brain:putamen ; Shell centre ; Putamen
+f-brain:globus_pallidus ; Pale centre ; Globus pallidus
+f-brain:accumbens ; Reward centre ; Nucleus accumbens
+
+[organs Chambers of the brain]
+f-brain:lateral_ventricle ; Two large side chambers ; Lateral ventricles
+f-brain:third_ventricle ; Middle chamber ; Third ventricle
+f-brain:cerebral_aqueduct ; Narrow water way ; Cerebral aqueduct
+f-brain:fourth_ventricle ; Lower chamber ; Fourth ventricle
+
+[organs Ear tube]
+colour lining ; Soft part, opens to the throat ; Cartilaginous part of the auditory tube
+colour bone ; Part in the bone, next to the ear ; Bony part of the auditory tube
+
+[organs Skin]
+colour skin ; Outer layer ; Epidermis
+colour true_skin ; Living layer ; Dermis
+colour fat ; Fat below the skin ; Subcutaneous fat
+colour hair ; Hair and its root ; Hair follicle
+rule hair ; Hair and its root ; Hair follicle
+colour omentum ; Oil gland ; Sebaceous gland
+colour eye_muscle ; Goosebump muscle ; Arrector pili
+colour nerve ; Feeling nerve of the skin ; Sensory nerve ending
+colour sweat ; Sweat gland ; Sweat gland
+colour artery|vein ; Small vessels of the skin ; Vessels of the dermis
+
+[organs Throat]
+rule upper ; Upper throat behind the nose ; Nasopharynx
+rule middle ; Middle throat behind the tongue ; Oropharynx
+rule lower ; Lower throat behind the voice box ; Laryngopharynx
+
+[organs Air rooms of the face]
+rule forehead ; Air rooms of the forehead ; Frontal sinuses
+rule cheek ; Air rooms of the cheeks ; Maxillary sinuses
+rule sieve ; Small air rooms between the eyes ; Ethmoid cells
+rule behind ; Air room behind the nose ; Sphenoidal sinus
+
+[vessels Main artery]
+^ascending aorta ; Rising part of the main artery ; Ascending aorta
+^arch of aorta ; Arch of the main artery ; Aortic arch
+descending (thoracic )?aorta ; Part in the chest ; Thoracic aorta
+abdominal aorta ; Part in the belly ; Abdominal aorta
+c[o]?eliac ; Trunk to stomach, liver and spleen ; Coeliac trunk
+bronchial|esophageal ; Small branches in the chest ; Bronchial and oesophageal arteries
+
+[vessels Heart arteries]
+^trunk of left coronary artery$ ; Left heart artery, start ; Left main coronary artery
+anterior (interventricular|descending) branch of left ; Front heart artery ; Left anterior descending artery, LAD
+^circumflex branch of left ; Round-going heart artery ; Circumflex artery
+posterior interventricular branch of right ; Back heart artery ; Posterior descending artery
+(trunk|marginal branch|ventricular branch|conus branch) of right coronary ; Right heart artery ; Right coronary artery
+
+[vessels Heart veins]
+coronary sinus ; Collecting vein of the heart ; Coronary sinus
+great cardiac|anterior interventricular ; Great heart vein ; Great cardiac vein
+middle cardiac ; Middle heart vein ; Middle cardiac vein
+small cardiac|anterior cardiac|right marginal ; Small heart veins ; Small and anterior cardiac veins
+posterior vein|left marginal ; Back heart vein ; Posterior vein of left ventricle
+
+[vessels Brain arteries]
+anterior communicating ; Bridge in front ; Anterior communicating artery
+posterior communicating ; Bridges behind ; Posterior communicating arteries
+middle cerebral|insular|central sulcus|postcentral|precentral|angular|prefrontal|lateral frontobasal|anterior parietal|posterior parietal|^(left |right )?(anterior|middle|posterior) temporal artery ; Side brain arteries ; Middle cerebral arteries
+anterior cerebral|callos|medial frontobasal|paracentral|precuneal|frontal branch ; Front brain arteries ; Anterior cerebral arteries
+posterior cerebral|occipital|splenial|calcarine|thalam|posterior choroid ; Back brain arteries ; Posterior cerebral arteries
+basilar|pontine ; Middle artery of the brain stem ; Basilar artery
+vertebral|spinal ; Neck bone arteries ; Vertebral arteries
+cerebellar|vermian|labyrinthine ; Arteries of the little brain ; Cerebellar arteries
+anterior choroidal ; Deep brain arteries ; Anterior choroidal arteries
+
+[vessels Neck artery]
+common carotid ; Common neck artery ; Common carotid artery
+internal carotid ; Artery to the brain ; Internal carotid artery
+
+[vessels Hip arteries]
+common iliac artery ; Common hip artery ; Common iliac artery
+external iliac artery ; Artery to the leg ; External iliac artery
+internal iliac artery ; Artery to the pelvis ; Internal iliac artery
+
+[vessels Hip veins]
+common iliac vein ; Common hip vein ; Common iliac vein
+external iliac vein ; Vein from the leg ; External iliac vein
+internal iliac vein ; Vein from the pelvis ; Internal iliac vein
+gluteal|obturator|sacral ; Small veins of the hip ; Gluteal and obturator veins
+
+[vessels Thigh artery]
+^femoral artery ; Main thigh artery ; Femoral artery
+circumflex femoral|perforating ; Deep thigh artery ; Deep femoral artery and branches
+
+[vessels Thigh vein]
+^femoral vein ; Main thigh vein ; Femoral vein
+deep femoral|circumflex femoral|perforating ; Deep thigh vein ; Deep femoral vein and branches
+
+[vessels Long skin vein of the leg]
+great saphenous ; Long skin vein, inner side ; Great saphenous vein
+small saphenous ; Short skin vein, calf side ; Small saphenous vein
+
+[vessels Lower leg arteries]
+anterior tibial ; Front lower leg artery ; Anterior tibial artery
+posterior tibial ; Back lower leg artery ; Posterior tibial artery
+fibular artery ; Outer lower leg artery ; Fibular artery
+
+[vessels Lower leg veins]
+anterior tibial ; Front lower leg vein ; Anterior tibial vein
+posterior tibial ; Back lower leg vein ; Posterior tibial vein
+fibular vein ; Outer lower leg vein ; Fibular vein
+
+[vessels Foot arteries]
+dorsalis pedis|arcuate|tarsal|dorsal digital ; Pulse artery on the foot ; Dorsalis pedis artery
+plantar ; Arteries of the sole ; Plantar arteries
+
+[vessels Forearm arteries]
+^ulnar artery|ulnar recurrent ; Artery on the little finger side ; Ulnar artery
+interosseous ; Artery between the forearm bones ; Interosseous arteries
+collateral|radial recurrent ; Small arteries round the elbow ; Elbow collateral arteries
+
+[vessels Forearm veins]
+median cubital ; Vein for blood tests ; Median cubital vein
+median antebrachial ; Middle forearm vein ; Median antebrachial vein
+^radial vein ; Vein on the thumb side ; Radial vein
+^ulnar vein ; Vein on the little finger side ; Ulnar vein
+
+[vessels Skin veins of the arm]
+cephalic ; Outer skin vein of the arm ; Cephalic vein
+basilic ; Inner skin vein of the arm ; Basilic vein
+
+[vessels Upper arm artery]
+^brachial artery ; Main upper arm artery ; Brachial artery
+deep brachial ; Deep upper arm artery ; Deep brachial artery
+
+[vessels Bowel arteries]
+superior mesenteric artery|ileal|jejunal ; Upper bowel artery ; Superior mesenteric artery
+ileocolic|cecal|appendicular|right colic|middle colic ; Arteries of the right bowel ; Ileocolic, right and middle colic arteries
+inferior mesenteric artery ; Lower bowel artery ; Inferior mesenteric artery
+left colic|sigmoid|marginal ; Arteries of the left bowel ; Left colic and sigmoid arteries
+superior rectal ; Artery to the back passage ; Superior rectal artery
+
+[vessels Bowel veins]
+superior mesenteric vein|ileal|ileocolic|right colic|middle colic ; Upper bowel vein ; Superior mesenteric vein
+inferior mesenteric vein|left colic|sigmoid ; Lower bowel vein ; Inferior mesenteric vein
+superior rectal ; Vein from the back passage ; Superior rectal vein
+
+[vessels Liver veins]
+portal ; Gate vein of the liver ; Portal vein
+right hepatic|of right hepatic ; Right liver vein ; Right hepatic vein
+middle hepatic ; Middle liver vein ; Middle hepatic vein
+left hepatic ; Left liver vein ; Left hepatic vein
+
+[vessels Liver arteries]
+common hepatic|hepatic artery proper|trunk of hepatic ; Main liver artery ; Common and proper hepatic artery
+right lobe|right hepatic|(anterior|posterior) (inferior|superior) segmental|cystic ; Right liver artery ; Right hepatic artery
+left lobe|left hepatic|(medial|lateral) (inferior|superior) segmental|caudate ; Left liver artery ; Left hepatic artery
+
+[vessels Trunk arteries]
+internal thoracic|musculophrenic|superior epigastric ; Artery behind the breastbone ; Internal thoracic artery
+intercostal|subcostal|costocervical ; Arteries between the ribs ; Intercostal arteries
+lateral thoracic ; Artery at the side of the chest ; Lateral thoracic artery
+inferior epigastric|superficial epigastric ; Arteries of the belly wall ; Epigastric arteries
+lumbar ; Arteries of the lower back ; Lumbar arteries
+phrenic ; Artery of the breathing muscle ; Inferior phrenic artery
+
+[vessels Trunk veins]
+internal thoracic|musculophrenic|superior epigastric ; Vein behind the breastbone ; Internal thoracic vein
+intercostal|subcostal ; Veins between the ribs ; Intercostal veins
+lateral thoracic ; Vein at the side of the chest ; Lateral thoracic vein
+inferior epigastric|superficial epigastric ; Veins of the belly wall ; Epigastric veins
+lumbar ; Veins of the lower back ; Lumbar veins
+phrenic ; Vein of the breathing muscle ; Phrenic veins
+
+[vessels Shoulder arteries]
+axillary ; Armpit artery ; Axillary artery
+thyroid ; Artery to the thyroid ; Inferior thyroid artery
+scapular|thoracodorsal|cervical|suprascapular ; Arteries of the shoulder blade ; Scapular arteries
+thoraco-acromial|circumflex humeral ; Arteries round the shoulder ; Circumflex humeral arteries
+
+[vessels Shoulder veins]
+axillary ; Armpit vein ; Axillary vein
+scapular|thoracodorsal|suprascapular|humeral ; Veins of the shoulder ; Scapular and humeral veins
+
+[vessels Lung artery]
+pulmonary trunk ; Trunk to both lungs ; Pulmonary trunk
+^(left |right )?pulmonary artery ; Branch to this lung ; Pulmonary artery
+
+[vessels Stomach arteries]
+gastroduodenal ; Artery behind the stomach outlet ; Gastroduodenal artery
+^(left |right )?gastric artery ; Artery on the small curve ; Gastric arteries
+gastro-epiploic|gastroepiploic ; Artery on the large curve ; Gastro-omental arteries
+
+[vessels Knee artery]
+popliteal artery ; Artery behind the knee ; Popliteal artery
+genicular ; Small arteries round the knee ; Genicular arteries
+
+[vessels Collarbone artery]
+^(left |right )?subclavian artery ; Artery under the collarbone ; Subclavian artery
+thyrocervical ; Branch to neck and thyroid ; Thyrocervical trunk
+
+[vessels Back veins]
+^azygos ; Right back vein ; Azygos vein
+hemiazygos ; Left back veins ; Hemiazygos veins
+
+[vessels Hand arteries]
+deep palmar arch|palmar metacarpal|carpal ; Deep arch of the palm ; Deep palmar arch
+superficial palmar|common palmar ; Upper arch of the palm ; Superficial palmar arch
+digital|indicis|pollicis|dorsal metacarpal ; Finger arteries ; Digital arteries
+
+[bones Spine disks]
+^intervertebral disk of axis$ ; Disk between C2 and C3 ; Intervertebral disc C2/C3
+^intervertebral disk of third cervical ; Disk between C3 and C4 ; Intervertebral disc C3/C4
+^intervertebral disk of fourth cervical ; Disk between C4 and C5 ; Intervertebral disc C4/C5
+^intervertebral disk of fifth cervical ; Disk between C5 and C6 ; Intervertebral disc C5/C6
+^intervertebral disk of sixth cervical ; Disk between C6 and C7 ; Intervertebral disc C6/C7
+^intervertebral disk of seventh cervical ; Disk between C7 and T1 ; Intervertebral disc C7/T1
+^intervertebral disk of first thoracic ; Disk between T1 and T2 ; Intervertebral disc T1/T2
+^intervertebral disk of second thoracic ; Disk between T2 and T3 ; Intervertebral disc T2/T3
+^intervertebral disk of third thoracic ; Disk between T3 and T4 ; Intervertebral disc T3/T4
+^intervertebral disk of fourth thoracic ; Disk between T4 and T5 ; Intervertebral disc T4/T5
+^intervertebral disk of fifth thoracic ; Disk between T5 and T6 ; Intervertebral disc T5/T6
+^intervertebral disk of sixth thoracic ; Disk between T6 and T7 ; Intervertebral disc T6/T7
+^intervertebral disk of seventh thoracic ; Disk between T7 and T8 ; Intervertebral disc T7/T8
+^intervertebral disk of eighth thoracic ; Disk between T8 and T9 ; Intervertebral disc T8/T9
+^intervertebral disk of ninth thoracic ; Disk between T9 and T10 ; Intervertebral disc T9/T10
+^intervertebral disk of tenth thoracic ; Disk between T10 and T11 ; Intervertebral disc T10/T11
+^intervertebral disk of eleventh thoracic ; Disk between T11 and T12 ; Intervertebral disc T11/T12
+^intervertebral disk$ ; Disk between T12 and L1 ; Intervertebral disc T12/L1
+^intervertebral disk of first lumbar ; Disk between L1 and L2 ; Intervertebral disc L1/L2
+^intervertebral disk of second lumbar ; Disk between L2 and L3 ; Intervertebral disc L2/L3
+^intervertebral disk of third lumbar ; Disk between L3 and L4 ; Intervertebral disc L3/L4
+^intervertebral disk of fourth lumbar ; Disk between L4 and L5 ; Intervertebral disc L4/L5
+^intervertebral disk of fifth lumbar ; Disk between L5 and S1 ; Intervertebral disc L5/S1
+
+[nerves Nerves of the spine]
+rule nerve C1 ; Spine nerve C1 ; Spinal nerve C1
+rule nerve C2 ; Spine nerve C2 ; Spinal nerve C2
+rule nerve C3 ; Spine nerve C3 ; Spinal nerve C3
+rule nerve C4 ; Spine nerve C4 ; Spinal nerve C4
+rule nerve C5 ; Spine nerve C5 ; Spinal nerve C5
+rule nerve C6 ; Spine nerve C6 ; Spinal nerve C6
+rule nerve C7 ; Spine nerve C7 ; Spinal nerve C7
+rule nerve C8 ; Spine nerve C8 ; Spinal nerve C8
+rule nerve T1 ; Spine nerve T1 ; Spinal nerve T1
+rule nerve T2 ; Spine nerve T2 ; Spinal nerve T2
+rule nerve T3 ; Spine nerve T3 ; Spinal nerve T3
+rule nerve T4 ; Spine nerve T4 ; Spinal nerve T4
+rule nerve T5 ; Spine nerve T5 ; Spinal nerve T5
+rule nerve T6 ; Spine nerve T6 ; Spinal nerve T6
+rule nerve T7 ; Spine nerve T7 ; Spinal nerve T7
+rule nerve T8 ; Spine nerve T8 ; Spinal nerve T8
+rule nerve T9 ; Spine nerve T9 ; Spinal nerve T9
+rule nerve T10 ; Spine nerve T10 ; Spinal nerve T10
+rule nerve T11 ; Spine nerve T11 ; Spinal nerve T11
+rule nerve T12 ; Spine nerve T12 ; Spinal nerve T12
+
+[organs Inside of the heart]
+rule room left ventricle ; Left main chamber ; Left ventricle
+rule room right ventricle ; Right main chamber ; Right ventricle
+rule room left atrium ; Left upper chamber ; Left atrium
+rule room right atrium ; Right upper chamber ; Right atrium
+rule wall between ; Wall between the main chambers ; Interventricular septum
+rule valve mitral ; Valve of the left side ; Mitral valve
+rule valve tricuspid ; Valve of the right side ; Tricuspid valve
+rule threads ; Threads that hold the valves ; Chordae tendineae
+colour cervix ; Small muscles that hold the threads ; Papillary muscles
+
+[organs Wiring of the heartbeat]
+rule wire start ; Starter of the heartbeat ; Sinoatrial node
+rule wire paths ; Paths to the relay ; Internodal tracts
+rule wire relay ; Relay of the heartbeat ; Atrioventricular node
+rule wire bundle ; Main wire of the heart ; Bundle of His
+rule wire left ; Left wires of the heart ; Left bundle branch, Purkinje fibres
+rule wire right ; Right wires of the heart ; Right bundle branch, Purkinje fibres
+
+[organs Inside of the kidney]
+colour kidney ; Outer layer of the kidney ; Renal cortex
+colour stomach ; Columns between the cones ; Renal columns
+colour spleen ; Cones of the kidney ; Renal pyramids
+colour ureter ; Cups that catch the urine ; Renal calyces
+rule basin ; Basin of the kidney ; Renal pelvis
+rule pipe ; Start of the urine pipe ; Ureter
+colour artery ; Artery of the kidney ; Renal artery
+colour vein ; Vein of the kidney ; Renal vein
+
+[organs Inside of a tooth]
+colour tooth ; Hard white cap ; Enamel
+colour epiglottis ; Body of the tooth ; Dentine
+colour lining ; Soft core of the tooth ; Pulp
+colour tendon ; Threads that hold the tooth ; Periodontal ligament
+colour bone|marrow ; Jaw bone round the tooth ; Alveolar bone
+colour gum ; Gum of the tooth ; Gingiva
+colour nerve ; Nerve of the tooth ; Dental nerve
+colour artery|vein ; Fine vessels of the tooth ; Dental vessels
+
+[organs Vocal cords]
+colour tendon|valve|lining ; Folds that sound ; Vocal folds
+colour gum ; Folds above the vocal cords ; Vestibular folds
+colour epiglottis ; Vocal cord movers ; Arytenoid cartilages
+colour cartilage ; Ring under the Adam's apple ; Cricoid cartilage
+
+[organs Air sacs of the lung]
+colour lung ; Bunches of air sacs ; Alveolar sacs
+colour airway ; Smallest airway ; Bronchiole
+colour eye_muscle ; Muscle round the airway ; Bronchial smooth muscle
+colour vein ; Vessel that brings dark blood ; Pulmonary arteriole
+colour artery ; Vessel that takes red blood away ; Pulmonary venule
+rule net on the sacs ; Net of vessels on the air sacs ; Alveolar capillaries
+
+[bones Shoulder joint bands]
+rule bag ; Bag of the shoulder joint ; Shoulder joint capsule
+rule front ; Front bands of the shoulder ; Glenohumeral ligaments
+rule top ; Top band of the shoulder ; Coracohumeral ligament
+
+[bones Elbow joint bands]
+rule bag ; Bag of the elbow joint ; Elbow joint capsule
+rule inner ; Inner band of the elbow ; Ulnar collateral ligament
+rule outer ; Outer band of the elbow ; Radial collateral ligament
+
+[bones Wrist joint bands]
+rule bag ; Bag of the wrist joint ; Wrist joint capsule
+rule palm ; Band on the palm side ; Palmar radiocarpal ligament
+rule back ; Band on the back of the wrist ; Dorsal radiocarpal ligament
+rule inner ; Side band, little finger side ; Ulnar collateral ligament of the wrist
+rule outer ; Side band, thumb side ; Radial collateral ligament of the wrist
+
+[bones Hip joint bands]
+rule bag ; Bag of the hip joint ; Hip joint capsule
+rule front ; Strong front band of the hip ; Iliofemoral ligament
+rule low ; Lower front band of the hip ; Pubofemoral ligament
+rule back ; Back band of the hip ; Ischiofemoral ligament
+
+[bones Ankle joint bands]
+rule band 0 ; Bag of the ankle joint ; Ankle joint capsule
+rule band 1 ; Outer ankle band to the front ; Anterior talofibular ligament
+rule band 2 ; Outer ankle band to the heel ; Calcaneofibular ligament
+rule band 3 ; Outer ankle band to the back ; Posterior talofibular ligament
+rule band 4 5 ; Bands that hold the shin bones together ; Tibiofibular ligaments
+rule band 6 ; Fan band of the inner ankle ; Deltoid ligament
+
+[bones Gliding sacs of the hip]
+rule band 0 ; Sac over the hip bump ; Trochanteric bursa
+rule band 1 ; Sac in front of the hip joint ; Iliopsoas bursa
+rule band 2 ; Sac under the sitting bone ; Ischial bursa
+
+[bones Gliding sacs of the knee]
+rule band 0 ; Sac over the kneecap ; Prepatellar bursa
+rule band 1 ; Sac below the kneecap ; Infrapatellar bursa
+rule band 2 ; Sac above the kneecap ; Suprapatellar bursa
+rule band 3 ; Sac on the inner shin ; Anserine bursa
+
+[bones Back bands of the spine]
+rule band 0 ; Cord over the tips of the spine ; Supraspinous ligament
+rule band 1 ; Sheet at the back of the neck ; Nuchal ligament
+rule band 2-35 ; Sheets between the tips ; Interspinous ligaments
+rule band 36-69 ; Yellow bands between the arches ; Ligamenta flava
+
+[bones Finger joint bands]
+rule bags ; Bags of the finger joints ; Finger joint capsules
+colour ligament ; Side bands of the fingers ; Collateral ligaments of the fingers
+
+[bones Toe joint bands]
+rule bags ; Bags of the toe joints ; Toe joint capsules
+colour ligament ; Side bands of the toes ; Collateral ligaments of the toes
+
+[bones Jaw joint]
+colour cartilage ; Cushion of the jaw joint ; Articular disc
+rule band 1 ; Bag of the jaw joint ; Capsule of the jaw joint
+colour ligament ; Outer band of the jaw joint ; Lateral ligament
+
+[bones Collarbone joint bands]
+rule band 0-2 ; Joint at the shoulder end ; Acromioclavicular joint
+rule band 3-5 ; Joint at the breastbone end ; Sternoclavicular joint
+rule band 6 7 ; Bands to the blade below ; Coracoclavicular ligaments
+rule band 8 ; Roof over the shoulder joint ; Coracoacromial ligament
+rule band 9 ; Band to the first rib ; Costoclavicular ligament
+
+[bones Pelvis joint bands]
+rule band 12 ; Cushion between the pubic bones ; Pubic symphysis
+rule band 0 6 ; Short band to the tailbone ; Sacrospinous ligament
+rule band 1 7 ; Long band to the sitting bone ; Sacrotuberous ligament
+rule band 2 3 8 9 ; Bands from the spine to the hip ; Iliolumbar ligament
+rule band 4 5 10 11 ; Sheets over the hip and spine joint ; Sacroiliac ligaments
+
+[organs Penis]
+colour womb ; Two long swelling bodies ; Corpora cavernosa
+colour lobe ; Body round the urine outlet ; Corpus spongiosum
+colour gum ; Tip of the penis ; Glans penis
+colour artery ; Arteries of the penis ; Dorsal arteries of the penis
+colour vein ; Veins of the penis ; Dorsal veins of the penis
+
+[organs Vulva]
+colour brain ; Outer lips ; Labia majora
+colour gum ; Inner lips ; Labia minora, clitoral hood
+colour cervix ; Tip of the clitoris ; Glans of the clitoris
+colour lining ; Space between the inner lips ; Vestibule of the vagina
+rule low end ; Outer lips ; Labia majora
+rule urine opening ; Urine opening ; External urethral orifice
+rule birth opening ; Opening of the birth canal ; Vaginal opening
+
+[organs Clitoris]
+colour womb ; Body and legs of the clitoris ; Body and crura of the clitoris
+colour gum ; Tip of the clitoris ; Glans of the clitoris
+colour vein ; Swelling bodies beside the opening ; Bulbs of the vestibule
+
+[nerves Leg nerve network]
+rule band 0-3 ; Roots of the front thigh nerve ; Femoral nerve, L2 to L4
+rule band 4-7 ; Roots of the inner thigh nerve ; Obturator nerve, L2 to L4
+rule band 8 9 ; Bridge between the two halves ; Lumbosacral trunk, L4 and L5
+rule band 10-13 ; Roots of the sciatic nerve ; Sacral plexus, S1 to S3
+rule band 14 15 ; First root of the lower back ; First lumbar nerve
+
+[nerves Face feeling nerve]
+rule band 0 1 ; Knot of the face feeling nerve ; Trigeminal ganglion
+rule band 2-8 ; Branch to eye and forehead ; Ophthalmic nerve, V1
+rule band 9-18 ; Branch to cheek and upper teeth ; Maxillary nerve, V2
+rule band 19-31 ; Branch to jaw and lower teeth ; Mandibular nerve, V3
+
+[nerves Face moving nerve]
+rule band 3 ; Trunk beside the ear ; Trunk of the facial nerve
+rule band 4 5 7 ; Branch to the forehead ; Temporal branches
+rule band 6 8-10 ; Branch to the cheekbone ; Zygomatic branches
+rule band 11-15 ; Branch to cheek and mouth ; Buccal branches
+rule band 16-18 ; Branch along the jaw ; Marginal mandibular branch
+rule band 19-21 ; Branch to the neck ; Cervical branch
+
+[nerves Eye moving nerves]
+rule band 1 3 ; Main eye moving nerve ; Oculomotor nerve, III
+rule band 0 ; Nerve that turns the eye down ; Trochlear nerve, IV
+rule band 4 ; Nerve that turns the eye out ; Abducens nerve, VI
+
+[nerves Hearing and balance nerve]
+rule band 1 ; Hearing half ; Cochlear nerve
+rule band 2 ; Balance half ; Vestibular nerve
+rule band 0 ; Snail and balance rings ; Labyrinth of the inner ear
+
+[nerves Neck skin nerves]
+rule band 0-2 ; Roots of the neck skin nerves ; Second to fourth cervical nerve
+rule band 3 ; Nerve to the ear lobe ; Great auricular nerve
+rule band 4 ; Nerve behind the ear ; Lesser occipital nerve
+rule band 5 ; Nerve to the front of the neck ; Transverse cervical nerve
+rule band 6-8 ; Nerves over the collarbone ; Supraclavicular nerves
+
+[nerves Belly nerve network]
+rule band 0 1 ; Two knots behind the stomach ; Coeliac ganglia
+rule band 2-9 ; Nerves down from the chest ; Splanchnic nerves
+rule band 10-60 ; Net round the large artery ; Coeliac and aortic plexus
+
+[nerves Groin nerves]
+rule band 0 ; Nerve over the hip bone ; Iliohypogastric nerve
+rule band 1 ; Nerve through the groin canal ; Ilioinguinal nerve
+rule band 2-4 ; Nerve to groin and upper thigh ; Genitofemoral nerve
+
+[nerves Shoulder blade nerves]
+rule band 0-2 ; Nerve over the shoulder blade ; Suprascapular nerve
+rule band 3-8 ; Nerve along the side of the chest ; Long thoracic nerve
+rule band 9 10 ; Nerve to the broad back muscle ; Thoracodorsal nerve
+rule band 11 ; Nerve along the inner edge ; Dorsal scapular nerve
+
+[nerves Inner arm skin nerves]
+rule band 4 ; Skin nerve of the upper arm ; Medial cutaneous nerve of arm
+rule band 0-3 ; Skin nerve of the forearm ; Medial cutaneous nerve of forearm
+
+[nerves Buttock nerves]
+rule band 0-6 ; Upper buttock nerve ; Superior gluteal nerve
+rule band 7-13 ; Lower buttock nerve ; Inferior gluteal nerve
+
+[vessels Face artery and vein]
+rule band 3 5 6 ; Face artery ; Facial artery
+rule band 4 ; Face vein ; Facial vein
+
+[vessels Brain veins]
+rule band 0 ; Large vein along the crown ; Superior sagittal sinus
+rule band 2 ; Lower vein between the halves ; Inferior sagittal sinus
+rule band 3 ; Great vein from deep inside ; Great cerebral vein
+rule band 1 ; Straight vein to the back ; Straight sinus
+rule band 4 22 ; Side veins down to the neck ; Transverse and sigmoid sinuses
+rule band 5 23 ; Veins beside the pituitary gland ; Cavernous sinuses
+rule band 6 7 24 25 ; Veins along the skull base ; Petrosal sinuses
+rule band 8-21 26-39 ; Veins on the brain ; Superior cerebral veins
+
+[organs Tough sheets between the brain parts]
+rule band 0 ; Sheet between the two halves ; Cerebral falx
+rule band 1 ; Roof over the little brain ; Tentorium cerebelli
+
+[organs Tear ducts]
+rule band 0 1 ; Two fine canals from the lids ; Lacrimal canaliculi
+rule band 2 ; Tear sac and drain to the nose ; Lacrimal sac and nasolacrimal duct
+rule band 3 ; Gland that makes the tears ; Lacrimal gland
+
+[muscles Nose muscles]
+rule band 3 5 ; Nose bridge muscle ; Procerus
+rule band 4 6 ; Nostril muscle ; Nasalis
+
+[muscles Smile muscles]
+rule band 4 7 ; Large cheekbone muscle ; Zygomaticus major
+rule band 3 6 ; Small cheekbone muscle ; Zygomaticus minor
+rule band 5 8 ; Grin muscle ; Risorius
+
+[muscles Upper lip muscles]
+rule band 3 6 ; Lip and nostril lifter ; Levator labii superioris alaeque nasi
+rule band 4 7 ; Upper lip lifter ; Levator labii superioris
+rule band 5 8 ; Mouth corner lifter ; Levator anguli oris
+
+[muscles Chin and lower lip muscles]
+rule band 3 6 ; Mouth corner puller ; Depressor anguli oris
+rule band 4 7 ; Lower lip puller ; Depressor labii inferioris
+rule band 5 8 ; Chin muscle ; Mentalis
+
+[muscles Ear muscles]
+rule band 3 6 ; Front ear muscle ; Auricularis anterior
+rule band 4 7 ; Upper ear muscle ; Auricularis superior
+rule band 5 8 ; Back ear muscle ; Auricularis posterior
+
+[muscles Inner chewing muscles]
+rule band 0 1 ; Jaw slider ; Lateral pterygoid
+rule band 2 ; Inner jaw lifter ; Medial pterygoid

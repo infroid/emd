@@ -29,7 +29,7 @@ log = logging.getLogger("hindi")
 ROOT = Path(__file__).resolve().parent.parent
 CATALOGUE = ROOT / "packages/emd_core/lib/src/measures/catalogue.dart"
 TERMS = ROOT / "HINDI.md"
-PIECES = ROOT / "packages/emd_body3d/lib/src/names_hi.dart"
+PIECES = [ROOT / f"packages/emd_body3d/lib/src/{name}_hi.dart" for name in ("names", "details")]
 
 FIRST, NEXT, LAST = "1 First", "2 Next", "3 Last"
 COLUMNS = [
@@ -189,7 +189,7 @@ def measure_texts() -> list[Text]:
 
 def piece_texts() -> list[Text]:
     """What one can touch in the 3D body map, down to a single rib."""
-    names = re.findall(r"""^  (?:'([^']+)'|"([^"]+)"): '([^']+)',$""", PIECES.read_text(encoding="utf-8"), re.MULTILINE)
+    names = re.findall(r"""^  (?:'([^']+)'|"([^"]+)"): '([^']+)',$""", "\n".join(p.read_text(encoding="utf-8") for p in PIECES), re.MULTILINE)
     return [Text(f"piece:{(a or b).replace(' ', '_')}", "Body map: names of parts", a or b, hi) for a, b, hi in names]
 
 
@@ -407,15 +407,16 @@ def back(app: str, book: Path) -> bool:
             del changes[key]
             done += 1
     CATALOGUE.write_text(catalogue, encoding="utf-8")
-    pieces = PIECES.read_text(encoding="utf-8")
-    for key in [k for k in changes if k.startswith("piece:")]:
-        seen_words, better = changes[key]
-        old = re.search(rf"""^  (['"]){re.escape(key.removeprefix("piece:").replace("_", " "))}\1: '{re.escape(seen_words)}',$""", pieces, re.MULTILINE)
-        if old and "'" not in better:
-            pieces = pieces.replace(old[0], old[0].replace(f"'{seen_words}'", f"'{better}'"))
-            del changes[key]
-            done += 1
-    PIECES.write_text(pieces, encoding="utf-8")
+    for file in PIECES:
+        pieces = file.read_text(encoding="utf-8")
+        for key in [k for k in changes if k.startswith("piece:")]:
+            seen_words, better = changes[key]
+            old = re.search(rf"""^  (['"]){re.escape(key.removeprefix("piece:").replace("_", " "))}\1: '{re.escape(seen_words)}',$""", pieces, re.MULTILINE)
+            if old and "'" not in better:
+                pieces = pieces.replace(old[0], old[0].replace(f"'{seen_words}'", f"'{better}'"))
+                del changes[key]
+                done += 1
+        file.write_text(pieces, encoding="utf-8")
     for key in changes:
         log.warning("Refused, not found: %s", key)
     log.info("%s rows looked at, %s texts corrected. Now: dart run tool/words.dart %s", seen, done, app)

@@ -8,19 +8,23 @@ material {
   parameters: [
     { name: "picture", type: sampler2d, hint: default_white },
     // x: the height of the line between two views. y: 1 while it runs. z: how much the person has gone because a part is looked at.
-    // w: the height of the neck, where the head begins.
     { name: "line", type: vec4, default: [0.0, 0.0, 0.0, 0.0] },
     // Whether one looks inside, over the line (x) and under it (y).
     { name: "inside", type: vec4, default: [0.0, 0.0, 0.0, 0.0] },
+    // Where the shirt ends round the neck: the head begins there. x: its height, y: the middle of the neck, to the front. The collar lies on a
+    // cone round the neck, so heights are taken on such cones. z: over this height the chin begins, which stands far out.
+    { name: "collar", type: vec4, default: [0.0, 0.0, 0.0, 0.0] },
   ],
   varyings: [
     { name: "high", type: float },
+    { name: "neck", type: float },
   ],
 }
 
 vertex {
   void Vertex(inout VertexInputs vertex) {
     high = vertex.position.y;
+    neck = high - length(vertex.position.xz - vec2(0.0, material_params.collar.y)) - material_params.collar.x;
   }
 }
 
@@ -28,7 +32,8 @@ fragment {
   void Surface(inout MaterialInputs material) {
     vec4 line = material_params.line;
     float open = high > line.x ? material_params.inside.x : material_params.inside.y;
-    float head = smoothstep(line.w - 0.035, line.w + 0.015, high);
+    float chin = material_params.collar.z;
+    float head = max(smoothstep(0.004, 0.045, neck), smoothstep(chin, chin + 0.012, high));
     float a = (1.0 - open * (1.0 - head)) * (1.0 - line.z);
     float far = (high - line.x) / 0.022;
     float ring = line.y * exp(-far * far);

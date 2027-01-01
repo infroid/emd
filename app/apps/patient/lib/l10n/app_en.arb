@@ -6000,6 +6000,13 @@
     }
   },
   "recordsOtherFigure": "Show the other figure",
+  "recordsWhichBody": "Which body shall we show?",
+  "recordsWoman": "Woman",
+  "recordsMan": "Man",
+  "recordsCloser": "Closer",
+  "recordsFurther": "Further away",
+  "recordsItsParts": "Its parts",
+  "recordsAlsoHere": "Also here",
   "recordsViews": "Ways to see the body",
   "recordsViewAsk": "{view}, something to ask a doctor about",
   "@recordsViewAsk": {

@@ -31,9 +31,9 @@ What a person has to decide or check before real patients use the apps. Clinical
 - The pictures of the body: 27 objects (`design-system/art/set_anatomy.py`) and the shapes on the body map (`BodyShape`). They follow the plates of
   Gray's Anatomy (1918) where one is named, and what is commonly drawn elsewhere. No clinician has looked at them yet.
 - The body in 3D (`packages/emd_body3d`), woman and man, seven views, each part in a simple and in a true form. Shape and place follow BodyParts3D
-  and the Human Reference Atlas. What to look at first is the true form of what we drew ourselves (about 100 parts: muscles of the face, nerves,
-  lymph system, joint bands, insides of eye, ear, nose and throat, small glands; the list is in `design-system/art/body3d/README.md`), and
-  the colours and fine skin of all true parts. Then: whether the simple organs are too simple somewhere, his bones and muscles fitted to her,
+  and the Human Reference Atlas. About 130 parts are drawn by us, and those come first: the list, riskiest first, with a question for each line,
+  is in `docs/findings/body-accuracy.md`. Then: the colours and fine skin of all true parts, whether the simple organs are too simple somewhere,
+  his bones and muscles fitted to her, the borders of the smaller parts, whether the outer sex organs are right and kindly worded,
   the plain names of all parts, what is left out, what only shows when asked for, and whether showing the last measured pulse as a beating
   heart can mislead.
 - Which part of the 3D body stands for which part of the records, and the other way round, such as the thyroid for "Hormones" and any bone for

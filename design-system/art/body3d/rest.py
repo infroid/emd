@@ -1,4 +1,5 @@
-"""The rest, so that nothing is missing: small and inner parts that were measured (inner.py) and what we draw after the textbook (outer.py).
+"""The rest, so that nothing is missing: small and inner parts that were measured (inner.py),
+what we draw after the textbook (outer.py, bands.py), organs opened (inside.py), and what the app never shows on the figure (quiet.py).
 
     python -I rest.py <downloads> <work> [maker ...]        writes <work>/rest.npz and rest.json
 
@@ -16,9 +17,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import clay3d as clay  # noqa: E402  brings bpy, which has to come first
+import bands  # noqa: E402
 import inner  # noqa: E402
+import inside  # noqa: E402
 import numpy as np  # noqa: E402
 import outer  # noqa: E402
+import quiet  # noqa: E402
+import sacs  # noqa: E402
 from drawn import mirrored  # noqa: E402
 from inner import cut  # noqa: E402
 from organs import Made, Man, merged, simple  # noqa: E402
@@ -26,7 +31,7 @@ from scipy.spatial import cKDTree  # noqa: E402
 from shapes import tint  # noqa: E402
 
 LIGHT = {"organs": 800, "bones": 900, "muscles": 700, "vessels": 700, "nerves": 700, "lymph": 1500}
-MAKERS = {m.__name__: m for m in (*inner.MEASURED, *outer.DRAWN)}
+MAKERS = {m.__name__: m for m in (*inner.MEASURED, *outer.DRAWN, *inside.OPENED, *bands.BANDS, sacs.sacs, *quiet.QUIET)}
 SPINE = "(thoracic|lumbar|cervical) vertebra$|^atlas$|^axis$|^sacrum$|intervertebral disk"
 BESIDE = {  # a thin part says little alone: on its page the measured bones or vessels beside it stand there too, pale
     "chew_in": "^mandible$",
@@ -35,8 +40,10 @@ BESIDE = {  # a thin part says little alone: on its page the measured bones or v
     "eleven": "^left (clavicle|scapula)$|cervical vertebra$|^atlas$|^axis$", "neck_skin": "^left clavicle$|cervical vertebra$|^atlas$|^axis$", "lymph_neck": "^left clavicle$|cervical vertebra$|^atlas$|^axis$|^mandible$",
     "axillary": "^left (humerus|scapula)$", "blade_n": "^left (humerus|scapula|clavicle)$", "arm_skin": "^left (humerus|radius|ulna)$", "lymph_arm": "^left (humerus|radius|ulna|scapula|clavicle)$", "lymph_elbow": "^left (humerus|radius|ulna)$",
     "lymph_armpit": "^left (humerus|scapula|clavicle|first rib|second rib|third rib|fourth rib|fifth rib)$",
-    "groin": "^left hip bone$|^sacrum$|lumbar vertebra$", "gluteal": "^left (hip bone|femur)$|^sacrum$", "pudendal": "^left hip bone$|^sacrum$", "lymph_pelvis": "^left hip bone$|^sacrum$|(fourth|fifth) lumbar vertebra$", "lymph_groin": "^left (hip bone|femur)$",
+    "leg_web": "^left hip bone$|^sacrum$|lumbar vertebra$", "groin": "^left hip bone$|^sacrum$|lumbar vertebra$", "gluteal": "^left (hip bone|femur)$|^sacrum$", "pudendal": "^left hip bone$|^sacrum$", "lymph_pelvis": "^left hip bone$|^sacrum$|(fourth|fifth) lumbar vertebra$", "lymph_groin": "^left (hip bone|femur)$",
     "thigh_skin": "^left (hip bone|femur)$", "back_skin": "^left (hip bone|femur)$", "sural": "^left (femur|tibia|fibula|calcaneus|talus)$", "lymph_leg": "^left (femur|tibia|fibula|patella|calcaneus|talus|hip bone)$", "lymph_knee": "^left (femur|tibia|fibula)$",
+    "sac_shoulder": "^left (humerus|scapula|clavicle)$", "sac_elbow": "^left (humerus|radius|ulna)$", "sac_hip": "^left (hip bone|femur)$", "sac_knee": "^left (femur|tibia|fibula|patella)$", "sac_heel": "^left (calcaneus|talus|tibia|fibula)$|^left calcaneal tendon$",
+    "lip_shoulder": "^left scapula$", "lip_hip": "^left hip bone$", "spine_back": SPINE + "|^occipital bone$",
 }  # fmt: skip
 MAN: list[Man] = []
 
@@ -91,7 +98,7 @@ def run(name: str) -> dict:
                 m = merged(m, beside(MAN[0], m.v, BESIDE[k]))
             if re.match("(womb|ovary)_(artery|vein)", k):
                 m = merged(m, womb(MAN[0]))
-            about = {"name": plain, "medical": medical, "layer": layer, "maker": name, **{w: True for w in ("hidden", "ours") if w in how}}
+            about = {"name": plain, "medical": medical, "layer": layer, "maker": name, **{w: True for w in ("hidden", "ours", "quiet") if w in how}}
             if sex := next(({"her": "f", "his": "m"}[w] for w in how if w in ("her", "his")), ""):
                 about["sex"] = sex
             if any(w.startswith(("turn=", "tilt=")) for w in how):  # so it stands on its page: turned to its left, tipped to the front

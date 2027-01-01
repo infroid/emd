@@ -11,7 +11,7 @@ from joints import capillaries, joints, linings
 from lymph import lymph
 from organs import Made, Man, merged
 from shapes import Drum, along, flesh, leaf, ramp, spindle
-from things import eye_inside, folds, glands, inner_ear, marrow, nail, outlet, skin, tear_drain, tongue
+from things import ear_tube, eye_inside, folds, glands, inner_ear, marrow, nail, outlet, skin, tear_drain, tongue
 from wires import arm_nerves, face_nerves, head_nerves, head_veins, leg_nerves, neck_nerves, ovary_vessels, trunk_nerves
 
 
@@ -70,5 +70,5 @@ def small_muscles(b: Man) -> dict:
 
 DRAWN = (
     face_muscles, belly_wall, small_muscles, face_nerves, head_nerves, neck_nerves, arm_nerves, trunk_nerves, leg_nerves, head_veins, ovary_vessels, lymph,
-    capillaries, joints, linings, eye_inside, folds, glands, half_head, inner_ear, marrow, nail, outlet, rooms, skin, tear_drain, tongue,
+    capillaries, joints, linings, eye_inside, folds, glands, half_head, inner_ear, ear_tube, marrow, nail, outlet, rooms, skin, tear_drain, tongue,
 )  # fmt: skip

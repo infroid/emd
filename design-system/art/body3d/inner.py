@@ -11,7 +11,7 @@ import clay3d as clay
 import numpy as np
 from clay3d import linear, ramp
 from layers import ways
-from organs import TISSUE, Made, Man, boxed, brain, dots, ears, her_pelvis, merged, simple
+from organs import TISSUE, Made, Man, boxed, brain, dots, ear_canal, her_pelvis, merged, simple
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
@@ -68,14 +68,15 @@ def cut(m: Made, stay: np.ndarray) -> Made:
     return out
 
 
-def brain_parts(b: Man) -> dict:
+def brain_nodes(b: Man):
+    """Finds pieces of the brain in the other atlas by their names, laid where the measured man's brain is."""
     g = Glb(b.src / "hra" / "f-brain.glb")
     nodes = [(i, x["name"]) for i, x in enumerate(g.nodes) if "mesh" in x and x["name"].startswith("Allen")]
     net = {i: g.mesh(i) for i, _ in nodes}
     his = b.get("gyrus|lobule|^occipital lobe|cerebellum|medulla oblongata|^pons$")[0]
     outer = "gyrus|lobe|pole|cuneus|cerebell|vermis|medulla|pons|cortex|supraparietal"
     hers = np.concatenate([net[i][0] for i, n in nodes if re.search(outer, n)]).astype(float)
-    to, out = boxed(hers, his), {}
+    to = boxed(hers, his)
     nodes = [(i, f"Allen_{RENAMED.get(n[6:-2], n[6:-2])}{n[-2:]}") for i, n in nodes]
 
     def get(words: str):
@@ -87,6 +88,11 @@ def brain_parts(b: Man) -> dict:
         assert vs, words
         return np.concatenate(vs), np.concatenate(fs)
 
+    return get
+
+
+def brain_parts(b: Man) -> dict:
+    get, out = brain_nodes(b), {}
     for k, (plain, latin, words, colour, how) in INSIDE.items():
         out[k] = (plain, latin, "organs", simple(get(words), colour, 5000, 0.0004 if how == "pair" else 0.0006, 0.0002, 1.1, 0.002), how + " hidden")
     m = out["ganglia"][3]
@@ -207,13 +213,9 @@ def small(b: Man) -> dict:
 
 
 def ear_parts(b: Man) -> dict:
-    """The ears of organs.py taken apart again: by the colour of each piece."""
-    m, out = ears(b)["ears"], {}
-    kind = np.stack([np.abs(m.c - linear(TISSUE[c])).sum(1) for c in ("ear", "drum", "bone", "canal", "cochlea")], 1).argmin(1)
-    left = m.v[m.f].mean(1)[:, 0] > 0
-    for k, plain, latin, which in (("inner_ear", "Inner ear", "Cochlea and semicircular canals", (3, 4)),):
-        out[k] = (plain, latin, "organs", cut(m, left & np.isin(kind[m.f[:, 0]], which)), "pair hidden ours")
-    return out
+    from labyrinth import labyrinth  # it stands on shapes.py, which stands on organs.py as this file does
+
+    return {"inner_ear": ("Inner ear", "Cochlea and semicircular canals", "organs", labyrinth(ear_canal(b, 1)[1], 1, 16000), "pair hidden ours turn=50 tilt=-12")}
 
 
 MEASURED = (brain_parts, knee, womb_vessels, her_parts, his_parts, belly, small, ear_parts)

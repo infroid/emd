@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
@@ -46,9 +48,13 @@ class BodyDots extends CustomPainter {
     for (final mark in marks) {
       final dot = places[mark.place]?.$2;
       if (dot == null || !mark.watch) continue;
+      // From near a dot can leave the picture: it fades before the edge.
+      final edge = [dot.dx, dot.dy, size.width - dot.dx, size.height - dot.dy].reduce(math.min);
+      final there = seen * ((edge - 6) / 14).clamp(0, 1);
+      if (there == 0) continue;
       canvas
-        ..drawCircle(dot, 8, Paint()..color = c.bg.withValues(alpha: seen))
-        ..drawCircle(dot, 5.5, Paint()..color = c.amber.withValues(alpha: seen));
+        ..drawCircle(dot, 8, Paint()..color = c.bg.withValues(alpha: there))
+        ..drawCircle(dot, 5.5, Paint()..color = c.amber.withValues(alpha: there));
     }
   }
 

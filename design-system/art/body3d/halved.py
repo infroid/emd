@@ -10,7 +10,6 @@ from matplotlib.path import Path as Outline
 from organs import Made, Man, merged
 from scipy.ndimage import map_coordinates
 from shapes import blob, lumps, melt, net, rod, tint
-from wires import Head
 
 LOW, STEP, MANY = np.array([1.360, 0.055]), 0.0005, (460, 300)  # the plane of the cut: up, to the front
 CUT = (  # what is measured there, how far it stands out, its colour
@@ -48,14 +47,19 @@ def seen(plane: np.ndarray, p: np.ndarray) -> np.ndarray:
     return map_coordinates(plane, ((p[:, 1:] - LOW) / STEP).T, order=1, mode="nearest")
 
 
-def half_head(b: Man) -> dict:
+def cut(b: Man) -> tuple[list, clay.Form]:
+    """What is measured in the plane of the cut, and his calm head."""
     space = (np.array([-0.0010, *LOW]), (8, *MANY))
     planes = [(clay.form(*b.get(w), STEP, 0.0, 0.5, space, 0.0).phi[4], h, colour) for w, h, colour in CUT]
-    rooms = {k: (outline(points), np.array(wide) / 1000 + [1.4, 0]) for k, (points, wide) in ROOMS.items()}
-    soft = outline(PALATE)
     calm = calm_head(b)
     main = calm.v[:, 1] > -9
-    whole = clay.form(calm.v[main], calm.f, 0.0016, 0.0, 1.0, (np.array([-0.09, 1.36, -0.03]), (114, 160, 150)), 0.004)
+    return planes, clay.form(calm.v[main], calm.f, 0.0016, 0.0, 1.0, (np.array([-0.09, 1.36, -0.03]), (114, 160, 150)), 0.004)
+
+
+def half_head(b: Man) -> dict:
+    planes, whole = cut(b)
+    rooms = {k: (outline(points), np.array(wide) / 1000 + [1.4, 0]) for k, (points, wide) in ROOMS.items()}
+    soft = outline(PALATE)
 
     def hollow(p: np.ndarray) -> dict:
         return {k: -melt(-seen(plane, p), wide_at(p, wide) - np.abs(p[:, 0]), 0.004) for k, (plane, wide) in rooms.items()}
@@ -120,16 +124,28 @@ def half_head(b: Man) -> dict:
 
 
 def rooms(b: Man) -> dict:
-    """The air rooms, laid on the calm face where they lie behind it: in the brow, beside the root of the nose, in the cheeks."""
-    head, parts = Head(b), []
-    for s in (1, -1):
-        at = lambda x, y, lift=-0.0022: head.on([[x * s / 1000, 1.4 + (y + i) / 1000, 0.17] for i in (0, 0.5, 1)], lift)[0]  # noqa: B023, E731
-        parts += [
-            lumps([(at(7, 146), at(19, 150), 0.0062, 0.0050, "canal"), (at(8, 157), at(13, 160), 0.0056, 0.0040, "canal")], 0.006, 0.0008, 1500),
-            lumps([(at(30, 96), at(28, 86), 0.0105, 0.0075, "canal"), (at(24, 101), at(41, 100), 0.0070, 0.0050, "canal")], 0.008, 0.0009, 2000),
-            lumps([(at(12.5 + 3 * (i % 2), 126 - 6.2 * i, -0.0008), at(13.0 + 3 * (i % 2), 125 - 6.2 * i, -0.0008), 0.0034, 0.0034, "sweat") for i in range(4)], 0.0006, 0.0005, 1500),
-        ]  # fmt: skip
-    return {"rooms": ("Air rooms of the face", "Paranasal sinuses", "organs", merged(head.net, *parts), "ours hidden turn=22")}
+    """The air rooms of his right side at their places, before the left half of the head: in the brow, in the cheek, between nose and eye, and behind the nose."""
+    planes, whole = cut(b)
+
+    def body(p: np.ndarray) -> np.ndarray:
+        stand = np.zeros(len(p))
+        for plane, h, _ in planes:
+            stand = np.maximum(stand, h * ramp(0.0003, -0.0003, seen(plane, p)))
+        edge = np.maximum.reduce([1.4400 - p[:, 1], p[:, 1] - 1.5860, 0.0700 - p[:, 2]])
+        return np.maximum.reduce([whole.at(p) - 0.0062, 0.0024 - stand - p[:, 0], edge])
+
+    head = blob(body, lambda p: np.repeat(tint("resting")[None], len(p), 0), [0.0005, 1.438, 0.069], [0.084, 1.588, 0.205], 0.0010, 24000, soft=0.55)
+    flat = (head.n[:, 0] < -0.55) & (head.v[:, 0] < 0.0027)
+    for plane, _, colour in planes:
+        head.c[flat & (seen(plane, head.v) < 0.0002)] = tint(colour)
+    at = lambda x, y, z: np.array([-x, 1400 + y, z]) / 1000  # noqa: E731
+    parts = [
+        lumps([(at(7, 141, 170), at(9, 160, 171), 0.0040, 0.0043, "canal"), (at(9, 146, 171), at(20, 151, 169), 0.0043, 0.0036, "canal"), (at(9, 157, 171), at(16, 162, 170), 0.0042, 0.0032, "canal")], 0.005, 0.0008, 1800),
+        lumps([(at(25.5, 90.5, 140), at(25.5, 91.5, 155), 0.0105, 0.0100, "canal"), (at(26, 92, 148), at(33, 95, 148), 0.0095, 0.0055, "canal"), (at(25, 78.5, 146), at(26, 78, 154), 0.0066, 0.0061, "canal")], 0.008, 0.0009, 2400),
+        lumps([(at(8.5, 114, 112), at(8.5, 115, 121), 0.0066, 0.0070, "canal"), (at(8.0, 107.6, 116), at(8.5, 108.6, 122), 0.0054, 0.0052, "canal")], 0.006, 0.0008, 1800),
+        *(lumps([(at(10.8 + 0.5 * (k % 2), 118.5 + 7.2 * row + 0.6 * (k % 2), 133 + 6.4 * k), at(11.4, 119 + 7.2 * row, 134 + 6.4 * k), 0.0031, 0.0030, "sweat")], 0.0006, 0.0005, 260) for row in (0, 1) for k in range(5 - row)),
+    ]  # fmt: skip
+    return {"rooms": ("Air rooms of the face", "Paranasal sinuses", "organs", merged(head, *parts), "ours hidden turn=-68")}
 
 
 __all__ = ["Made", "half_head", "rooms"]

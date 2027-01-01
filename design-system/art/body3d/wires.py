@@ -7,7 +7,8 @@ from drawn import Guide, canal, exits, mirrored
 from embreex.mesh_construction import TriangleMesh
 from embreex.rtcore_scene import EmbreeScene
 from face import calm_head
-from organs import Made, Man, ears, her_pelvis, merged, simple
+from labyrinth import AXIS, labyrinth, snail
+from organs import Made, Man, ear_canal, her_pelvis, merged, simple
 from shapes import Drum, cord, line, lumps
 
 
@@ -100,7 +101,7 @@ def head_nerves(b: Man) -> dict:
     ]  # fmt: skip
     see = merged(simple(b.get("optic nerve$|optic chiasm|optic tract"), "nerve", 7000, 0.0005, 0.0004, 0.9), rest(b, "sclera$|cornea$", 3600, 0.0006))
     move = merged(
-        simple(b.get("branch of left oculomotor nerve|^left trochlear nerve|^left ciliary ganglion|^short ciliary nerve"), "nerve", 4500, 0.0003, 0.0004, 0.8), eye,
+        simple(b.take([i for i in b.ids("branch of left oculomotor nerve|^left trochlear nerve|^left ciliary ganglion|^short ciliary nerve") if b.take([i])[0][:, 0].mean() > 0]), "nerve", 4500, 0.0003, 0.0004, 0.8), eye,
         cord([[0.004, 1.531, 0.094], [0.012, 1.531, 0.106], [0.019, 1.529, 0.121]], 0.0013, 0.0011),
         cord([[0.005, 1.503, 0.092], [0.009, 1.514, 0.093], [0.015, 1.5235, 0.106], [0.022, 1.523, 0.122], [0.036, 1.520, 0.136]], 0.0008, 0.0006),
         *(simple(b.get(f"^left {w}$"), "resting", 900, 0.0006, 0.0, 1.0) for w in ("superior rectus", "lateral rectus", "inferior oblique")),
@@ -113,14 +114,9 @@ def head_nerves(b: Man) -> dict:
             z, way = -0.008 + 0.0016 * k, (0.0006 if k % 2 else 0.0062)
             a = bulb + [0.0008 * s * (k % 3 - 1), -0.0015, z]
             smell.append(cord([a, a + [0, -0.004, 0], [s * way + s * 0.0008, 1.5230 - 0.004 * r.random(), 0.1500 + z * 1.35], [s * way + s * 0.0008, 1.5130 - 0.006 * r.random(), 0.1500 + z * 1.7]], 0.0005, 0.0003, sides=6))
-    inside = ears(b)["ears"]
-    from inner import cut
-    from shapes import tint
-
-    kind = np.stack([np.abs(inside.c - tint(c)).sum(1) for c in ("ear", "drum", "bone", "canal", "cochlea")], 1).argmin(1)
-    inside = cut(inside, (inside.v[inside.f].mean(1)[:, 0] > 0) & np.isin(kind[inside.f[:, 0]], (3, 4)))
-    goal = inside.v[kind_of(inside, "cochlea")].mean(0)
-    room = inside.v[kind_of(inside, "canal")].mean(0)
+    room = ear_canal(b, 1)[1]
+    inside = labyrinth(room, 1, 5000)
+    goal = room + (snail()[0].mean(0) - AXIS * 1.5) / 1000  # the foot of the snail
     hear = merged(inside, cord([[0.013, 1.5030, 0.0800], [0.020, 1.5050, 0.0790], goal], 0.0013, 0.0012), cord([[0.012, 1.5045, 0.0785], [0.020, 1.5075, 0.0770], room], 0.0013, 0.0009))
     n = "nerves"
     return {
@@ -170,10 +166,11 @@ def neck_nerves(b: Man) -> dict:
 def arm_nerves(b: Man) -> dict:
     h, g = exits(b, canal(b)), Guide(b)
     hu, br = "left humerus", "left brachial artery"
-    pit = g.at("left axillary artery", 1.275)[0]
-    round_neck = [pit + [0.003, 0.002, -0.006], *g.by(hu, (1.268,), 0, -0.006, (-0.9, -0.9)), *g.by(hu, (1.266,), 0, -0.008, (0.2, -1.0)), *g.by(hu, (1.266,), 0.008, -0.002, (1.0, -0.4))]
+    pit, high = g.at("left axillary artery", 1.275)[0], g.at("left axillary artery", 1.293)[0]
+    # it goes round the neck of the bone, about 50 mm under its top, between the small and the large round muscle
+    round_neck = [high + [0.003, 0.002, -0.006], *g.by(hu, (1.286,), 0, -0.008, (-0.9, -0.9)), *g.by(hu, (1.284,), 0, -0.008, (0.2, -1.0)), *g.by(hu, (1.284,), 0.008, -0.002, (1.0, -0.4))]
     end = np.array(round_neck[-1])
-    shoulder = [cord(round_neck, 0.0019, 0.0014), *fork([np.array(round_neck[-2]) * 0.3 + end * 0.7, end], [[*g.by(hu, (1.272,), 0.010, 0.003, (1.0, 0.7)), *g.by(hu, (1.276,), 0.004, 0.010, (0.4, 1.0))], [*g.by(hu, (1.292,), 0.011, 0.0, (1.0, 0.1))], [*g.by(hu, (1.236,), 0.012, 0.0, (1.0, 0.1)), *g.by(hu, (1.205,), 0.012, 0.002, (1.0, 0.2))], [*g.by(hu, (1.245,), 0.012, -0.006, (0.8, -0.9)), *g.by(hu, (1.212,), 0.014, -0.006, (0.9, -0.8))]], 0.0012, 0.0006)]
+    shoulder = [cord(round_neck, 0.0019, 0.0014), *fork([np.array(round_neck[-2]) * 0.3 + end * 0.7, end], [[*g.by(hu, (1.287,), 0.010, 0.003, (1.0, 0.7)), *g.by(hu, (1.288,), 0.004, 0.010, (0.4, 1.0))], [*g.by(hu, (1.306,), 0.009, 0.0, (1.0, 0.1))], [*g.by(hu, (1.250,), 0.012, 0.0, (1.0, 0.1)), *g.by(hu, (1.215,), 0.012, 0.002, (1.0, 0.2))], [*g.by(hu, (1.258,), 0.012, -0.006, (0.8, -0.9)), *g.by(hu, (1.222,), 0.014, -0.006, (0.9, -0.8))]], 0.0012, 0.0006)]
     inner_ = [pit + [-0.005, 0, 0.004], *g.by(br, (1.20, 1.15, 1.10), -0.010, 0.003)]
     split = np.array(inner_[-1])
     skin_ = [cord(inner_, 0.0015, 0.0012), *fork([np.array(inner_[-2]), split], [[[0.193, 1.040, 0.086], [0.203, 0.980, 0.090], [0.214, 0.900, 0.106], [0.222, 0.830, 0.120]], [[0.182, 1.045, 0.070], [0.188, 0.980, 0.060], [0.202, 0.900, 0.070], [0.216, 0.835, 0.088]]], 0.0010, 0.0006), cord([pit + [-0.008, -0.004, 0], *g.by(br, (1.19, 1.13), -0.016, -0.006), [0.172, 1.080, 0.056]], 0.0009, 0.0005)]
@@ -192,7 +189,7 @@ def arm_nerves(b: Man) -> dict:
     return {
         "axillary": ("Shoulder nerve", "Axillary nerve", n, merged(*shoulder), "ours pair"),
         "arm_skin": ("Inner arm skin nerves", "Medial cutaneous nerves of arm and forearm", n, merged(*skin_), "ours pair"),
-        "blade_n": ("Shoulder blade nerves", "Suprascapular, long thoracic, thoracodorsal, dorsal scapular", n, merged(*blade), "ours pair turn=170 1100"),
+        "blade_n": ("Shoulder blade nerves", "Upper branches of the brachial plexus", n, merged(*blade), "ours pair turn=170 1100"),
     }
 
 
@@ -264,8 +261,19 @@ def leg_nerves(b: Man) -> dict:
     behind = [*from_((25, 26, 27), down), cord([down, [0.078, 0.812, 0.000], [0.080, 0.760, -0.008], [0.082, 0.700, -0.004], [0.082, 0.620, 0.004], [0.082, 0.540, 0.014], [0.082, 0.450, 0.026], [0.084, 0.390, 0.020]], 0.0013, 0.0006), *(cord([[0.080, y + 0.03, 0.000 + 0.1 * (0.76 - y) * 0.6], [0.080 + s * 0.022, y - 0.02, 0.002 + 0.1 * (0.76 - y) * 0.6]], 0.0006, 0.0004, sides=6) for y, s in ((0.70, 1), (0.64, -1), (0.58, 1), (0.52, -1)))]
     sv = "left small saphenous vein"
     calf = [cord([[0.080, 0.440, 0.050], [0.086, 0.400, 0.040], *g.by(sv, (0.340, 0.260, 0.180, 0.100, 0.040), 0.005, 0.001), [0.094, 0.004, 0.052], [0.102, -0.022, 0.078], [0.108, -0.040, 0.112], [0.116, -0.052, 0.160]], 0.0012, 0.0006), cord([[0.106, 0.360, 0.052], [0.100, 0.300, 0.036], *g.by(sv, (0.240,), 0.008, 0.001)], 0.0008, 0.0007), *(cord([a, z], 0.0006, 0.0004, sides=6) for a, z in (([0.098, -0.012, 0.062], [0.086, -0.040, 0.040]), ([0.108, -0.040, 0.112], [0.108, -0.056, 0.140])))]
+    # the network in which the roots of the lower back join: L1 to L4 on the front, L4 to S3 on the way to the sciatic nerve
+    front_, inner_, sit = np.array([0.060, 0.938, 0.074]), np.array([0.044, 0.938, 0.061]), np.array([0.060, 0.862, 0.032])
+    root = lambda k, *way: cord([h[k] + [0.002, -0.002, 0.001], h[k] + [0.010, -0.010, 0.001], *way], 0.0019, 0.0019, sides=10)  # noqa: E731
+    web = [
+        *(root(k, front_ + [-0.003 + 0.0015 * i, 0.016 - 0.005 * i, -0.001], front_) for i, k in enumerate((21, 22, 23))), cord([front_, [0.068, 0.905, 0.082], [0.072, 0.872, 0.102]], 0.0031, 0.0029, sides=14),
+        *(cord([h[k] + [0.008, -0.009, 0.0], inner_ + [-0.002, 0.014 - 0.004 * i, -0.001], inner_], 0.0011, 0.0011) for i, k in enumerate((21, 22, 23))), cord([inner_, [0.052, 0.900, 0.063], [0.055, 0.872, 0.076]], 0.0017, 0.0016),
+        cord([h[23] + [0.008, -0.009, 0.0], [0.034, 0.915, 0.055], [0.040, 0.902, 0.051]], 0.0014, 0.0016), root(24, [0.036, 0.896, 0.053], [0.046, 0.886, 0.045], sit),
+        *(cord([h[k] + [0.003, -0.002, 0.000], (h[k] + sit) / 2 + [0.004, 0, 0.010], sit + [0, 0.002, 0.001]], 0.0021, 0.0023, sides=10) for k in (25, 26, 27)), cord([sit + [-0.002, 0.004, 0.002], sit, [0.072, 0.836, 0.027], [0.084, 0.812, 0.022]], 0.0050, 0.0046, sides=16, flat=0.7),
+        cord([h[20] + [0.002, -0.002, 0.001], h[20] + [0.014, -0.010, -0.003], [0.052, 1.014, 0.056]], 0.0014, 0.0012), cord([h[20] + [0.006, -0.006, 0.0], h[21] + [0.008, 0.004, 0.0], h[21] + [0.009, -0.007, 0.0]], 0.0009, 0.0009),
+    ]  # fmt: skip
     n = "nerves"
     return {
+        "leg_web": ("Leg nerve network", "Lumbar and sacral plexus", n, merged(*web), "ours pair turn=20"),
         "gluteal": ("Buttock nerves", "Superior and inferior gluteal nerve", n, merged(*buttock), "ours pair turn=165"),
         "pudendal": ("Pelvic floor nerve", "Pudendal nerve", n, merged(*floor), "ours pair turn=150"),
         "thigh_skin": ("Outer thigh skin nerve", "Lateral cutaneous nerve of thigh", n, merged(*outer_), "ours pair"),
