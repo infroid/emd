@@ -5494,6 +5494,34 @@ class AppWordsEn extends AppWords {
   String get nurseWatch => 'Watch closely';
 
   @override
+  String get nurseNothingNew => 'Nothing new';
+
+  @override
+  String nurseCalledAt(Object time) {
+    return 'Doctor called, $time';
+  }
+
+  @override
+  String nurseTheatreAt(Object time) {
+    return 'Theatre at $time';
+  }
+
+  @override
+  String nurseMissed(Object names) {
+    return 'Not given: $names';
+  }
+
+  @override
+  String nurseNewOrders(Object names) {
+    return 'New: $names';
+  }
+
+  @override
+  String nurseStopped(Object names) {
+    return 'Stopped: $names';
+  }
+
+  @override
   String get nurseNote => 'Note';
 
   @override
@@ -5682,9 +5710,6 @@ class AppWordsEn extends AppWords {
   String get nurseFirstCheck => 'First check';
 
   @override
-  String get nurseShiftCheck => 'Check of the shift';
-
-  @override
   String get nurseAskFirst => 'Ask this first';
 
   @override
@@ -5696,21 +5721,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get nurseNoPain => 'No pain';
-
-  @override
   String get nurseFalls => 'May they fall?';
-
-  @override
-  String nurseFallAsk(String q) {
-    String _temp0 = intl.Intl.selectLogic(q, {
-      'fell': 'Fell this year',
-      'walks': 'Needs help to walk',
-      'confused': 'Confused',
-      'other': '',
-    });
-    return '$_temp0';
-  }
 
   @override
   String get nurseMayFall => 'Stay close when they stand up.';
@@ -9872,6 +9883,33 @@ class AppWordsEn extends AppWords {
 
   @override
   String get chartNote => 'Note';
+
+  @override
+  String get checkShift => 'Check of the shift';
+
+  @override
+  String get checkNoPain => 'No pain';
+
+  @override
+  String checkFall(String q) {
+    String _temp0 = intl.Intl.selectLogic(q, {
+      'fell': 'Fell this year',
+      'walks': 'Needs help to walk',
+      'confused': 'Confused',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String checkPain(Object n) {
+    return 'Pain $n of 10';
+  }
+
+  @override
+  String checkSore(Object where) {
+    return 'Sore skin: $where';
+  }
 
   @override
   String get chartNoteHint => 'What is new?';

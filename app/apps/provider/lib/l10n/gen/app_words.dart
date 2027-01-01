@@ -8309,6 +8309,42 @@ abstract class AppWords {
   /// **'Watch closely'**
   String get nurseWatch;
 
+  /// No description provided for @nurseNothingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new'**
+  String get nurseNothingNew;
+
+  /// No description provided for @nurseCalledAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor called, {time}'**
+  String nurseCalledAt(Object time);
+
+  /// No description provided for @nurseTheatreAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Theatre at {time}'**
+  String nurseTheatreAt(Object time);
+
+  /// No description provided for @nurseMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not given: {names}'**
+  String nurseMissed(Object names);
+
+  /// No description provided for @nurseNewOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'New: {names}'**
+  String nurseNewOrders(Object names);
+
+  /// No description provided for @nurseStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped: {names}'**
+  String nurseStopped(Object names);
+
   /// No description provided for @nurseNote.
   ///
   /// In en, this message translates to:
@@ -8597,12 +8633,6 @@ abstract class AppWords {
   /// **'First check'**
   String get nurseFirstCheck;
 
-  /// No description provided for @nurseShiftCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'Check of the shift'**
-  String get nurseShiftCheck;
-
   /// No description provided for @nurseAskFirst.
   ///
   /// In en, this message translates to:
@@ -8621,23 +8651,11 @@ abstract class AppWords {
   /// **'{n} of 10'**
   String nursePainOf(Object n);
 
-  /// No description provided for @nurseNoPain.
-  ///
-  /// In en, this message translates to:
-  /// **'No pain'**
-  String get nurseNoPain;
-
   /// No description provided for @nurseFalls.
   ///
   /// In en, this message translates to:
   /// **'May they fall?'**
   String get nurseFalls;
-
-  /// No description provided for @nurseFallAsk.
-  ///
-  /// In en, this message translates to:
-  /// **'{q, select, fell{Fell this year} walks{Needs help to walk} confused{Confused} other{}}'**
-  String nurseFallAsk(String q);
 
   /// No description provided for @nurseMayFall.
   ///
@@ -14782,6 +14800,36 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Note'**
   String get chartNote;
+
+  /// No description provided for @checkShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Check of the shift'**
+  String get checkShift;
+
+  /// No description provided for @checkNoPain.
+  ///
+  /// In en, this message translates to:
+  /// **'No pain'**
+  String get checkNoPain;
+
+  /// No description provided for @checkFall.
+  ///
+  /// In en, this message translates to:
+  /// **'{q, select, fell{Fell this year} walks{Needs help to walk} confused{Confused} other{}}'**
+  String checkFall(String q);
+
+  /// No description provided for @checkPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain {n} of 10'**
+  String checkPain(Object n);
+
+  /// No description provided for @checkSore.
+  ///
+  /// In en, this message translates to:
+  /// **'Sore skin: {where}'**
+  String checkSore(Object where);
 
   /// No description provided for @chartNoteHint.
   ///

@@ -54,6 +54,7 @@ class Operation {
   bool get isOver => stage == TheatreStage.recovery || stage == TheatreStage.back;
 
   Operation copyWith({
+    String? bed,
     int? at,
     int? room,
     TheatreStage? stage,
@@ -63,7 +64,7 @@ class Operation {
     Map<String, StopAnswer>? said,
     int? closed,
   }) => Operation(
-    bed,
+    bed ?? this.bed,
     name,
     what,
     at ?? this.at,

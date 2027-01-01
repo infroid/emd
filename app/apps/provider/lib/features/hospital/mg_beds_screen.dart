@@ -8,6 +8,7 @@ import '../../shared/admissions.dart';
 import '../../shared/bills.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import '../../shared/move_bed.dart';
 import '../../shared/patient_words.dart';
 import '../../shared/role.dart';
 import '../../shared/ward.dart';
@@ -50,10 +51,7 @@ class _MgBedsScreenState extends ConsumerState<MgBedsScreen> with Busy {
       obj: (_) => Obj.bed,
     );
     if (to == null || !mounted) return;
-    final ok = await attempt(() async {
-      await ref.read(wardProvider.notifier).move(b.no, to.no);
-      await ref.read(staysProvider.notifier).move(b.no, to.no);
-    });
+    final ok = await attempt(() => ref.read(bedThingsProvider).move(b.no, to.no));
     if (ok && mounted) context.toast(w.hospitalMoved(b.name!, to.no));
   }
 

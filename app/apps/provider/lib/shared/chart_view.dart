@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app/words.dart';
 import 'busy.dart';
 import 'chart.dart';
+import 'check_row.dart';
 import 'doses.dart';
 import 'patient_words.dart';
 import 'result_range.dart';
@@ -200,9 +201,14 @@ class _Notes extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, all = ref.watch(wardNotesProvider).value?.where((n) => n.bed == bed) ?? const <WardNote>[];
+    final check = ref.watch(assessmentsProvider).value?[bed];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (check != null) ...[
+          EmdSlab(children: [CheckRow(check)]),
+          const Gap(),
+        ],
         if (all.isEmpty)
           EmdEmpty(w.chartNoNotes, obj: Obj.report)
         else

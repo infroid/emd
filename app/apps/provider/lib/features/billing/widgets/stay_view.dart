@@ -9,6 +9,7 @@ import '../../../shared/busy.dart';
 import '../../../shared/leavers.dart';
 import '../../../shared/money_book.dart';
 import '../../../shared/money_sheets.dart';
+import '../../../shared/move_bed.dart';
 import '../../../shared/owner_asks.dart';
 import '../../../shared/rupees.dart';
 import '../../../shared/ward.dart';
@@ -49,7 +50,7 @@ class _StayViewState extends ConsumerState<StayView> with Busy {
     );
     if (to == null || !mounted) return;
     final ok = await attempt(() async {
-      if (beds.any((b) => b.no == s.bed)) await ref.read(wardProvider.notifier).move(s.bed, to.no);
+      if (beds.any((b) => b.no == s.bed)) return ref.read(bedThingsProvider).move(s.bed, to.no);
       await ref.read(staysProvider.notifier).move(s.bed, to.no);
     });
     if (!ok || !mounted) return;

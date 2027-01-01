@@ -6,8 +6,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/words.dart';
-import 'bills.dart';
 import 'busy.dart';
+import 'move_bed.dart';
 import 'role.dart';
 import 'sample_desk.dart';
 import 'ward.dart';
@@ -97,9 +97,7 @@ class BedAsksKeeper extends SampleDesk<List<BedAsk>> {
   Future<void> give(BedAsk ask, String bed) async {
     final ward = ref.read(wardProvider.notifier), from = ask.fromBed;
     if (from != null) {
-      await ward.move(from, bed);
-      await ref.read(staysProvider.future);
-      await ref.read(staysProvider.notifier).move(from, bed);
+      await ref.read(bedThingsProvider).move(from, bed);
       return done(ask.id);
     }
     await ward.give(bed, name: ask.name, age: ask.age, why: ask.why, from: ask.by);

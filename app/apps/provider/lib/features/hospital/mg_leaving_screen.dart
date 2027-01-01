@@ -7,6 +7,7 @@ import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
 import '../../shared/leavers.dart';
+import '../../shared/move_bed.dart';
 import '../../shared/patient_words.dart';
 
 /// Three things hold a bed on the last day: the summary, the bill, the medicines. Who has it, and since when?
@@ -22,7 +23,7 @@ class _MgLeavingScreenState extends ConsumerState<MgLeavingScreen> with Busy {
   final _reminded = <String>{};
 
   Future<void> _gone(Leaver l) async {
-    if (!await attempt(() => ref.read(leaversProvider.notifier).gone(l.bed)) || !mounted) return;
+    if (!await attempt(() => ref.read(bedThingsProvider).left(l.bed)) || !mounted) return;
     context.toast(context.words.hospitalBedFree(l.bed));
     setState(() => _picked = null);
   }

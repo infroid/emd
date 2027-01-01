@@ -135,6 +135,12 @@ extension VitalWords on BuildContext {
     }.toList();
   }
 
+  /// What is too high or too low for that age. An older value says from when it is.
+  List<String> offSaid(Measured m, int? age) => [
+    for (final (what, at) in vitalsSaid(m, (v, value) => v.red(value, age)))
+      at == null || at == m.at ? what : '$what, ${say.time(at)}',
+  ];
+
   /// What was asked for: "BP, sugar".
   String asked(Iterable<Vital> all) {
     final names = [

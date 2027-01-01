@@ -9,6 +9,7 @@ import '../../../shared/busy.dart';
 import '../../../shared/calls.dart';
 import '../../../shared/chart.dart';
 import '../../../shared/chart_view.dart';
+import '../../../shared/check_row.dart';
 import '../../../shared/doses.dart';
 import '../../../shared/order_form.dart';
 import '../../../shared/orders.dart';
@@ -16,7 +17,7 @@ import '../../../shared/patient_words.dart';
 import '../../../shared/role.dart';
 import '../../../shared/vitals.dart';
 import '../../../shared/ward.dart';
-import '../care_controller.dart';
+import '../../../shared/ward_tasks.dart';
 
 /// One bed for the nurse: is something wrong, the last vitals, what is left to do in this shift, what the doctors have ordered.
 class BedView extends ConsumerWidget {
@@ -72,6 +73,12 @@ class BedView extends ConsumerWidget {
           KeyItem(w.nurseVitals, obj: Obj.heartmonitor, onPressed: () => context.open('nuVitals', {'id': no})),
           KeyItem(w.chart, obj: Obj.clipboard, onPressed: () => context.open('nuChart', {'id': no})),
         ]),
+        const Gap(),
+        EmdSlab(
+          children: [
+            CheckRow(ref.watch(assessmentsProvider).value?[no], onPressed: () => context.open('nuFirst', {'id': no})),
+          ],
+        ),
         if (tasks.isNotEmpty) ...[
           EmdSection(w.nurseToDo),
           EmdSlab(children: [for (final t in tasks) _Task(t)]),
@@ -189,11 +196,7 @@ class _CallDoctorSheetState extends ConsumerState<CallDoctorSheet> with Busy {
   void _call(BuildContext context, WardBed? bed, Measured? last) {
     if (_asked || bed?.name == null) return;
     _asked = true;
-    final off = [
-      if (last != null)
-        for (final (what, at) in context.vitalsSaid(last, (v, value) => v.red(value, bed!.age)))
-          at == null || at == last.at ? what : '$what, ${context.say.time(at)}',
-    ];
+    final off = last == null ? const <String>[] : context.offSaid(last, bed!.age);
     final what = off.isEmpty ? context.words.nurseNeedsYou : off.take(2).join(', ');
     final where = context.words.nurseBed(widget.no), from = seatOf(RoleScope.of(context)).person;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -205,6 +208,10 @@ class _CallDoctorSheetState extends ConsumerState<CallDoctorSheet> with Busy {
     });
   }
 
+  Future<void> _came() async {
+    if (await attempt(() => ref.read(callsProvider.notifier).came(widget.no)) && mounted) context.closeSheet<void>();
+  }
+
   @override
   Widget build(BuildContext context) {
     final w = context.words, call = ref.watch(callsProvider).value?.where((c) => c.id == widget.no).firstOrNull;
@@ -214,7 +221,7 @@ class _CallDoctorSheetState extends ConsumerState<CallDoctorSheet> with Busy {
     return EmdSheet(
       title: coming == null ? w.nurseCalling : w.nurseIsComing('Dr. Meera Nair'),
       sub: [w.nurseBed(widget.no), ?bed?.name].join(', '),
-      foot: [EmdButton(w.nurseDoctorCame, onPressed: () => context.closeSheet<void>())],
+      foot: [EmdButton(w.nurseDoctorCame, onPressed: busy ? null : _came)],
       children: [
         EmdSlab.pad(
           children: [

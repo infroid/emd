@@ -47,6 +47,9 @@ class DueDose {
   bool get extra => order?.whenNeeded.isNotEmpty ?? false;
   int get time => done ?? at;
 
+  DueDose inBed(String bed) =>
+      DueDose(bed, name, strength, how, at, obj: obj, end: end, why: why, by: by, done: done, order: order);
+
   DueDose ended(DoseEnd end, {String why = '', String? by, required int at}) => DueDose(
     bed,
     name,

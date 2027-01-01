@@ -8,7 +8,9 @@ import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
 import '../../shared/ward.dart';
+import '../../shared/ward_tasks.dart';
 import 'care_controller.dart';
+import 'handover_news.dart';
 
 /// The end of a shift. Only what changed since the last handover, made from the chart, so that nothing has to be written again. It is over when
 /// the next nurse has read it and takes the beds.
@@ -54,31 +56,35 @@ class _NuHandoverScreenState extends ConsumerState<NuHandoverScreen> with Busy {
       value: ref.watch(handoverProvider),
       retry: () => ref.invalidate(handoverProvider),
       panes: (context, h) {
-        final mine = beds.where((b) => b.mine && b.isUsed).length;
-        if (h.step != HandoverStep.writing) return [_given(context, h, mine)];
+        final news = handoverNews(context, ref);
+        if (h.step != HandoverStep.writing) return [_given(context, h, news.length)];
         if (beds.isEmpty) {
           return [
             Pane([EmdEmpty(w.nurseNoBeds, obj: Obj.bed)]),
           ];
         }
-        final watched = handoverNews.where((n) => n.$2).length, changed = handoverNews.length - watched;
+        final watched = news.where((n) => n.watch).length, same = news.where((n) => n.says.isEmpty).length;
+        final changed = news.length - watched - same;
         return [
           Pane(
             [
               EmdDayBar([
                 for (var i = 0; i < watched; i++) BarPart.bad,
                 for (var i = 0; i < changed; i++) BarPart.now,
-                for (var i = handoverNews.length; i < mine; i++) BarPart.later,
-              ], label: w.nurseHandoverSay(watched, changed, mine - handoverNews.length)),
+                for (var i = 0; i < same; i++) BarPart.later,
+              ], label: w.nurseHandoverSay(watched, changed, same)),
               const Gap(),
-              const HandoverNews(),
+              HandoverRows(news),
               const Gap(),
               if (h.note.isNotEmpty) EmdNote(h.note, icon: EmdIcons.pencil),
               EmdButton.quiet(w.nurseAddNote, icon: EmdIcons.pencil, onPressed: busy ? null : () => _addNote(h.note)),
             ],
             foot: [EmdButton(w.nurseGiveTo(next), wide: true, onPressed: busy ? null : () => attempt(_keep.give))],
           ),
-          Pane([EmdSection(w.nurseLeftForYou, first: context.wide), LeftTasks(tasks)]),
+          Pane([
+            EmdSection(w.nurseLeftForYou, first: context.wide),
+            LeftTasks([...tasks.where((t) => news.any((n) => n.bed.no == t.bed))]),
+          ]),
         ];
       },
     );
@@ -106,9 +112,10 @@ class _NuHandoverScreenState extends ConsumerState<NuHandoverScreen> with Busy {
   }
 }
 
-/// What is new at the beds since the last handover.
-class HandoverNews extends StatelessWidget {
-  const HandoverNews({super.key, this.read, this.onRead});
+/// Each patient with what is new.
+class HandoverRows extends StatelessWidget {
+  const HandoverRows(this.news, {super.key, this.read, this.onRead});
+  final List<BedNews> news;
 
   /// Which beds the next nurse has read. Null: this is the page of the one who leaves.
   final Set<String>? read;
@@ -117,15 +124,15 @@ class HandoverNews extends StatelessWidget {
   @override
   Widget build(BuildContext context) => EmdSlab(
     children: [
-      for (final (bed, watch, what) in handoverNews)
+      for (final (:bed, :watch, :says) in news)
         EmdRow(
-          what,
-          lead: EmdAvatar(bed),
-          sub: watch ? context.words.nurseWatch : null,
-          subTone: Tone.bad,
-          picked: read?.contains(bed),
+          bed.name!,
+          lead: EmdAvatar(bed.no),
+          sub: says.isEmpty ? context.words.nurseNothingNew : says.join('. '),
+          subTone: watch ? Tone.bad : Tone.muted,
+          picked: read?.contains(bed.no),
           many: read != null,
-          onPressed: () => onRead == null ? context.open('nuBed', {'id': bed}) : onRead!(bed),
+          onPressed: () => onRead == null ? context.open('nuBed', {'id': bed.no}) : onRead!(bed.no),
         ),
     ],
   );
