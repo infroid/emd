@@ -64,6 +64,11 @@ class NoValues extends StatelessWidget {
   const NoValues({super.key});
 
   @override
-  Widget build(BuildContext context) =>
-      EmdEmpty(context.words.recordsNoParts, action: context.words.recordsAdd, onAction: () => context.open('upload'));
+  Widget build(BuildContext context) => Column(
+    children: [
+      Words.head(context.words.recordsNoParts, center: true),
+      const Gap(),
+      EmdButton.secondary(context.words.recordsAdd, onPressed: () => context.open('upload')),
+    ],
+  );
 }

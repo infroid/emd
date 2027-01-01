@@ -7469,7 +7469,7 @@ class AppWordsHi extends AppWords {
   String get recordsLog => 'माप लिखें';
 
   @override
-  String get recordsNoReadings => 'अभी कोई माप नहीं';
+  String get recordsNoReadings => 'अभी कोई मान नहीं';
 
   @override
   String get recordsAskDoctor => 'इसका मतलब अपने डॉक्टर से पूछें';
@@ -8114,7 +8114,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get recordsNoParts => 'अभी यहाँ कुछ नहीं';
+  String get recordsNoParts => 'अभी कोई माप नहीं';
 
   @override
   String get recordsValuesNote => 'यह निदान नहीं है।';

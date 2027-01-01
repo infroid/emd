@@ -8205,7 +8205,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get recordsNoParts => 'Nothing here yet';
+  String get recordsNoParts => 'No values yet';
 
   @override
   String get recordsValuesNote => 'Not a diagnosis.';

@@ -20,13 +20,16 @@ List<Json> allRecords(MockCall c) => c.server.list('listRecords');
 Json _record(MockCall c) => c.server.find(allRecords(c), c.path['recordId']);
 Json _bodyPart(MockCall c) => _seen(c, c.server.find(c.server.list('listBodyParts'), c.path['bodyPartId']));
 
-/// Without the score and the state as long as no clinician has approved how they are worked out.
-Json _seen(MockCall c, Json part) => c.server.switches.scores
-    ? part
-    : {
-        for (final MapEntry(:key, :value) in part.entries)
-          if (key != 'score' && key != 'state') key: value,
-      };
+/// Without the score and the state as long as no clinician has approved how they are worked out. A new account has the body, and nothing
+/// in it yet.
+Json _seen(MockCall c, Json part) {
+  final empty = c.server.switches.empty;
+  return {
+    for (final MapEntry(:key, :value) in part.entries)
+      if ((key != 'score' && key != 'state') || (c.server.switches.scores && !empty)) key: value,
+    if (empty) ...{'values': const <Json>[], 'records': const <Json>[]},
+  };
+}
 
 /// The originals of the papers that were added here, by record.
 Map<String, Json> originals(MockCall c) => c.server.keep('recordOriginals', () => {});

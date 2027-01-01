@@ -23,6 +23,9 @@ class MockSwitches {
   /// A new account: every list that can be empty is empty.
   bool empty = false;
 
+  /// The person said at the door that they have an account: signing in opens the one of the samples, or the one they made here.
+  bool hasAccount = false;
+
   /// With [empty]: the person was at a clinic this morning, and its prescription is all there is.
   bool fromClinic = false;
 

@@ -12176,7 +12176,7 @@ abstract class AppWords {
   /// No description provided for @recordsNoParts.
   ///
   /// In en, this message translates to:
-  /// **'Nothing here yet'**
+  /// **'No values yet'**
   String get recordsNoParts;
 
   /// No description provided for @recordsValuesNote.

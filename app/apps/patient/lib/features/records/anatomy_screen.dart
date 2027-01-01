@@ -179,13 +179,16 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
           if (piece != null && piece.details.isNotEmpty) DetailsHere(piece.details, lit: m.detail, onDetail: _detail),
           if (piece != null && m.here.isNotEmpty) PiecesHere(m.here, onPiece: _instead),
           const Gap(),
-          if (!out)
+          // one question at a time: the values wait until somebody stands there
+          if (asks)
+            const SizedBox()
+          else if (!out)
             AsyncView(
               all,
               part: true,
               rows: 1,
               onRetry: () => ref.invalidate(bodyPartsProvider),
-              builder: (_, parts) => parts.isEmpty
+              builder: (_, parts) => ref.watch(bodyIsNewProvider)
                   ? const NoValues()
                   : BodyOverview(parts, view: m.layer, onPart: _choose, onAll: _search),
             )

@@ -2,6 +2,7 @@ import 'package:emd_api/emd_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
+import '../local/samples/dose_samples.dart' show samplesProvider;
 import '../net/api.dart';
 import '../net/kept.dart';
 import 'consents.dart';
@@ -97,6 +98,7 @@ class PersonRepository {
     token == null ? session.close() : session.open(token);
     _ref
       ..invalidate(apiProvider)
+      ..invalidate(samplesProvider)
       ..invalidate(keptAnswersProvider);
   }
 

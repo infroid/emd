@@ -65,6 +65,12 @@ const _readings = {
   BodyPartId.metabolism: ['glucose', 'weight'],
 };
 
+/// Nobody has a value, a paper or a reading for any part yet.
+final bodyIsNewProvider = Provider.autoDispose<bool>((ref) {
+  bool nothing(BodyPart p) => p.values.isEmpty && p.records.isEmpty && ref.watch(partReadingsProvider(p.id)).isEmpty;
+  return (ref.watch(bodyPartsProvider).value ?? const []).every(nothing);
+});
+
 /// What the person measured for this part, as far as there is something.
 final partReadingsProvider = Provider.autoDispose.family<List<MeasureNow>, BodyPartId>(
   (ref, id) => [
