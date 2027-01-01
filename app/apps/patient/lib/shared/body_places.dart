@@ -1,6 +1,7 @@
 import 'package:emd_body3d/emd_body3d.dart' as body;
 import 'package:emd_body3d/emd_body3d.dart' show BodyLayer, BodyNetKind, BodyPlace;
 import 'package:emd_data/emd_data.dart';
+import 'package:flutter/widgets.dart' show Alignment;
 
 /// Something one can touch in the 3D body. A [BodyPart] of the records is wider: "Digestion" has values, the small bowel has a shape.
 typedef Piece = body.BodyPart;
@@ -30,6 +31,17 @@ const bodyPlaces = <BodyPartId, BodyPlace>{
   BodyPartId.arteries: BodyPlace(BodyLayer.vessels, 'Main artery'),
   BodyPartId.nerves: BodyPlace(BodyLayer.nerves, 'Spinal cord'),
   BodyPartId.immuneSystem: BodyPlace(BodyLayer.lymph, 'Spleen'),
+};
+
+/// Where on a part its dot stands: not between two lungs, but on one of them.
+Alignment dotOn(BodyPartId id) => switch (id) {
+  BodyPartId.brain => const Alignment(0, -.35),
+  BodyPartId.lungs => const Alignment(-.55, -.1),
+  BodyPartId.vision || BodyPartId.hearing => const Alignment(-.95, 0),
+  BodyPartId.liver => const Alignment(-.4, 0),
+  BodyPartId.kidneys => const Alignment(-.7, 0),
+  BodyPartId.stomach => const Alignment(.4, 0),
+  _ => Alignment.center,
 };
 
 /// The way back: which part of the records a touched piece belongs to. The first word that its name holds decides. For a clinician to confirm.

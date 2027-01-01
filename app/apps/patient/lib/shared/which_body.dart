@@ -4,7 +4,7 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/words.dart';
+import '../app/words.dart';
 
 /// Asked once, when nobody has said whose body to show.
 class WhichBody extends ConsumerWidget {
@@ -16,10 +16,10 @@ class WhichBody extends ConsumerWidget {
     return Column(
       spacing: 16,
       children: [
-        Words.head(w.recordsWhichBody),
+        Words.head(w.bodyWhich),
         Expanded(
           child: BodyChoice(
-            names: {BodyFigure.one: w.recordsWoman, BodyFigure.two: w.recordsMan},
+            names: {BodyFigure.one: w.bodyWoman, BodyFigure.two: w.bodyMan},
             onChosen: (figure) => ref.read(phoneSettingsProvider.notifier).setFigure(figure.letter),
           ),
         ),

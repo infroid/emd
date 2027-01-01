@@ -72,20 +72,33 @@ List<PlannedDose> planFor(Day day, Iterable<Medicine> medicines) {
 /// The doses of one day and what became of them.
 class DoseDay {
   DoseDay({required this.now, required this.plan, required Iterable<TakenDose> taken})
-    : _taken = {
+    : _all = [...taken],
+      _taken = {
         for (final t in taken)
           if (t.planned != null) t.planned!: t,
       };
 
   final DateTime now;
   final List<PlannedDose> plan;
+  final List<TakenDose> _all;
   final Map<String, TakenDose> _taken;
 
   /// A dose stays on the front page until an hour after it was due, and appears there six hours before.
   static const late = Duration(hours: 1), ahead = Duration(hours: 6);
 
   TakenDose? takenOf(PlannedDose d) => _taken[d.id];
-  int get takenCount => plan.where((d) => _taken.containsKey(d.id)).length;
+
+  /// How many doses of one medicine were taken on this day, also those nobody planned.
+  int takenOn(String medicineId) =>
+      _all.where((t) => t.medicineId == medicineId && t.at.indiaDay == now.indiaDay).length;
+  int plannedOn(String medicineId) => plan.where((d) => d.medicine.id == medicineId).length;
+
+  /// The doses that can be marked. One whose amount nobody wrote down cannot, so it is not counted: else the day is never done.
+  List<PlannedDose> get counted => [
+    for (final d in plan)
+      if (canLogDose(d.medicine)) d,
+  ];
+  int get takenCount => counted.where((d) => _taken.containsKey(d.id)).length;
 
   DoseState stateOf(PlannedDose d) => _taken.containsKey(d.id)
       ? DoseState.taken
@@ -108,8 +121,8 @@ class DoseDay {
       if (!canLogDose(d.medicine)) d,
   ];
 
-  /// The first dose of the day that is still open, whenever it is due.
-  PlannedDose? get firstOpen => plan.where((d) => !_taken.containsKey(d.id)).firstOrNull;
+  /// The first dose of the day that is still open and can be marked, whenever it is due.
+  PlannedDose? get firstOpen => counted.where((d) => !_taken.containsKey(d.id)).firstOrNull;
 }
 
 /// Which planned dose a dose of [medicineId] at [at] was for, if nobody said. It is the nearest one, if it is still open and due
@@ -143,8 +156,8 @@ MedicineUnit unitOfForm(MedicineForm form) => switch (form) {
 };
 
 /// How much one dose takes from the count. The amount, if both are in the same unit (2 g of a gel), else one: a puff, a pen or a bottle
-/// counts as one.
+/// counts as one. "In each eye" takes it twice.
 num packUnitsPerDose(Medicine m) {
   final dose = m.amountPerDose;
-  return dose != null && dose.unit == countUnitOf(m) ? dose.amount : 1;
+  return dose == null || dose.unit != countUnitOf(m) ? 1 : dose.amount * (m.side == MedicineSide.both ? 2 : 1);
 }

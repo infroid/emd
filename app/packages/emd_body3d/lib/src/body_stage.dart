@@ -18,8 +18,8 @@ class BodyStage extends StatefulWidget {
     required this.motion,
     required this.figure,
     required this.label,
-    required this.closer,
-    required this.further,
+    this.closer,
+    this.further,
     this.margin = 0,
     this.marks = const [],
     this.instead,
@@ -35,8 +35,9 @@ class BodyStage extends StatefulWidget {
   /// What a screen reader calls the picture.
   final String label;
 
-  /// What it calls the two keys that go nearer and away again: for one hand, and for who cannot use two fingers.
-  final String closer, further;
+  /// What it calls the two keys that go nearer and away again: for one hand, and for who cannot use two fingers. Without them it is a glance
+  /// at the body among other things on a page: a finger turns it and touches a part, nobody goes nearer, and only the view it opens with is read.
+  final String? closer, further;
   final List<BodyMark> marks;
 
   /// What stands for a part that is out while there is only the still picture.
@@ -108,12 +109,16 @@ class _BodyStageState extends State<BodyStage> {
     SchedulerBinding.instance.scheduleFrame();
   }
 
+  bool get _glance => widget.closer == null;
+
   @override
   Widget build(BuildContext context) {
     return Semantics(
       container: true,
       explicitChildNodes: true,
       label: widget.label,
+      button: _glance && widget.onTouch != null,
+      onTap: _glance ? () => widget.onTouch?.call(null) : null,
       child: LayoutBuilder(
         builder: (context, box) {
           final size = Size(box.maxWidth + 2 * widget.margin, box.maxHeight);
@@ -149,6 +154,7 @@ class _BodyStageState extends State<BodyStage> {
                 figure: widget.figure,
                 marks: widget.marks,
                 spots: _spots,
+                glance: _glance,
                 onTouch: widget.onTouch,
                 onReady: (_) => setState(() => _living = true),
                 onSeen: () => setState(() => _drawn = true),
@@ -163,7 +169,7 @@ class _BodyStageState extends State<BodyStage> {
         if (!away) ..._marks(size),
         const Positioned(left: 0, right: 0, bottom: 0, height: 32, child: _Fade(down: true)),
         if (m.isNear) const Positioned(left: 0, right: 0, top: 0, height: 32, child: _Fade(down: false)),
-        if (_living)
+        if (_living && !_glance)
           Positioned(
             right: widget.margin,
             bottom: 24,
@@ -173,13 +179,13 @@ class _BodyStageState extends State<BodyStage> {
                 if (m.isNear)
                   EmdKey(
                     EmdIcons.dash,
-                    label: widget.further,
+                    label: widget.further!,
                     size: EmdSpace.target,
                     onPressed: () => m.closer(nearer: false),
                   ),
                 EmdKey(
                   EmdIcons.plus,
-                  label: widget.closer,
+                  label: widget.closer!,
                   size: EmdSpace.target,
                   onPressed: m.canGoCloser ? () => m.closer(nearer: true) : null,
                 ),
@@ -212,7 +218,10 @@ class _BodyStageState extends State<BodyStage> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             excludeFromSemantics: true,
-            onTapUp: (d) => _nearest(d.localPosition, rooms)?.onPressed(),
+            onTapUp: (d) => switch (_nearest(d.localPosition, rooms)) {
+              final mark? => mark.onPressed(),
+              null => widget.onTouch?.call(null),
+            },
           ),
         ),
       if (front && !m.isNear)

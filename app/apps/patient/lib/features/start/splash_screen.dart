@@ -1,3 +1,4 @@
+import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -10,7 +11,9 @@ import 'widgets/sign_in_sheet.dart';
 class SplashScreen extends ConsumerWidget {
   const SplashScreen({super.key});
 
-  Future<void> _signIn(BuildContext context, {required bool known}) async {
+  Future<void> _signIn(BuildContext context, WidgetRef ref, {required bool known}) async {
+    // the pretend server can not know whether a Google account has been here before
+    if (usesMock) ref.read(mockServerProvider).switches.hasAccount = known;
     final next = await context.sheet<NextPage>((_) => SignInSheet(known: known));
     if (context.mounted && next != null) context.open(next.name, next.params);
   }
@@ -37,8 +40,8 @@ class SplashScreen extends ConsumerWidget {
       ),
       foot: EmdFoot(
         children: [
-          EmdButton(w.startCreate, onPressed: () => _signIn(context, known: false)),
-          EmdButton.quiet(w.startHaveOne, onPressed: () => _signIn(context, known: true)),
+          EmdButton(w.startCreate, onPressed: () => _signIn(context, ref, known: false)),
+          EmdButton.quiet(w.startHaveOne, onPressed: () => _signIn(context, ref, known: true)),
         ],
       ),
       children: [

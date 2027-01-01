@@ -24,22 +24,51 @@ Future<void> _later(Phone phone, Duration time) async {
 void main() {
   testWidgets('the cart ticks what is low and not on its way, and the pharmacy that was picked stays', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/pharmacy'));
-    await phone.press('Order 2 refills');
+    await phone.press('Order 3 refills');
     final cart = phone.memory.read(cartProvider('')).requireValue;
-    expect(cart.chosen.map((l) => l.product.name), ['Cetirizine', 'Salbutamol']);
+    expect(cart.chosen.map((l) => l.product.name), ['Cetirizine', 'Latanoprost', 'Salbutamol']);
     expect(find.text('Metformin'), findsNothing, reason: 'it is on its way');
     await phone.press(RegExp('^Cetirizine'));
-    expect(find.text('Choose a pharmacy, ₹420'), findsOneWidget);
-    await phone.press(RegExp('Choose a pharmacy'));
+    expect(find.text('Choose pharmacy, ₹730'), findsOneWidget);
+    await phone.press(RegExp('Choose pharmacy'));
     await phone.press(RegExp('^Banyan'));
     await phone.press(RegExp('Go to payment'));
     expect(find.text('To Banyan Pharmacy'), findsOneWidget);
   });
 
+  testWidgets('"Order refill" ticks only the medicine that was pressed', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/medicines/med2'));
+    await phone.press('Order refill');
+    expect(phone.memory.read(cartProvider('med2')).requireValue.chosen.map((l) => l.product.name), ['Omeprazole']);
+    expect(find.text('3 more run low'), findsOneWidget);
+  });
+
+  testWidgets('what is on its way is not ticked again', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/medicines/med1'));
+    await phone.press('Order refill');
+    expect(phone.memory.read(cartProvider('med1')).requireValue.chosen, isEmpty);
+    expect(find.text('Already on its way'), findsOneWidget);
+  });
+
+  testWidgets('a medicine that no pharmacy can send says so', (tester) async {
+    final phone = await openPhone(tester, const PatientApp());
+    const own = MedicineInput(
+      name: 'Grandma drops',
+      form: MedicineForm.syrup,
+      strength: '5 mg/5 mL',
+      schedule: MedicineSchedule(kind: MedicineScheduleKind.asNeeded),
+    );
+    final adding = phone.memory.read(medicinesRepository).add(own, key: 'k');
+    await phone.wait();
+    tester.element(find.byType(EmdPage).last).open('refillCart', {'add': (await adding).id});
+    await phone.wait();
+    expect(find.text("Grandma drops can't be ordered here"), findsOneWidget);
+  });
+
   testWidgets('two quick presses on Pay place one order, and it is not to be left backwards', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/pharmacy'));
-    await phone.press('Order 2 refills');
-    await phone.press(RegExp('Choose a pharmacy'));
+    await phone.press('Order 3 refills');
+    await phone.press(RegExp('Choose pharmacy'));
     await phone.press(RegExp('Go to payment'));
     await _choose(phone, 'Change how you pay', '^Cash');
     final before = _orders(phone).length, pay = find.bySemanticsLabel(RegExp('^Order, pay')).hitTestable();
@@ -176,14 +205,14 @@ void main() {
     await phone.wait();
     tester.element(find.byType(EmdPage).last).open('refillCart', {'add': (await adding).id});
     await phone.wait();
-    await phone.press(RegExp('Choose a pharmacy'));
+    await phone.press(RegExp('Choose pharmacy'));
     expect(phone.page, 'refillCart');
     await phone.wait(const Duration(seconds: 5));
     await tester.ensureVisible(find.text('Add the prescription'));
     await phone.press(RegExp('Add the prescription'));
     await phone.press('Take a photo');
     expect(find.text('Prescription added'), findsOneWidget);
-    await phone.press(RegExp('Choose a pharmacy'));
+    await phone.press(RegExp('Choose pharmacy'));
     await tester.tap(find.text('Not all in stock'));
     await phone.press(RegExp('Go to payment'));
     expect(find.text('To Maple Pharmacy'), findsOneWidget);

@@ -9,11 +9,11 @@ import 'pharmacy_controller.dart';
 import 'widgets/cart_view.dart';
 import 'widgets/generics_sheet.dart';
 
-/// What do I need? What is due is ticked already.
+/// What do I need? The medicine that was asked for is ticked, or without one what runs low.
 class RefillCartScreen extends ConsumerStatefulWidget {
   const RefillCartScreen({super.key, this.add, required this.generic, this.pharmacy});
 
-  /// Medicines to tick besides the ones that are due, by their ids with commas between.
+  /// Medicines to tick, by their ids with commas between. Null: the ones that run low.
   final String? add;
 
   /// Asks at once about the cheaper version of [add].

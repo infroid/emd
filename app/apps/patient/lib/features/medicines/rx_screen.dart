@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/allergy.dart';
 import '../../shared/medicine_words.dart';
 import '../../shared/order_state.dart';
 import '../../shared/today_ring.dart';
@@ -43,7 +44,7 @@ class RxScreen extends ConsumerWidget {
     return EmdFoot(
       children: [
         EmdButtons([
-          EmdButton(w.medicinesOrder(low), onPressed: () => context.open('refillCart')),
+          EmdButton(w.medicinesRefill, label: w.medicinesOrder(low), onPressed: () => context.open('refillCart')),
           EmdKey(EmdIcons.shop, label: w.medicinesPharmacy, onPressed: pharmacy),
         ]),
       ],
@@ -78,6 +79,7 @@ class _ShelfView extends ConsumerWidget {
                 m,
                 stocks[m.id] ?? unknownStock,
                 today: ref.watch(todayRingProvider(m.id)),
+                allergy: ref.watch(clashesWithProvider(m)).isNotEmpty,
                 onWay: coming.contains(m.id),
               ),
           ]),
@@ -87,22 +89,32 @@ class _ShelfView extends ConsumerWidget {
     );
   }
 
-  RingItem _ring(BuildContext context, Medicine m, Stock stock, {required RingPieces? today, required bool onWay}) {
+  /// An allergy goes before running low.
+  RingItem _ring(
+    BuildContext context,
+    Medicine m,
+    Stock stock, {
+    required RingPieces? today,
+    required bool onWay,
+    required bool allergy,
+  }) {
     final w = context.words, name = [m.name, ?m.strength].join(' '), often = context.howOften(m.schedule);
     final parts = today?.parts ?? const [], taken = parts.where((p) => p == RingPart.done).length;
-    final low = !stock.low ? null : (onWay ? w.medicinesOnWay : context.leftShort(m, stock.left));
+    final short = runsLow(m, stock),
+        low = !short ? null : (onWay ? w.medicinesOnWay : context.leftShort(m, stock.left));
     return RingItem(
       m.name,
       obj: m.obj,
       under: m.strength,
-      sub: low,
+      sub: allergy ? w.medicinesAllergy : low,
       fill: today,
-      subTone: Tone.warn,
+      subTone: allergy ? Tone.bad : Tone.warn,
       say: [
         name,
+        if (allergy) w.medicinesAllergy,
         often,
         if (parts.isNotEmpty) w.dosesTakenOf(taken, parts.length),
-        if (stock.low) onWay ? w.medicinesOnWay : w.medicinesLow,
+        if (short) onWay ? w.medicinesOnWay : w.medicinesLow,
         context.leftLong(m, stock.left),
       ].join(', '),
       onPressed: () => context.open('rxDetail', {'id': m.id}),

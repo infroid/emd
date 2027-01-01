@@ -9,6 +9,7 @@ class DietShare {
     required this.id,
     required this.recipient,
     required this.conditions,
+    required this.allergies,
     required this.medicines,
     required this.sharedAt,
 
@@ -24,6 +25,7 @@ class DietShare {
     id: json["id"] as String,
     recipient: DietRecipient.fromJson(json["recipient"] as Map<String, Object?>),
     conditions: (json["conditions"] as List<Object?>).map((item) => item as String).toList(),
+    allergies: (json["allergies"] as List<Object?>).map((item) => item as String).toList(),
     medicines: (json["medicines"] as List<Object?>)
         .map((item) => DietShareMedicine.fromJson(item as Map<String, Object?>))
         .toList(),
@@ -42,6 +44,8 @@ class DietShare {
 
   final List<String> conditions;
 
+  final List<String> allergies;
+
   final List<DietShareMedicine> medicines;
 
   final DateTime sharedAt;
@@ -52,7 +56,16 @@ class DietShare {
   /// Opens the recipient with this handover. Works once and until `endsAt`
   final String openUrl;
 
-  static const _knownKeys = <String>{"id", "recipient", "conditions", "medicines", "sharedAt", "endsAt", "openUrl"};
+  static const _knownKeys = <String>{
+    "id",
+    "recipient",
+    "conditions",
+    "allergies",
+    "medicines",
+    "sharedAt",
+    "endsAt",
+    "openUrl",
+  };
 
   final Map<String, Object?> additionalProperties;
 
@@ -62,6 +75,7 @@ class DietShare {
     "id": this.id,
     "recipient": this.recipient.toJson(),
     "conditions": this.conditions.map((item) => item).toList(),
+    "allergies": this.allergies.map((item) => item).toList(),
     "medicines": this.medicines.map((item) => item.toJson()).toList(),
     "sharedAt": this.sharedAt.toUtc().toIso8601String(),
     "endsAt": this.endsAt.toUtc().toIso8601String(),

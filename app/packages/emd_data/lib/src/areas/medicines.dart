@@ -61,6 +61,7 @@ class MedicinesRepository {
       body: ShareForDietRequest(
         recipientId: seen.recipient.id,
         conditions: seen.conditions,
+        allergies: seen.allergies,
         medicineIds: [for (final m in seen.medicines) m.medicineId],
         agreed: true,
       ),

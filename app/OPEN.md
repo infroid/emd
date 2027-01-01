@@ -57,11 +57,8 @@ What a person has to decide or check before real patients use the apps. Clinical
 - Which part of the 3D body stands for which part of the records, and the other way round, such as the thyroid for "Hormones" and any bone for
   "Skeleton" (`apps/patient/lib/features/records/body_places.dart`).
 - Limits: above and below which a typed reading is refused, all sample targets, a goal that is too low, height and weight.
-- Very high and very low readings. The code only knows the dial of a measure (`isOffDial`, `isFarOff`): a value outside of it is asked for
-  once more, and then the app offers "Measure again", the doctor and 112. It names no illness and no amount. Oxygen has no lower end yet.
-  Published limits to start from, not in the code: blood pressure above 180/120 is an emergency with symptoms and a call to the doctor without
-  ([AHA](https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/high-bp-top-10)), sugar below 70 mg/dL
-  is low and below 54 serious ([ADA](https://professional.diabetes.org/sites/dpro/files/2025-05/hypoglycemia-hcp-5-27-25.pdf)).
+- Dangerous readings: the published limits, mostly Indian, what the page says to do, and six questions are in `docs/findings/warning-limits.md`.
+  The numbers are in `limits.dart` of emd_core. No clinician has looked at how the app uses them.
 - A dose counts as "not marked" an hour after its time (`missedAfter`), and a carer reads "Ask first. It may be taken." Both the hour and the
   words, and whether some medicines need a shorter time.
 - The scores out of 100 for parts of the body. The server leaves `score` and `state` out until a clinician has approved how they are worked
@@ -70,7 +67,13 @@ What a person has to decide or check before real patients use the apps. Clinical
 - What counts as better or slipped in a week: three values in each week, a change of 1.5 percent.
 - Medicines: the tables of forms, units and ways to take (`medicine_forms.dart`), the usual times 8 AM, 1 PM, 6 PM, 9 PM, whether the first day starts with the next dose, inhalers and injections counted by one for each dose.
 - Reminders go off when a medicine is marked as finished, and stay on after a course that was not.
-- The allergy families, brands and doubles in `medicine_check.dart`. Every line is a sample. What is not on the list is called "not checked".
+- The allergy families, brands and doubles in `apps/patient/lib/shared/allergy.dart`. Every line is a sample. What is not on the list is called "not checked".
+- Words of danger in the searches (`warning_words.dart`, patient app): which ones bring "Call 112" and SOS, which bring Tele-MANAS 14416 first
+  ([Health Ministry](https://dghs.mohfw.gov.in/national-mental-health-programme.php)), what is missing, and the words of both notes.
+- Which speciality a complaint leads to (`searchWords` in `contract/fixtures/doctors/listSpecialities.json`), for example piles to gut and surgery.
+- The meal partner: which allergies are left out because they are to a medicine, and which medicines change a diet (`_allergyToMedicine` and
+  `_dietMatters` in the pretend server). Whether asthma has to go along at all.
+- "Running low" begins 7 days before the end, unless the person chose another number. And the question before an extra dose ("That is more than your plan").
 - For children: the growth ranges, which vaccine is due when, and that no dose is worked out from the weight.
 - A dangerous result: which values count, and what has to be done before it leaves the page.
 - The doctor's note in plain words (`VisitNote`): who writes it, who checks it, and the line "Go to a hospital".
@@ -136,7 +139,7 @@ What a person has to decide or check before real patients use the apps. Clinical
   - Payment: that the refund rule is one of the Reserve Bank for UPI and cards (the days and the amount stay).
 - Less than 11 hours between two shifts: such a person is not offered for a shift. What each state asks for.
 - Rates on display, the share of a visiting doctor, and which licences a hospital must show.
-- Consents: sign-up (three ticks), records share, meal plan share (15 minutes), doctor's page share, AI access, clinic check-in, listening in a visit, ABHA.
+- Consents: sign-up (three ticks), records share, meal plan share (15 minutes; since January 2027 it holds the allergies, and only the medicines a diet depends on), doctor's page share, AI access, clinic check-in, listening in a visit, ABHA.
 - Under 18: today the app stops and points to a parent. The DPDP Act asks for a parent's checked consent.
 - SOS: "no help is confirmed", what contacts receive, sharing the location, and the button "Ambulance", which calls 108 and is not the same in every state. 102 (patient
   transport) is no longer named. An SOS that did not

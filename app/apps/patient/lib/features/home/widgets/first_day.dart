@@ -57,17 +57,8 @@ class FirstMedicine extends StatelessWidget {
     final w = context.words;
     return Column(
       children: [
-        EmdDial.plain(
-          size: 248,
-          label: w.homeAddMedicine,
-          onPressed: () => context.open('rxNew'),
-          children: [
-            const EmdObject(Obj.pillbottle, size: 104),
-            const SizedBox(height: 4),
-            DiscAction(w.homeAddMedicine),
-          ],
-        ),
-        const Gap.slab(),
+        EmdButton(w.homeAddMedicine, icon: EmdIcons.plus, wide: true, onPressed: () => context.open('rxNew')),
+        const Gap.group(),
         EmdKeys.big(columns: 2, [
           KeyItem(w.homeCode, obj: Obj.scan, say: w.homeClinicCode, onPressed: () => context.open('code')),
           KeyItem(w.homePhoto, obj: Obj.camera, say: w.homePhotoOfRx, onPressed: () => context.open('upload')),

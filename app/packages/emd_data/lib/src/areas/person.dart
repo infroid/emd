@@ -2,11 +2,13 @@ import 'package:emd_api/emd_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
+import '../local/samples/dose_samples.dart' show samplesProvider;
 import '../net/api.dart';
 import '../net/kept.dart';
 import 'consents.dart';
 import 'doctors.dart';
 import 'family.dart';
+import 'medicines.dart';
 import 'record_shares.dart';
 import 'rights.dart';
 import 'visits.dart';
@@ -97,6 +99,7 @@ class PersonRepository {
     token == null ? session.close() : session.open(token);
     _ref
       ..invalidate(apiProvider)
+      ..invalidate(samplesProvider)
       ..invalidate(keptAnswersProvider);
   }
 
@@ -112,7 +115,7 @@ class PersonRepository {
 
   /// Replaces all of it but what responders may see.
   Future<MedicalId> saveMedicalId(MedicalIdRequest medicalId) =>
-      _change([medicalIdProvider], () => _api.saveMedicalId(body: medicalId));
+      _change([medicalIdProvider, dietSharePreviewProvider], () => _api.saveMedicalId(body: medicalId));
 
   /// What the people who answer an SOS may read.
   Future<MedicalId> setMedicalIdShown(MedicalIdShown shown) =>

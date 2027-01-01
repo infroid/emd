@@ -56,7 +56,10 @@ void main() {
 
   test('the diet partner gets what was shown, or nothing', () async {
     final seen = await h.load(dietSharePreviewProvider);
+    expect(seen.allergies, ['Peanuts'], reason: 'the one to penicillin says nothing about food');
+    expect([for (final m in seen.medicines) m.name], ['Metformin', 'Insulin glargine']);
     final sent = await repo.shareForDiet(seen, key: 'k');
+    expect(sent.allergies, seen.allergies);
     expect(sent.endsAt.difference(sent.sharedAt), const Duration(minutes: 15));
     await repo.setStatus('med1', MedicineStatus.finished);
     await expectLater(repo.shareForDiet(seen, key: 'k2'), refused('details_changed'));

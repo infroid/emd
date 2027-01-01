@@ -9,8 +9,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
-import 'body_controller.dart';
-import 'body_places.dart';
+import '../../shared/body_health.dart';
+import '../../shared/body_places.dart';
+import '../../shared/which_body.dart';
 import 'widgets/body_overview.dart';
 import 'widgets/body_words.dart';
 import 'widgets/part_menu.dart';
@@ -18,7 +19,6 @@ import 'widgets/part_values.dart';
 import 'widgets/parts_sheet.dart';
 import 'widgets/piece_words.dart';
 import 'widgets/pieces_here.dart';
-import 'widgets/which_body.dart';
 
 /// The body in 3D. One turns it, sees it with its organs, bones or muscles, and touches a part: it comes out, and its values stand below.
 class AnatomyScreen extends ConsumerStatefulWidget {
@@ -179,13 +179,16 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
           if (piece != null && piece.details.isNotEmpty) DetailsHere(piece.details, lit: m.detail, onDetail: _detail),
           if (piece != null && m.here.isNotEmpty) PiecesHere(m.here, onPiece: _instead),
           const Gap(),
-          if (!out)
+          // one question at a time: the values wait until somebody stands there
+          if (asks)
+            const SizedBox()
+          else if (!out)
             AsyncView(
               all,
               part: true,
               rows: 1,
               onRetry: () => ref.invalidate(bodyPartsProvider),
-              builder: (_, parts) => parts.isEmpty
+              builder: (_, parts) => ref.watch(bodyIsNewProvider)
                   ? const NoValues()
                   : BodyOverview(parts, view: m.layer, onPart: _choose, onAll: _search),
             )
@@ -230,15 +233,7 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
       place,
       say: part == null ? context.words.bodyPart(id.name) : context.sayPart(part),
       watch: part?.watched ?? false,
-      at: switch (id) {
-        BodyPartId.brain => const Alignment(0, -.35),
-        BodyPartId.lungs => const Alignment(-.55, -.1),
-        BodyPartId.vision || BodyPartId.hearing => const Alignment(-.95, 0),
-        BodyPartId.liver => const Alignment(-.4, 0),
-        BodyPartId.kidneys => const Alignment(-.7, 0),
-        BodyPartId.stomach => const Alignment(.4, 0),
-        _ => Alignment.center,
-      },
+      at: dotOn(id),
       onPressed: () => _choose(id),
     );
   }

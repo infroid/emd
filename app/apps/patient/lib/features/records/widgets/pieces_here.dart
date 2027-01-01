@@ -3,7 +3,7 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
-import '../body_places.dart';
+import '../../../shared/body_places.dart';
 import 'piece_words.dart';
 
 /// Under a part that has pieces with names of their own: the chambers of the heart, the bones of the wrist. The one that is lit is marked.

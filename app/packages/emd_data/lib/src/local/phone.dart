@@ -81,9 +81,13 @@ final phoneSettingsProvider = NotifierProvider<PhoneSettingsKeeper, PhoneSetting
 
 class PhoneSettingsKeeper extends Notifier<PhoneSettings> {
   @override
-  PhoneSettings build() => ref.watch(samplesProvider)
-      ? const PhoneSettings(searches: ['Lipid panel', 'Heart', 'Metformin'])
-      : const PhoneSettings();
+  PhoneSettings build() {
+    final samples = ref.watch(samplesProvider);
+    // the look that was chosen before signing up stays
+    return (stateOrNull ?? const PhoneSettings()).copyWith(
+      searches: samples ? const ['Lipid panel', 'Heart', 'Metformin'] : const [],
+    );
+  }
 
   void setLook(LookChoice look) => state = state.copyWith(look: look);
   void setClearEdges(bool on) => state = state.copyWith(clearEdges: on);

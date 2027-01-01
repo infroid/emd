@@ -42,6 +42,7 @@ class BodyView extends StatefulWidget {
     this.health,
     this.marks = const [],
     this.spots,
+    this.glance = false,
     super.key,
   });
 
@@ -68,6 +69,9 @@ class BodyView extends StatefulWidget {
   /// Places somebody wants to know the way to. Where they stand on the page is told to [spots], with every picture.
   final List<BodyMark> marks;
   final ValueNotifier<BodySpots>? spots;
+
+  /// Only its first view is read, and two fingers do nothing.
+  final bool glance;
 
   @override
   State<BodyView> createState() => _BodyViewState();
@@ -156,7 +160,7 @@ class _BodyViewState extends State<BodyView> {
         _drawn = 0;
       });
       await scene.prepare();
-      while (true) {
+      while (!widget.glance) {
         final waiting = [...m.layer.needs, ...BodyNetKind.values.skip(1)].where((k) => !scene.holds(k));
         if (waiting.isEmpty) break;
         await scene.more(waiting.first);
@@ -246,6 +250,7 @@ class _BodyViewState extends State<BodyView> {
 
   void _fingers(ScaleUpdateDetails d, BodyScene scene) {
     final m = widget.motion, each = scene.perPointOf(m), move = d.focalPointDelta;
+    if (d.pointerCount > 1 && widget.glance) return;
     if (d.pointerCount > 1) {
       final middle = Offset(_size.width / 2, (widget.top + _size.height - m.covered.value) / 2);
       final from = d.localFocalPoint - middle;

@@ -6,7 +6,6 @@ import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/medicine_words.dart';
-import '../medicine_draft.dart';
 import '../medicine_texts.dart';
 import 'new_form.dart';
 
@@ -77,37 +76,52 @@ class NewCheck extends StatelessWidget {
   }
 }
 
-/// How many there are, and how few are too few. Both stay on this phone.
+/// How many there are, and when to tell that they run out. Both stay on this phone. Nothing is filled in for the person: without a count
+/// the medicine is "Not counted", and no alert is promised.
 class _Supply extends StatelessWidget {
   const _Supply(this.form);
   final NewForm form;
 
+  void _count(String text) => form.set((d) {
+    final n = num.tryParse(text.trim().replaceAll(',', '.'));
+    d
+      ..left = n == null || n < 0 ? null : n
+      ..leftTyped = text;
+  });
+
   @override
   Widget build(BuildContext context) {
-    final w = context.words, d = form.draft;
-    EmdRow line(String title, num value, num max, void Function(MedicineDraft d, num n) change) => EmdRow(
-      title,
-      end: EmdStepper(
-        value: value,
-        max: max,
-        less: '$title, ${w.medicinesLess}',
-        more: '$title, ${w.medicinesMoreOf}',
-        onChanged: (n) => form.set((d) => change(d, n)),
-      ),
-    );
+    final w = context.words, d = form.draft, days = d.lasts != null;
+    final wrong = d.leftTyped.trim().isNotEmpty && d.left == null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         EmdSection(context.unitTitle(unitOfForm(d.form!))),
-        EmdSlab(
-          children: [
-            line(w.medicinesHave, d.left, 999, (d, n) {
-              d.left = n;
-              if (d.alertAt > n) d.alertAt = n;
-            }),
-            line(w.medicinesAlertAt, d.alertAt, d.left, (d, n) => d.alertAt = n),
-          ],
+        EmdField(
+          w.medicinesHaveIf,
+          start: d.leftTyped,
+          keyboard: const TextInputType.numberWithOptions(decimal: true),
+          help: d.left == null ? w.medicinesNotCounted : null,
+          error: wrong ? w.medicinesHaveWrong : null,
+          onChanged: _count,
         ),
+        if (d.left != null) ...[
+          const Gap(),
+          EmdSlab(
+            children: [
+              EmdRow(
+                w.medicinesAlert,
+                sub: days ? w.medicinesDaysBefore(d.alert.round()) : null,
+                end: EmdStepper(
+                  value: d.alert,
+                  less: '${w.medicinesAlert}, ${w.medicinesLess}',
+                  more: '${w.medicinesAlert}, ${w.medicinesMoreOf}',
+                  onChanged: (n) => form.set((d) => d.alert = n),
+                ),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }

@@ -6666,7 +6666,7 @@
      "medicines"
     ],
     "summary": "Hand the shown details to MyFoodCraving, with consent",
-    "description": "One consent for one handover: the next one asks again. Only the details that were on the screen are shared.\nCodes: `consent_missing` (`agreed` is not true), `details_changed` (the conditions, the medicines or the recipient are no longer\nwhat was shown, so load the preview again and ask again), `partner_unavailable`. After each of them nothing was shared.\n",
+    "description": "One consent for one handover: the next one asks again. Only the details that were on the screen are shared.\nCodes: `consent_missing` (`agreed` is not true), `details_changed` (the conditions, the allergies, the medicines or the recipient are no longer\nwhat was shown, so load the preview again and ask again), `partner_unavailable`. After each of them nothing was shared.\n",
     "parameters": [
      {
       "$ref": "#/components/parameters/IdempotencyKey"
@@ -15965,8 +15965,8 @@
     "required": [
      "recipient",
      "conditions",
+     "allergies",
      "medicines",
-     "allergiesNotShared",
      "collectMinutes"
     ],
     "properties": {
@@ -15980,16 +15980,19 @@
       },
       "description": "As in the person's Medical ID"
      },
+     "allergies": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "As in the Medical ID, without those that are known to be to a medicine. What the server does not know goes along: one too many\ncosts a dish, one missing can harm. Empty: the app says that none is recorded. A clinician has to check this rule.\n"
+     },
      "medicines": {
       "type": "array",
       "items": {
        "$ref": "#/components/schemas/DietShareMedicine"
       },
-      "description": "Those taken now"
-     },
-     "allergiesNotShared": {
-      "type": "integer",
-      "description": "How many allergies the person has recorded. They are not handed over, and a meal plan made without them can harm. So above 0 the\napp asks the person to tell the recipient about them. A clinician has to check this rule.\n"
+      "description": "Of those taken now only the ones that change what or when the person eats. A clinician has to confirm the list"
      },
      "collectMinutes": {
       "type": "integer",
@@ -16003,6 +16006,7 @@
     "required": [
      "recipientId",
      "conditions",
+     "allergies",
      "medicineIds",
      "agreed"
     ],
@@ -16011,6 +16015,12 @@
       "type": "string"
      },
      "conditions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "allergies": {
       "type": "array",
       "items": {
        "type": "string"
@@ -16035,6 +16045,7 @@
      "id",
      "recipient",
      "conditions",
+     "allergies",
      "medicines",
      "sharedAt",
      "endsAt",
@@ -16048,6 +16059,12 @@
       "$ref": "#/components/schemas/DietRecipient"
      },
      "conditions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "allergies": {
       "type": "array",
       "items": {
        "type": "string"

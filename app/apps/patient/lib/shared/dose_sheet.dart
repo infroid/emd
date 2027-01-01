@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/words.dart';
+import 'allergy.dart';
 import 'medicine_words.dart';
 
 /// The one sheet in front of every dose. Nothing is logged before the person confirms it. True when it was: then `newest` of `doseLog` is
@@ -33,13 +34,25 @@ class _DoseSheetState extends ConsumerState<DoseSheet> {
   /// The sheet still moves away while a second tap can come: it logs once.
   bool _logged = false;
 
+  /// The question before a dose that the plan does not have.
+  bool _asking = false;
+
   Future<void> _pick(DateTime now) async {
     final minute = await context.askTime(context.words.doseTakenAt, start: _chosen ?? now.minuteOfDay);
     if (mounted && minute != null) setState(() => _chosen = minute);
   }
 
+  /// How many doses of today are taken and planned. Null when this one still fits, or when it has no plan to go beyond.
+  (int, int)? _beyond(DateTime at) {
+    final day = ref.read(doseDayProvider).value, id = widget.medicine.id;
+    if (day == null || at.indiaDay != day.now.indiaDay) return null;
+    final taken = day.takenOn(id), planned = day.plannedOn(id);
+    return planned > 0 && taken >= planned ? (taken, planned) : null;
+  }
+
   void _log(DateTime at) {
     if (_logged) return;
+    if (_beyond(at) != null && !_asking) return setState(() => _asking = true);
     _logged = true;
     ref.read(doseLog).log(widget.medicine, at, planned: widget.planned);
     context.closeSheet(true);
@@ -57,6 +70,9 @@ class _DoseSheetState extends ConsumerState<DoseSheet> {
     final today = at.indiaDay == now.indiaDay;
     ref.watch(takenDosesProvider);
     final last = ref.read(doseLog).lately(m.id);
+    // kept while the sheet is open, or there is no plan to compare with
+    ref.watch(doseDayProvider);
+    if (_asking) return _more(_beyond(at)!, at);
     return EmdSheet(
       title: m.name,
       foot: [
@@ -64,6 +80,7 @@ class _DoseSheetState extends ConsumerState<DoseSheet> {
         EmdButton.quiet(w.cancel, onPressed: () => context.closeSheet(false)),
       ],
       children: [
+        AllergyNote(m),
         if (!can) ...[EmdNote(w.doseStopWhy, title: w.doseStop, tone: Tone.warn), const Gap()],
         _Amount(m),
         const Gap(),
@@ -95,6 +112,20 @@ class _DoseSheetState extends ConsumerState<DoseSheet> {
           if (ahead) ...[const Gap.s(), EmdNote(w.doseAhead, tone: Tone.bad, alert: true)],
         ],
       ],
+    );
+  }
+
+  /// For a clinician to confirm: the words, and for which medicines one dose too many is dangerous at once.
+  Widget _more((int, int) today, DateTime at) {
+    final w = context.words;
+    return EmdSheet(
+      title: w.doseMore,
+      sub: w.doseMoreTaken(today.$1, today.$2),
+      foot: [
+        EmdButton(w.doseNever, onPressed: () => context.closeSheet(false)),
+        EmdButton.quiet(w.doseTook, red: true, onPressed: () => _log(at)),
+      ],
+      children: [EmdNote(w.doseMoreWhy, tone: Tone.warn, alert: true)],
     );
   }
 }

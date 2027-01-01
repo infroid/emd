@@ -52,6 +52,40 @@ void main() {
     expect(settings.notifications.healthTips, isFalse);
   });
 
+  testWidgets('a new account holds nothing of anybody else, and keeps the look that was chosen', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/welcome'), signedIn: false);
+    phone.memory.read(phoneSettingsProvider.notifier).setLook(LookChoice.dark);
+    await phone.press('Create your account');
+    await phone.press('Continue with Google');
+    await tester.enterText(mobile, '98765 43210');
+    await phone.press('Use this number');
+    await phone.press(RegExp('I am 18 or older'));
+    await phone.press(RegExp('I agree to this use'));
+    await phone.press('Agree and finish');
+    expect(find.text('Add a medicine'), findsOneWidget);
+    for (final list in [takenDosesProvider, readingsProvider, trackPlanProvider, stepsProvider]) {
+      expect(phone.memory.read(list), isEmpty, reason: '$list');
+    }
+    expect(phone.memory.read(stockProvider), isEmpty);
+    expect(phone.memory.read(phoneSettingsProvider).look, LookChoice.dark);
+    expect(phone.memory.read(phoneSettingsProvider).searches, isEmpty);
+    expect(await answerOf(phone, phone.memory.read(medicinesProvider.future)), isEmpty);
+    phone.memory.read(phoneSettingsProvider.notifier).setFigure('m');
+    tester.element(find.byType(EmdPage)).open('anatomy');
+    await phone.wait();
+    expect(find.text('No values yet'), findsOneWidget);
+    await phone.press('Add a record');
+    expect(phone.page, 'upload');
+  });
+
+  testWidgets('who has an account finds what is in it, and no form', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/welcome'), signedIn: false);
+    await phone.press('I already have an account');
+    await phone.press('Continue with Google');
+    expect(phone.page, 'home');
+    expect(find.text('2 of 6 doses taken'), findsOneWidget);
+  });
+
   testWidgets('a number with a digit missing is found before anything is sent', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/welcome/confirm?via=google'), signedIn: false);
     await tester.enterText(mobile, '9876');
@@ -80,7 +114,7 @@ void main() {
   /// From the first page to the six wells in the sheet.
   Future<Phone> toEmailCode(WidgetTester tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/welcome'), signedIn: false);
-    await phone.press('I already have an account');
+    await phone.press('Create your account');
     await phone.press('Continue with Email');
     await tester.enterText(find.byType(EditableText), 'nobody');
     await phone.press('Send the code');

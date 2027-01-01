@@ -45,7 +45,7 @@ class MockServer {
 
   /// A fresh copy of a sample. [of] is the case, as in `getVisit.cancelled.json`.
   dynamic sample(String operation, [String of = '']) => copy((_samples[operation] as Json)[of]);
-  bool hasSample(String operation, String of) => (_samples[operation] as Json).containsKey(of);
+  bool hasSample(String operation, String of) => (_samples[operation] as Json?)?.containsKey(of) ?? false;
 
   /// The live data of an operation: its sample at first, then whatever handlers made of it. Change it in place. A new account begins with
   /// the empty sample, if there is one, and grows from there.
@@ -62,6 +62,12 @@ class MockServer {
   /// The item with this id in a live list. Refuses with [code] when it is not there.
   Json find(List<Json> items, String? id, [String code = 'not_found']) =>
       items.firstWhere((x) => x['id'] == id, orElse: () => throw No.notFound(code));
+
+  /// Somebody signed up: nothing of anybody before them is theirs.
+  void startEmpty() {
+    switches.empty = true;
+    _live.removeWhere((name, _) => !name.startsWith('#'));
+  }
 
   /// Any other memory of an area, for example the open code of a sign-in.
   T keep<T>(String name, T Function() make) => _live.putIfAbsent('#$name', make) as T;

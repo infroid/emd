@@ -8,7 +8,7 @@ import 'package:emd_test/emd_test.dart';
 import 'package:flutter/widgets.dart';
 
 void main() {
-  testWidgets('a dose is only logged after the sheet, and the dial counts it', (tester) async {
+  testWidgets('a dose is only logged after the sheet, and the ring counts it', (tester) async {
     final phone = await openPhone(tester, const PatientApp());
     final before = phone.memory.read(takenDosesProvider).length;
     await phone.press(RegExp('Take Omeprazole'));
@@ -16,8 +16,8 @@ void main() {
     expect(phone.memory.read(takenDosesProvider).length, before);
     await phone.press('I took it');
     expect(phone.memory.read(takenDosesProvider).length, before + 1);
-    expect(find.text('3 of 7 doses taken'), findsOneWidget);
-    expect(find.text('Up to date'), findsNothing, reason: 'the disc says "Taken" first');
+    expect(find.text('3 of 6 doses taken'), findsOneWidget);
+    expect(find.text('Up to date'), findsNothing, reason: 'it says "Taken" first');
     await phone.wait(const Duration(seconds: 2));
     expect(find.text('Up to date'), findsOneWidget);
   });
@@ -28,7 +28,7 @@ void main() {
     await phone.press(RegExp('Take Omeprazole'));
     await phone.press('Cancel');
     expect(phone.memory.read(takenDosesProvider), before);
-    expect(find.text('2 of 7 doses taken'), findsOneWidget);
+    expect(find.text('2 of 6 doses taken'), findsOneWidget);
   });
 
   testWidgets('a message counts as read once it was opened, the brief too', (tester) async {
@@ -91,10 +91,10 @@ void main() {
   testWidgets('without a connection Home says so and comes back', (tester) async {
     final phone = await openPhone(tester, const PatientApp(), change: (s) => s.offline = true);
     expect(find.text('No internet, updated 12:15 PM'), findsOneWidget);
-    expect(find.text('2 of 7 doses taken'), findsOneWidget, reason: 'the medicines are a saved copy');
+    expect(find.text('2 of 6 doses taken'), findsOneWidget, reason: 'the medicines are a saved copy');
     phone.server.switches.offline = false;
     await phone.press('Reload');
     expect(find.textContaining('No internet'), findsNothing);
-    expect(find.text('2 of 7 doses taken'), findsOneWidget);
+    expect(find.text('2 of 6 doses taken'), findsOneWidget);
   });
 }

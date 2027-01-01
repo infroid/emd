@@ -3806,6 +3806,11 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String homeNewsLowMany(int n) {
+    return '$n दवाएँ खत्म होने वाली हैं';
+  }
+
+  @override
   String homeConsentEnds(String day) {
     return 'सहमति $day तक';
   }
@@ -3932,6 +3937,20 @@ class AppWordsHi extends AppWords {
 
   @override
   String get homeHealth => 'आपकी सेहत';
+
+  @override
+  String get homeTodo => 'करना है';
+
+  @override
+  String homeSayTodo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n काम करने हैं');
+    return '$_temp0';
+  }
+
+  @override
+  String homeAskAbout(String part) {
+    return 'डॉक्टर से पूछें: $part';
+  }
 
   @override
   String homeDoseLateAt(String strength, String time) {
@@ -4346,6 +4365,9 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String get medicinesRefill => 'दवाएँ मँगाएँ';
+
+  @override
   String get medicinesPharmacy => 'दवा की दुकान';
 
   @override
@@ -4381,6 +4403,67 @@ class AppWordsHi extends AppWords {
 
   @override
   String get medicinesNoneLeft => 'खत्म हो गई';
+
+  @override
+  String get medicinesNotCounted => 'गिनी नहीं गई';
+
+  @override
+  String medicinesDaysBefore(int n) {
+    return '$n दिन पहले';
+  }
+
+  @override
+  String medicinesSayDaysBefore(int n) {
+    return 'खत्म होने से $n दिन पहले रिफ़िल अलर्ट';
+  }
+
+  @override
+  String get medicinesTellMeDays => 'इतने दिन पहले मुझे बताएँ';
+
+  @override
+  String medicinesDayWord(int n) {
+    return 'दिन';
+  }
+
+  @override
+  String medicinesAlertDays(int n) {
+    return '$n दिन पहले अलर्ट तय';
+  }
+
+  @override
+  String get medicinesHaveIf => 'आपके पास कितनी हैं, अगर गिनी हों';
+
+  @override
+  String get medicinesHaveWrong => 'संख्या लिखें, या खाली छोड़ें';
+
+  @override
+  String medicinesAnyway(String allergy) {
+    return 'आपको $allergy से एलर्जी है। फिर भी जोड़ें?';
+  }
+
+  @override
+  String get medicinesAnywayAdd => 'फिर भी जोड़ें';
+
+  @override
+  String get medicinesAnywayNot => 'न जोड़ें';
+
+  @override
+  String get medicinesAllergy => 'एलर्जी';
+
+  @override
+  String medicinesTakenMore(int taken, int planned) {
+    return '$taken ली, $planned तय थीं';
+  }
+
+  @override
+  String medicinesTakenMany(int n) {
+    return '$n ली';
+  }
+
+  @override
+  String medicinesPlanned(int n) {
+    return '$n तय';
+  }
 
   @override
   String get medicinesLow => 'कम बची है';
@@ -4802,14 +4885,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String medicinesClash(String allergy) {
-    return 'आपको $allergy से एलर्जी है';
-  }
-
-  @override
-  String get medicinesClashDo => 'पहले अपने डॉक्टर या फ़ार्मासिस्ट से पूछें।';
-
-  @override
   String get medicinesPackName => 'पैक पर लिखा नाम';
 
   @override
@@ -4974,12 +5049,6 @@ class AppWordsHi extends AppWords {
   String get medicinesNotesEg => 'जैसे पूरे गिलास पानी के साथ';
 
   @override
-  String get medicinesHave => 'आपके पास';
-
-  @override
-  String get medicinesAlertAt => 'अलर्ट';
-
-  @override
   String get medicinesYou => 'आप';
 
   @override
@@ -5011,13 +5080,20 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String medicinesUntil(String who, String time) {
-    return '$who इन्हें $time तक ले सकता है। ली हुई जानकारी उसके पास रहेगी।';
+  String medicinesAllergies(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n एलर्जी', zero: 'खाने की एलर्जी नहीं');
+    return '$_temp0';
   }
 
   @override
-  String medicinesAllergiesNot(String who) {
-    return 'एलर्जी नहीं भेजी जाती। $who को बताएँ।';
+  String get medicinesNoFoodAllergy => 'खाने की कोई एलर्जी दर्ज नहीं';
+
+  @override
+  String get medicinesAddOne => 'जोड़ें';
+
+  @override
+  String medicinesUntil(String who, String time) {
+    return '$who इन्हें $time तक ले सकता है। ली हुई जानकारी उसके पास रहेगी।';
   }
 
   @override
@@ -5199,7 +5275,20 @@ class AppWordsHi extends AppWords {
   String get pharmacyMore => 'और दवाएँ मँगाएँ';
 
   @override
-  String get pharmacyNotDue => 'अभी ज़रूरी नहीं';
+  String get pharmacyNotCounted => 'गिनी नहीं गई';
+
+  @override
+  String pharmacyMoreLow(int n) {
+    return '$n और खत्म हो रही हैं';
+  }
+
+  @override
+  String pharmacyCannot(String names) {
+    return '$names यहाँ से ऑर्डर नहीं हो सकती';
+  }
+
+  @override
+  String get pharmacyCannotWhy => 'यह आपने खुद जोड़ी है। फ़ार्मेसी में पैक दिखाएँ।';
 
   @override
   String get pharmacyDone => 'हो गया';
@@ -7409,7 +7498,7 @@ class AppWordsHi extends AppWords {
   String get recordsLog => 'माप लिखें';
 
   @override
-  String get recordsNoReadings => 'अभी कोई माप नहीं';
+  String get recordsNoReadings => 'अभी कोई मान नहीं';
 
   @override
   String get recordsAskDoctor => 'इसका मतलब अपने डॉक्टर से पूछें';
@@ -8054,7 +8143,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get recordsNoParts => 'अभी यहाँ कुछ नहीं';
+  String get recordsNoParts => 'अभी कोई माप नहीं';
 
   @override
   String get recordsValuesNote => 'यह निदान नहीं है।';
@@ -8091,15 +8180,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get recordsOtherFigure => 'दूसरी आकृति दिखाएँ';
-
-  @override
-  String get recordsWhichBody => 'किसका शरीर दिखाएँ?';
-
-  @override
-  String get recordsWoman => 'महिला';
-
-  @override
-  String get recordsMan => 'पुरुष';
 
   @override
   String get recordsCloser => 'पास से देखें';
@@ -10190,6 +10270,25 @@ class AppWordsHi extends AppWords {
   String get doseStopWhy => 'जो कमी है, अपने डॉक्टर से भरवाएँ। हम खुराक का अंदाज़ा नहीं लगाते।';
 
   @override
+  String allergyTo(String allergy) {
+    return 'आपको $allergy से एलर्जी है';
+  }
+
+  @override
+  String get allergyDo => 'पहले अपने डॉक्टर या फ़ार्मासिस्ट से पूछें।';
+
+  @override
+  String get doseMore => 'यह आपकी योजना से ज़्यादा है';
+
+  @override
+  String doseMoreTaken(int taken, int planned) {
+    return 'आज: $taken ली, $planned तय';
+  }
+
+  @override
+  String get doseMoreWhy => 'अभी नहीं ली? तो रहने दें। ले ली? अभी डॉक्टर से पूछें।';
+
+  @override
   String get doseTaken => 'ले ली';
 
   @override
@@ -11411,9 +11510,6 @@ class AppWordsHi extends AppWords {
   String get worksOfflineMedicalId => 'मेडिकल आईडी';
 
   @override
-  String get worksOfflineCall => '112 पर कॉल करें';
-
-  @override
   String get moneyYou => 'आप';
 
   @override
@@ -11497,6 +11593,75 @@ class AppWordsHi extends AppWords {
 
   @override
   String get logAgain => 'फिर से मापें';
+
+  @override
+  String dangerTitle(String name, String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'low': 'कम', 'other': 'ज़्यादा'});
+    return '$name $_temp0 है';
+  }
+
+  @override
+  String dangerSide(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'low': 'कम', 'other': 'ज़्यादा'});
+    return '$_temp0';
+  }
+
+  @override
+  String dangerDo(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {
+      'sugarLow': 'अभी एक बड़ा चम्मच चीनी लें। 15 मिनट बाद फिर से मापें।',
+      'sugarHigh': 'आज ही डॉक्टर से पूछें कि क्या करें।',
+      'bpLow': 'लेट जाएँ, फिर दोबारा मापें।',
+      'tempLow': 'गरम और सूखे रहें। कुछ गरम पिएँ।',
+      'tempHigh': 'आराम करें, पानी पिएँ और आज ही डॉक्टर से पूछें।',
+      'oxygenLow': 'सीधे बैठें, उँगली गरम करें और फिर से मापें। अब भी 94 से कम? आज ही डॉक्टर को दिखाएँ।',
+      'oxygenUrgent': 'अभी 112 पर कॉल करें। तब तक सीधे बैठें।',
+      'breaths': 'शांत बैठें, फिर पूरे एक मिनट तक दोबारा गिनें।',
+      'other': '5 मिनट शांत बैठें, फिर दोबारा मापें।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String dangerSigns(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {
+      'sugarLow': 'निगल नहीं पा रहे, उलझन या बेहोशी? 112 पर कॉल करें।',
+      'sugarHigh': 'उल्टी, पेट दर्द, तेज़ साँस या बहुत नींद? 112 पर कॉल करें।',
+      'bpHigh': 'सीने में दर्द, साँस फूलना, उलझन, कमज़ोरी, या देखने-बोलने में दिक्कत? 112 पर कॉल करें।',
+      'bpLow': 'बेहोशी, उलझन या खून बहना? 112 पर कॉल करें।',
+      'tempLow': 'बहुत नींद, अकड़न या बोलने में दिक्कत? 112 पर कॉल करें।',
+      'tempHigh': 'उलझन, बेहोशी, दौरा या गर्दन में अकड़न? 112 पर कॉल करें।',
+      'other': 'सीने में दर्द, उलझन या साँस लेने में दिक्कत? 112 पर कॉल करें।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get callNow => '112 पर कॉल करें';
+
+  @override
+  String get warningTitle => 'यह आपात स्थिति हो सकती है';
+
+  @override
+  String get warningDo => 'इंतज़ार न करें। 112 पर कॉल करें, या SOS भेजें।';
+
+  @override
+  String get warningMind => 'आप इसमें अकेले नहीं हैं';
+
+  @override
+  String get warningMindDo => 'टेली-मानस अभी सुनता है, मुफ़्त, दिन-रात। खतरे में 112 पर कॉल करें।';
+
+  @override
+  String get warningCallMind => '14416 पर कॉल करें';
+
+  @override
+  String get bodyWhich => 'किसका शरीर दिखाएँ?';
+
+  @override
+  String get bodyWoman => 'महिला';
+
+  @override
+  String get bodyMan => 'पुरुष';
 
   @override
   String careItem(String item) {

@@ -609,7 +609,7 @@
       }
     }
   },
-  "recordsNoParts": "Nothing here yet",
+  "recordsNoParts": "No values yet",
   "recordsValuesNote": "Not a diagnosis.",
   "recordsAskList": "Ask a doctor about",
   "recordsAlsoAsk": "Also ask about",
@@ -633,9 +633,6 @@
     }
   },
   "recordsOtherFigure": "Show the other figure",
-  "recordsWhichBody": "Which body shall we show?",
-  "recordsWoman": "Woman",
-  "recordsMan": "Man",
   "recordsCloser": "Closer",
   "recordsFurther": "Further away",
   "recordsItsParts": "Its parts",

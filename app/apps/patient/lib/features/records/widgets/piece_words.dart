@@ -2,7 +2,7 @@ import 'package:emd_body3d/emd_body3d.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
-import '../body_places.dart';
+import '../../../shared/body_places.dart';
 
 /// How a piece of the 3D body is called: in the words people use, and as doctors call it.
 extension PieceWords on BuildContext {

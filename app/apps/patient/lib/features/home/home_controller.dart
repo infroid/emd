@@ -86,7 +86,7 @@ final runningLowProvider = Provider.autoDispose<List<Medicine>>((ref) {
   final stocks = ref.watch(stockProvider), all = ref.watch(medicinesProvider).value ?? const [];
   return [
     for (final m in all)
-      if (m.status == MedicineStatus.active && (stocks[m.id] ?? unknownStock).low) m,
+      if (m.status == MedicineStatus.active && runsLow(m, stocks[m.id] ?? unknownStock)) m,
   ];
 });
 

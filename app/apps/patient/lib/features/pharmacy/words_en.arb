@@ -102,13 +102,30 @@
   },
   "pharmacySayNeedsRx": "needs a prescription",
   "pharmacyAlreadyComing": "Already on its way",
-  "pharmacySignRx": "Prescription goes along",
-  "pharmacySignPack": "One pack each",
+  "pharmacySignRx": "Prescription included",
+  "pharmacySignPack": "One each",
   "pharmacySignCheck": "Pharmacist checks",
-  "pharmacyMore": "Order more medicines",
-  "pharmacyNotDue": "Not due yet",
+  "pharmacyMore": "Order more",
+  "pharmacyNotCounted": "Not counted",
+  "pharmacyMoreLow": "{n, plural, =1{1 more runs low} other{{n} more run low}}",
+  "@pharmacyMoreLow": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacyCannot": "{names} can''t be ordered here",
+  "@pharmacyCannot": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyCannotWhy": "You added it yourself. Show the pack at a pharmacy.",
   "pharmacyDone": "Done",
-  "pharmacyChooseShop": "Choose a pharmacy, {amount}",
+  "pharmacyChooseShop": "Choose pharmacy, {amount}",
   "@pharmacyChooseShop": {
     "placeholders": {
       "amount": {

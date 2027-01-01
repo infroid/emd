@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/warning_call.dart';
 import 'widgets/hits.dart';
 import 'widgets/recent.dart';
 
@@ -65,6 +66,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           autofocus: true,
           onChanged: _typed,
         ),
+        WarningCall(_asked),
         if (_asked.isEmpty) ...[
           Recent(onChosen: _again),
           const Gap.group(),

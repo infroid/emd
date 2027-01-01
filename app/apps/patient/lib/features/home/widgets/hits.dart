@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/measure_words.dart';
 import '../../../shared/things.dart';
+import '../../../shared/warning_words.dart';
 
 /// What was found, a few of each kind. "All 12" narrows the search to one kind, "Search everywhere" widens it again.
 class Hits extends ConsumerWidget {
@@ -24,12 +25,14 @@ class Hits extends ConsumerWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          EmdEmpty(
-            w.homeNothingFor(text),
-            icon: EmdIcons.search,
-            action: kind == null ? null : w.homeSearchEverywhere,
-            onAction: () => onKind(null),
-          ),
+          // who types danger reads what to do above, not that there is nothing
+          if (warningIn(text) == null)
+            EmdEmpty(
+              w.homeNothingFor(text),
+              icon: EmdIcons.search,
+              action: kind == null ? null : w.homeSearchEverywhere,
+              onAction: () => onKind(null),
+            ),
           const Gap.group(),
           const Browse(),
         ],

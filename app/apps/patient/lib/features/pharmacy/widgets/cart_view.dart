@@ -40,6 +40,10 @@ class CartView extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (cart.unknown.isNotEmpty) ...[
+          EmdNote(w.pharmacyCannotWhy, title: w.pharmacyCannot(cart.unknown.join(', ')), tone: Tone.warn, alert: true),
+          const Gap.slab(),
+        ],
         EmdSlab(
           children: [
             for (final line in cart.shown)
@@ -61,7 +65,13 @@ class CartView extends ConsumerWidget {
           children: [
             if (cart.missing.isNotEmpty) _paper(context, ref),
             if (cart.rest.isNotEmpty)
-              EmdRow(w.pharmacyMore, icon: EmdIcons.plusLg, onPressed: () => _more(context, ref)),
+              EmdRow(
+                w.pharmacyMore,
+                icon: EmdIcons.plusLg,
+                sub: cart.lowInRest > 0 ? w.pharmacyMoreLow(cart.lowInRest) : null,
+                subTone: Tone.warn,
+                onPressed: () => _more(context, ref),
+              ),
             EmdRow(
               w.pharmacyGenerics,
               icon: EmdIcons.tag,
