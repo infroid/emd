@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/warning_call.dart';
 import 'widgets/hits.dart';
+import 'widgets/menu.dart';
 import 'widgets/recent.dart';
 
 /// One field for records, doctors, medicines, specialities and the body map. Every search field of the app opens this page.

@@ -2,8 +2,10 @@ import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/features.dart';
 import '../../shared/medical_id.dart';
 import '../../shared/research_fit.dart';
+import '../../shared/uses.dart';
 
 /// Nothing was logged on this phone yet: no dose and no reading. Then Home asks for one thing at a time.
 final isNewHereProvider = Provider.autoDispose<bool>(
@@ -27,6 +29,16 @@ final relativeSosProvider = Provider.autoDispose<List<CaredPerson>>(
       if (p.sosAt != null) p,
   ],
 );
+
+/// Every part of the app, the most used first. The order is made when Home opens and stays until it is left for another tab: a key never
+/// moves away under a finger, and it is where it was when the person comes back from its page.
+final menuProvider = Provider.autoDispose<List<Feature>>((ref) {
+  final child = ref.watch(isAdultProvider.select((adult) => adult.value == false));
+  return [
+    for (final f in mostUsed(ref.read(usesProvider)))
+      if (!child || !f.adults) f,
+  ];
+});
 
 /// What helps most once the first medicine is there. One at a time, and only as long as Home has no readings to show in its place.
 enum NextStep { contact, medicalId }

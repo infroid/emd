@@ -5,6 +5,8 @@ What a person has to decide or check before real patients use the apps. Clinical
 ## Not real yet
 
 - The server is pretend. Readings, doses, reminders, stock and an unsent SOS are kept in memory and are gone after a restart.
+- How often each part of the patient app was opened is counted on the phone, for the order of the menu on Home. It is not sent, not in the cloud
+  backup of Android, and deleted at sign-out. For the lawyer: whether the privacy notice has to name it.
 - The copies for when there is no internet are in memory too. The real ones have to be locked with the key of the phone, filled in the
   background, and wiped when the person signs out.
 - The desk without internet: lists, calls, tokens and cash go on in memory. Still to build: the lists of today loaded at the start of the day and

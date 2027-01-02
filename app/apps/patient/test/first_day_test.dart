@@ -1,15 +1,20 @@
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_patient/app/app.dart';
 import 'package:emd_test/emd_test.dart';
+import 'package:emd_ui/emd_ui.dart';
 
 void main() {
   testWidgets('a new account is asked for one thing: a medicine, typed in or from a photo', (tester) async {
     final phone = await openPhone(tester, const PatientApp(), change: (s) => s.empty = true);
     expect(find.text('Add a medicine'), findsOneWidget);
     expect(find.bySemanticsLabel('Photo of a prescription'), findsOneWidget);
-    for (final later in ['Your health', 'Blood pressure', 'Next']) {
-      expect(find.text(later), findsNothing, reason: '$later comes when there is something in it');
-    }
+    expect(
+      find.byType(EmdMiniDial),
+      findsNothing,
+      reason: 'the keys beside the body come when there is something in them',
+    );
+    expect(find.text('Next steps'), findsNothing);
+    expect(find.text('Everything in the app'), findsOneWidget, reason: 'but the menu is there from the first day');
     expect(find.bySemanticsLabel('Notifications'), findsOneWidget, reason: 'and nothing is new');
     await phone.press('Add a medicine');
     expect(phone.page, 'rxNew');
@@ -46,13 +51,19 @@ void main() {
     );
     phone.memory.read(phoneSettingsProvider.notifier).openedVisit('3');
     await phone.wait();
+    Future<void> notNow() async {
+      await tester.ensureVisible(find.text('Not now'));
+      await tester.pump();
+      await phone.press('Not now');
+    }
+
     expect(find.text('Add an emergency contact'), findsOneWidget);
     expect(find.text('Fill in your Medical ID'), findsNothing);
-    await phone.press('Not now');
+    await notNow();
     expect(find.text('Add an emergency contact'), findsNothing);
     expect(find.text('Fill in your Medical ID'), findsOneWidget);
-    await phone.press('Not now');
-    expect(find.text('Next'), findsNothing);
+    await notNow();
+    expect(find.text('Not now'), findsNothing);
   });
 
   testWidgets('You shows all six keys at once, and names only what an emergency would miss', (tester) async {

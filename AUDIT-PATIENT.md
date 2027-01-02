@@ -2,7 +2,7 @@
 
 _1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infroid/emd/pull/23)), with made-up data and a pretend server. Everybody in this text is made up. The findings describe build 8. What was fixed since stands under [Fixed since build 8](#fixed-since-build-8). It goes on from [`AUDIT.md`](AUDIT.md#5-patient-app), section 5, and its numbers: P1 to P20 are there, P21 to P62 are new here._
 
-**Second round on build 9:** [Is each thing where it is needed?](#second-round-is-each-thing-where-it-is-needed), P63 to P77.
+**Second round on build 9:** [Is each thing where it is needed?](#second-round-is-each-thing-where-it-is-needed), P63 to P79.
 
 **Who it is for:** Aarav, 35, with diabetes and asthma, on nine medicines, one of them insulin. One app, 101 screens.
 
@@ -138,6 +138,8 @@ Counted from Home, by the robot. "Then" is the suggestion, where there is one.
 | P75 | Later | **Three names for one thing:** Today's read, Short reads for you, Research | One name | picture |
 | P76 | Later | **An order on its way is hard to find:** Medicines, Order medicines, a clock without a word | It stands on top of Medicines until it has arrived | ran |
 | P77 | Slows | **Writing a reading down takes one press more since Home is calmer.** It was a press on the ring and _Add_. Now it is Your health, +, and the value | Watch it with real patients. If it hurts, a reminder on Home with _Add_ at the usual hour, and nothing for the rest of the day | ran |
+| P78 | Stops | **The body map turns grey.** Opening a part a second time stops the drawing, and it stays grey after Back. Seen by Aman on a Pixel 7 with build 10, in the code since build 8 | The part comes out every time. If the drawing fails for another reason, the still picture takes its place | phone, its log, ran |
+| P79 | Slows | **Good features stay unseen.** Home ends after three rows, so nobody learns from it that there is a morning brief, a meal plan or a list of who saw the records | The next steps, and below them every part of the app, the most used first | Aman |
 
 ### Done in this round
 
@@ -146,10 +148,12 @@ Counted from Home, by the robot. "Then" is the suggestion, where there is one.
 | Aman's ask | Home: the body takes 44 % of the height instead of 37 %, and is drawn about 40 % larger (measured on pictures of a 390 by 844 screen). Fasting sugar and Blood pressure are gone. _Your health_ stands beside the head and lights up as soon as one thing needs a look: amber with the number, red and by name when a reading is dangerous | A real phone |
 | P63, P64, P66 | Doctors starts with the next visit. _Your visits_ has Check in and Clinic code. _Add a record_ has Clinic code too. _More_ and _Kept in this app_ are gone, directives and consent forms are in _Papers_. One name: Your visits | |
 | P65 | Checking in for a booked visit keeps its number and opens the queue. On the day Home and Doctors offer _Check in_, then _Queue_ | ⚖ Whether a counter of ABDM can give back the number of a booking is to be tried with a real hospital |
-| P67, P53 | A search key on Home. The search finds 20 pages, also by another word, such as "appointment" or "upload" | |
+| P67, P53 | A search key on Home. The search finds 28 pages, also by another word, such as "appointment" or "upload" | |
 | P68, P69, P70 | _Your week_ stands in Your health. Medicines has a key to its reminders. _Wellness_ in Records is called _Readings_ and opens Your health, the key back to Records is gone | |
 | P46 | The light of the scan goes off without an error. The cause was the pretend phone, which spoke while the page was being taken away | |
 | Aman's ask ⚕ | Your health: what needs a look on top, dangerous first, then the furthest past its target, then values of the lab, then late check-ups. Below it the last values, then the topics | A clinician confirms the order |
+| P78 | The true form of a part is taken out of its old place before it is hung in the new one (`hang` in `emd_body3d`), with a test that failed before. An error while drawing brings the still picture back | Build 11 on the phone, and its memory after many parts |
+| P79 | Home has _Next steps_ (the visit, medicines that run low, the two most pressing things to do, the read), and under it _Everything in the app_: 28 keys. The most opened come first. The order is made when Home opens and never changes while one looks at it. It is counted on the phone only, and gone after signing out | Whether keys that change places help or confuse: with real patients |
 | P59 | Home and Your health hold with letters at 1.5, at 320 wide and in Hindi. The dose that is due stays in the first view | The other pages |
 
 ### What is next

@@ -5915,6 +5915,12 @@ abstract class AppWords {
   /// **'In the app'**
   String get homeInApp;
 
+  /// No description provided for @homeEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in the app'**
+  String get homeEverything;
+
   /// No description provided for @homeBodyMap.
   ///
   /// In en, this message translates to:
@@ -6062,7 +6068,7 @@ abstract class AppWords {
   /// No description provided for @homeNext.
   ///
   /// In en, this message translates to:
-  /// **'Next'**
+  /// **'Next steps'**
   String get homeNext;
 
   /// No description provided for @homeNotNow.

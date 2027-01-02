@@ -1,6 +1,7 @@
 import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_patient/app/app.dart';
+import 'package:emd_patient/shared/visit_words.dart';
 import 'package:emd_test/emd_test.dart';
 import 'package:flutter/widgets.dart';
 
@@ -93,22 +94,24 @@ void main() {
       expect(find.text('Clinic code'), findsOneWidget);
     });
 
+    Finder onRow(String word) => find.descendant(of: find.byType(VisitRow), matching: find.text(word));
+
     testWidgets('on its day Home offers the check-in, the number stays the same, and then the queue', (tester) async {
       final phone = await openPhone(tester, const PatientApp());
       phone.clock.at = _onTheDay(14, 40);
       await phone.wait(const Duration(minutes: 2));
-      await tester.ensureVisible(find.text('Check in'));
+      await tester.ensureVisible(onRow('Check in'));
       await phone.press('Check in');
       await phone.wait(const Duration(seconds: 3));
       await phone.press('Share and get a token');
       expect(phone.page, 'queue');
       expect(find.text('You are checked in'), findsOneWidget);
       expect(find.text('A7'), findsOneWidget);
-      expect(find.text('Check in'), findsNothing, reason: 'it is done');
+      expect(onRow('Check in'), findsNothing, reason: 'it is done');
       await phone.wait(const Duration(seconds: 6)); // the message at the top lies over the key
       await phone.press('Back');
       expect(phone.page, 'home');
-      expect(find.text('Check in'), findsNothing);
+      expect(onRow('Check in'), findsNothing);
       await phone.press('Queue');
       expect(phone.page, 'queue');
     });
@@ -117,8 +120,8 @@ void main() {
       final phone = await openPhone(tester, const PatientApp(), change: (s) => s.noAbha = true);
       phone.clock.at = _onTheDay(14, 40);
       await phone.wait(const Duration(minutes: 2));
-      expect(find.text('Check in'), findsNothing);
-      expect(find.text('Queue'), findsOneWidget);
+      expect(onRow('Check in'), findsNothing);
+      expect(onRow('Queue'), findsOneWidget);
     });
   });
 

@@ -3911,6 +3911,9 @@ class AppWordsHi extends AppWords {
   String get homeInApp => 'ऐप में';
 
   @override
+  String get homeEverything => 'ऐप में सब कुछ';
+
+  @override
   String get homeBodyMap => 'शरीर का नक्शा';
 
   @override
@@ -3996,7 +3999,7 @@ class AppWordsHi extends AppWords {
   String get homeOpen => 'खोलें';
 
   @override
-  String get homeNext => 'आगे';
+  String get homeNext => 'अगले कदम';
 
   @override
   String get homeNotNow => 'अभी नहीं';

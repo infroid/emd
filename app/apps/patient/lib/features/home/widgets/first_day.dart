@@ -68,36 +68,25 @@ class FirstMedicine extends StatelessWidget {
   }
 }
 
-/// One thing that helps next. "Not now" and it does not come back.
-class NextStepRow extends ConsumerWidget {
-  const NextStepRow(this.step, {super.key});
+/// One thing that helps next, as long as the app is new to the person. "Not now" and it does not come back.
+class FirstStepRow extends ConsumerWidget {
+  const FirstStepRow(this.step, {super.key});
   final NextStep step;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        EmdSection(
-          w.homeNext,
-          first: true,
-          action: w.homeNotNow,
-          onAction: () => ref.read(phoneSettingsProvider.notifier).skipStep(step.name),
-        ),
-        EmdSlab(
-          children: [
-            switch (step) {
-              NextStep.contact => EmdRow(w.homeStepContact, obj: Obj.phone, onPressed: () => context.open('contacts')),
-              NextStep.medicalId => EmdRow(
-                w.homeStepMedicalId,
-                obj: Obj.idcard,
-                onPressed: () => context.open('medical'),
-              ),
-            },
-          ],
-        ),
-      ],
+    final (name, obj, page) = switch (step) {
+      NextStep.contact => (w.homeStepContact, Obj.phone, 'contacts'),
+      NextStep.medicalId => (w.homeStepMedicalId, Obj.idcard, 'medical'),
+    };
+    return SideBySide(
+      start: EmdRow(name, obj: obj, opens: false, onPressed: () => context.open(page)),
+      end: EmdButton.quiet(
+        w.homeNotNow,
+        small: true,
+        onPressed: () => ref.read(phoneSettingsProvider.notifier).skipStep(step.name),
+      ),
     );
   }
 }

@@ -192,6 +192,7 @@
     }
   },
   "homeInApp": "In the app",
+  "homeEverything": "Everything in the app",
   "homeBodyMap": "Body map",
   "homeAddRecord": "Add",
   "homeSayAddRecord": "Add a record",
@@ -261,7 +262,7 @@
   "homeNoDosesToday": "No doses today",
   "homeTodaysRx": "Today’s prescription",
   "homeOpen": "Open",
-  "homeNext": "Next",
+  "homeNext": "Next steps",
   "homeNotNow": "Not now",
   "homeStepContact": "Add an emergency contact",
   "homeStepMedicalId": "Fill in your Medical ID",

@@ -34,17 +34,14 @@ void main() {
     final stage = tester.getRect(body), head = stage.top + stage.height * .4;
     expect(stage.height, greaterThan(844 * .42));
     for (final name in ['Your health', 'To do']) {
-      expect(stage.contains(tester.getCenter(find.text(name))), isTrue, reason: '$name is beside the body');
-      expect(tester.getBottomLeft(find.text(name)).dy, lessThan(head), reason: '$name is beside the head');
+      final key = find.descendant(of: find.byType(EmdRings), matching: find.text(name));
+      expect(stage.contains(tester.getCenter(key)), isTrue, reason: '$name is beside the body');
+      expect(tester.getBottomLeft(key).dy, lessThan(head), reason: '$name is beside the head');
     }
     expect(find.text('Fasting sugar'), findsNothing, reason: 'single readings are under Your health');
     expect(find.text('Blood pressure'), findsNothing);
     expect(tester.getTopLeft(take()).dy, greaterThan(stage.bottom));
-    expect(
-      tester.getBottomLeft(find.text('Dr. Amita Rao')).dy,
-      lessThan(740),
-      reason: 'the next visit is in the first view',
-    );
+    expect(tester.getBottomLeft(find.text('Next steps')).dy, lessThan(740), reason: 'one sees that more comes below');
     await phone.press('Medicines');
     expect(phone.page, 'rx');
   });
@@ -84,13 +81,14 @@ void main() {
 
   testWidgets('with large letters the dose stays in the first view, and a danger stands above it', (tester) async {
     final phone = await openPhone(tester, const PatientApp(), letters: 1.5);
+    final key = find.descendant(of: find.byType(EmdRings), matching: find.text('Your health'));
     double top(Finder what) => tester.getTopLeft(what).dy;
     expect(top(take()), greaterThan(tester.getRect(body).bottom));
     expect(tester.getBottomLeft(take()).dy, lessThan(740));
-    expect(top(find.text('Your health')), greaterThan(top(take())));
+    expect(top(key), greaterThan(top(take())));
     phone.memory.read(readingsProvider.notifier).add(measureOf('glucose'), 62);
     await phone.wait();
-    expect(top(find.text('Your health')), lessThan(top(take())));
+    expect(top(key), lessThan(top(take())));
   });
 
   testWidgets('a new account is asked which body to show, and then sees it', (tester) async {

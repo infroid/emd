@@ -3960,6 +3960,9 @@ class AppWordsEn extends AppWords {
   String get homeInApp => 'In the app';
 
   @override
+  String get homeEverything => 'Everything in the app';
+
+  @override
   String get homeBodyMap => 'Body map';
 
   @override
@@ -4045,7 +4048,7 @@ class AppWordsEn extends AppWords {
   String get homeOpen => 'Open';
 
   @override
-  String get homeNext => 'Next';
+  String get homeNext => 'Next steps';
 
   @override
   String get homeNotNow => 'Not now';

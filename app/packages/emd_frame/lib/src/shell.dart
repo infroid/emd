@@ -6,6 +6,10 @@ import 'go.dart';
 
 /// Watches what lies on top, so that the bottom bar knows when to sink.
 class TopWatcher extends NavigatorObserver {
+  TopWatcher({this.onOpened});
+
+  /// Called with the name of every page that opens, and not when somebody comes back to it.
+  final ValueChanged<String>? onOpened;
   final _routes = <Route<dynamic>>[];
 
   /// The name of the page on top, and whether a sheet lies over it.
@@ -28,6 +32,9 @@ class TopWatcher extends NavigatorObserver {
     // what `start` puts in place of the old pages comes in below routes that are on their way out
     _routes.add(route);
     _tell();
+    if (route case PageRoute(settings: RouteSettings(:final name?))) {
+      SchedulerBinding.instance.addPostFrameCallback((_) => onOpened?.call(name));
+    }
   }
 
   @override

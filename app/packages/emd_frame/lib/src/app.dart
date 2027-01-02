@@ -28,6 +28,7 @@ class EmdApp extends ConsumerStatefulWidget {
     this.rail,
     this.siblings = const [],
     this.stillWorks,
+    this.onOpened,
   });
   final String title;
   final List<EmdScreen> screens;
@@ -51,12 +52,15 @@ class EmdApp extends ConsumerStatefulWidget {
   /// What the person can open without a connection, for a page that needs one.
   final WidgetBuilder? stillWorks;
 
+  /// Called with the name of every page that the person opens.
+  final ValueChanged<String>? onOpened;
+
   @override
   ConsumerState<EmdApp> createState() => _EmdAppState();
 }
 
 class _EmdAppState extends ConsumerState<EmdApp> {
-  final _watcher = TopWatcher();
+  late final _watcher = TopWatcher(onOpened: (page) => mounted ? widget.onOpened?.call(page) : null);
   final _session = ValueNotifier<String?>(null);
   late final _byName = {for (final s in widget.screens) s.name!: s};
 
