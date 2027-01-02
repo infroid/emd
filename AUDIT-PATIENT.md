@@ -4,6 +4,8 @@ _1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infr
 
 **Second round on build 9:** [Is each thing where it is needed?](#second-round-is-each-thing-where-it-is-needed), P63 to P79.
 
+**Third round on build 11:** [Used as a patient on a real phone](#third-round-used-as-a-patient-on-a-real-phone), P80 to P109.
+
 **Who it is for:** Aarav, 35, with diabetes and asthma, on nine medicines, one of them insulin. One app, 101 screens.
 
 ## Short answer
@@ -161,6 +163,112 @@ Counted from Home, by the robot. "Then" is the suggestion, where there is one.
 1. **Who can see, and emergency access, as one page each** (P71, P72). Before real data, with the lawyer.
 2. **One count** for the dots on the body, Your health and To do (P73), with a clinician.
 3. The rest with real patients: add three tasks to the app test of [PR #15](https://github.com/infroid/emd/pull/15): "check in", "your clinic gave you this code", "what needs your attention?"
+
+## Third round: used as a patient on a real phone
+
+_2 January 2027 (IST), 4:15 to 5 PM, build 11 on Aman's Pixel 7. The app was used through real jobs, once as Aarav and once as a new user. No app code was changed. Findings P80 to P109. The feelings are my judgement: I am not a patient._
+
+### Short verdict
+
+Aman's aim was "comprehensive and systematic and not too overwhelming".
+
+- **Comprehensive: yes.** I missed no page for a normal week with diabetes. For a bad day with asthma there is too little (P85, P102).
+- **Not overwhelming: yes on a page, no in two places.** Most pages ask one thing. The menu of 28 keys on Home (P108) and the anatomy on the body pages (P101) are too much.
+- **Systematic: not yet.** Each page is good alone, but the pages do not know of each other. An allergy, a blood pressure, a share and a thing to do each live in several places that disagree (P82, P83, P88, P90). This is the main result of the round.
+- **Not ready for a real patient.** 10 points stop somebody or could harm. One of them freezes the app.
+
+| Part | How it felt |
+|---|---|
+| Doses of the day, Medicines, refills | Clear and quick, until a dose is late |
+| Low sugar page, SOS page, words of danger in the search | Calm, and right for that moment |
+| Your week, family, insurance, adding an old paper | Pleasant. The best pages to show to somebody |
+| Consent and sharing | Each page clear, the whole confusing |
+| Visits | Clear up to the payment, then it freezes |
+| Body parts | Beautiful, then a lesson in anatomy |
+| First day | Friendly start, then hard questions for somebody older |
+
+### What a visit should bring, and what it brings
+
+The code of Asha Clinic was typed in. It is the one moment where the clinic and the patient share a record, so it matters most.
+
+```mermaid
+flowchart LR
+  C[Code from the clinic] --> A[Doctor's note] & B[New tablet in Medicines<br/>and Medical ID] & N[Next visit, 26 Jun]
+  C -.-> X[152/94 in Your health] & Y[High blood pressure<br/>in Medical ID] & Z[Blood test and daily<br/>blood pressure in To do]
+  classDef no fill:#f7c9c9,stroke:#b22,color:#000
+  class X,Y,Z no
+```
+
+Red does not arrive (P83).
+
+### Findings of the third round
+
+"Others" says who else is touched. Advice is one of: fix, simplify, keep, later.
+
+| No. | Level | What happened | Others | Advice |
+|---|---|---|---|---|
+| P80 | **Stops** | **Booking with "At the clinic" freezes the app,** in 2 of 2 tries. "Booking your visit", then a dead page, and Android offers to close the app. After about 20 seconds the visit is booked. With UPI it did not happen (one try). Cause, from the log and the code: `payment_screen.dart` and `booking_done_screen.dart` each build the other while the order is not yet known as booked | Reception: people press again, or call | **Fix first** |
+| P81 ⚕ | **Stops** | **A late dose leaves Home after one hour.** Then only a small red arc is left, and the large key "Take" offers the 8 PM Metformin five hours early (`doses.dart:87`) | Doctor: the share of doses taken is wrong | **Fix.** A late dose stays until it is taken or skipped. A clinician says for how long |
+| P82 ⚕ | **Stops** | **Two lists of allergies.** Records has Peanuts, Latex and Penicillin. The Medical ID, which an emergency doctor sees, has no Latex. An allergy added there does not reach Records. Hospitals want to know of latex [before any treatment](https://www.cuh.nhs.uk/patient-information/information-for-patients-with-latex-allergy/) | Doctor, Nurse: they need one list | **Fix.** One list, shown in both places, the severe one first |
+| P83 ⚕ | **Stops** | **The clinic's findings stay in the note.** The note says 152/94, "still too high". _Your health_, the heart and the page for the doctor go on showing 124/79 as fine. The illness, the blood test and "blood pressure every morning" arrive nowhere either | Doctor: this is the shared record that EMD promises | **Fix,** in the contract too |
+| P84 ⚕ | **Stops** | **20 units of insulin can be marked six hours early, minutes after a sugar of 52,** without a question | Doctor | **Fix.** A clinician writes the question |
+| P85 ⚕ | **Stops** | **The reliever inhaler, five times within a minute,** brings no advice and no way to the asthma plan. With one dose left it says "Running low" and stands last in the row | Doctor: needs to hear of a bad day | **Fix.** A clinician sets the limit |
+| P86 ⚕ | **Stops** | **"I did not take it", on the sheet of the evening dose, deletes the morning dose** in one press, without undo | Doctor, Family | **Fix.** Name the dose, offer undo |
+| P87 ⚕ | **Stops** | **A medicine for once a week cannot be entered.** Vitamin D is given that way, [60,000 IU a week](https://pmc.ncbi.nlm.nih.gov/articles/PMC6618212). The person would be reminded every day | Doctor, whose prescription must fit | **Fix.** Days of the week |
+| P88 ⚖ | **Stops** | **Sharing does not know what is already shared.** Dr. Rao has reviewed the lipid panel and opened it yesterday, and her hospital already has a share of test reports. The app still offers to share it with her, says "Nothing is shared yet", and makes a second share that looks the same. Stopping one says "The way to Dr. Amita Rao closes", but the other one and the hospital's stay open | Doctor: gets the same thing twice | **Fix,** with P71. One row per person, and _Stop_ says what stays open |
+| P89 | **Stops** | **Back on Home ends the app, and everything is lost:** signed out, the new account and its medicines gone. Known for a restart, but here one press does it | Every test with a real person, [PR #15](https://github.com/infroid/emd/pull/15) | **Fix before that test.** Keep the data on the phone, or ask before leaving |
+| P90 | Slows | **Five places say "something waits for you",** and Home knows one. Not in _To do_ or _Next steps_: a consent request, the insurer who wants a paper, _Family, 1 to check_, and the tests from the clinic | Doctor, Reception, insurer: they wait for an answer | **Simplify.** _To do_ holds all of it |
+| P91 | Slows | **The number A-142 is gone after Done.** It is not in _Your visits_, Home or Notifications | Reception: "What is my number?" | **Fix** |
+| P92 | Slows | **Check in works four days early without a word.** On a booked day, the code of another hospital gives another number without a hint | Reception: a wrong person in the queue | **Fix.** Say "Your visit is on Tuesday" |
+| P93 | Slows | **Booking hides the day.** "Move to 4:30 PM" and "Continue, ₹500" do not name it, and the first free time is already chosen. Nothing says that this doctor already has a visit. What was typed under "What is it about?" is lost when the sheet closes | Reception: wrong bookings | **Fix** |
+| P94 ⚕ | Slows | **Late or left out: no help.** Nothing says whether to take it now, and "I skip it" does not exist. Afterwards the card says "Taken, Metformin at 8:00 PM", which reads as taken at 8. The history says "1 missed", against the app's own rule "not marked" | Family reads the same words | **Fix.** The words with a clinician |
+| P95 ⚕ | Slows | **The dose of a medicine cannot be changed.** There is only _Correct the count_, _Mark as finished_ and _Delete_ | Doctor: changes doses at most visits | **Fix.** From the clinic it should come by itself |
+| P96 ⚕ | Slows | **The page of a medicine does not say what it is for,** nor whether to take it with food. "Generic, save 60%" leads to a page that says it cannot be switched here. "Refills left" is not how people buy in India | Doctor, Pharmacy | **Fix** the first, **simplify** the others |
+| P97 ⚕ | Slows | **Adding a medicine asks odd questions.** For a blood pressure tablet "In the vagina" is among the ways to take it. The strength is asked again after "40" was typed. Half a tablet cannot be chosen | None | **Simplify.** A tablet starts with "By mouth", the rest under _Other_ |
+| P98 ⚕ | Slows | **The first day.** ABHA is the largest key and nobody says what it is. One cannot sign up with a mobile number. Nobody asks for allergies or illnesses, and _Allergies_ in Records takes only a photo | Reception asks for all of it again | **Fix.** Two questions, both can be skipped |
+| P99 ⚕ | Slows | **A result is shown, not explained.** "Triglycerides 172, borderline": not what they are, not the value before, and the ring cannot be pressed | Doctor: fewer calls | **Fix.** One sentence by a clinician, and the last value |
+| P100 ⚕ | Slows | **Sugar knows only "fasting" and "after a meal".** "Now" and "before bed" are missing, and "fasting" is taken at 3 PM | Doctor reads a wrong trend | **Fix** |
+| P101 | Slows | **Body parts.** "Liver segment IV" and "Heart sac" are for a student. The large key is "Talk to a specialist", also for a healthy liver, and leads to strangers. Dr. Rao is not offered | Doctor: could explain with the same picture | **Simplify.** Keep the 3D, put the anatomy under _More_, own doctor first |
+| P102 ⚕ | Slows | **The asthma plan is only a file,** "On file". It is needed in the minute when breathing is hard | Doctor writes it | **Later,** but link it from P85 now |
+| P103 | Slows | **"One page for your doctor" is hidden** behind a small picture without a word. It is one of the best pages | **Doctor: saves the first minutes of a visit** | **Keep, and move** to the visit, with "Ask about" from the body |
+| P104 | Slows | **The insurer wants a prescription that the app already has.** Only photo and file are offered, not Records | Insurer, Owner: claims are paid sooner | **Fix** |
+| P105 | Slows | **Family sees, but cannot act.** Mother is in emergency care: no key to call Maple Hospital, and Home says nothing. Raj has 4 tablets left: no key to order | Nurse, Pharmacy | **Later.** The call to the hospital first |
+| P106 ⚕ | Slows | **The search does not know common complaints:** "cough and fever", "khansi", "sir dard", "sugar test" find nothing | Reception: people call instead | **Fix** |
+| P107 | Slows | **In _To do_ a ticked row jumps,** so a second press at the same place changes another row. No undo | Doctor: a check counts as done | **Fix** |
+| P108 | Slows | **28 keys under _Everything in the app_.** Seven of them are on the same page or in the bar (body, doctors, medicines, records, to do, your health, emergency), and a new, empty user gets all 28 | None | **Simplify.** The eight most used, then _All_ |
+| P109 | Later | **Small things.** Low sugar is red on Home and amber inside. _Old reports, Your medicines, ABHA card_ on the visit look like keys and are none. The delivery says "2.9 h" and then 3:58 PM, 45 minutes later. Times such as 10:30 AM break into two lines. The note from the clinic is not under _New_. Dr. Desai works at two hospitals. "Reads from my Medical ID" is hard to understand. The liver has a white sliver | None | **Later,** together |
+
+### Complicated, and worth keeping
+
+| What | Why it stays | Helps |
+|---|---|---|
+| The consent request: what, which dates, how long | It is long, but every line answers a real question, in Hindi too | Doctor, hospital, lawyer |
+| Checking a scanned paper: "64 or 84?", "Already in your records?" | It catches wrong numbers before they spread | Doctor, Nurse |
+| Consent at the counter, with the name that will be shared | One more page at the desk, but nobody types the name again | Reception |
+| The questions for a visit, asked before it | A minute for the patient | Doctor, Nurse |
+| Waiting for the bank, "My bank took it" | Nobody pays twice | Reception, Owner |
+| _Who looked_, emergency access, nominee | Rarely used, but they earn trust. They can stand deeper | Owner, lawyer |
+
+**Keep as it is, felt good:** the body on Home, doses by time of day, the low sugar page, _Call 112_ in the search, the SOS page, the doctor's note with "What to do" first, "Ask first. It may be taken." for a parent, _Your week_ with one change, the claim with its three steps, and the light look.
+
+### Known points, seen again on build 11
+
+- **Still felt:** P32 (foot check "2 months", "60 days" and "15 months"), P35, P36, P38, P39, P43, P47, P51, P52, P54, P56, P58, P60, P61, P71, P72, P73, P75.
+- **Gone, and it feels good:** P28, P48, P49, P53, P63, P67.
+- **P78:** liver, lungs and heart opened, the heart twice, without a grey page.
+
+### To decide together
+
+1. **Before anything else:** P80, then the seven ⚕ points P81 to P87. The clinician's answers are needed for P81, P84, P85 and P94.
+2. **One source for each fact:** allergies, readings, shares and things to do (P82, P83, P88, P90). It touches the contract, so it is best decided with the findings of the Doctor and the Nurse.
+3. **With Reception:** P91 to P93.
+4. **Aman:** may the menu on Home shrink to eight keys (P108), and the anatomy move under _More_ (P101)?
+
+### How the third round was checked
+
+Each point was met on the phone. The causes of P80 and P81 and the next visit in the drawing were read in the code. The server is pretended, so P83 shows what the samples send, not what a real clinic would.
+
+**Not checked:** pinching the 3D body, holding SOS, the test alert, calls, real notices, TalkBack, battery and memory, the Hindi by somebody who reads it well, the light look beyond three pages, a real patient, a clinician, a lawyer.
 
 ## Where the patient's day breaks
 
