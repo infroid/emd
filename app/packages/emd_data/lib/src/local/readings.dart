@@ -96,3 +96,8 @@ final topicsProvider = Provider.autoDispose<List<TopicNow>>(
       ]),
   ],
 );
+
+/// What needs a look in "Your health", the most urgent first, see [needLook]. Home lights up as long as there is one.
+final needLookProvider = Provider.autoDispose<List<MeasureNow>>(
+  (ref) => needLook([for (final topic in ref.watch(topicsProvider)) ...topic.measures]),
+);

@@ -638,6 +638,7 @@ components:
         startsAt: { type: string, format: date-time, description: Left out for chat }
         minutes: { type: integer, description: Left out for chat }
         location: { $ref: "common.yaml#/components/schemas/GeoPoint" }
+        checkedInAt: { type: string, format: date-time, description: The clinic knows since then that the person is there. Left out before }
         joinFrom: { type: string, format: date-time, description: "The call opens. Only for a booked video visit. For voice the doctor phones the person" }
         joinUntil: { type: string, format: date-time, description: So long is the visit kept for a person who has not joined }
         payment: { $ref: "#/components/schemas/VisitPayment" }

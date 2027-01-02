@@ -305,8 +305,8 @@ components:
         categories: { type: array, items: { $ref: "#/components/schemas/RecordCategory" } }
     RecordGroupId:
       type: string
-      description: The kinds of record in ABDM, and `kept_in_app` for what ABHA does not hold
-      enum: [tests, medicines, visits, stays, vaccines, wellness, papers, kept_in_app]
+      description: The kinds of record in ABDM. `papers` also holds the directives and consent forms, which ABHA does not know
+      enum: [tests, medicines, visits, stays, vaccines, wellness, papers]
     RecordCategory:
       type: object
       required: [id]
@@ -315,13 +315,12 @@ components:
         count:
           type: integer
           description: >
-            Left out for four categories that have a page and a count of their own. `vitals` and `self_tracking` are readings, which
-            the phone keeps and counts. `emergency_contacts` and `insurance` come from the areas me and care
+            Left out for `vitals`. Those are readings, which the phone keeps and counts
     RecordCategoryId:
       type: string
       description: "`imaging` holds scans and other tests with a report, such as an ECG. `admissions` are the forms from the day of admission"
       enum: [lab_reports, imaging, biopsies, prescriptions, visit_notes, discharge_summaries, admissions, surgeries, vaccinations, vitals,
-        mental_health, therapy, dental_and_vision, allergies, family_history, insurance, emergency_contacts, directives, consent_forms, self_tracking]
+        mental_health, therapy, dental_and_vision, allergies, family_history, directives, consent_forms]
     RecordSort: { type: string, enum: [newest, title] }
 
     # ── One record ──

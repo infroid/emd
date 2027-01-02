@@ -60,7 +60,7 @@ class DoseNow extends StatelessWidget {
   void _all(BuildContext context) => context.open('rx');
 
   Widget _ring(Obj obj) =>
-      EmdMiniDial(fill: RingPieces(day.counted.map(day.partOf).toList()), obj: obj, size: 64, flat: true);
+      EmdMiniDial(fill: RingPieces(day.counted.map(day.partOf).toList()), obj: obj, size: 56, flat: true);
 
   Widget _due(BuildContext context, PlannedDose d, ValueChanged<String> say) {
     final w = context.words, late = day.stateOf(d) == DoseState.overdue, time = context.say.time(d.at);

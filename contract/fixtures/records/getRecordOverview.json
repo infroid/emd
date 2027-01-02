@@ -6,8 +6,7 @@
     {"id": "stays", "categories": [{"id": "discharge_summaries", "count": 4}, {"id": "admissions", "count": 3}, {"id": "surgeries", "count": 2}]},
     {"id": "vaccines", "categories": [{"id": "vaccinations", "count": 3}]},
     {"id": "wellness", "categories": [{"id": "vitals"}]},
-    {"id": "papers", "categories": [{"id": "mental_health", "count": 3}, {"id": "therapy", "count": 3}, {"id": "dental_and_vision", "count": 3}, {"id": "allergies", "count": 3}, {"id": "family_history", "count": 3}]},
-    {"id": "kept_in_app", "categories": [{"id": "insurance"}, {"id": "emergency_contacts"}, {"id": "directives", "count": 2}, {"id": "consent_forms", "count": 3}, {"id": "self_tracking"}]}
+    {"id": "papers", "categories": [{"id": "mental_health", "count": 3}, {"id": "therapy", "count": 3}, {"id": "dental_and_vision", "count": 3}, {"id": "allergies", "count": 3}, {"id": "family_history", "count": 3}, {"id": "directives", "count": 2}, {"id": "consent_forms", "count": 3}]}
   ],
   "abhaCount": 6,
   "newestResult": {

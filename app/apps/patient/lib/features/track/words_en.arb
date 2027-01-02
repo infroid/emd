@@ -32,14 +32,6 @@
   "trackSources": "Data sources",
   "trackPlan": "What to track",
   "trackNotChecked": "Not checked",
-  "trackDosesLate": "{n, plural, =1{1 dose late} other{{n} doses late}}",
-  "@trackDosesLate": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "trackTopic": "{topic, select, glucose{Glucose} checks{Check-ups} heart{Heart} sleep{Sleep} move{Moving} body{Body} food{Food} mind{Mind} breath{Breathing} medicines{Medicines} labs{Tests} symptoms{Symptoms} cycle{Cycle} other{{topic}}}",
   "@trackTopic": {
     "placeholders": {
@@ -417,29 +409,7 @@
       }
     }
   },
-  "trackLooks": "{n} of {all} topics need a look",
-  "@trackLooks": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "all": {
-        "type": "int"
-      }
-    }
-  },
-  "trackToLookAt": "to look at",
-  "trackNoLook": "Nothing to look at",
   "trackDoctorPage": "One page for your doctor",
-  "trackRecords": "Records",
-  "trackLateCheck": "{name} late",
-  "@trackLateCheck": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "trackLastNight": "last night",
   "trackFrom": "{source, select, watch{From your watch} phone{From this phone} meter{From your meter} scale{From your scale} cuff{From your cuff} lab{From a lab report} clinic{From a visit} person{Typed by you} other{{source}}}",
   "@trackFrom": {
@@ -513,5 +483,9 @@
   "trackAllReadings": "All your readings",
   "trackQuestions": "3 quick questions",
   "trackMedicines": "Your medicines",
-  "trackResearch": "Research"
+  "trackResearch": "Research",
+  "trackNeedLook": "To look at",
+  "trackLatest": "Latest",
+  "trackTopics": "Topics",
+  "trackAll": "All"
 }

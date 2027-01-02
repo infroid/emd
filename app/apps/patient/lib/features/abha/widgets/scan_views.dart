@@ -50,7 +50,8 @@ class _LightKeyState extends ConsumerState<LightKey> {
 
   @override
   void dispose() {
-    if (_on) unawaited(_phone.light(on: false));
+    // not in the middle of the frame that takes the page away: whoever listens to the phone may look up the page
+    if (_on) unawaited(Future.microtask(() => _phone.light(on: false)));
     super.dispose();
   }
 

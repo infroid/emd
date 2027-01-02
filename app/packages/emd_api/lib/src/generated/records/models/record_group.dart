@@ -5,7 +5,7 @@ import 'record_group_id.dart';
 
 class RecordGroup {
   const RecordGroup({
-    /// The kinds of record in ABDM, and `kept_in_app` for what ABHA does not hold
+    /// The kinds of record in ABDM. `papers` also holds the directives and consent forms, which ABHA does not know
     required this.id,
     required this.categories,
     this.additionalProperties = const {},
@@ -22,7 +22,7 @@ class RecordGroup {
     },
   );
 
-  /// The kinds of record in ABDM, and `kept_in_app` for what ABHA does not hold
+  /// The kinds of record in ABDM. `papers` also holds the directives and consent forms, which ABHA does not know
   final RecordGroupId id;
 
   final List<RecordCategory> categories;

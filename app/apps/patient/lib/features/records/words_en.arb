@@ -44,7 +44,6 @@
     }
   },
   "recordsMore": "More",
-  "recordsCounter": "Check in at a counter",
   "recordsSynced": "ABDM, {moment}",
   "@recordsSynced": {
     "placeholders": {
@@ -621,7 +620,7 @@
       }
     }
   },
-  "recordsClinicCode": "Code from a clinic",
+  "recordsClinicCode": "Clinic code",
   "recordsToDo": "What to do",
   "recordsDoctorWrote": "What the doctor wrote",
   "recordsGoToHospital": "Go to a hospital",

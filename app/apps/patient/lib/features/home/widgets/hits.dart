@@ -6,9 +6,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
+import '../../../shared/features.dart';
 import '../../../shared/measure_words.dart';
 import '../../../shared/things.dart';
 import '../../../shared/warning_words.dart';
+import 'menu.dart';
 
 /// What was found, a few of each kind. "All 12" narrows the search to one kind, "Search everywhere" widens it again.
 class Hits extends ConsumerWidget {
@@ -74,11 +76,12 @@ class Hits extends ConsumerWidget {
     final w = context.words, asked = text.toLowerCase();
     bool fits(String name) => name.toLowerCase().contains(asked);
     return [
+      for (final f in Feature.values)
+        if (fits(f.name(w)) || (asked.length > 2 && fits(f.also(w))))
+          EmdRow(f.name(w), obj: f.obj, onPressed: () => context.openFeature(f)),
       for (final m in catalogue)
         if (fits(m.name.en) || fits(m.name.hi))
           EmdRow(context.nameOf(m), obj: topicObj(m.topic), onPressed: () => context.open('measure', {'id': m.id})),
-      if (fits(w.homeHealth)) EmdRow(w.homeHealth, obj: Obj.heartmonitor, onPressed: () => context.open('track')),
-      if (fits(w.homeMealPlan)) EmdRow(w.homeMealPlan, obj: Obj.calorie, onPressed: () => context.open('dietSheet')),
     ].take(4).toList();
   }
 }
@@ -127,22 +130,4 @@ class _HitRow extends ConsumerWidget {
 
   bool _inUse(WidgetRef ref) =>
       ref.watch(medicinesProvider).value?.any((m) => m.id == hit.thing.id && m.status == MedicineStatus.active) ?? true;
-}
-
-/// The ways in without words: six things people look for most.
-class Browse extends StatelessWidget {
-  const Browse({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final w = context.words;
-    return EmdKeys.big([
-      KeyItem(w.homeDoctors, obj: Obj.stethoscope, onPressed: () => context.open('specialties')),
-      KeyItem(w.homeMedicines, obj: Obj.pillbottle, onPressed: () => context.open('rx')),
-      KeyItem(w.homeHealth, obj: Obj.heartmonitor, onPressed: () => context.open('track')),
-      KeyItem(w.homeBodyMap, obj: Obj.mannequin, onPressed: () => context.open('anatomy')),
-      KeyItem(w.homeAddRecord, say: w.homeSayAddRecord, obj: Obj.camera, onPressed: () => context.open('upload')),
-      KeyItem(w.homeCheckIn, say: w.homeSayCheckIn, obj: Obj.scan, onPressed: () => context.open('abhaScan')),
-    ]);
-  }
 }

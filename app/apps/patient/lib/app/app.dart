@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../shared/still_works.dart';
+import '../shared/uses.dart';
 import 'screens.dart';
 import 'words.dart';
 
@@ -24,6 +25,7 @@ class PatientApp extends ConsumerWidget {
       signIn: 'splash',
       first: first,
       stillWorks: (_) => const StillWorks(),
+      onOpened: (page) => ref.read(usesProvider.notifier).opened(page),
       words: frameWords,
       delegates: AppWords.localizationsDelegates,
       locales: AppWords.supportedLocales,

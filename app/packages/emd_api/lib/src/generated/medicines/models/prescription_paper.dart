@@ -2,7 +2,7 @@
 
 import 'package:emd_api/src/day.dart' as mapped1;
 
-abstract final class _Scalar1615 {
+abstract final class _Scalar1617 {
   static mapped1.Day read(Object? value) {
     if (!_matches47(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -35,7 +35,7 @@ class PrescriptionPaper {
     recordId: json["recordId"] as String,
     title: json["title"] as String,
     issuedBy: json.containsKey("issuedBy") ? json["issuedBy"] as String : null,
-    issuedOn: json.containsKey("issuedOn") ? _Scalar1615.read(json["issuedOn"]) : null,
+    issuedOn: json.containsKey("issuedOn") ? _Scalar1617.read(json["issuedOn"]) : null,
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -64,7 +64,7 @@ class PrescriptionPaper {
     if (this.issuedOn != null)
       "issuedOn": switch (this.issuedOn) {
         null => null,
-        final item => _Scalar1615.write(item),
+        final item => _Scalar1617.write(item),
       },
   };
 }

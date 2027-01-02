@@ -49,9 +49,6 @@ class RecGroupScreen extends ConsumerWidget {
       say: [full, if (n != null) context.words.recordsCount(n)].join(', '),
       onPressed: () => switch (c.id) {
         RecordCategoryId.prescriptions => context.open('rx'),
-        RecordCategoryId.insurance => context.open('insurance'),
-        RecordCategoryId.emergencyContacts => context.open('contacts'),
-        RecordCategoryId.selfTracking => context.open('track'),
         _ => context.open('catDetail', {'id': c.id.value}),
       },
     );

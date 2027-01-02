@@ -7,7 +7,7 @@ class RecordCategory {
     /// `imaging` holds scans and other tests with a report, such as an ECG. `admissions` are the forms from the day of admission
     required this.id,
 
-    /// Left out for four categories that have a page and a count of their own. `vitals` and `self_tracking` are readings, which the phone keeps and counts. `emergency_contacts` and `insurance` come from the areas me and care
+    /// Left out for `vitals`. Those are readings, which the phone keeps and counts
     this.count,
     this.additionalProperties = const {},
   });
@@ -24,7 +24,7 @@ class RecordCategory {
   /// `imaging` holds scans and other tests with a report, such as an ECG. `admissions` are the forms from the day of admission
   final RecordCategoryId id;
 
-  /// Left out for four categories that have a page and a count of their own. `vitals` and `self_tracking` are readings, which the phone keeps and counts. `emergency_contacts` and `insurance` come from the areas me and care
+  /// Left out for `vitals`. Those are readings, which the phone keeps and counts
   final int? count;
 
   static const _knownKeys = <String>{"id", "count"};

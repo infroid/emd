@@ -1,6 +1,6 @@
 # doctors
 
-Who can help me, and when? Finding a doctor, their page, the main doctor and the chat with one.
+When is my next visit, and who can help me? The next visit, finding a doctor, their page, the main doctor and the chat with one.
 
 - Data: `doctorSearchProvider`, `doctorProvider`, `specialitiesProvider`, `personProvider` (main doctor), `doctorMessagesProvider`.
 - Others open `docResults` with `q`, `speciality` and `kind`, `docProfile` with `id` and `kind`. `kind` is the name of a `VisitKind`, and it goes on to `booking`.

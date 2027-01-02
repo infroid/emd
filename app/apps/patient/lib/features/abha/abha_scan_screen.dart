@@ -24,6 +24,7 @@ class _AbhaScanScreenState extends ConsumerState<AbhaScanScreen> {
     super.initState();
     ref.listenManual(scanProvider, (_, scan) {
       if (scan is ScanFound) _ask(scan);
+      if (scan is ScanShared) _toQueue(scan.token.visitId);
     });
   }
 
@@ -35,10 +36,18 @@ class _AbhaScanScreenState extends ConsumerState<AbhaScanScreen> {
     await ref.read(scanProvider.notifier).share(found);
   }
 
+  /// Somebody with a booked visit has one number and one page for it.
+  void _toQueue(String? visitId) {
+    if (visitId == null) return;
+    context
+      ..toast(context.words.abhaScanCheckedIn)
+      ..swap('queue', {'id': visitId});
+  }
+
   @override
   Widget build(BuildContext context) {
     final w = context.words, scan = ref.watch(scanProvider);
-    if (scan is ScanShared) return CounterTokenPage(scan.token);
+    if (scan is ScanShared && scan.token.visitId == null) return CounterTokenPage(scan.token);
     return EmdNight(
       child: Builder(
         builder: (context) => EmdPage(
@@ -53,6 +62,7 @@ class _AbhaScanScreenState extends ConsumerState<AbhaScanScreen> {
                 ScanNoCamera() => const NoCamera(),
                 ScanFailed() => ScanAgain(scan),
                 ScanSharing(:final counter) => SharingNow(counter.facilityName),
+                ScanShared(:final token) => SharingNow(token.facilityName),
                 _ => const Looking(),
               },
             ),

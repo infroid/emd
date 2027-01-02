@@ -6,10 +6,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/next_visit.dart';
 import '../../shared/visit_words.dart';
 import 'doctors_controller.dart';
 
-/// Which doctor fits? By a part of the body, by who can be seen first, or by what is due in the person's own records.
+/// When is my next visit? And which doctor fits: by a part of the body, by who can be seen first, or by what is due in the person's own records.
 class DoctorsScreen extends ConsumerWidget {
   const DoctorsScreen({super.key});
 
@@ -17,11 +18,9 @@ class DoctorsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words;
     return EmdPage(
-      head: EmdBigHead(
-        w.doctorsTitle,
-        trailing: EmdKey(EmdIcons.calendar4, label: w.doctorsYourVisits, onPressed: () => context.open('appointments')),
-      ),
+      head: EmdBigHead(w.doctorsTitle),
       children: [
+        const _YourVisits(),
         EmdSearch(w.doctorsSearch, onOpen: () => context.open('search', {'scope': SearchKind.doctor.name})),
         const Gap.group(),
         EmdKeys([
@@ -51,6 +50,27 @@ class DoctorsScreen extends ConsumerWidget {
   }
 }
 
+/// The next visit, and the way to all of them. Without one the row says what the page of the visits is good for at a clinic.
+class _YourVisits extends ConsumerWidget {
+  const _YourVisits();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final w = context.words, next = ref.watch(nextVisitProvider);
+    void all() => context.open('appointments');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        EmdSection(w.doctorsYourVisits, first: true, action: w.doctorsAll, say: w.doctorsSayAllVisits, onAction: all),
+        EmdSlab(
+          children: [if (next == null) EmdRow(w.doctorsAtClinic, obj: Obj.scan, onPressed: all) else VisitRow(next)],
+        ),
+        EmdSection(w.doctorsFind),
+      ],
+    );
+  }
+}
+
 /// Three people who can be seen first, each of another speciality.
 class _Soonest extends StatelessWidget {
   const _Soonest(this.doctors, {required this.all});
@@ -66,7 +86,7 @@ class _Soonest extends StatelessWidget {
       children: [
         EmdSection(
           today ? w.doctorsAvailableToday : w.doctorsSoonest,
-          action: w.doctorsAllOf(all),
+          action: w.doctorsAll,
           say: w.doctorsSayAllOf(all),
           onAction: () => context.open('docResults'),
         ),

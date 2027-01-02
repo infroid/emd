@@ -6,8 +6,11 @@ class AbhaCounterToken {
   const AbhaCounterToken({
     required this.id,
 
-    /// As the screen at the counter shows it, for example A-142
+    /// As the screen at the counter shows it, for example A-142. For a booked visit it is the number of that visit
     required this.token,
+
+    /// The person's own visit here today that this check-in belongs to. Left out when none is booked
+    this.visitId,
 
     /// As written on the counter, for example 07
     required this.counter,
@@ -34,6 +37,7 @@ class AbhaCounterToken {
   factory AbhaCounterToken.fromJson(Map<String, Object?> json) => AbhaCounterToken(
     id: json["id"] as String,
     token: json["token"] as String,
+    visitId: json.containsKey("visitId") ? json["visitId"] as String : null,
     counter: json["counter"] as String,
     aheadCount: json["aheadCount"] as int,
     waitMinutes: json.containsKey("waitMinutes") ? json["waitMinutes"] as int : null,
@@ -50,8 +54,11 @@ class AbhaCounterToken {
 
   final String id;
 
-  /// As the screen at the counter shows it, for example A-142
+  /// As the screen at the counter shows it, for example A-142. For a booked visit it is the number of that visit
   final String token;
+
+  /// The person's own visit here today that this check-in belongs to. Left out when none is booked
+  final String? visitId;
 
   /// As written on the counter, for example 07
   final String counter;
@@ -78,6 +85,7 @@ class AbhaCounterToken {
   static const _knownKeys = <String>{
     "id",
     "token",
+    "visitId",
     "counter",
     "aheadCount",
     "waitMinutes",
@@ -95,6 +103,7 @@ class AbhaCounterToken {
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "id": this.id,
     "token": this.token,
+    if (this.visitId != null) "visitId": this.visitId,
     "counter": this.counter,
     "aheadCount": this.aheadCount,
     if (this.waitMinutes != null) "waitMinutes": this.waitMinutes,

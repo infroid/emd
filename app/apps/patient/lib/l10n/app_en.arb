@@ -813,6 +813,7 @@
   "abhaChildNameMissing": "Enter the name",
   "abhaChildYour": "This child is your",
   "abhaChildMissing": "Fill in the birth date and both choices.",
+  "abhaScanCheckedIn": "You are checked in",
   "briefTitle": "Morning brief",
   "briefGoodMorning": "Good morning",
   "briefSlept": "slept",
@@ -945,8 +946,8 @@
   "clinicCodeOver": "This code does not work",
   "clinicCodeOverWhy": "It was used, is too old, or has a typing mistake. The clinic can make a new one.",
   "clinicTryOther": "Try another code",
-  "doctorsTitle": "Find a doctor",
-  "doctorsYourVisits": "Your appointments",
+  "doctorsTitle": "Doctors",
+  "doctorsYourVisits": "Your visits",
   "doctorsSearch": "Doctor or condition",
   "doctorsAll": "All",
   "doctorsAllSpecialities": "All specialities",
@@ -962,14 +963,6 @@
     }
   },
   "doctorsSoonest": "Available soonest",
-  "doctorsAllOf": "All {n}",
-  "@doctorsAllOf": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "doctorsSayAllOf": "All {n} doctors",
   "@doctorsSayAllOf": {
     "placeholders": {
@@ -1442,6 +1435,9 @@
   "doctorsFromHome": "From home",
   "doctorsCity": "City",
   "doctorsAllCities": "All",
+  "doctorsSayAllVisits": "All your visits",
+  "doctorsFind": "Find a doctor",
+  "doctorsAtClinic": "Check in or clinic code",
   "emergencyTitle": "Emergency",
   "emergencyPast": "Past requests",
   "emergencyHold": "Hold 3 seconds",
@@ -2921,6 +2917,7 @@
     }
   },
   "homeInApp": "In the app",
+  "homeEverything": "Everything in the app",
   "homeBodyMap": "Body map",
   "homeAddRecord": "Add",
   "homeSayAddRecord": "Add a record",
@@ -2990,7 +2987,7 @@
   "homeNoDosesToday": "No doses today",
   "homeTodaysRx": "Today’s prescription",
   "homeOpen": "Open",
-  "homeNext": "Next",
+  "homeNext": "Next steps",
   "homeNotNow": "Not now",
   "homeStepContact": "Add an emergency contact",
   "homeStepMedicalId": "Fill in your Medical ID",
@@ -3005,6 +3002,31 @@
   "homeClinicCode": "I have a code from my clinic",
   "homeRead": "Today’s read",
   "homeReadOffer": "Short reads for you",
+  "homeLooks": "{n} to look at",
+  "@homeLooks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDanger": "{name} {side, select, low{low} other{high}}",
+  "@homeDanger": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAlsoVisits": "appointments, bookings, queue",
+  "homeAlsoPharmacy": "order, refill, delivery",
+  "homeAlsoReminders": "alarms, notifications",
+  "homeAlsoAdd": "upload, scan, photo, report",
+  "homeAlsoInsurance": "policy, claims, cashless",
+  "homeAlsoPrivacy": "who can see, sharing, consent, delete",
   "insuranceTitle": "Insurance",
   "insuranceAmount": "{unit, select, lakh{{n} lakh} crore{{n} crore} other{{n}}}",
   "@insuranceAmount": {
@@ -5518,7 +5540,6 @@
     }
   },
   "recordsMore": "More",
-  "recordsCounter": "Check in at a counter",
   "recordsSynced": "ABDM, {moment}",
   "@recordsSynced": {
     "placeholders": {
@@ -6095,7 +6116,7 @@
       }
     }
   },
-  "recordsClinicCode": "Code from a clinic",
+  "recordsClinicCode": "Clinic code",
   "recordsToDo": "What to do",
   "recordsDoctorWrote": "What the doctor wrote",
   "recordsGoToHospital": "Go to a hospital",
@@ -6488,14 +6509,6 @@
   "trackSources": "Data sources",
   "trackPlan": "What to track",
   "trackNotChecked": "Not checked",
-  "trackDosesLate": "{n, plural, =1{1 dose late} other{{n} doses late}}",
-  "@trackDosesLate": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "trackTopic": "{topic, select, glucose{Glucose} checks{Check-ups} heart{Heart} sleep{Sleep} move{Moving} body{Body} food{Food} mind{Mind} breath{Breathing} medicines{Medicines} labs{Tests} symptoms{Symptoms} cycle{Cycle} other{{topic}}}",
   "@trackTopic": {
     "placeholders": {
@@ -6873,29 +6886,7 @@
       }
     }
   },
-  "trackLooks": "{n} of {all} topics need a look",
-  "@trackLooks": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "all": {
-        "type": "int"
-      }
-    }
-  },
-  "trackToLookAt": "to look at",
-  "trackNoLook": "Nothing to look at",
   "trackDoctorPage": "One page for your doctor",
-  "trackRecords": "Records",
-  "trackLateCheck": "{name} late",
-  "@trackLateCheck": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "trackLastNight": "last night",
   "trackFrom": "{source, select, watch{From your watch} phone{From this phone} meter{From your meter} scale{From your scale} cuff{From your cuff} lab{From a lab report} clinic{From a visit} person{Typed by you} other{{source}}}",
   "@trackFrom": {
@@ -6970,6 +6961,10 @@
   "trackQuestions": "3 quick questions",
   "trackMedicines": "Your medicines",
   "trackResearch": "Research",
+  "trackNeedLook": "To look at",
+  "trackLatest": "Latest",
+  "trackTopics": "Topics",
+  "trackAll": "All",
   "visitsBook": "Book a visit",
   "visitsMove": "Move your visit",
   "visitsKind": "{kind, select, video{Video} voice{Voice} inPerson{In person} chat{Chat} other{{kind}}}",
@@ -7225,9 +7220,9 @@
       }
     }
   },
-  "visitsView": "View appointment",
+  "visitsView": "See the visit",
   "visitsGoHome": "Go home",
-  "visitsAppointments": "Appointments",
+  "visitsAppointments": "Your visits",
   "visitsShow": "Show",
   "visitsUpcoming": "Upcoming",
   "visitsPast": "Past",
@@ -7550,6 +7545,7 @@
   "visitsYourTurn": "Your turn. Please go in",
   "visitsCannotCome": "I cannot come",
   "visitsNoQueue": "This visit has no queue",
+  "visitsClinicCode": "Clinic code",
   "medicineUnit": "{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{mL} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}",
   "@medicineUnit": {
     "placeholders": {
@@ -7813,7 +7809,7 @@
       }
     }
   },
-  "recordGroup": "{group, select, tests{Tests} medicines{Medicines} visits{Visits} stays{Stays} vaccines{Vaccines} wellness{Wellness} papers{Papers} keptInApp{Kept in this app} other{{group}}}",
+  "recordGroup": "{group, select, tests{Tests} medicines{Medicines} visits{Visits} stays{Stays} vaccines{Vaccines} wellness{Readings} papers{Papers} other{{group}}}",
   "@recordGroup": {
     "placeholders": {
       "group": {
@@ -7821,7 +7817,7 @@
       }
     }
   },
-  "recordCategory": "{category, select, labReports{Lab reports} imaging{Imaging reports} biopsies{Biopsy results} prescriptions{Prescriptions} visitNotes{Doctor''s notes} dischargeSummaries{Discharge summaries} admissions{Intake forms} surgeries{Surgery notes} vaccinations{Vaccination records} vitals{Vitals} mentalHealth{Mental health notes} therapy{Therapy notes} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family history} insurance{Insurance and billing} emergencyContacts{Emergency contacts} directives{Advance directives} consentForms{Consent forms} selfTracking{Personal tracking} other{{category}}}",
+  "recordCategory": "{category, select, labReports{Lab reports} imaging{Imaging reports} biopsies{Biopsy results} prescriptions{Prescriptions} visitNotes{Doctor''s notes} dischargeSummaries{Discharge summaries} admissions{Intake forms} surgeries{Surgery notes} vaccinations{Vaccination records} vitals{Vitals} mentalHealth{Mental health notes} therapy{Therapy notes} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family history} directives{Advance directives} consentForms{Consent forms} other{{category}}}",
   "@recordCategory": {
     "placeholders": {
       "category": {
@@ -7829,7 +7825,7 @@
       }
     }
   },
-  "recordCategoryShort": "{category, select, labReports{Lab} imaging{Imaging} biopsies{Biopsy} prescriptions{Medicines} visitNotes{Notes} dischargeSummaries{Discharge} admissions{Intake} surgeries{Surgery} vaccinations{Vaccines} vitals{Vitals} mentalHealth{Mental health} therapy{Therapy} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family} insurance{Insurance} emergencyContacts{Emergency contacts} directives{Directives} consentForms{Consent} selfTracking{Tracking} other{{category}}}",
+  "recordCategoryShort": "{category, select, labReports{Lab} imaging{Imaging} biopsies{Biopsy} prescriptions{Medicines} visitNotes{Notes} dischargeSummaries{Discharge} admissions{Intake} surgeries{Surgery} vaccinations{Vaccines} vitals{Vitals} mentalHealth{Mental health} therapy{Therapy} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family} directives{Directives} consentForms{Consent} other{{category}}}",
   "@recordCategoryShort": {
     "placeholders": {
       "category": {
@@ -8712,5 +8708,7 @@
     }
   },
   "careCallNow": "Call now",
-  "doctorKm": "{km} km"
+  "doctorKm": "{km} km",
+  "visitCheckIn": "Check in",
+  "visitQueue": "Queue"
 }

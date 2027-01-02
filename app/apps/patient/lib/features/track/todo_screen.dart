@@ -7,9 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/log_measure.dart';
-import '../../shared/measure_words.dart';
 import '../../shared/open_steps.dart';
-import '../../shared/visit_words.dart';
 import 'widgets/booking.dart';
 
 /// What is left to do, from the doctor and from the check-ups? The late ones first, what is done last.
@@ -21,7 +19,7 @@ class TodoScreen extends ConsumerWidget {
     final w = context.words, open = ref.watch(openStepsProvider), today = context.say.now.indiaDay;
     final done = ref.watch(stepsProvider).where((s) => s.done).toList(), all = [...open, ...done];
     final late = open.where((s) => s.lateOn(today)).length;
-    final next = open.map(_measureOf).nonNulls.where(context.canBook).firstOrNull;
+    final next = open.map(measureOfStep).nonNulls.where(context.canBook).firstOrNull;
     return EmdPage(
       head: EmdHead(w.trackTodo, leading: const BackKey()),
       foot: next == null
@@ -51,33 +49,18 @@ class TodoScreen extends ConsumerWidget {
     );
   }
 
-  static Measure? _measureOf(Step s) => s.measure == null ? null : findMeasure(s.measure!);
-
   Widget _row(BuildContext context, WidgetRef ref, Step s, Day today) {
-    final w = context.words, m = _measureOf(s), late = s.lateOn(today), from = s.from, by = s.by;
-    final sub = [
-      if (from != null) shortName(from),
-      if (late) _late(context, today.since(by!)) else if (by != null) w.trackBy(context.say.date(by)),
-    ].join(', ');
+    final m = measureOfStep(s);
     return EmdRow(
-      // a check-up of our own list has a name in both languages, what a doctor wrote stays as it is
-      from == null && m?.shape == Shape.event ? context.nameOf(m!) : s.title,
+      context.stepName(s),
       obj: m == null ? Obj.tick : measureObj(m),
-      sub: s.done
-          ? w.trackDone
-          : sub.isEmpty
-          ? null
-          : sub[0].toUpperCase() + sub.substring(1),
-      subTone: late ? Tone.warn : Tone.muted,
+      sub: s.done ? context.words.trackDone : context.stepWhen(s, today),
+      subTone: s.lateOn(today) ? Tone.warn : Tone.muted,
       picked: s.done,
       many: true,
       onPressed: () => _tick(context, ref, s, m),
     );
   }
-
-  /// "9 days late", "4 months late".
-  static String _late(BuildContext context, int days) =>
-      days < 45 ? context.words.trackDaysLate(days) : context.words.trackMonthsLate((days / 30.4).round());
 
   /// A check-up is only done with a day, and that day also counts as the last one.
   Future<void> _tick(BuildContext context, WidgetRef ref, Step s, Measure? m) async {

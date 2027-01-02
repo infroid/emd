@@ -165,15 +165,19 @@ class KeyItem {
 ///
 /// [EmdKeys.big] is for things you choose by sight: three to a row, each an object.
 class EmdKeys extends StatelessWidget {
-  const EmdKeys(this.items, {super.key, this.columns = 4}) : big = false;
-  const EmdKeys.big(this.items, {super.key, this.columns = 3}) : big = true;
+  const EmdKeys(this.items, {super.key, this.columns = 4, this.least = 0}) : big = false;
+  const EmdKeys.big(this.items, {super.key, this.columns = 3}) : big = true, least = 0;
   final List<KeyItem> items;
   final int columns;
+
+  /// The least width of a place at usual letters, for a long list of keys: with large letters fewer stand in a row.
+  final double least;
   final bool big;
 
   @override
   Widget build(BuildContext context) => EmdGrid(
     columns: columns,
+    least: least,
     children: [for (final item in items) _KeyWithWord(item, big: big)],
   );
 }

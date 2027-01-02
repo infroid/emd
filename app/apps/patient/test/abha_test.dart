@@ -50,6 +50,15 @@ void main() {
       expect(find.text('Your token'), findsOneWidget);
     });
 
+    testWidgets('the light goes off when the page is left', (tester) async {
+      final phone = await openPhone(tester, const PatientApp(first: '/visits'));
+      await phone.press(RegExp('^Check in'));
+      await phone.press('Light');
+      await tester.binding.handlePopRoute();
+      await phone.wait();
+      expect(phone.page, 'appointments');
+    });
+
     testWidgets('another code, and no camera', (tester) async {
       final phone = await openPhone(tester, scan), camera = phone.memory.read(phoneToolsProvider) as PretendPhone;
       camera.code = 'https://example.com/menu';

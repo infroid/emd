@@ -1355,6 +1355,9 @@ class AppWordsHi extends AppWords {
   String get abhaChildMissing => 'जन्म की तारीख और दोनों विकल्प भरें।';
 
   @override
+  String get abhaScanCheckedIn => 'आपका चेक इन हो गया';
+
+  @override
   String get briefTitle => 'सुबह की झलक';
 
   @override
@@ -1538,7 +1541,7 @@ class AppWordsHi extends AppWords {
   String get clinicTryOther => 'दूसरा कोड आज़माएँ';
 
   @override
-  String get doctorsTitle => 'डॉक्टर खोजें';
+  String get doctorsTitle => 'डॉक्टर';
 
   @override
   String get doctorsYourVisits => 'आपकी मुलाकातें';
@@ -1559,11 +1562,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get doctorsSoonest => 'सबसे जल्दी उपलब्ध';
-
-  @override
-  String doctorsAllOf(int n) {
-    return 'सभी $n';
-  }
 
   @override
   String doctorsSayAllOf(int n) {
@@ -2103,6 +2101,15 @@ class AppWordsHi extends AppWords {
 
   @override
   String get doctorsAllCities => 'सभी';
+
+  @override
+  String get doctorsSayAllVisits => 'आपकी सभी मुलाकातें';
+
+  @override
+  String get doctorsFind => 'डॉक्टर खोजें';
+
+  @override
+  String get doctorsAtClinic => 'चेक इन या क्लिनिक का कोड';
 
   @override
   String get emergencyTitle => 'आपातकाल';
@@ -3904,6 +3911,9 @@ class AppWordsHi extends AppWords {
   String get homeInApp => 'ऐप में';
 
   @override
+  String get homeEverything => 'ऐप में सब कुछ';
+
+  @override
   String get homeBodyMap => 'शरीर का नक्शा';
 
   @override
@@ -3989,7 +3999,7 @@ class AppWordsHi extends AppWords {
   String get homeOpen => 'खोलें';
 
   @override
-  String get homeNext => 'आगे';
+  String get homeNext => 'अगले कदम';
 
   @override
   String get homeNotNow => 'अभी नहीं';
@@ -4014,6 +4024,35 @@ class AppWordsHi extends AppWords {
 
   @override
   String get homeReadOffer => 'आपके लिए छोटे लेख';
+
+  @override
+  String homeLooks(int n) {
+    return '$n पर ध्यान दें';
+  }
+
+  @override
+  String homeDanger(String name, String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'low': 'कम', 'other': 'ज़्यादा'});
+    return '$name $_temp0';
+  }
+
+  @override
+  String get homeAlsoVisits => 'अपॉइंटमेंट, बुकिंग, लाइन';
+
+  @override
+  String get homeAlsoPharmacy => 'ऑर्डर, दवा मंगाना, डिलीवरी';
+
+  @override
+  String get homeAlsoReminders => 'अलार्म, सूचना';
+
+  @override
+  String get homeAlsoAdd => 'अपलोड, स्कैन, फ़ोटो, रिपोर्ट';
+
+  @override
+  String get homeAlsoInsurance => 'पॉलिसी, क्लेम, कैशलेस';
+
+  @override
+  String get homeAlsoPrivacy => 'कौन देख सकता है, साझा, सहमति, हटाना';
 
   @override
   String get insuranceTitle => 'बीमा';
@@ -7436,9 +7475,6 @@ class AppWordsHi extends AppWords {
   String get recordsMore => 'और';
 
   @override
-  String get recordsCounter => 'काउंटर पर चेक इन करें';
-
-  @override
   String recordsSynced(String moment) {
     return 'ABDM, $moment';
   }
@@ -8774,12 +8810,6 @@ class AppWordsHi extends AppWords {
   String get trackNotChecked => 'देखा नहीं गया';
 
   @override
-  String trackDosesLate(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n खुराकें देर से', one: '1 खुराक देर से');
-    return '$_temp0';
-  }
-
-  @override
   String trackTopic(String topic) {
     String _temp0 = intl.Intl.selectLogic(topic, {
       'glucose': 'शुगर',
@@ -9212,26 +9242,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String trackLooks(int n, int all) {
-    return '$all में से $n विषयों पर ध्यान दें';
-  }
-
-  @override
-  String get trackToLookAt => 'पर ध्यान दें';
-
-  @override
-  String get trackNoLook => 'ध्यान देने को कुछ नहीं';
-
-  @override
   String get trackDoctorPage => 'डॉक्टर के लिए एक पन्ना';
-
-  @override
-  String get trackRecords => 'रिकॉर्ड';
-
-  @override
-  String trackLateCheck(String name) {
-    return '$name में देरी';
-  }
 
   @override
   String get trackLastNight => 'कल रात';
@@ -9323,6 +9334,18 @@ class AppWordsHi extends AppWords {
 
   @override
   String get trackResearch => 'शोध';
+
+  @override
+  String get trackNeedLook => 'ध्यान दें';
+
+  @override
+  String get trackLatest => 'नई माप';
+
+  @override
+  String get trackTopics => 'विषय';
+
+  @override
+  String get trackAll => 'सभी';
 
   @override
   String get visitsBook => 'मुलाकात बुक करें';
@@ -9594,7 +9617,7 @@ class AppWordsHi extends AppWords {
   String get visitsGoHome => 'होम पर जाएँ';
 
   @override
-  String get visitsAppointments => 'मुलाकातें';
+  String get visitsAppointments => 'आपकी मुलाकातें';
 
   @override
   String get visitsShow => 'दिखाएँ';
@@ -10114,6 +10137,9 @@ class AppWordsHi extends AppWords {
 
   @override
   String get visitsNoQueue => 'इस मुलाकात की कोई लाइन नहीं है';
+
+  @override
+  String get visitsClinicCode => 'क्लिनिक का कोड';
 
   @override
   String medicineUnit(String unit, num n) {
@@ -10666,9 +10692,8 @@ class AppWordsHi extends AppWords {
       'visits': 'मुलाकातें',
       'stays': 'भर्ती',
       'vaccines': 'टीके',
-      'wellness': 'सेहत',
+      'wellness': 'माप',
       'papers': 'कागज़ात',
-      'keptInApp': 'इसी ऐप में',
       'other': '$group',
     });
     return '$_temp0';
@@ -10692,11 +10717,8 @@ class AppWordsHi extends AppWords {
       'dentalAndVision': 'दाँत और आँखें',
       'allergies': 'एलर्जी',
       'familyHistory': 'परिवार की बीमारियाँ',
-      'insurance': 'बीमा और बिल',
-      'emergencyContacts': 'आपात संपर्क',
       'directives': 'पहले से लिखी इच्छाएँ',
       'consentForms': 'सहमति फ़ॉर्म',
-      'selfTracking': 'खुद का हिसाब',
       'other': '$category',
     });
     return '$_temp0';
@@ -10720,11 +10742,8 @@ class AppWordsHi extends AppWords {
       'dentalAndVision': 'दाँत और आँखें',
       'allergies': 'एलर्जी',
       'familyHistory': 'परिवार',
-      'insurance': 'बीमा',
-      'emergencyContacts': 'आपात संपर्क',
       'directives': 'इच्छाएँ',
       'consentForms': 'सहमति',
-      'selfTracking': 'हिसाब',
       'other': '$category',
     });
     return '$_temp0';
@@ -11733,4 +11752,10 @@ class AppWordsHi extends AppWords {
   String doctorKm(Object km) {
     return '$km किमी';
   }
+
+  @override
+  String get visitCheckIn => 'चेक इन';
+
+  @override
+  String get visitQueue => 'लाइन';
 }

@@ -192,6 +192,18 @@ class _BodyViewState extends State<BodyView> {
     }, seen);
   }
 
+  /// Puts everything where it belongs. What goes wrong here must not take the page with it: then the still picture comes back.
+  bool _put(BodyScene scene, BodyMotion m) {
+    try {
+      scene.apply(m, _size, widget.top);
+      return true;
+    } on Object catch (e, where) {
+      FlutterError.reportError(FlutterErrorDetails(exception: e, stack: where, library: 'emd_body3d'));
+      WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _fail(e) : null);
+      return false;
+    }
+  }
+
   void _fail(Object e) {
     if (_failed != null) return;
     widget.onFailed?.call(e);
@@ -203,7 +215,7 @@ class _BodyViewState extends State<BodyView> {
 
   void _tick(Duration _, double seconds) {
     final m = widget.motion, scene = _scene;
-    if (scene == null || _size.isEmpty) return;
+    if (scene == null || _failed != null || _size.isEmpty) return;
     // After a sleep the first step would be as long as the sleep.
     m.step(seconds.clamp(0, 1 / 20));
     if (_ready && _travelling && m.travelling) {
@@ -212,7 +224,7 @@ class _BodyViewState extends State<BodyView> {
       _sharpness.rest();
     }
     scene.scene.renderScale = m.travelling ? _sharpness.moving : 1;
-    scene.apply(m, _size, widget.top);
+    if (!_put(scene, m)) return;
     _floor.value = (scene.floor, scene.shadow);
     widget.spots?.value = _spots(scene, m);
     if (!m.atRest || !_ready) _wake();
@@ -279,7 +291,7 @@ class _BodyViewState extends State<BodyView> {
         m.room(figure: widget.figure, shape: size.width / free, covered: widget.covered);
         if (scene == null) return const SizedBox.expand();
         scene.page = context.c.bg;
-        scene.apply(m, size, widget.top);
+        if (!_put(scene, m)) return const SizedBox.expand();
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTapUp: (d) => widget.onTouch?.call(scene.touch(d.localPosition, size, m)),

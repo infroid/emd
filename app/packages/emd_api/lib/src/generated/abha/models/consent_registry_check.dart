@@ -4,7 +4,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 
 import 'consent_registry.dart';
 
-abstract final class _Scalar130 {
+abstract final class _Scalar131 {
   static mapped1.Day read(Object? value) {
     if (!_matches6(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -38,7 +38,7 @@ class ConsentRegistryCheck {
     registry: ConsentRegistry.fromJson(json["registry"]),
     registrationId: json["registrationId"] as String,
     council: json.containsKey("council") ? json["council"] as String : null,
-    checkedOn: _Scalar130.read(json["checkedOn"]),
+    checkedOn: _Scalar131.read(json["checkedOn"]),
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -65,7 +65,7 @@ class ConsentRegistryCheck {
     "registry": this.registry.toJson(),
     "registrationId": this.registrationId,
     if (this.council != null) "council": this.council,
-    "checkedOn": _Scalar130.write(this.checkedOn),
+    "checkedOn": _Scalar131.write(this.checkedOn),
   };
 }
 

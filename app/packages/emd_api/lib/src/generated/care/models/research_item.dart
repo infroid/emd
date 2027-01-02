@@ -6,7 +6,7 @@ import 'evidence_strength.dart';
 import 'research_point.dart';
 import 'research_source.dart';
 
-abstract final class _Scalar399 {
+abstract final class _Scalar400 {
   static mapped1.Day read(Object? value) {
     if (!_matches17(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -23,7 +23,7 @@ abstract final class _Scalar399 {
   }
 }
 
-abstract final class _Scalar400 {
+abstract final class _Scalar401 {
   static mapped1.Day read(Object? value) {
     if (!_matches18(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -40,7 +40,7 @@ abstract final class _Scalar400 {
   }
 }
 
-abstract final class _Scalar402 {
+abstract final class _Scalar403 {
   static mapped1.Day read(Object? value) {
     if (!_matches19(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -135,10 +135,10 @@ class ResearchItem {
     sources: (json["sources"] as List<Object?>)
         .map((item) => ResearchSource.fromJson(item as Map<String, Object?>))
         .toList(),
-    addedOn: _Scalar399.read(json["addedOn"]),
-    changedOn: json.containsKey("changedOn") ? _Scalar400.read(json["changedOn"]) : null,
+    addedOn: _Scalar400.read(json["addedOn"]),
+    changedOn: json.containsKey("changedOn") ? _Scalar401.read(json["changedOn"]) : null,
     change: json.containsKey("change") ? json["change"] as String : null,
-    checkedOn: json.containsKey("checkedOn") ? _Scalar402.read(json["checkedOn"]) : null,
+    checkedOn: json.containsKey("checkedOn") ? _Scalar403.read(json["checkedOn"]) : null,
     checkedBy: json.containsKey("checkedBy") ? json["checkedBy"] as String : null,
     additionalProperties: {
       for (final entry in json.entries)
@@ -242,17 +242,17 @@ class ResearchItem {
     "whoWasStudied": this.whoWasStudied,
     "notKnown": this.notKnown,
     "sources": this.sources.map((item) => item.toJson()).toList(),
-    "addedOn": _Scalar399.write(this.addedOn),
+    "addedOn": _Scalar400.write(this.addedOn),
     if (this.changedOn != null)
       "changedOn": switch (this.changedOn) {
         null => null,
-        final item => _Scalar400.write(item),
+        final item => _Scalar401.write(item),
       },
     if (this.change != null) "change": this.change,
     if (this.checkedOn != null)
       "checkedOn": switch (this.checkedOn) {
         null => null,
-        final item => _Scalar402.write(item),
+        final item => _Scalar403.write(item),
       },
     if (this.checkedBy != null) "checkedBy": this.checkedBy,
   };

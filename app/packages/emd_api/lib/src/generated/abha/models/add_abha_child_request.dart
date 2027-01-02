@@ -5,7 +5,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 import 'abha_child_relation.dart';
 import 'abha_gender.dart';
 
-abstract final class _Scalar109 {
+abstract final class _Scalar110 {
   static mapped1.Day read(Object? value) {
     if (!_matches5(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -36,7 +36,7 @@ class AddAbhaChildRequest {
 
   factory AddAbhaChildRequest.fromJson(Map<String, Object?> json) => AddAbhaChildRequest(
     name: json["name"] as String,
-    birthDate: _Scalar109.read(json["birthDate"]),
+    birthDate: _Scalar110.read(json["birthDate"]),
     gender: AbhaGender.fromJson(json["gender"]),
     relation: AbhaChildRelation.fromJson(json["relation"]),
     additionalProperties: {
@@ -63,7 +63,7 @@ class AddAbhaChildRequest {
     for (final entry in additionalProperties.entries)
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "name": this.name,
-    "birthDate": _Scalar109.write(this.birthDate),
+    "birthDate": _Scalar110.write(this.birthDate),
     "gender": this.gender.toJson(),
     "relation": this.relation.toJson(),
   };

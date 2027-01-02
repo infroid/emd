@@ -51,11 +51,11 @@ export function DiscSmall({ words, tone, children }) { return <span className={c
 /** What a press on the disc does: "Mark taken". */
 export function DiscAction({ words, children }) { return <span className="go">{words || children}</span>; }
 
-/** The dial, small: alone in a row, or in Rings. Without parts, share or value there is no ring. */
-export function MiniDial({ parts, tone, number, unit, obj, icon, size, raised, flat, label, ...f }) {
+/** The dial, small: alone in a row, or in Rings. Without parts, share or value there is no ring. alert lights up a key without a ring: warn, or bad for what cannot wait. */
+export function MiniDial({ parts, tone, number, unit, obj, icon, size, raised, flat, alert, label, ...f }) {
   const r = read(f), ring = list(parts).length > 0 || r.share != null || (r.value != null && (r.lo != null || r.hi != null)), s = num(size, 88);
   return (
-    <span className={cx('e-mini e-relief e-sinks', ring && 'ring', yes(raised) && 'raised', yes(flat) && 'flat', s <= 60 && 'tiny')} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} style={{ '--size': `${s}px` }}>
+    <span className={cx('e-mini e-relief e-sinks', ring && 'ring', yes(raised) && 'raised', yes(flat) && 'flat', s <= 60 && 'tiny', alert && !ring && `lit ${alert}`)} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} style={{ '--size': `${s}px` }}>
       {ring && <Groove parts={parts} tone={tone} width={22} {...r} />}
       <span className="in e-relief">{number != null ? <Fit><b>{number}</b>{unit && <i className="u">{unit}</i>}</Fit> : <Pic obj={obj} icon={icon} />}</span>
     </span>
@@ -63,10 +63,10 @@ export function MiniDial({ parts, tone, number, unit, obj, icon, size, raised, f
 }
 /** Small dials side by side, for things you know by sight: medicines, readings, people. Put Ring inside. */
 export function Rings({ columns = 3, children }) { return <div className="e-grid" style={{ '--cols': columns }}>{children}</div>; }
-/** One small dial with its name. subTone or the tone of the ring colours the last line. */
-export function Ring({ label, under, sub, subTone, href, press, say, tone, size, ...dial }) {
-  const pressed = href || yes(press), Box = pressed ? Tap : 'div', t = subTone || { late: 'bad', watch: 'warn' }[tone];
-  return <Box className="e-ring" {...(pressed ? { href, say } : { 'aria-label': say })}><MiniDial {...dial} tone={tone} size={size} raised={!!pressed} /><Whole className="t">{label}</Whole>{under && <span className="s">{under}</span>}{sub && <span className={cx('s', t)}>{sub}</span>}</Box>;
+/** One small dial with its name. subTone, alert or the tone of the ring colours the last line. */
+export function Ring({ label, under, sub, subTone, href, press, say, tone, size, alert, ...dial }) {
+  const pressed = href || yes(press), Box = pressed ? Tap : 'div', t = subTone || alert || { late: 'bad', watch: 'warn' }[tone];
+  return <Box className="e-ring" {...(pressed ? { href, say } : { 'aria-label': say })}><MiniDial {...dial} alert={alert} tone={tone} size={size} raised={!!pressed} /><Whole className="t">{label}</Whole>{under && <span className="s">{under}</span>}{sub && <span className={cx('s', t)}>{sub}</span>}</Box>;
 }
 
 /** The one number of a screen, with its unit and a short line above it. */

@@ -2,16 +2,10 @@ import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/features.dart';
 import '../../shared/medical_id.dart';
 import '../../shared/research_fit.dart';
-
-/// The next visit with a time. Null: none is booked, or it could not be loaded. Home does not stop for that.
-final nextVisitProvider = Provider.autoDispose<Visit?>((ref) {
-  final booked = ref.watch(visitsProvider(VisitWhen.upcoming)).value?.items ?? const [];
-  final timed = booked.where((v) => v.startsAt != null && v.kind != VisitKind.chat).toList()
-    ..sort((a, b) => a.startsAt!.compareTo(b.startsAt!));
-  return timed.firstOrNull;
-});
+import '../../shared/uses.dart';
 
 /// Nothing was logged on this phone yet: no dose and no reading. Then Home asks for one thing at a time.
 final isNewHereProvider = Provider.autoDispose<bool>(
@@ -36,6 +30,16 @@ final relativeSosProvider = Provider.autoDispose<List<CaredPerson>>(
   ],
 );
 
+/// Every part of the app, the most used first. The order is made when Home opens and stays until it is left for another tab: a key never
+/// moves away under a finger, and it is where it was when the person comes back from its page.
+final menuProvider = Provider.autoDispose<List<Feature>>((ref) {
+  final child = ref.watch(isAdultProvider.select((adult) => adult.value == false));
+  return [
+    for (final f in mostUsed(ref.read(usesProvider)))
+      if (!child || !f.adults) f,
+  ];
+});
+
 /// What helps most once the first medicine is there. One at a time, and only as long as Home has no readings to show in its place.
 enum NextStep { contact, medicalId }
 
@@ -53,16 +57,13 @@ final nextStepProvider = Provider.autoDispose<NextStep?>((ref) {
 final offersReadsProvider = Provider.autoDispose<bool>((ref) {
   if (ref.watch(readTopicsProvider) != null || ref.watch(isAdultProvider).value != true) return false;
   if (ref.watch(nextStepProvider) != null) return false;
-  return ref.watch(homeReadingsProvider).isNotEmpty || (ref.watch(currentMedicinesProvider)?.isNotEmpty ?? false);
+  return ref.watch(anyReadingProvider) || (ref.watch(currentMedicinesProvider)?.isNotEmpty ?? false);
 });
 
-/// The readings for Home: every one off its target, and with the heart at least two.
-final homeReadingsProvider = Provider.autoDispose<List<MeasureNow>>((ref) {
-  final all = [for (final topic in ref.watch(topicsProvider)) ...topic.measured]
-      .where((m) => m.measure.scale != null && !m.measure.fromLab);
-  final off = all.where((m) => m.off), heart = all.where((m) => !m.off && m.measure.topic == Topic.heart);
-  return [...off, ...heart.take(2 - off.length.clamp(0, 2))];
-});
+/// Whether "Your health" has anything to show yet: a reading, or a value of a lab.
+final anyReadingProvider = Provider.autoDispose<bool>(
+  (ref) => ref.watch(topicsProvider).any((topic) => topic.measured.isNotEmpty),
+);
 
 /// The morning brief as a message of the day. The phone makes it, so the server does not list it. Null: it is still too early, it is
 /// switched off, the person is a child, or there is nothing yet that it could tell.

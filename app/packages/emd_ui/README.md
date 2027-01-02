@@ -34,7 +34,7 @@ The design itself, with a page to tap through, is `mockup/neu`. This is its vers
 | Hero | `EmdDial.parts` or `.share` (what is done), `.gauge` (a reading and its target), `.plain` (anything else) with `DiscTitle`, `DiscSmall`, `DiscNumber`, `DiscAction`; `EmdBig`; `EmdWho`, `small` above many keys; `Words.title` | `Dial`, `Big`, `Who`, `h2.say` |
 | A line under the hero that opens a list | `EmdUnder` | `.under` |
 | Finished, or one object and one sentence | `EmdMoment`, `EmdDish` | `Moment`, `.dish` |
-| Small dials side by side, one at the end of a row | `EmdRings`, `EmdMiniDial.end` | `Rings`, `Dial mini` |
+| Small dials side by side, one at the end of a row. `alert` lights one up when something behind it needs a look, `sub` says what | `EmdRings`, `EmdMiniDial.end` | `Rings`, `Dial mini` |
 | The body, with parts to choose | `BodyStage` of `emd_body3d`, only in the patient app | `OrFigure` |
 | The same thing seen in several ways, such as the body with its muscles or bones | `EmdViews` with `ViewItem`s, `WatchDot` where something needs a look | |
 | Things to press, by sight | `EmdKeys`, `EmdKeys.big` | `Keys`, `Keys big` |

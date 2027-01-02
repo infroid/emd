@@ -2,7 +2,8 @@ import 'package:emd_data/emd_data.dart';
 import 'package:emd_patient/app/app.dart';
 import 'package:emd_patient/shared/research_fit.dart';
 import 'package:emd_test/emd_test.dart';
-import 'package:flutter/widgets.dart' show Size, ValueKey;
+import 'package:emd_ui/emd_ui.dart' show EmdPage;
+import 'package:flutter/widgets.dart' show Offset, Size, ValueKey;
 
 final _today = Day(2026, 6, 12);
 
@@ -70,6 +71,7 @@ void main() {
 
   testWidgets('"Not now" is an answer: no topic, and Home does not ask again', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/home'));
+    await tester.ensureVisible(find.text('Short reads for you'));
     await phone.press('Short reads for you');
     await phone.press('Not now');
     expect(phone.page, 'home');
@@ -91,13 +93,17 @@ void main() {
     final phone = await openPhone(tester, const PatientApp(first: '/home'));
     phone.memory.read(readTopicsProvider.notifier).useMedicalId();
     await phone.wait();
+    expect(find.text('Today’s read'), findsOneWidget);
+    await tester.ensureVisible(find.text('Next steps'));
     await phone.press(RegExp('^Does yoga help'));
     expect(phone.page, 'researchDetail');
     expect(find.bySemanticsLabel('How sure is this? Early signs, 1 of 3'), findsOneWidget);
     expect(find.text('Not checked by a doctor'), findsOneWidget);
     await phone.press('Back');
     expect(find.text('Today’s read'), findsNothing, reason: 'it was read');
-    await phone.press('Your health');
+    await tester.drag(find.byType(EmdPage), const Offset(0, 900));
+    await phone.wait();
+    await phone.press(RegExp('^Your health'));
     await tester.ensureVisible(find.text('Research'));
     await phone.press('Research');
     expect(find.text('Read again'), findsOneWidget);

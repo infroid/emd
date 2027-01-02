@@ -2195,6 +2195,12 @@ abstract class AppWords {
   /// **'Fill in the birth date and both choices.'**
   String get abhaChildMissing;
 
+  /// No description provided for @abhaScanCheckedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You are checked in'**
+  String get abhaScanCheckedIn;
+
   /// No description provided for @briefTitle.
   ///
   /// In en, this message translates to:
@@ -2492,13 +2498,13 @@ abstract class AppWords {
   /// No description provided for @doctorsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Find a doctor'**
+  /// **'Doctors'**
   String get doctorsTitle;
 
   /// No description provided for @doctorsYourVisits.
   ///
   /// In en, this message translates to:
-  /// **'Your appointments'**
+  /// **'Your visits'**
   String get doctorsYourVisits;
 
   /// No description provided for @doctorsSearch.
@@ -2530,12 +2536,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Available soonest'**
   String get doctorsSoonest;
-
-  /// No description provided for @doctorsAllOf.
-  ///
-  /// In en, this message translates to:
-  /// **'All {n}'**
-  String doctorsAllOf(int n);
 
   /// No description provided for @doctorsSayAllOf.
   ///
@@ -3340,6 +3340,24 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'All'**
   String get doctorsAllCities;
+
+  /// No description provided for @doctorsSayAllVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'All your visits'**
+  String get doctorsSayAllVisits;
+
+  /// No description provided for @doctorsFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a doctor'**
+  String get doctorsFind;
+
+  /// No description provided for @doctorsAtClinic.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in or clinic code'**
+  String get doctorsAtClinic;
 
   /// No description provided for @emergencyTitle.
   ///
@@ -5897,6 +5915,12 @@ abstract class AppWords {
   /// **'In the app'**
   String get homeInApp;
 
+  /// No description provided for @homeEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in the app'**
+  String get homeEverything;
+
   /// No description provided for @homeBodyMap.
   ///
   /// In en, this message translates to:
@@ -6044,7 +6068,7 @@ abstract class AppWords {
   /// No description provided for @homeNext.
   ///
   /// In en, this message translates to:
-  /// **'Next'**
+  /// **'Next steps'**
   String get homeNext;
 
   /// No description provided for @homeNotNow.
@@ -6088,6 +6112,54 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Short reads for you'**
   String get homeReadOffer;
+
+  /// No description provided for @homeLooks.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} to look at'**
+  String homeLooks(int n);
+
+  /// No description provided for @homeDanger.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {side, select, low{low} other{high}}'**
+  String homeDanger(String name, String side);
+
+  /// No description provided for @homeAlsoVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'appointments, bookings, queue'**
+  String get homeAlsoVisits;
+
+  /// No description provided for @homeAlsoPharmacy.
+  ///
+  /// In en, this message translates to:
+  /// **'order, refill, delivery'**
+  String get homeAlsoPharmacy;
+
+  /// No description provided for @homeAlsoReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'alarms, notifications'**
+  String get homeAlsoReminders;
+
+  /// No description provided for @homeAlsoAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'upload, scan, photo, report'**
+  String get homeAlsoAdd;
+
+  /// No description provided for @homeAlsoInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'policy, claims, cashless'**
+  String get homeAlsoInsurance;
+
+  /// No description provided for @homeAlsoPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'who can see, sharing, consent, delete'**
+  String get homeAlsoPrivacy;
 
   /// No description provided for @insuranceTitle.
   ///
@@ -11081,12 +11153,6 @@ abstract class AppWords {
   /// **'More'**
   String get recordsMore;
 
-  /// No description provided for @recordsCounter.
-  ///
-  /// In en, this message translates to:
-  /// **'Check in at a counter'**
-  String get recordsCounter;
-
   /// No description provided for @recordsSynced.
   ///
   /// In en, this message translates to:
@@ -12248,7 +12314,7 @@ abstract class AppWords {
   /// No description provided for @recordsClinicCode.
   ///
   /// In en, this message translates to:
-  /// **'Code from a clinic'**
+  /// **'Clinic code'**
   String get recordsClinicCode;
 
   /// No description provided for @recordsToDo.
@@ -13217,12 +13283,6 @@ abstract class AppWords {
   /// **'Not checked'**
   String get trackNotChecked;
 
-  /// No description provided for @trackDosesLate.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, =1{1 dose late} other{{n} doses late}}'**
-  String trackDosesLate(int n);
-
   /// No description provided for @trackTopic.
   ///
   /// In en, this message translates to:
@@ -13847,41 +13907,11 @@ abstract class AppWords {
   /// **'target {aim}'**
   String trackAim(String aim);
 
-  /// No description provided for @trackLooks.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} of {all} topics need a look'**
-  String trackLooks(int n, int all);
-
-  /// No description provided for @trackToLookAt.
-  ///
-  /// In en, this message translates to:
-  /// **'to look at'**
-  String get trackToLookAt;
-
-  /// No description provided for @trackNoLook.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing to look at'**
-  String get trackNoLook;
-
   /// No description provided for @trackDoctorPage.
   ///
   /// In en, this message translates to:
   /// **'One page for your doctor'**
   String get trackDoctorPage;
-
-  /// No description provided for @trackRecords.
-  ///
-  /// In en, this message translates to:
-  /// **'Records'**
-  String get trackRecords;
-
-  /// No description provided for @trackLateCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} late'**
-  String trackLateCheck(String name);
 
   /// No description provided for @trackLastNight.
   ///
@@ -14014,6 +14044,30 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Research'**
   String get trackResearch;
+
+  /// No description provided for @trackNeedLook.
+  ///
+  /// In en, this message translates to:
+  /// **'To look at'**
+  String get trackNeedLook;
+
+  /// No description provided for @trackLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get trackLatest;
+
+  /// No description provided for @trackTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get trackTopics;
+
+  /// No description provided for @trackAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get trackAll;
 
   /// No description provided for @visitsBook.
   ///
@@ -14396,7 +14450,7 @@ abstract class AppWords {
   /// No description provided for @visitsView.
   ///
   /// In en, this message translates to:
-  /// **'View appointment'**
+  /// **'See the visit'**
   String get visitsView;
 
   /// No description provided for @visitsGoHome.
@@ -14408,7 +14462,7 @@ abstract class AppWords {
   /// No description provided for @visitsAppointments.
   ///
   /// In en, this message translates to:
-  /// **'Appointments'**
+  /// **'Your visits'**
   String get visitsAppointments;
 
   /// No description provided for @visitsShow.
@@ -15287,6 +15341,12 @@ abstract class AppWords {
   /// **'This visit has no queue'**
   String get visitsNoQueue;
 
+  /// No description provided for @visitsClinicCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinic code'**
+  String get visitsClinicCode;
+
   /// No description provided for @medicineUnit.
   ///
   /// In en, this message translates to:
@@ -15704,19 +15764,19 @@ abstract class AppWords {
   /// No description provided for @recordGroup.
   ///
   /// In en, this message translates to:
-  /// **'{group, select, tests{Tests} medicines{Medicines} visits{Visits} stays{Stays} vaccines{Vaccines} wellness{Wellness} papers{Papers} keptInApp{Kept in this app} other{{group}}}'**
+  /// **'{group, select, tests{Tests} medicines{Medicines} visits{Visits} stays{Stays} vaccines{Vaccines} wellness{Readings} papers{Papers} other{{group}}}'**
   String recordGroup(String group);
 
   /// No description provided for @recordCategory.
   ///
   /// In en, this message translates to:
-  /// **'{category, select, labReports{Lab reports} imaging{Imaging reports} biopsies{Biopsy results} prescriptions{Prescriptions} visitNotes{Doctor\'\'s notes} dischargeSummaries{Discharge summaries} admissions{Intake forms} surgeries{Surgery notes} vaccinations{Vaccination records} vitals{Vitals} mentalHealth{Mental health notes} therapy{Therapy notes} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family history} insurance{Insurance and billing} emergencyContacts{Emergency contacts} directives{Advance directives} consentForms{Consent forms} selfTracking{Personal tracking} other{{category}}}'**
+  /// **'{category, select, labReports{Lab reports} imaging{Imaging reports} biopsies{Biopsy results} prescriptions{Prescriptions} visitNotes{Doctor\'\'s notes} dischargeSummaries{Discharge summaries} admissions{Intake forms} surgeries{Surgery notes} vaccinations{Vaccination records} vitals{Vitals} mentalHealth{Mental health notes} therapy{Therapy notes} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family history} directives{Advance directives} consentForms{Consent forms} other{{category}}}'**
   String recordCategory(String category);
 
   /// No description provided for @recordCategoryShort.
   ///
   /// In en, this message translates to:
-  /// **'{category, select, labReports{Lab} imaging{Imaging} biopsies{Biopsy} prescriptions{Medicines} visitNotes{Notes} dischargeSummaries{Discharge} admissions{Intake} surgeries{Surgery} vaccinations{Vaccines} vitals{Vitals} mentalHealth{Mental health} therapy{Therapy} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family} insurance{Insurance} emergencyContacts{Emergency contacts} directives{Directives} consentForms{Consent} selfTracking{Tracking} other{{category}}}'**
+  /// **'{category, select, labReports{Lab} imaging{Imaging} biopsies{Biopsy} prescriptions{Medicines} visitNotes{Notes} dischargeSummaries{Discharge} admissions{Intake} surgeries{Surgery} vaccinations{Vaccines} vitals{Vitals} mentalHealth{Mental health} therapy{Therapy} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family} directives{Directives} consentForms{Consent} other{{category}}}'**
   String recordCategoryShort(String category);
 
   /// No description provided for @recordState.
@@ -17008,6 +17068,18 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{km} km'**
   String doctorKm(Object km);
+
+  /// No description provided for @visitCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get visitCheckIn;
+
+  /// No description provided for @visitQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue'**
+  String get visitQueue;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

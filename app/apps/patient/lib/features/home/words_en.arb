@@ -192,6 +192,7 @@
     }
   },
   "homeInApp": "In the app",
+  "homeEverything": "Everything in the app",
   "homeBodyMap": "Body map",
   "homeAddRecord": "Add",
   "homeSayAddRecord": "Add a record",
@@ -261,7 +262,7 @@
   "homeNoDosesToday": "No doses today",
   "homeTodaysRx": "Today’s prescription",
   "homeOpen": "Open",
-  "homeNext": "Next",
+  "homeNext": "Next steps",
   "homeNotNow": "Not now",
   "homeStepContact": "Add an emergency contact",
   "homeStepMedicalId": "Fill in your Medical ID",
@@ -275,5 +276,30 @@
   },
   "homeClinicCode": "I have a code from my clinic",
   "homeRead": "Today’s read",
-  "homeReadOffer": "Short reads for you"
+  "homeReadOffer": "Short reads for you",
+  "homeLooks": "{n} to look at",
+  "@homeLooks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDanger": "{name} {side, select, low{low} other{high}}",
+  "@homeDanger": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAlsoVisits": "appointments, bookings, queue",
+  "homeAlsoPharmacy": "order, refill, delivery",
+  "homeAlsoReminders": "alarms, notifications",
+  "homeAlsoAdd": "upload, scan, photo, report",
+  "homeAlsoInsurance": "policy, claims, cashless",
+  "homeAlsoPrivacy": "who can see, sharing, consent, delete"
 }

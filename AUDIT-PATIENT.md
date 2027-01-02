@@ -2,6 +2,8 @@
 
 _1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infroid/emd/pull/23)), with made-up data and a pretend server. Everybody in this text is made up. The findings describe build 8. What was fixed since stands under [Fixed since build 8](#fixed-since-build-8). It goes on from [`AUDIT.md`](AUDIT.md#5-patient-app), section 5, and its numbers: P1 to P20 are there, P21 to P62 are new here._
 
+**Second round on build 9:** [Is each thing where it is needed?](#second-round-is-each-thing-where-it-is-needed), P63 to P79.
+
 **Who it is for:** Aarav, 35, with diabetes and asthma, on nine medicines, one of them insulin. One app, 101 screens.
 
 ## Short answer
@@ -54,6 +56,111 @@ State of 1 January 2027, on the branch of [PR #31](https://github.com/infroid/em
 | P31 ⚕ ⚖ | The meal partner gets the food allergies, and only the medicines a diet depends on. Without a food allergy on record the page asks for it | A clinician confirms the lists, a lawyer what may be sent |
 | P33 | A dose without an amount is not counted, so the day can be done. Home says "No dose recorded, ask your prescriber" when it comes near | It is still missing in _Reminders_ |
 | P48, P49 | The 3D body stands on Home, with the readings on one side, _Your health_ and _To do_ on the other. "Take" is a key. _Medicines_ is one press away, which also answers P9 | Memory and battery on a real phone |
+
+## Second round: is each thing where it is needed?
+
+_2 January 2027 (IST), on build 9, code state `2d6a787`. Aman asked for a Home with more room for the body, and whether good things stand in odd places. This round looks only at finding and doing things, from the first press to the last. Findings P63 to P77._
+
+### Short answer
+
+- **Nothing is broken, and much is one shelf off.** 101 screens, all opened, every key pressed, no crash. But pages are sorted by how the app was built (ABHA, Records, Settings), not by what the person is doing at that moment.
+- **The visit is the clearest case.** It is spread over five places: Doctors (a small calendar without a word), Home, Records, ABHA and the queue.
+- **Home is rebuilt.** The body has the room, single readings are gone, one key lights up. _Your health_ has what needs a look on top.
+- **One rule answers nearly all of it:** _a thing stands where the person is when they need it. It has one home. A shortcut exists only for the moment it is needed._
+
+### What a visit looks like to the patient
+
+```mermaid
+flowchart LR
+  subgraph now[Build 9]
+    direction LR
+    A1[Booked visit<br/>Doctors, small calendar] --> A2[Check in<br/>Records, More] --> A3[Clinic code<br/>Records, More] --> A4[Consent forms<br/>Records, More, Kept in this app]
+  end
+  subgraph then[Suggested: one place, Your visits]
+    direction LR
+    B1[Next visit<br/>on top of Doctors] --> B2[Check in<br/>on the visit, on its day] --> B3[Clinic code<br/>in Your visits] --> B4[Consent forms<br/>in Papers]
+  end
+  now ~~~ then
+```
+
+### Where the three things go
+
+| Thing | What it does | When it is needed | Build 9 | Suggested home | Shortcut |
+|---|---|---|---|---|---|
+| **Check in at a counter** | Scans the hospital's code, shares the name through ABHA, gives a number | Standing at the desk | Records, More | **Your visits** | On the visit's row in Home and Doctors, only on its day. Stays in ABHA |
+| **Code from a clinic** | Brings the visit and its prescription into the app | After a visit that was not booked here | Records, More | **Your visits** | In _Add a record_, because it adds one. On the first day it stays on Home |
+| **Kept in this app** | A drawer with five things | Never as one thing | Records, More | **None. It goes away** | |
+| - Insurance, Emergency contacts | | | There, and under You | You | |
+| - Self-tracking | | | There, and on Home | Your health | |
+| - Directives, Consent forms | | | Only there | **Papers** in Records | |
+
+Then _More_ is gone from Records, and Records holds records only.
+
+**What it costs:** the clinic code is three presses away instead of two. That is right for something used a few times a year. A check-in on the day of the visit is one press instead of two or three.
+
+**The other way:** both keys straight on the Doctors page. One press fewer, but _Find a doctor_ moves half a page down, every day, for something used a few times a year.
+
+**Decided by Aman on 2 January 2027: Your visits.** Built the same day, see [Done in this round](#done-in-this-round).
+
+### Presses for what people do
+
+Counted from Home, by the robot. "Then" is the suggestion, where there is one.
+
+| To do | Build 9 | Then |
+|---|---|---|
+| Take the dose that is due, call SOS | 1 | 1 |
+| See what needs a look | 1, and only two readings | **1, sorted** |
+| Write down a sugar value | 2 | 3 (P77) |
+| Check in on the day of the visit | 2 from Records, 3 from the visit | **1** |
+| See all visits | 2, behind a key without a word | 2, with a word |
+| Enter a clinic code | 2 | 3 |
+| Search everything | 2, through another tab | **1** (P67) |
+| See the week | 4, through the settings of reminders | **2** (P68) |
+| Change a reminder | 2 under You, 3 from a medicine | **2** from Medicines (P69) |
+| Find an order that is on its way | 3 | 2 |
+
+### Findings of the second round
+
+| No. | Level | What the patient meets | Complete when | Seen |
+|---|---|---|---|---|
+| P63 | Slows | **Good things under "More" in Records.** Code from a clinic, Check in at a counter and Kept in this app have nothing to do with reading a record | As in the table above | ran |
+| P64 | Slows | **The visits are hidden.** Doctors opens with "Find a doctor", also for somebody who sits in the waiting room. The booked visit is behind a calendar without a word. It is called Appointments, Your appointments and Visits (goes on from P41) | Doctors starts with the next visit. One name: Your visits | picture |
+| P65 | Slows | **Two numbers for one visit.** The booked visit says A7. Checking in at the counter for the same visit gives A-142. Which one will they call? | Checking in from a booked visit keeps its number. Needs a change in the contract | ran |
+| P66 | Slows | **Kept in this app says where data lies, not what it is.** Three of its five things also stand elsewhere, and the other two are papers | The drawer is gone | ran |
+| P67 | Slows | **No search on Home.** It opens from Records, Doctors and Pharmacy, each looking mostly for its own things. With P53, a person who is lost has no way to ask | A search key beside the bell, which finds pages too | ran |
+| P68 | Slows | **The week and the morning brief are in the settings.** _Your week_ opens only from Reminders, four presses deep. The brief opens only from a notice or from Reminders | _This week_ stands in Your health | ran |
+| P69 | Slows | **Medicines has no way to its reminders.** They are under You, Settings | A bell on the Medicines page | picture |
+| P70 | Slows | **Two doors to the same list, and a circle.** _Wellness_ in Records holds only the readings that Your health shows too. Your health has a key _Records_, though Records is always in the bar | Wellness leads to Your health. The key _Records_ goes | picture, code |
+| P71 ⚖ | Slows | **Who can see my records? Four pages know a part:** ABHA Consent, Privacy, Who looked, and "Shared with" in Records | One page, _Who can see_, under You. The others lead there | ran |
+| P72 ⚖ | Slows | **Emergency access is set in three places:** ABHA, Medical ID and Family. Nobody can say at a glance what a hospital would see | One page for it, with SOS and Medical ID | ran |
+| P73 ⚕ | Slows | **Counts that answer different questions look alike.** Your health says 3, the body has 4 amber dots (values to ask a doctor about), To do says 2. The late foot check is in two of them | The dots and Your health follow one list, or the dots have another colour. A clinician decides which values count | ran |
+| P74 | Later | **From ABHA sorts by where a record came from.** Nobody looks for a report by its source | A filter, and a small mark on the record | picture |
+| P75 | Later | **Three names for one thing:** Today's read, Short reads for you, Research | One name | picture |
+| P76 | Later | **An order on its way is hard to find:** Medicines, Order medicines, a clock without a word | It stands on top of Medicines until it has arrived | ran |
+| P77 | Slows | **Writing a reading down takes one press more since Home is calmer.** It was a press on the ring and _Add_. Now it is Your health, +, and the value | Watch it with real patients. If it hurts, a reminder on Home with _Add_ at the usual hour, and nothing for the rest of the day | ran |
+| P78 | Stops | **The body map turns grey.** Opening a part a second time stops the drawing, and it stays grey after Back. Seen by Aman on a Pixel 7 with build 10, in the code since build 8 | The part comes out every time. If the drawing fails for another reason, the still picture takes its place | phone, its log, ran |
+| P79 | Slows | **Good features stay unseen.** Home ends after three rows, so nobody learns from it that there is a morning brief, a meal plan or a list of who saw the records | The next steps, and below them every part of the app, the most used first | Aman |
+
+### Done in this round
+
+| No. | Now | Still open |
+|---|---|---|
+| Aman's ask | Home: the body takes 44 % of the height instead of 37 %, and is drawn about 40 % larger (measured on pictures of a 390 by 844 screen). Fasting sugar and Blood pressure are gone. _Your health_ stands beside the head and lights up as soon as one thing needs a look: amber with the number, red and by name when a reading is dangerous | A real phone |
+| P63, P64, P66 | Doctors starts with the next visit. _Your visits_ has Check in and Clinic code. _Add a record_ has Clinic code too. _More_ and _Kept in this app_ are gone, directives and consent forms are in _Papers_. One name: Your visits | |
+| P65 | Checking in for a booked visit keeps its number and opens the queue. On the day Home and Doctors offer _Check in_, then _Queue_ | ⚖ Whether a counter of ABDM can give back the number of a booking is to be tried with a real hospital |
+| P67, P53 | A search key on Home. The search finds 28 pages, also by another word, such as "appointment" or "upload" | |
+| P68, P69, P70 | _Your week_ stands in Your health. Medicines has a key to its reminders. _Wellness_ in Records is called _Readings_ and opens Your health, the key back to Records is gone | |
+| P46 | The light of the scan goes off without an error. The cause was the pretend phone, which spoke while the page was being taken away | |
+| Aman's ask ⚕ | Your health: what needs a look on top, dangerous first, then the furthest past its target, then values of the lab, then late check-ups. Below it the last values, then the topics | A clinician confirms the order |
+| P78 | The true form of a part is taken out of its old place before it is hung in the new one (`hang` in `emd_body3d`), with a test that failed before. An error while drawing brings the still picture back | Build 11 on the phone, and its memory after many parts |
+| P79 | Home has _Next steps_ (the visit, medicines that run low, the two most pressing things to do, the read), and under it _Everything in the app_: 28 keys. The most opened come first. The order is made when Home opens and never changes while one looks at it. It is counted on the phone only, and gone after signing out | Whether keys that change places help or confuse: with real patients |
+| P59 | Home and Your health hold with letters at 1.5, at 320 wide and in Hindi. The dose that is due stays in the first view | The other pages |
+
+### What is next
+
+1. **Who can see, and emergency access, as one page each** (P71, P72). Before real data, with the lawyer.
+2. **One count** for the dots on the body, Your health and To do (P73), with a clinician.
+3. The rest with real patients: add three tasks to the app test of [PR #15](https://github.com/infroid/emd/pull/15): "check in", "your clinic gave you this code", "what needs your attention?"
 
 ## Where the patient's day breaks
 
@@ -315,7 +422,7 @@ What each number means stands in [`AUDIT.md`](AUDIT.md#5-patient-app).
 
 - **Clinician ⚕:** limits and words for dangerous readings (P21, P22), allergy and extra doses (P23, P27), when a medicine is running low (P25), the list of warning words (P30), the sample values (P45).
 - **Lawyer ⚖:** whether "Low, take sugar now" makes the app medical software (P22), what may go to MyFoodCraving (P31), the open link and withdrawing consent (P44), sharing by day (P43).
-- **Aman:** ~~whether the 3D figure goes on Home (P49)~~, decided on 1 January 2027: yes. Whose picture is on the first page (P60). Name of the Grievance Officer (P12).
+- **Aman:** ~~whether the visit becomes one place, _Your visits_ (P63 to P66)~~, decided on 2 January 2027: yes. ~~whether the 3D figure goes on Home (P49)~~, decided on 1 January 2027: yes. Whose picture is on the first page (P60). Name of the Grievance Officer (P12).
 
 ## How this was checked
 

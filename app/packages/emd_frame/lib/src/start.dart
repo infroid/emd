@@ -11,12 +11,13 @@ import 'preview/desk.dart';
 
 /// Starts an app. With the mock it runs on the day of the samples, else on the real one.
 ///
-/// A release with pretend data only starts as a preview: nobody may mistake a sample dose for their own.
-Future<void> startEmd(Widget app) async {
+/// A release with pretend data only starts as a preview: nobody may mistake a sample dose for their own. [found] is what the app read from
+/// the phone before it starts.
+Future<void> startEmd(Widget app, {List<Override> found = const []}) async {
   WidgetsFlutterBinding.ensureInitialized();
   if (kReleaseMode && usesMock && !isPreview) throw StateError('Pretend data only: build with EMD_API or EMD_PREVIEW');
   await initializeDateFormatting();
-  runApp(AppMemory(child: app));
+  runApp(AppMemory(found: found, child: app));
 }
 
 /// Holds everything the app knows. A failed call is shown to the person, it is never repeated behind their back.
@@ -24,8 +25,9 @@ Future<void> startEmd(Widget app) async {
 /// When a session ends it forgets everything and the app starts again: the next person must not see a trace of the last one. Only the
 /// settings of the phone and the pretend server stay.
 class AppMemory extends StatefulWidget {
-  const AppMemory({super.key, required this.child, this.server});
+  const AppMemory({super.key, required this.child, this.server, this.found = const []});
   final Widget child;
+  final List<Override> found;
 
   /// Another pretend server, for a test.
   final MockServer? server;
@@ -59,6 +61,7 @@ class _AppMemoryState extends State<AppMemory> {
     retry: (_, _) => null,
     overrides: [
       if (usesMock) ...[clockProvider.overrideWithValue(_server.clock), mockServerProvider.overrideWithValue(_server)],
+      ...widget.found,
       ..._kept,
     ],
     child: _SessionEnd(onEnd: _startAgain, child: widget.child),

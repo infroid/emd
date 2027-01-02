@@ -1,4 +1,8 @@
+import 'package:emd_core/emd_core.dart';
+
 import '../../mock_server.dart';
+import '../doctors/queue.dart';
+import '../doctors/visits.dart';
 import 'link.dart';
 
 /// Hospitals, labs, what they sent, and the counter with its queue.
@@ -76,12 +80,32 @@ Object? _shareAtCounter(MockCall c) {
       token.addAll({'aheadCount': ahead - called, 'waitMinutes': (ahead - called) * minutesEach});
     });
   }
+  // who has booked here for today keeps the number of the visit
+  if (_visitToday(c, counter['facilityName'] as String) case final visit?) {
+    visit['checkedInAt'] ??= stamp(c.now);
+    token.addAll({
+      'visitId': visit['id'],
+      'token': visit['token'] ?? tokenAt(startOf(visit)),
+      'department': (visit['doctor'] as Json)['speciality'],
+    });
+  }
   return _tokens(c)[id] = token
     ..['id'] = id
     ..['shares'] = c.body['shares']
     ..['sharedAt'] = stamp(c.now)
     ..['expiresAt'] = stamp(c.now.add(const Duration(hours: 1)));
 }
+
+Json? _visitToday(MockCall c, String facility) => c.server
+    .list('listVisits')
+    .where(
+      (v) =>
+          v['status'] == 'booked' &&
+          v['kind'] == 'in_person' &&
+          (v['doctor'] as Json)['hospital'] == facility &&
+          startOf(v).indiaDay == c.now.indiaDay,
+    )
+    .firstOrNull;
 
 Object? _token(MockCall c) {
   final token = _tokens(c)[c.path['tokenId']];

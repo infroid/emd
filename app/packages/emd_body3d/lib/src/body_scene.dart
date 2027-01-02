@@ -247,7 +247,7 @@ class BodyScene {
     node.simple.visible = t < 1;
     node.clay.parameters.setVec4('truth', line);
     if (truth == null) return;
-    if (truth.node.parent != node.holder) node.holder.add(truth.node);
+    hang(truth.node, node.holder);
     truth.node.visible = t > 0;
     if (t == 0) return;
     final back = Matrix4.inverted(node.holder.localTransform.multiplied(part.lies ?? Matrix4.identity()));
@@ -312,6 +312,8 @@ class BodyScene {
     final name = part.truth;
     if (name == null || knows(part)) return;
     final (net, tissue) = await (_read(part.net, 'true/$name', mirrored: part.mirrored), _paint('tissue')).wait;
+    // asked for twice, because the part went home and came again before it was read
+    if (knows(part)) return;
     for (final old in _truths.keys.where((p) => !_out.containsKey(p)).take(math.max(0, _truths.length - 3)).toList()) {
       _truths.remove(old);
     }
@@ -424,6 +426,15 @@ class BodyScene {
     if (truth == null) return found ?? BodyTouch(part, const []);
     return BodyTouch(part, const [], found == null ? null : part.details[found.part.id - 1]);
   }
+}
+
+/// Hangs the true form of a part in the holder that is out now. It is kept when its part goes home, and then it still hangs in the holder of
+/// that time. The engine refuses a node that hangs somewhere.
+@visibleForTesting
+void hang(Node truth, Node holder) {
+  if (truth.parent == holder) return;
+  truth.detach();
+  holder.add(truth);
 }
 
 class _NetNode {

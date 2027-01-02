@@ -43,7 +43,7 @@ void main() {
     await _bank(phone);
     expect(phone.page, 'bookingDone');
     expect(find.text('Video, paid ₹500'), findsOneWidget);
-    await phone.press('View appointment');
+    await phone.press('See the visit');
     expect(phone.page, 'apptDetail');
     await phone.press('Back');
     expect(phone.page, 'appointments');

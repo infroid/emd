@@ -137,8 +137,10 @@ class AbhaRepository {
 
   Future<AbhaFacility> unlinkFacility(String id) => _changeFacilities(() => _api.unlinkAbhaFacility(facilityId: id));
 
-  /// Shares exactly the parts of the profile that [seen] showed. The queue is in [abhaCounterTokenProvider].
-  Future<AbhaCounterToken> shareAtCounter(AbhaCounter seen, {required String key}) => ask(
+  /// Shares exactly the parts of the profile that [seen] showed. The queue is in [abhaCounterTokenProvider], and for a booked visit in
+  /// [visitQueueProvider].
+  Future<AbhaCounterToken> shareAtCounter(AbhaCounter seen, {required String key}) => _change(
+    [visitsProvider, visitProvider],
     () => _api.shareAtCounter(
       idempotencyKey: key,
       body: ShareAtCounterRequest(counterId: seen.id, shares: seen.shares),

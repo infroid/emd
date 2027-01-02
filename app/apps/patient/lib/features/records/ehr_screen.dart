@@ -58,8 +58,7 @@ class _Overview extends ConsumerWidget {
         const Gap.slab(),
         EmdKeys.big([
           if (total > 0) ...[
-            for (final g in all.groups)
-              if (g.id != RecordGroupId.keptInApp) _group(context, g),
+            for (final g in all.groups) _group(context, g),
             KeyItem(w.recordsBody, obj: Obj.mannequin, say: w.recordsSayBody, onPressed: () => context.open('anatomy')),
           ],
           if (linked || all.abhaCount > 0)
@@ -78,18 +77,6 @@ class _Overview extends ConsumerWidget {
             ),
         ]),
         _News(all.newestResult),
-        EmdSection(w.recordsMore),
-        EmdSlab(
-          children: [
-            EmdRow(w.recordsClinicCode, obj: Obj.key, onPressed: () => context.open('code')),
-            if (linked) EmdRow(w.recordsCounter, obj: Obj.scan, onPressed: () => context.open('abhaScan')),
-            EmdRow(
-              context.groupName(RecordGroupId.keptInApp),
-              obj: groupObj(RecordGroupId.keptInApp),
-              onPressed: () => context.open('recGroup', {'id': RecordGroupId.keptInApp.value}),
-            ),
-          ],
-        ),
         if (linked) SyncLine(all.lastSyncedAt),
       ],
     );
@@ -101,8 +88,11 @@ class _Overview extends ConsumerWidget {
       name,
       obj: groupObj(group.id),
       say: n == null ? null : '$name, ${context.words.recordsCount(n)}',
-      onPressed: () =>
-          group.id == RecordGroupId.medicines ? context.open('rx') : context.open('recGroup', {'id': group.id.value}),
+      onPressed: () => switch (group.id) {
+        RecordGroupId.medicines => context.open('rx'),
+        RecordGroupId.wellness => context.open('track'),
+        final id => context.open('recGroup', {'id': id.value}),
+      },
     );
   }
 }

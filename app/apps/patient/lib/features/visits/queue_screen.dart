@@ -90,7 +90,13 @@ class _Place extends ConsumerWidget {
           const Gap.slab(),
           EmdKeys.big(columns: 2, [
             KeyItem(w.visitsDirections, obj: Obj.pin, onPressed: () => showWay(ref, v)),
-            KeyItem(w.visitsCheckIn, obj: Obj.scan, say: w.visitsSayCheckIn, onPressed: () => context.open('abhaScan')),
+            if (v.checkedInAt == null)
+              KeyItem(
+                w.visitsCheckIn,
+                obj: Obj.scan,
+                say: w.visitsSayCheckIn,
+                onPressed: () => context.open('abhaScan'),
+              ),
           ]),
         ],
       ],
